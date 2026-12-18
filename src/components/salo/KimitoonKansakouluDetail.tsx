@@ -75,7 +75,7 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    ],
    practicalTitle:"Ravintolan yhteystiedot",
    practical:[{label:"Osoite",value:"Brännbodantie 71, 25830 Västanfjärd, Kemiönsaari"},{label:"Puhelin",value:"+358 44 977 6810"},{label:"Sähköposti",value:"info@kansakouluun.fi"},{label:"Ruokakonsepti",value:"Ravintola, lounas sesongin mukaan, juhla- ja ryhmäpalvelut"},{label:"Lähiruoka",value:"Kemiönsaaren lähituottajien raaka-aineita ja tuotteita"}],
-   galleryTitle:"Ravintolan ja lähiruoan kuvia",reviewsTitle:"Asiakkaiden ravintola-arviot",reviewsIntro:"Arvostelupalvelujen arvosanat ovat ulkopuolisten palvelujen ilmoittamia. Luvut tarkistettu 30.10.2026. Arvostelut eivät ole FINNEXPRIENCEn kirjoittamia tai muokkaamia.",
+   galleryTitle:"Ravintolan ja lähiruoan kuvia",reviewsTitle:"Asiakkaiden ravintola-arviot",reviewsIntro:"Arvostelupalvelujen arvosanat ovat ulkopuolisten palvelujen ilmoittamia. Luvut tarkistettu 30.10.2026. Arvostelut eivät ole Finland Experiencen kirjoittamia tai muokkaamia.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 arvostelua",detail:"Google Travelin kohdeprofiilin kokonaisarvio Kansakoulun kohteelle. Luku ei ole erillinen vain ravintolalle.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Tripadvisor",score:"4,4 / 5",count:"33 ravintola-arviota",detail:"Tripadvisorin Ravintola Kansakoulu ja Majatalo -listaus. Tarkista alkuperäiset arviot palvelusta.",url:"https://www.tripadvisor.com/Restaurant_Review-g800217-d13203411-Reviews-Ravintola_Kansakoulu_ja_Majatalo-Vastanfjard_Kimito_Island_Southwest_Finland.html"}
@@ -139,7 +139,7 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    ],
    practicalTitle:"Restaurant contact details",
    practical:[{label:"Address",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Phone",value:"+358 44 977 6810"},{label:"Email",value:"info@kansakouluun.fi"},{label:"Dining",value:"Restaurant, seasonal lunch, private events and group services"},{label:"Local food",value:"Ingredients and products from producers on Kimitoön"}],
-   galleryTitle:"Restaurant and local-food photographs",reviewsTitle:"Restaurant guest reviews",reviewsIntro:"Ratings are provided by independent review platforms. Figures checked on 30 October 2026. FINNEXPRIENCE does not write or alter customer reviews.",
+   galleryTitle:"Restaurant and local-food photographs",reviewsTitle:"Restaurant guest reviews",reviewsIntro:"Ratings are provided by independent review platforms. Figures checked on 30 October 2026. Finland Experience does not write or alter customer reviews.",
    reviews:[
     {source:"Google",score:"4.5 / 5",count:"423 reviews",detail:"Overall score on the Google Travel property profile. This is not a restaurant-only rating.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Tripadvisor",score:"4.4 / 5",count:"33 restaurant reviews",detail:"Tripadvisor listing for Ravintola Kansakoulu ja Majatalo. Read the original guest reviews on the platform.",url:"https://www.tripadvisor.com/Restaurant_Review-g800217-d13203411-Reviews-Ravintola_Kansakoulu_ja_Majatalo-Vastanfjard_Kimito_Island_Southwest_Finland.html"}
@@ -203,7 +203,7 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    ],
    practicalTitle:"Contacto del restaurante",
    practical:[{label:"Dirección",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Teléfono",value:"+358 44 977 6810"},{label:"Correo",value:"info@kansakouluun.fi"},{label:"Servicios",value:"Restaurante, almuerzo de temporada, eventos y grupos"},{label:"Productos locales",value:"Ingredientes y productos de productores de Kimitoön"}],
-   galleryTitle:"Imágenes del restaurante y productos locales",reviewsTitle:"Opiniones sobre el restaurante",reviewsIntro:"Las puntuaciones pertenecen a plataformas independientes. Datos comprobados el 30/10/2026. FINNEXPRIENCE no redacta ni modifica las opiniones de los clientes.",
+   galleryTitle:"Imágenes del restaurante y productos locales",reviewsTitle:"Opiniones sobre el restaurante",reviewsIntro:"Las puntuaciones pertenecen a plataformas independientes. Datos comprobados el 30/10/2026. Finland Experience no redacta ni modifica las opiniones de los clientes.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 opiniones",detail:"Valoración general del perfil de Google Travel. No es una puntuación exclusiva del restaurante.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Tripadvisor",score:"4,4 / 5",count:"33 opiniones de restaurante",detail:"Ficha de Tripadvisor de Ravintola Kansakoulu ja Majatalo. Consulta las opiniones originales en la plataforma.",url:"https://www.tripadvisor.com/Restaurant_Review-g800217-d13203411-Reviews-Ravintola_Kansakoulu_ja_Majatalo-Vastanfjard_Kimito_Island_Southwest_Finland.html"}

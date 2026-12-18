@@ -53,6 +53,7 @@ export function Footer() {
         <div>
           <h3 className="mb-4 font-semibold">{t("legal")}</h3>
           <nav className="space-y-2 text-sm text-brand-100" aria-label={t("legal")}>
+            <Link href={`/${locale}/faq`} className="block hover:text-white">{locale === "fi" ? "Usein kysytyt kysymykset" : locale === "es" ? "Preguntas frecuentes" : locale === "de" ? "Häufige Fragen" : "FAQ"}</Link>
             <Link href={`/${locale}/privacy`} className="block hover:text-white">{t("privacy")}</Link>
             <Link href={`/${locale}/terms`} className="block hover:text-white">{t("terms")}</Link>
           </nav>

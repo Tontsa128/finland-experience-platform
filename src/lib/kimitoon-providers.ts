@@ -453,7 +453,7 @@ export const kimitoonProviders: KimitoonProvider[] = [
       es:"Embarcación tradicional que ofrece salidas públicas, chárteres privados y excursiones temáticas por el archipiélago de Kimitoön. Consulta rutas y fechas con el operador."
     },
     location:{fi:"Taalintehdas ja Kemiönsaaren saaristo",en:"Dalsbruk and the Kimitoön archipelago",es:"Dalsbruk y el archipiélago de Kimitoön"},
-    websiteUrl:"https://www.jahtieugenia.fi/",sourceUrl:"https://www.visitkimitoon.fi/fi/kohteet/",
+    websiteUrl:"https://eugenia.fi/",sourceUrl:"https://www.visitkimitoon.fi/fi/kohteet/",
     image:image("01c4bf90-bde0-11ef-b4f3-d183349518f6.jpeg-374x211.jpeg"),imageCredit:"Visit Kemiönsaari",imageSource:"https://www.visitkimitoon.fi/fi/kohteet/",tags:["purjehdus","meriretki","historiallinen alus"]
   },
   {
@@ -1342,8 +1342,8 @@ export const kimitoonProviders: KimitoonProvider[] = [
       es:"Servicio náutico local que ofrece venta, intermediación, almacenamiento y mantenimiento de embarcaciones. KSG también lo incluye en amarres y almacenamiento invernal. Consulta servicios y plazas disponibles directamente con la empresa."
     },
     location:{fi:"Tehtaantie 1, 25860 Björkboda",en:"Tehtaantie 1, 25860 Björkboda",es:"Tehtaantie 1, 25860 Björkboda"},
-    websiteUrl:"https://kemionsaarenvenekeskus.fi/",sourceUrl:"https://www.suvi-veneet.fi/jalleenmyyjat/",
-    imageCredit:"Kemiönsaaren Venekeskus Oy / Suvi-Veneet",imageSource:"https://www.suvi-veneet.fi/jalleenmyyjat/",tags:["venemyynti","venevälitys","venepaikat","talvisäilytys","huolto"],contact:{phone:"02 423 242",address:"Tehtaantie 1, 25860 Björkboda",email:"sales.k@venekeskus.com"}
+    websiteUrl:"https://venekeskus.com/",sourceUrl:"https://www.suvi-veneet.fi/jalleenmyyjat/",
+    imageCredit:"Kemiönsaaren Venekeskus Oy / Suvi-Veneet",imageSource:"https://www.suvi-veneet.fi/jalleenmyyjat/",tags:["venemyynti","venevälitys","venepaikat","talvisäilytys","huolto"],contact:{phone:"02 423 242",address:"Tehtaantie 1, 25860 Björkboda",email:"sales@venekeskus.com"}
   },
   {
     id:"kone-wuorio",categories:["ostokset","saaristo","muut-palvelut"],

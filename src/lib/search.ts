@@ -1,14 +1,14 @@
 const synonymGroups: Record<string, string[]> = {
-  sauna: ["sauna", "saun", "saunat", "saunominen", "savusauna", "loyly", "smoke", "steam", "bano"],
-  wellbeing: ["wellbeing", "wellness", "hyvinvointi", "massage", "hieronta", "yoga", "jooga", "relaxation", "recovery", "spa"],
-  food: ["food", "ruoka", "ravintola", "ravintolat", "kahvila", "kahvilat", "restaurant", "restaurants", "cafe", "cafes", "gastronomia", "comida", "restaurante"],
-  cruise: ["cruise", "risteily", "risteilyt", "veneily", "vene", "purjehdus", "veneilysatama", "venesatama", "vierasvenesatama", "vieraslaituri", "vieraslaiturit", "venepaikka", "satama", "marina", "harbour", "harbor", "boat", "boating", "sailing", "barco", "navegacion"],
-  archipelago: ["archipelago", "archipielago", "saaristo", "saaristomeri", "island", "islands", "coast", "coastal", "merellinen", "isla", "islas"],
-  shopping: ["shopping", "shop", "shops", "store", "stores", "market", "marketplace", "kauppa", "kaupat", "ostokset", "ostoksia", "boutique", "souvenir", "compras", "tienda", "tiendas"],
-  hiking: ["nature", "luonto", "retkeily", "vaellus", "hiking", "trail", "outdoors", "naturaleza", "senderismo", "forest", "metsa"],
-  culture: ["culture", "kulttuuri", "museo", "museum", "historia", "history", "heritage", "ruukki", "cultura"],
-  stay: ["stay", "majoitus", "majoitukset", "alojamiento", "accommodation", "hotel", "hotellit", "cabin", "cottage", "mokki", "guesthouse"],
-  event: ["event", "events", "tapahtuma", "tapahtumat", "evento", "eventos"],
+  sauna: ["sauna", "saun", "saunat", "saunominen", "savusauna", "loyly", "smoke", "steam", "bano", "dampfsauna", "rauchsauna"],
+  wellbeing: ["wellbeing", "wellness", "hyvinvointi", "massage", "hieronta", "yoga", "jooga", "relaxation", "recovery", "spa", "wohlbefinden", "entspannung"],
+  food: ["food", "ruoka", "ravintola", "ravintolat", "kahvila", "kahvilat", "restaurant", "restaurants", "cafe", "cafes", "gastronomia", "comida", "restaurante", "essen", "kaffee", "gastronomie", "kuche"],
+  cruise: ["cruise", "risteily", "risteilyt", "veneily", "vene", "purjehdus", "veneilysatama", "venesatama", "vierasvenesatama", "vieraslaituri", "vieraslaiturit", "venepaikka", "satama", "marina", "harbour", "harbor", "boat", "boating", "sailing", "barco", "navegacion", "kreuzfahrt", "boot", "segeln", "hafen", "gastehafen", "bootstour"],
+  archipelago: ["archipelago", "archipielago", "saaristo", "saaristomeri", "island", "islands", "coast", "coastal", "merellinen", "isla", "islas", "schären", "scharen", "insel", "inseln", "kuste", "meer"],
+  shopping: ["shopping", "shop", "shops", "store", "stores", "market", "marketplace", "kauppa", "kaupat", "ostokset", "ostoksia", "boutique", "souvenir", "compras", "tienda", "tiendas", "einkaufen", "geschaft", "laden", "handwerk"],
+  hiking: ["nature", "luonto", "retkeily", "vaellus", "hiking", "trail", "outdoors", "naturaleza", "senderismo", "forest", "metsa", "natur", "wandern", "wanderweg", "wald", "nationalpark"],
+  culture: ["culture", "kulttuuri", "museo", "museum", "historia", "history", "heritage", "ruukki", "cultura", "kultur", "geschichte", "sehenswurdigkeiten"],
+  stay: ["stay", "majoitus", "majoitukset", "alojamiento", "accommodation", "hotel", "hotellit", "cabin", "cottage", "mokki", "guesthouse", "unterkunft", "unterkunfte", "ferienhaus", "pension", "ubernachtung"],
+  event: ["event", "events", "tapahtuma", "tapahtumat", "evento", "eventos", "veranstaltung", "veranstaltungen", "fest", "konzert"],
 };
 const tokenToGroup = new Map<string, string>();
 for (const [group, aliases] of Object.entries(synonymGroups)) {
@@ -18,7 +18,7 @@ for (const [group, aliases] of Object.entries(synonymGroups)) {
     }
   }
 }
-const ignoredQueryTokens = new Set(["and", "the", "for", "with", "from", "near", "in", "at", "on", "to", "by", "of", "ja", "tai", "sekä", "de", "del", "la", "el", "los", "las", "y", "en", "con", "para", "por"]);
+const ignoredQueryTokens = new Set(["and", "the", "for", "with", "from", "near", "in", "at", "on", "to", "by", "of", "ja", "tai", "sekä", "de", "del", "la", "el", "los", "las", "y", "en", "con", "para", "por", "und", "der", "die", "das", "in", "im", "am", "von", "mit", "fur", "auf"]);
 export function normalizeSearchText(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }

@@ -22,14 +22,17 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   const [open, setOpen] = useState(false);
 
   const fallbackItems = [
-    ["home", ""], ["destinations", "destinations"], ["experiences", "experiences"],
+    ["home", ""], ["destinations", "destinations"], ["kemionsaari", "kimitoon"], ["experiences", "experiences"],
     ["events", "events"], ["coastalFinland", "coastal-finland"], ["accommodations", "accommodations"],
     ["plan", "plan"], ["sauna", "sauna"], ["blog", "blog"], ["contact", "contact"],
   ] as const;
   const baseItems = navigation.length ? navigation.map((item) => [item.id, item.href] as const) : fallbackItems;
   const withMap = baseItems.some(([key]) => key === "map") ? baseItems : [...baseItems.slice(0, 2), ["map", "map"] as const, ...baseItems.slice(2)];
-  const items = withMap.some(([key]) => key === "home") ? withMap : [["home", ""] as const, ...withMap];
-  const desktopOrder = ["home", "destinations", "map", "experiences", "events", "coastalFinland"];
+  const withKemionsaari = withMap.some(([key]) => key === "kemionsaari" || key === "kimitoon")
+    ? withMap
+    : [...withMap.slice(0, 3), ["kemionsaari", "kimitoon"] as const, ...withMap.slice(3)];
+  const items = withKemionsaari.some(([key]) => key === "home") ? withKemionsaari : [["home", ""] as const, ...withKemionsaari];
+  const desktopOrder = ["home", "destinations", "kemionsaari", "map", "experiences", "events", "coastalFinland"];
   const desktopItems = desktopOrder.flatMap((key) => {
     const item = items.find(([id]) => id === key);
     return item ? [item] : [];
@@ -54,6 +57,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   };
   const labelFor = (key: string) => {
     if (key === "map") return locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : locale === "de" ? "Karte" : "Map";
+    if (key === "kemionsaari" || key === "kimitoon") return locale === "fi" ? "Kemiönsaari" : "Kimitoön";
     const translatedKeys = new Set(["home", "destinations", "accommodations", "experiences", "sauna", "plan", "coastalFinland", "blog", "contact", "events"]);
     return translatedKeys.has(key) ? t(key) : labels.get(key) || key;
   };

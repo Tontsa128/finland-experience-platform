@@ -21,8 +21,11 @@ export function buildLocalizedMetadata(input: {
   image?: string;
   noindex?: boolean;
 }): Metadata {
-  const { locale, title, description, path = "", image, noindex = false } = input;
+  const { locale, title, description, path = "", noindex = false } = input;
   const canonical = localizedUrl(locale, path);
+  // Every indexable page gets a social preview image, even when the page
+  // does not supply its own. The hero archipelago slide ships with the site.
+  const image = input.image || siteUrl + "/images/hero/archipelago.svg";
 
   return {
     title,
@@ -44,13 +47,13 @@ export function buildLocalizedMetadata(input: {
       siteName: "Finland Experience",
       locale: ogLocales[locale] ?? ogLocales.en,
       type: "website",
-      images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [image],
     },
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
   };

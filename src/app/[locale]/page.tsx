@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, Compass, Utensils, Waves, BedDouble, MapPin, Sparkles, CalendarDays, TreePine, ShoppingBag, Landmark, Flame } from "lucide-react";
+import { ArrowRight, Utensils, Waves, BedDouble, MapPin, Sparkles, CalendarDays, TreePine, ShoppingBag, Landmark, Flame } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { VisitorCounter } from "@/components/home/VisitorCounter";
 import TravelAdvisor from "@/components/TravelAdvisor";
@@ -10,6 +10,7 @@ import { OfferBanners } from "@/components/home/OfferBanners";
 import { destinations, cabins, experiences } from "@/lib/data";
 import { photoLibrary } from "@/lib/photo-library";
 import { getHomepagePhotoCredit, getHomepagePhotoUsageNote } from "@/lib/homepage-destination-features";
+import { siteUrl } from "@/lib/seo";
 import {
   getHomepageSettings,
   getPublishedDestinations,
@@ -184,8 +185,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     experiences: catalogExperiences.map((e) => ({ slug: e.slug, name: e.name, description: e.shortDescription, region: e.region, tags: e.tags || [], price: e.price, verified: e.verified })),
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: "Finland Experience",
+        url: siteUrl + "/" + locale,
+        inLanguage: locale,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: siteUrl + "/" + locale + "/search?q={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "TouristDestination",
+        name: locale === "fi" ? "Salo, Mathildedal, Teijo ja Kemiönsaari" : "Salo, Mathildedal, Teijo and Kimitoön",
+        description: t.subtitle,
+        url: siteUrl + "/" + locale,
+        image: siteUrl + "/images/hero/archipelago.svg",
+        includesAttraction: ["Mathildedal", "Teijo National Park", locale === "fi" ? "Kemiönsaari" : "Kimitoön", "Rosala", "Bengtskär"].map((name) => ({ "@type": "TouristAttraction", name })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <VisitorCounter locale={locale} />
       <Hero settings={homepage} />
 
@@ -253,6 +280,31 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       
 
+
+      <section className="container-narrow pb-9 sm:pb-12" aria-labelledby="kemionsaari-heading">
+        <div className="grid overflow-hidden rounded-3xl bg-brand-950 text-white shadow-card sm:grid-cols-2">
+          <div className="relative min-h-56 sm:min-h-full">
+            <Image src="/images/hero/marina.svg" alt={locale === "fi" ? "Kesäinen venesatama Kemiönsaaren saaristossa" : locale === "es" ? "Puerto deportivo de verano en el archipiélago de Kimitoön" : locale === "de" ? "Sommerlicher Yachthafen im Schärengebiet von Kimitoön" : "Summer marina in the Kimitoön archipelago"} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{locale === "fi" ? "Saariston helmi" : locale === "es" ? "La joya del archipiélago" : locale === "de" ? "Die Perle der Schären" : "Jewel of the archipelago"}</p>
+            <h2 id="kemionsaari-heading" className="mt-2 font-display text-3xl font-bold sm:text-4xl">{locale === "fi" ? "Kemiönsaari" : "Kimitoön"}</h2>
+            <p className="mt-3 text-sm leading-6 text-white/85">{locale === "fi" ? "Taalintehdas, Kasnäs, Rosala ja Bengtskärin majakka — majoitus, ravintolat, satamat ja elämykset yhdessä oppaassa. Varaa aina suoraan paikalliselta palveluntarjoajalta." : locale === "es" ? "Dalsbruk, Kasnäs, Rosala y el faro de Bengtskär: alojamiento, restaurantes, puertos y experiencias en una sola guía. Reserva siempre directamente con el proveedor local." : locale === "de" ? "Dalsbruk, Kasnäs, Rosala und der Leuchtturm Bengtskär – Unterkünfte, Restaurants, Häfen und Erlebnisse in einem Führer. Buchen Sie immer direkt beim lokalen Anbieter." : "Dalsbruk, Kasnäs, Rosala and the Bengtskär lighthouse – stays, restaurants, harbours and experiences in one guide. Always book directly with the local provider."}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href={`/${locale}/kimitoon`} className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950 transition hover:bg-brand-100">{locale === "fi" ? "Avaa Kemiönsaaren opas" : locale === "es" ? "Abrir la guía de Kimitoön" : locale === "de" ? "Kimitoön-Führer öffnen" : "Open the Kimitoön guide"}<ArrowRight className="h-4 w-4" /></Link>
+              <Link href={`/${locale}/destinations/kemionsaari/majoitus`} className="inline-flex items-center gap-1 rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/10">{locale === "fi" ? "Majoitus" : locale === "es" ? "Alojamiento" : locale === "de" ? "Unterkünfte" : "Stays"}</Link>
+              <Link href={`/${locale}/destinations/kemionsaari/ruoka`} className="inline-flex items-center gap-1 rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/10">{locale === "fi" ? "Ruoka" : locale === "es" ? "Gastronomía" : locale === "de" ? "Essen & Trinken" : "Food"}</Link>
+              <Link href={`/${locale}/destinations/kemionsaari/aktiviteetit`} className="inline-flex items-center gap-1 rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/10">{locale === "fi" ? "Aktiviteetit" : locale === "es" ? "Actividades" : locale === "de" ? "Aktivitäten" : "Activities"}</Link>
+            </div>
+          </div>
+        </div>
+        <ul className="mt-4 grid gap-3 text-center text-xs font-semibold text-brand-950 sm:grid-cols-3">
+          <li className="rounded-2xl bg-brand-50 px-4 py-3">{locale === "fi" ? "Varaa suoraan palveluntarjoajalta — ei välikäsiä" : locale === "es" ? "Reserva directamente con el proveedor, sin intermediarios" : locale === "de" ? "Direkt beim Anbieter buchen – ohne Zwischenhändler" : "Book directly with providers – no middlemen"}</li>
+          <li className="rounded-2xl bg-brand-50 px-4 py-3">{locale === "fi" ? "Paikalliset yritykset Salosta Kemiönsaarelle" : locale === "es" ? "Empresas locales de Salo a Kimitoön" : locale === "de" ? "Lokale Unternehmen von Salo bis Kimitoön" : "Local businesses from Salo to Kimitoön"}</li>
+          <li className="rounded-2xl bg-brand-50 px-4 py-3">{locale === "fi" ? "Opas neljällä kielellä: FI · EN · ES · DE" : locale === "es" ? "Guía en cuatro idiomas: FI · EN · ES · DE" : locale === "de" ? "Führer in vier Sprachen: FI · EN · ES · DE" : "Guide in four languages: FI · EN · ES · DE"}</li>
+        </ul>
+      </section>
+
       <section className="container-narrow pb-9 sm:pb-12">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
@@ -299,6 +351,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="flex flex-col justify-center p-4"><h3 className="font-display text-lg font-bold text-brand-950">{localized(e.name, locale)}</h3><p className="mt-1 text-xs text-slate-500">{e.region}</p><p className="mt-2 line-clamp-2 text-sm text-slate-600">{localized(e.shortDescription, locale)}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-900">{t.viewExperience}<ArrowRight className="h-4 w-4" /></span></div>
           </Link>;
           })}
+        </div>
+      </section>
+
+
+      <section className="container-narrow pb-9 sm:pb-12" aria-labelledby="seasons-heading">
+        <h2 id="seasons-heading" className="mb-4 font-display text-2xl font-bold text-brand-950 sm:text-3xl">{locale === "fi" ? "Neljä vuodenaikaa, neljä erilaista matkaa" : locale === "es" ? "Cuatro estaciones, cuatro viajes distintos" : locale === "de" ? "Vier Jahreszeiten, vier verschiedene Reisen" : "Four seasons, four different journeys"}</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {[
+            { img: "/images/hero/marina.svg", href: `/${locale}/search?palvelut=cruise`, title: { fi: "Kesä", es: "Verano", en: "Summer", de: "Sommer" }, text: { fi: "Satamat, saaristoristeilyt ja valoisat illat", es: "Puertos, cruceros por el archipiélago y noches luminosas", en: "Harbours, archipelago cruises and light evenings", de: "Häfen, Schärenkreuzfahrten und helle Abende" } },
+            { img: "/images/hero/food.svg", href: `/${locale}/events`, title: { fi: "Syksy", es: "Otoño", en: "Autumn", de: "Herbst" }, text: { fi: "Lähiruoka, markkinat ja ruskan värit", es: "Gastronomía local, mercados y colores de otoño", en: "Local food, markets and autumn colours", de: "Regionale Küche, Märkte und Herbstfarben" } },
+            { img: "/images/hero/aurora.svg", href: `/${locale}/sauna`, title: { fi: "Talvi", es: "Invierno", en: "Winter", de: "Winter" }, text: { fi: "Sauna, lumi ja revontulten mahdollisuus", es: "Sauna, nieve y posibilidad de auroras", en: "Sauna, snow and a chance of northern lights", de: "Sauna, Schnee und die Chance auf Nordlichter" } },
+            { img: "/images/hero/cabin.svg", href: `/${locale}/search?palvelut=hiking`, title: { fi: "Kevät", es: "Primavera", en: "Spring", de: "Frühling" }, text: { fi: "Luontopolut heräävät ja linnut palaavat", es: "Los senderos despiertan y vuelven las aves", en: "Trails wake up and the birds return", de: "Die Wege erwachen und die Vögel kehren zurück" } },
+          ].map((season) => (
+            <Link key={season.title.en} href={season.href} className="group relative isolate flex min-h-40 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft sm:min-h-48">
+              <Image src={season.img} alt="" fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+              <span className="mt-auto p-4"><strong className="block font-display text-xl">{season.title[locale]}</strong><span className="mt-1 block text-xs leading-snug text-white/85">{season.text[locale]}</span></span>
+            </Link>
+          ))}
         </div>
       </section>
 
