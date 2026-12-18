@@ -1,14 +1,17 @@
 import Link from "next/link";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 export function KimitoonKansakouluCategoryCard({locale,category}:{locale:Locale;category:"majoitus"|"ruoka"}) {
  const stay=category==="majoitus";
- const title=stay
-  ? {fi:"Kansakoulu – majatalo vanhassa koulussa",en:"Kansakoulu – guesthouse in a former school",es:"Kansakoulu – alojamiento en una antigua escuela"}[locale]
-  : {fi:"Kansakoulun ravintola – saariston makuja",en:"Kansakoulu Restaurant – flavours of the archipelago",es:"Restaurante Kansakoulu – sabores del archipiélago"}[locale];
- const description=stay
-  ? {fi:"Persoonalliset huoneet, vanhan kansakoulun tunnelma ja rauhallinen tukikohta saaristomatkalle. Tutustu huonetyyppeihin ja yhteisiin pesutiloihin.",en:"Individual rooms, historic schoolhouse character and a peaceful base for exploring the islands. Discover room types and shared facilities.",es:"Habitaciones con personalidad, ambiente histórico y una base tranquila para descubrir el archipiélago. Conoce los tipos de habitación y los baños compartidos."}[locale]
-  : {fi:"Tutustu ravintolaan, lähiruokaan, juhlasaliin, kahvilaan ja terasseihin. Tarkista päivän ruokalista ja aukiolo suoraan ravintolalta.",en:"Explore the restaurant, local food, function hall, café and terraces. Check today's menu and opening hours directly with the restaurant.",es:"Descubre el restaurante, los productos locales, el salón de celebraciones, la cafetería y las terrazas. Consulta directamente el menú y los horarios."}[locale];
+ const titleCopy=stay
+  ? {fi:"Kansakoulu – majatalo vanhassa koulussa",en:"Kansakoulu – guesthouse in a former school",es:"Kansakoulu – alojamiento en una antigua escuela"}
+  : {fi:"Kansakoulun ravintola – saariston makuja",en:"Kansakoulu Restaurant – flavours of the archipelago",es:"Restaurante Kansakoulu – sabores del archipiélago"};
+ const title=localized(titleCopy,locale)??titleCopy.en;
+ const descriptionCopy=stay
+  ? {fi:"Persoonalliset huoneet, vanhan kansakoulun tunnelma ja rauhallinen tukikohta saaristomatkalle. Tutustu huonetyyppeihin ja yhteisiin pesutiloihin.",en:"Individual rooms, historic schoolhouse character and a peaceful base for exploring the islands. Discover room types and shared facilities.",es:"Habitaciones con personalidad, ambiente histórico y una base tranquila para descubrir el archipiélago. Conoce los tipos de habitación y los baños compartidos."}
+  : {fi:"Tutustu ravintolaan, lähiruokaan, juhlasaliin, kahvilaan ja terasseihin. Tarkista päivän ruokalista ja aukiolo suoraan ravintolalta.",en:"Explore the restaurant, local food, function hall, café and terraces. Check today's menu and opening hours directly with the restaurant.",es:"Descubre el restaurante, los productos locales, el salón de celebraciones, la cafetería y las terrazas. Consulta directamente el menú y los horarios."};
+ const description=localized(descriptionCopy,locale)??descriptionCopy.en;
  const href="/"+locale+"/destinations/kemionsaari/kohde/"+(stay?"kansakoulu":"kansakoulu-ravintola");
  return <article className="group overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
   <Link href={href} className="block">

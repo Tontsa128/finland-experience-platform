@@ -8,7 +8,7 @@ import { SaloDirectory } from "@/components/salo/SaloDirectory";
 import { areaCopy, areaProviderIds, type SaloArea } from "@/lib/salo-areas";
 import { getSaloAreaCategories, getSaloCategoryFromSlug, saloCategoryCopy, saloCategorySlugs } from "@/lib/salo-categories";
 
-const supportedLocales: Locale[] = ["fi", "en", "es"];
+const supportedLocales: Locale[] = ["fi", "en", "es", "de"];
 const areaSlugs = Object.keys(areaProviderIds) as SaloArea[];
 
 export function generateStaticParams() {
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!areaSlugs.includes(rawArea as SaloArea) || !supportedLocales.includes(rawLocale as Locale) || !category) return {};
   const locale = rawLocale as Locale;
   const area = rawArea as SaloArea;
-  const content = saloCategoryCopy[category][locale];
-  return buildLocalizedMetadata({ locale, title: `${content.title} – ${areaCopy[area][locale].title}`, description: content.intro, path: `salo/${area}/${rawCategory}` });
+  const content = saloCategoryCopy[category][locale] ?? saloCategoryCopy[category].en;
+  return buildLocalizedMetadata({ locale, title: `${content.title} – ${(areaCopy[area][locale] ?? areaCopy[area].en).title}`, description: content.intro, path: `salo/${area}/${rawCategory}` });
 }
 
 export default async function SaloCategoryPage({ params }: { params: Promise<{ locale: string; area: string; category: string }> }) {
@@ -35,8 +35,8 @@ export default async function SaloCategoryPage({ params }: { params: Promise<{ l
   const category = getSaloCategoryFromSlug(rawCategory);
   if (!category || !getSaloAreaCategories(area).includes(category)) notFound();
 
-  const content = saloCategoryCopy[category][locale];
-  const areaContent = areaCopy[area][locale];
+  const content = saloCategoryCopy[category][locale] ?? saloCategoryCopy[category].en;
+  const areaContent = areaCopy[area][locale] ?? areaCopy[area].en;
   return (
     <main className="bg-white">
       <section className="bg-brand-950 text-white">

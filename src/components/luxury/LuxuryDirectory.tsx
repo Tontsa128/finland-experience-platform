@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink, MapPin, Sparkles, Tag } from "lucide-react";
 import type { Locale } from "@/types";
 import { luxuryDirectory } from "@/lib/luxury-directory";
+import { localized } from "@/lib/utils";
 
 const labels = {
   fi: {
@@ -49,7 +50,7 @@ const labels = {
 const categoryKeys = ["stay", "sauna", "food", "nature", "experience"] as const;
 
 export function LuxuryDirectory({ locale }: { locale: Locale }) {
-  const l = labels[locale];
+  const l = localized(labels, locale) ?? labels.en;
   const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
 
   return (
@@ -77,8 +78,8 @@ export function LuxuryDirectory({ locale }: { locale: Locale }) {
           {luxuryDirectory.map((entry) => (
             <article key={entry.id} className="group overflow-hidden rounded-[1.75rem] bg-white shadow-soft">
               {entry.image ? (
-                <Link href={`/${locale}/providers/directory-${entry.id}`} aria-label={`${entry.nameByLocale?.[locale] || entry.name} — ${l.details}`} className="relative block aspect-[16/10] overflow-hidden bg-brand-100">
-                  <Image src={entry.image} alt={entry.nameByLocale?.[locale] || entry.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <Link href={`/${locale}/providers/directory-${entry.id}`} aria-label={`${entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name} — ${l.details}`} className="relative block aspect-[16/10] overflow-hidden bg-brand-100">
+                  <Image src={entry.image} alt={entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </Link>
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center bg-brand-950 p-8 text-white">
@@ -89,16 +90,16 @@ export function LuxuryDirectory({ locale }: { locale: Locale }) {
               <div className="p-6">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-brand-600">
                   <MapPin className="h-3.5 w-3.5" />
-                  {entry.locationByLocale?.[locale] || entry.location}
+                  {entry.locationByLocale?.[locale] || entry.locationByLocale?.en || entry.location}
                 </div>
                 <div className="mt-2 text-xs font-semibold uppercase tracking-[.14em] text-terracotta">{l[entry.category]}</div>
-                <h3 className="mt-2 font-display text-2xl font-bold text-brand-950">{entry.nameByLocale?.[locale] || entry.name}</h3>
-                <p className="mt-3 leading-7 text-slate-600">{entry.description[locale]}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-brand-950">{entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name}</h3>
+                <p className="mt-3 leading-7 text-slate-600">{entry.description[locale] ?? entry.description.en}</p>
 
-                {(entry.priceByLocale?.[locale] || (locale === "fi" ? entry.price : undefined)) ? (
+                {(entry.priceByLocale?.[locale] || entry.priceByLocale?.en || (locale === "fi" ? entry.price : undefined)) ? (
                   <div className="mt-4 flex gap-2 rounded-2xl bg-brand-50 p-3 text-sm text-brand-900">
                     <Tag className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span><strong>{l.price}:</strong> {entry.priceByLocale?.[locale] || entry.price}</span>
+                    <span><strong>{l.price}:</strong> {entry.priceByLocale?.[locale] || entry.priceByLocale?.en || entry.price}</span>
                   </div>
                 ) : null}
 
@@ -111,7 +112,7 @@ export function LuxuryDirectory({ locale }: { locale: Locale }) {
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link href={`/${locale}/providers/directory-${entry.id}`} className="inline-flex items-center gap-2 text-sm font-bold text-brand-950 underline underline-offset-4">{l.details}</Link>
                   <a href={entry.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-brand-800">
-                    {entry.linkLabel?.[locale] || l.visit}<ArrowUpRight className="h-4 w-4" />
+                    {entry.linkLabel?.[locale] || entry.linkLabel?.en || l.visit}<ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
                 {entry.imageCredit ? <p className="mt-4 text-[11px] text-slate-400">{photoCreditLabel} {entry.imageCredit}</p> : null}

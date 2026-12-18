@@ -7,10 +7,11 @@ import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { saloProviders, type SaloProvider } from "@/lib/salo";
 import { getPageOverride, PageOverride } from "@/components/cms/PageOverride";
+import { localized } from "@/lib/utils";
 
-type Localized = Record<Locale, string>;
+type Localized = LocalizedContent<string>;
 
-const providerCategoryLabels: Record<Locale, Record<SaloProvider["category"], string>> = {
+const providerCategoryLabels: LocalizedContent<Record<SaloProvider["category"], string>> = {
   fi: { tourism: "Matkailuinfo", stay: "Majoitus", experience: "Elämykset", nature: "Luonto", food: "Lähiruoka & kyläelämä" },
   en: { tourism: "Tourism", stay: "Accommodation", experience: "Experiences", nature: "Nature", food: "Local food & village life" },
   es: { tourism: "Información turística", stay: "Alojamiento", experience: "Experiencias", nature: "Naturaleza", food: "Gastronomía local" },
@@ -317,6 +318,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
   const cmsPage = await getPageOverride(locale, "coastal-finland");
   if (cmsPage) return <PageOverride page={cmsPage} locale={locale} />;
   const isFi = locale === "fi";
+  const labels = localized(sectionLabels, locale) ?? sectionLabels.en;
   const copy = locale === "fi"
     ? { eyebrow: "HIDDEN COASTAL FINLAND", title: "Viisi rannikon paikkaa, joista on helppo aloittaa", intro: "Mathildedalin ruukkikylä, Naantalin saaristo, Turku, Hanko ja Ahvenanmaa näyttävät Suomen rannikon eri puolet. Täällä reitti ei ole paketti – sinä päätät, missä viivyt.", note: "Löydä ensin paikka. Tarkista sitten ajantasaiset palvelut ja jatka suoraan palveluntarjoajalle.", nearby: "Myös tämä kuuluu samaan merelliseen kokonaisuuteen", nearbyText: "Särkisalo täydentää Salon rannikkokokonaisuutta: mökkejä, satamia, ravintoloita, melontaa, kalastusta, rantoja ja paikallista saaristoelämää." }
     : locale === "es"
@@ -330,7 +332,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
     itemListElement: places.map((place, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: place.name[locale],
+      name: place.name[locale] ?? place.name.en,
       url: `${siteUrl}/${locale}/coastal-finland#${place.slug}`,
     })),
   };
@@ -357,11 +359,11 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
           {places.map((place) => (
             <a key={place.slug} href={`#${place.slug}`} className="group overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-soft">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={place.image} alt={place.imageAlt[locale]} fill sizes="(max-width: 640px) 50vw, 20vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={place.image} alt={place.imageAlt[locale] ?? place.imageAlt.en} fill sizes="(max-width: 640px) 50vw, 20vw" className="object-cover transition duration-700 group-hover:scale-105" />
               </div>
               <div className="p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">{place.region[locale]}</p>
-                <h2 className="mt-2 font-display text-xl font-bold text-brand-950">{place.name[locale]}</h2>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">{place.region[locale] ?? place.region.en}</p>
+                <h2 className="mt-2 font-display text-xl font-bold text-brand-950">{place.name[locale] ?? place.name.en}</h2>
               </div>
             </a>
           ))}
@@ -374,16 +376,16 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
             <div className="grid gap-9 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
               <div className={index % 2 ? "lg:order-2" : ""}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
-                  <Image src={place.image} alt={place.imageAlt[locale]} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                  <Image src={place.image} alt={place.imageAlt[locale] ?? place.imageAlt.en} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
               </div>
               <div className={index % 2 ? "lg:order-1" : ""}>
-                <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-600">{place.region[locale]}</p>
-                <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-brand-950 sm:text-5xl">{place.name[locale]}</h2>
-                <p className="mt-5 text-lg leading-8 text-slate-700">{place.intro[locale]}</p>
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-600">{place.region[locale] ?? place.region.en}</p>
+                <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-brand-950 sm:text-5xl">{place.name[locale] ?? place.name.en}</h2>
+                <p className="mt-5 text-lg leading-8 text-slate-700">{place.intro[locale] ?? place.intro.en}</p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a href={place.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-6 py-3.5 text-sm font-bold text-white hover:bg-brand-800">
-                    {place.officialLabel[locale]}<ArrowUpRight className="h-4 w-4" />
+                    {place.officialLabel[locale] ?? place.officialLabel.en}<ArrowUpRight className="h-4 w-4" />
                   </a>
                   {internalGuides[place.slug] ? (
                     <Link href={`/${locale}/${internalGuides[place.slug]}`} className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-3.5 text-sm font-bold text-brand-900 hover:border-brand-400">
@@ -396,10 +398,10 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
 
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {[
-                { icon: BedDouble, title: sectionLabels[locale].stay, text: place.stay[locale] },
-                { icon: Utensils, title: sectionLabels[locale].food, text: place.food[locale] },
-                { icon: Bike, title: sectionLabels[locale].do, text: place.do[locale] },
-                { icon: Leaf, title: sectionLabels[locale].nature, text: place.nature[locale] },
+                { icon: BedDouble, title: labels.stay, text: place.stay[locale] ?? place.stay.en },
+                { icon: Utensils, title: labels.food, text: place.food[locale] ?? place.food.en },
+                { icon: Bike, title: labels.do, text: place.do[locale] ?? place.do.en },
+                { icon: Leaf, title: labels.nature, text: place.nature[locale] ?? place.nature.en },
               ].map(({ icon: Icon, title, text }) => (
                 <article key={title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
                   <Icon className="h-6 w-6 text-brand-700" />
@@ -411,25 +413,25 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
 
             <article className="mt-4 rounded-3xl border border-amber-200 bg-amber-50 p-6">
               <Flame className="h-6 w-6 text-amber-600" />
-              <h3 className="mt-4 font-display text-xl font-bold text-brand-950">{sectionLabels[locale].sauna}</h3>
-              <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">{place.sauna[locale]}</p>
+              <h3 className="mt-4 font-display text-xl font-bold text-brand-950">{labels.sauna}</h3>
+              <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">{place.sauna[locale] ?? place.sauna.en}</p>
             </article>
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {place.gallery.map((image) => (
                 <div key={image} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-100">
-                  <Image src={image} alt={place.imageAlt[locale]} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+                  <Image src={image} alt={place.imageAlt[locale] ?? place.imageAlt.en} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                 </div>
               ))}
             </div>
 
             <div className="mt-8">
-              <h3 className="font-display text-2xl font-bold text-brand-950">{sectionLabels[locale].providers}</h3>
+              <h3 className="font-display text-2xl font-bold text-brand-950">{labels.providers}</h3>
               <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {place.providers.map((provider) => (
                   <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-                    <h4 className="font-semibold text-brand-950">{provider.name[locale]}</h4>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{provider.text[locale]}</p>
+                    <h4 className="font-semibold text-brand-950">{provider.name[locale] ?? provider.name.en}</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{provider.text[locale] ?? provider.text.en}</p>
                     <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{provider.officialGuide ? (isFi ? "Avaa virallinen opas" : locale === "es" ? "Abrir guía oficial" : "Open official guide") : (isFi ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider")}<ArrowUpRight className="h-3.5 w-3.5" /></span>
                   </a>
                 ))}
@@ -477,9 +479,9 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
                     <Image src={provider.image} alt={provider.nameByLocale?.[locale] || provider.name} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   </div>
                 ) : null}
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">{providerCategoryLabels[locale][provider.category]}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">{(providerCategoryLabels[locale] ?? providerCategoryLabels.en)[provider.category]}</p>
                 <h3 className="mt-2 font-display text-xl font-bold text-brand-950">{provider.nameByLocale?.[locale] || provider.name}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale]}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale] ?? provider.description.en}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{provider.officialGuide ? (locale === "fi" ? "Avaa virallinen opas" : locale === "es" ? "Abrir guía oficial" : "Open official guide") : (locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider")}<ArrowUpRight className="h-3.5 w-3.5" /></span>
               </a>
             ))}
@@ -489,7 +491,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
             {sarkisaloProviders.slice(8, 14).map((provider) => (
               <a key={provider.id} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-white bg-white/80 p-5 shadow-sm">
                 <h3 className="font-semibold text-brand-950">{provider.nameByLocale?.[locale] || provider.name}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale]}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale] ?? provider.description.en}</p>
               </a>
             ))}
           </div>

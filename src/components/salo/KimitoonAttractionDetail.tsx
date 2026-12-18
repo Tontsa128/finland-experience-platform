@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 export type KimitoonAttraction =
   | "taalintehdas"
@@ -29,7 +30,7 @@ type AttractionCopy = {
   sourceUrl: string;
 };
 
-const content: Record<Locale, Record<KimitoonAttraction, AttractionCopy>> = {
+const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
   fi: {
     taalintehdas: {
       title: "Taalintehdas – ruukkikylä meren äärellä",
@@ -362,12 +363,13 @@ const placeLocations: Record<KimitoonAttraction, string> = {
 };
 
 export function KimitoonAttractionDetail({ locale, place }: { locale: Locale; place: KimitoonAttraction }) {
-  const t = content[locale][place];
-  const labels = {
+  const t = (content[locale] ?? content.en)[place];
+  const labelCopy = {
     fi: { region: "Kemiö ja Kemiönsaari · Saaristo", back: "Takaisin Kemiönsaaren oppaaseen", direct: "Siirry palveluntarjoajalle", read: "Lue lisää", source: "Lähde ja kuvatiedot", location: "Sijainti ja kartta", map: "Avaa sijainti kartalla" },
     en: { region: "Kimito and Kimitoön · Archipelago", back: "Back to the Kimitoön guide", direct: "Visit the provider", read: "Read more", source: "Source and image credits", location: "Location and map", map: "Open location in map" },
     es: { region: "Kimito y Kimitoön · Archipiélago", back: "Volver a la guía de Kimitoön", direct: "Visitar al proveedor", read: "Más información", source: "Fuente y créditos de imagen", location: "Ubicación y mapa", map: "Abrir ubicación en el mapa" }
-  }[locale];
+  };
+  const labels = localized(labelCopy, locale) ?? labelCopy.en;
 
   return (
     <main className="bg-white text-brand-950">

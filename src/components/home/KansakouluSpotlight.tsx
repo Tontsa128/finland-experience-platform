@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 const slides = [
   {
@@ -30,7 +31,7 @@ const copy = {
 export function KansakouluSpotlight({ locale }: { locale: Locale }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const t = copy[locale];
+  const t = localized(copy, locale) ?? copy.en;
   const slide = slides[active];
 
   useEffect(() => {
@@ -52,15 +53,15 @@ export function KansakouluSpotlight({ locale }: { locale: Locale }) {
         </div>
         <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-card lg:grid-cols-[1.1fr_.9fr]">
           <div className="relative min-h-[300px] bg-brand-950 sm:min-h-[440px]">
-            <Image src={slide.image} alt={slide.alt[locale]} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover transition-opacity duration-500" />
+            <Image src={slide.image} alt={localized(slide.alt, locale) ?? slide.alt.en} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover transition-opacity duration-500" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-5 text-xs font-medium text-white/90">{t.credit} · <a href="https://www.kansakouluun.fi/" target="_blank" rel="noreferrer" className="underline underline-offset-4">kansakouluun.fi</a></div>
             <button type="button" aria-label={t.previous} onClick={() => go(-1)} className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm hover:bg-black/55"><ChevronLeft className="h-5 w-5" /></button>
             <button type="button" aria-label={t.next} onClick={() => go(1)} className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm hover:bg-black/55"><ChevronRight className="h-5 w-5" /></button>
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-700">{t.badge}</p>
-            <h3 className="mt-4 font-display text-3xl font-bold leading-tight text-brand-950 sm:text-4xl">{slide.title[locale]}</h3>
-            <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">{slide.text[locale]}</p>
+            <h3 className="mt-4 font-display text-3xl font-bold leading-tight text-brand-950 sm:text-4xl">{localized(slide.title, locale) ?? slide.title.en}</h3>
+            <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">{localized(slide.text, locale) ?? slide.text.en}</p>
             <p className="mt-5 text-sm leading-6 text-slate-500">
               {locale === "fi" ? "Vanha kansakoulu on saanut uuden elämän persoonallisena majoitus- ja ravintolakohteena. Tarkista palvelut, aukiolo ja varausmahdollisuudet suoraan kohteelta." : locale === "es" ? "La antigua escuela ha renacido como un alojamiento y restaurante con personalidad. Consulta directamente los servicios, horarios y reservas." : "The former school has found a new life as a characterful guesthouse and restaurant. Check services, opening times and booking options directly with the venue."}
             </p>
@@ -70,7 +71,7 @@ export function KansakouluSpotlight({ locale }: { locale: Locale }) {
             </div>
             <div className="mt-7 flex items-center justify-between gap-3">
               <div className="flex gap-2" aria-label={locale === "fi" ? "Kuvavalinta" : locale === "es" ? "Selección de imágenes" : "Image selection"}>
-                {slides.map((item, index) => <button key={item.image} type="button" aria-label={item.title[locale]} aria-current={active === index} onClick={() => setActive(index)} className={"h-1.5 rounded-full transition-all " + (active === index ? "w-9 bg-brand-950" : "w-5 bg-slate-300")} />)}
+                {slides.map((item, index) => <button key={item.image} type="button" aria-label={localized(item.title, locale) ?? item.title.en} aria-current={active === index} onClick={() => setActive(index)} className={"h-1.5 rounded-full transition-all " + (active === index ? "w-9 bg-brand-950" : "w-5 bg-slate-300")} />)}
               </div>
               <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? t.play : t.pause} className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 text-brand-950 hover:bg-stone-50">{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</button>
             </div>

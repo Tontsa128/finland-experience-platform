@@ -6,7 +6,7 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import { RuukkikylaGuide } from "@/components/salo/RuukkikylaGuide";
 import { SaloDirectory } from "@/components/salo/SaloDirectory";
 
-const copy: Record<Locale, { title: string; lead: string; historyTitle: string; history: string; landscapeTitle: string; landscape: string; notice: string; mathildedal: string; source: string }> = {
+const copy: LocalizedContent<{ title: string; lead: string; historyTitle: string; history: string; landscapeTitle: string; landscape: string; notice: string; mathildedal: string; source: string }> = {
   fi: {
     title: "Teijon ruukkikylä",
     lead: "Ruukkihistoriaa, kartanomiljöötä, kirkko, luontoa ja elävää kyläyhteisöä Salon eteläosassa.",
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: rawLocale } = await params;
   if (!locales.includes(rawLocale as Locale)) return {};
   const locale = rawLocale as Locale;
-  const t = copy[locale];
+  const t = copy[locale] ?? copy.en;
   return buildLocalizedMetadata({ locale, title: t.title, description: t.lead, path: "destinations/teijon-ruukkikyla", image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Teijon_kirkko_ja_kartano_vanha.jpg" });
 }
 
@@ -54,7 +54,7 @@ export default async function TeijoIronworksVillagePage({ params }: { params: Pr
   const { locale: rawLocale } = await params;
   if (!locales.includes(rawLocale as Locale)) return null;
   const locale = rawLocale as Locale;
-  const t = copy[locale];
+  const t = copy[locale] ?? copy.en;
   return (
     <main className="bg-white">
       <section className="relative isolate overflow-hidden bg-stone-900">

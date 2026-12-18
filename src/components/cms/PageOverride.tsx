@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import type { Locale } from "@/types";
 
-type LocalizedCopy = Partial<Record<Locale, Record<string, string>>>;
+type LocalizedCopy = Partial<LocalizedContent<Record<string, string>>>;
 type Block = {
   id?: string;
   type?: string;

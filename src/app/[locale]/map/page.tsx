@@ -4,8 +4,9 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import FinlandExperienceMap from "@/components/map/FinlandExperienceMap";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
 import { getActiveAdCampaigns } from "@/lib/public-content";
+import { localized } from "@/lib/utils";
 
-const copy: Record<Locale, { eyebrow: string; title: string; intro: string; region: string; context: string; locations: string[] }> = {
+const copy: LocalizedContent<{ eyebrow: string; title: string; intro: string; region: string; context: string; locations: string[] }> = {
   fi: { eyebrow: "Löydä oikea paikka", title: "Missä päin Suomea haluat vierailla?", intro: "Aloita Lounais-Suomesta. Kartta auttaa hahmottamaan, missä Salo, Perniö, Mathildedal ja Teijon kansallispuisto sijaitsevat suhteessa Turkuun ja Helsinkiin.", region: "Aloitamme Lounais-Suomesta", context: "Turku ja Helsinki ovat kartalla vertailukohtia. Kartan pisteet näyttävät alueiden sijainnin, eivät reittiohjeita tai tarkkoja ajoaikoja.", locations: ["Salo", "Perniö", "Mathildedal", "Teijon kansallispuisto"] },
   es: { eyebrow: "Encuentra tu lugar", title: "¿En qué parte de Finlandia quieres viajar?", intro: "Empieza por el suroeste de Finlandia. El mapa te ayuda a situar Salo, Perniö, Mathildedal y el Parque Nacional de Teijo en relación con Turku y Helsinki.", region: "Empezamos en el suroeste de Finlandia", context: "Turku y Helsinki sirven como puntos de referencia. Los marcadores muestran ubicaciones, no rutas ni tiempos exactos de viaje.", locations: ["Salo", "Perniö", "Mathildedal", "Parque Nacional de Teijo"] },
   en: { eyebrow: "Find your place", title: "Where in Finland would you like to explore?", intro: "Start in Southwest Finland. The map helps you locate Salo, Perniö, Mathildedal and Teijo National Park in relation to Turku and Helsinki.", region: "Starting in Southwest Finland", context: "Turku and Helsinki are shown as reference points. Map pins show locations, not routes or exact journey times.", locations: ["Salo", "Perniö", "Mathildedal", "Teijo National Park"] },
@@ -13,19 +14,20 @@ const copy: Record<Locale, { eyebrow: string; title: string; intro: string; regi
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
-  const locale = (["fi", "es", "en"].includes(rawLocale) ? rawLocale : "fi") as Locale;
-  const meta = {
+  const locale = (["fi", "es", "en", "de"].includes(rawLocale) ? rawLocale : "fi") as Locale;
+  const metaCopy = {
     fi: { title: "Suomen matkailukartta | Finland Experience", description: "Löydä Salo, Perniö, Mathildedal ja Teijon kansallispuisto Suomen kartalta." },
     es: { title: "Mapa turístico de Finlandia | Finland Experience", description: "Encuentra Salo, Perniö, Mathildedal y el Parque Nacional de Teijo en el mapa de Finlandia." },
     en: { title: "Finland travel map | Finland Experience", description: "Find Salo, Perniö, Mathildedal and Teijo National Park on the map of Finland." },
-  }[locale];
+  };
+  const meta = localized(metaCopy, locale) ?? metaCopy.en;
   return buildLocalizedMetadata({ locale, title: meta.title, description: meta.description, path: "map" });
 }
 
 export default async function MapPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  const locale = (["fi", "es", "en"].includes(rawLocale) ? rawLocale : "fi") as Locale;
-  const text = copy[locale];
+  const locale = (["fi", "es", "en", "de"].includes(rawLocale) ? rawLocale : "fi") as Locale;
+  const text = copy[locale] ?? copy.en;
   const paidAdCampaigns = await getActiveAdCampaigns("map", "southwest_finland");
   return (
     <div className="bg-white">

@@ -12,7 +12,7 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 
 const heroImage = "https://cdn-datahub.visitfinland.com/images/2c7e7830-f614-11f0-ad78-29bd5b45e175.jpeg?s=1800";
 
-function localizedEventText(value: Record<Locale, string>, locale: Locale): string {
+function localizedEventText(value: LocalizedContent<string>, locale: Locale): string {
   const localized = value[locale]?.trim();
   if (localized) return localized;
   // Use English as the neutral fallback, never Finnish on EN/ES routes.
@@ -45,7 +45,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
   const locale = rawLocale as Locale;
   const today = new Date().toISOString().slice(0, 10);
   const managedEvents = await getPublishedEvents();
-  const inDateRange = <T extends { start: string; end?: string; title: Record<Locale, string> }>(items: T[]) =>
+  const inDateRange = <T extends { start: string; end?: string; title: LocalizedContent<string> }>(items: T[]) =>
     items
       .filter((event) => (event.end || event.start) >= today && Boolean(localizedEventText(event.title, locale)))
       .sort((a, b) => a.start.localeCompare(b.start));

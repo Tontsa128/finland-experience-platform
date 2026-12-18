@@ -10,6 +10,7 @@ import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { SaloDirectory } from "@/components/salo/SaloDirectory";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
+import { localized } from "@/lib/utils";
 
 const copy = {
   fi: {
@@ -56,14 +57,14 @@ const copy = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] || copy.en;
+  const c = localized(copy, locale) ?? copy.en;
   return buildLocalizedMetadata({ locale, title: c.title, description: c.description, path: "accommodations" });
 }
 
 export default async function AccommodationsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] || copy.en;
+  const c = localized(copy, locale) ?? copy.en;
   const [cmsCabins, paidAdCampaigns] = await Promise.all([
     getPublishedProperties(),
     getActiveAdCampaigns("category", "southwest_finland"),

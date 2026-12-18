@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { localeRegistry, locales, defaultLocale } from "@/lib/locales";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -35,7 +36,7 @@ export function isSafeUrlOrPath(value: unknown): value is string {
 }
 
 export function formatPrice(price: number, locale: Locale = "en"): string {
-  const numberLocale = locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-IE";
+  const numberLocale = localeRegistry.find((entry) => entry.code === locale)?.numberLocale ?? "en-IE";
 
   return new Intl.NumberFormat(numberLocale, {
     style: "currency",
@@ -47,8 +48,7 @@ export function formatPrice(price: number, locale: Locale = "en"): string {
 
 export const formatCurrency = formatPrice;
 
-export const locales: Locale[] = ["fi", "es", "en"];
-export const defaultLocale: Locale = "en";
+export { locales, defaultLocale, localeRegistry, isLocale, localized, localizedString } from "@/lib/locales";
 
 export function getLocaleFromPath(pathname: string): Locale {
   const segment = pathname.split("/")[1];

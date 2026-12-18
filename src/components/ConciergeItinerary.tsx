@@ -9,8 +9,8 @@ type Rec = {
 };
 type Item = {
   slug: string;
-  name: Record<string, string>;
-  description: Record<string, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
   images?: string[];
   verified?: boolean;
 };

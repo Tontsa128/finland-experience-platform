@@ -3,8 +3,8 @@ import type { Locale } from "@/types";
 
 export type PublicEvent = {
   id: string;
-  title: Record<Locale, string>;
-  description: Record<Locale, string>;
+  title: LocalizedContent<string>;
+  description: LocalizedContent<string>;
   start: string;
   end?: string;
   location: string;

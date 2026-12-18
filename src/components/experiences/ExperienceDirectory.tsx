@@ -6,10 +6,11 @@ import { useMemo, useState } from "react";
 import { ArrowRight, ExternalLink, MapPin, Search, Sparkles } from "lucide-react";
 import type { Experience, Locale } from "@/types";
 import ExperienceMap from "@/components/experiences/ExperienceMap";
+import { localized as localizedCopy } from "@/lib/utils";
 
 type Props = { experiences: Experience[]; locale: Locale };
 
-const categoryLabels: Record<string, Record<Locale, string>> = {
+const categoryLabels: Record<string, LocalizedContent<string>> = {
   nature: { fi: "Luonto", es: "Naturaleza", en: "Nature" },
   water: { fi: "Vesi & saaristo", es: "Agua y archipiélago", en: "Water & archipelago" },
   "sauna-wellness": { fi: "Sauna & hyvinvointi", es: "Sauna y bienestar", en: "Sauna & wellness" },
@@ -20,7 +21,7 @@ const categoryLabels: Record<string, Record<Locale, string>> = {
   fishing: { fi: "Kalastus", es: "Pesca", en: "Fishing" },
 };
 
-const audienceLabels: Record<string, Record<Locale, string>> = {
+const audienceLabels: Record<string, LocalizedContent<string>> = {
   families: { fi: "Perheille", es: "Familias", en: "Families" },
   couples: { fi: "Pariskunnille", es: "Parejas", en: "Couples" },
   friends: { fi: "Ystäville", es: "Amigos", en: "Friends" },
@@ -28,7 +29,7 @@ const audienceLabels: Record<string, Record<Locale, string>> = {
   adults: { fi: "Aikuisille", es: "Adultos", en: "Adults" },
 };
 
-const seasonLabels: Record<string, Record<Locale, string>> = {
+const seasonLabels: Record<string, LocalizedContent<string>> = {
   spring: { fi: "Kevät", es: "Primavera", en: "Spring" },
   summer: { fi: "Kesä", es: "Verano", en: "Summer" },
   autumn: { fi: "Syksy", es: "Otoño", en: "Autumn" },
@@ -92,7 +93,7 @@ const copy = {
   },
 } as const;
 
-function text(value: Record<Locale, string>, locale: Locale) {
+function text(value: LocalizedContent<string>, locale: Locale) {
   const localized = value[locale]?.trim();
   if (localized) return localized;
   // English/Spanish content must never silently fall back to Finnish.
@@ -105,7 +106,7 @@ function navigationUrl(item: Experience) {
 }
 
 export default function ExperienceDirectory({ experiences, locale }: Props) {
-  const t = copy[locale];
+  const t = localizedCopy(copy, locale) ?? copy.en;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [audience, setAudience] = useState("all");
@@ -158,7 +159,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                   <button onClick={() => setCategory("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${category === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {categories.map((value) => (
                     <button key={value} onClick={() => setCategory(value)} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${category === value ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>
-                      {categoryLabels[value]?.[locale] || value}
+                      {categoryLabels[value]?.[locale] || categoryLabels[value]?.en || value}
                     </button>
                   ))}
                 </div>
@@ -169,7 +170,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                   <button onClick={() => setAudience("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${audience === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {Object.keys(audienceLabels).map((value) => (
                     <button key={value} onClick={() => setAudience(value)} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${audience === value ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>
-                      {audienceLabels[value][locale]}
+                      {audienceLabels[value][locale] ?? audienceLabels[value].en}
                     </button>
                   ))}
                 </div>
@@ -180,7 +181,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                   <button onClick={() => setSeason("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${season === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {Object.keys(seasonLabels).map((value) => (
                     <button key={value} onClick={() => setSeason(value)} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${season === value ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>
-                      {seasonLabels[value][locale]}
+                      {seasonLabels[value][locale] ?? seasonLabels[value].en}
                     </button>
                   ))}
                 </div>
@@ -218,7 +219,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                     {item.images?.[0] ? <Image src={item.images[0]} alt={text(item.name, locale)} fill sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" /> : <div className="absolute inset-0 bg-brand-100" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                     <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-black text-brand-900 shadow">{index + 1}</span>
-                    <span className="absolute bottom-4 left-4 rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{categoryLabels[item.category]?.[locale] || item.category}</span>
+                    <span className="absolute bottom-4 left-4 rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{categoryLabels[item.category]?.[locale] || categoryLabels[item.category]?.en || item.category}</span>
                   </button>
                   <div className="p-6">
                     <h3 className="font-display text-2xl font-bold text-brand-950">{text(item.name, locale)}</h3>
@@ -226,8 +227,8 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                     {item.address ? <p className="mt-4 flex gap-2 text-xs font-medium text-slate-500"><MapPin className="mt-0.5 h-4 w-4 shrink-0" />{item.address}</p> : null}
                     <div className="mt-5 flex flex-wrap gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-800"><Sparkles className="h-3.5 w-3.5" />{t.checked}</span>
-                      {(item.audienceTags || []).slice(0,3).map(tag => audienceLabels[tag]?.[locale] ? <span key={tag} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{audienceLabels[tag][locale]}</span> : null)}
-                      {(item.seasonTags || []).slice(0,2).map(tag => seasonLabels[tag]?.[locale] ? <span key={tag} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{seasonLabels[tag][locale]}</span> : null)}
+                      {(item.audienceTags || []).slice(0,3).map(tag => (audienceLabels[tag]?.[locale] ?? audienceLabels[tag]?.en) ? <span key={tag} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{audienceLabels[tag][locale] ?? audienceLabels[tag].en}</span> : null)}
+                      {(item.seasonTags || []).slice(0,2).map(tag => (seasonLabels[tag]?.[locale] ?? seasonLabels[tag]?.en) ? <span key={tag} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{seasonLabels[tag][locale] ?? seasonLabels[tag].en}</span> : null)}
                     </div>
                     <p className="mt-4 text-xs leading-5 text-slate-500">{t.direct}</p>
                     <div className="mt-5 flex flex-wrap gap-2">

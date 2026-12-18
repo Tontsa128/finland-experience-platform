@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/types";
 import type { PaidAdCampaign, PaidAdSlide } from "@/lib/public-content";
+import { localized } from "@/lib/utils";
 
 function track(campaignId: string, event: "impression" | "click", locale: Locale, placement: PaidAdCampaign["placement"], slideIndex: number) {
   void fetch("/api/ads/events", {
@@ -21,11 +22,12 @@ function CampaignSlideshow({ campaign, locale }: { campaign: PaidAdCampaign; loc
   const articleRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const slide = campaign.slides[index] as PaidAdSlide;
-  const labels = {
+  const labelCopy = {
     fi: { sponsored: "Mainos · Yhteistyökumppani", pause: "Keskeytä diaesitys", play: "Jatka diaesitystä", previous: "Edellinen mainosdia", next: "Seuraava mainosdia", of: " / " },
     es: { sponsored: "Publicidad · Socio", pause: "Pausar presentación", play: "Reanudar presentación", previous: "Diapositiva anterior", next: "Siguiente diapositiva", of: " / " },
     en: { sponsored: "Advertisement · Partner", pause: "Pause slideshow", play: "Resume slideshow", previous: "Previous ad slide", next: "Next ad slide", of: " / " },
-  }[locale];
+  };
+  const labels = localized(labelCopy, locale) ?? labelCopy.en;
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
@@ -55,12 +57,12 @@ function CampaignSlideshow({ campaign, locale }: { campaign: PaidAdCampaign; loc
         <span className="text-xs font-semibold text-slate-500">{campaign.advertiserName}</span>
       </div>
       <a href={slide.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer sponsored" : "sponsored"} onClick={() => track(campaign.id, "click", locale, campaign.placement, index)} className="group relative isolate block touch-pan-y aspect-[16/9] overflow-hidden bg-brand-950 text-white" onTouchStart={(event) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null; }} onTouchEnd={(event) => { const start = touchStartX.current; touchStartX.current = null; const end = event.changedTouches[0]?.clientX; if (start === null || end === undefined) return; const delta = end - start; if (Math.abs(delta) > 45) move(delta < 0 ? 1 : -1); }}>
-        <Image src={slide.imageUrl} alt={slide.alt[locale] || slide.title[locale]} fill unoptimized sizes="(max-width: 640px) 100vw, 1200px" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-[1.02]" />
+        <Image src={slide.imageUrl} alt={slide.alt[locale] || slide.alt.en || slide.title[locale] || slide.title.en} fill unoptimized sizes="(max-width: 640px) 100vw, 1200px" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-[1.02]" />
         <span className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
         <span className="absolute inset-0 flex flex-col items-start justify-center p-5 sm:p-9">
-          <strong className="max-w-2xl font-display text-2xl font-bold leading-tight sm:text-4xl">{slide.title[locale]}</strong>
-          {slide.text[locale] && <span className="mt-2 max-w-xl text-sm leading-6 text-white/90 sm:text-base">{slide.text[locale]}</span>}
-          {slide.ctaLabel[locale] && <span className="mt-4 inline-flex min-h-10 items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-brand-950">{slide.ctaLabel[locale]}</span>}
+          <strong className="max-w-2xl font-display text-2xl font-bold leading-tight sm:text-4xl">{slide.title[locale] ?? slide.title.en}</strong>
+          {(slide.text[locale] ?? slide.text.en) && <span className="mt-2 max-w-xl text-sm leading-6 text-white/90 sm:text-base">{slide.text[locale] ?? slide.text.en}</span>}
+          {(slide.ctaLabel[locale] ?? slide.ctaLabel.en) && <span className="mt-4 inline-flex min-h-10 items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-brand-950">{slide.ctaLabel[locale] ?? slide.ctaLabel.en}</span>}
         </span>
       </a>
       {campaign.slides.length > 1 && (

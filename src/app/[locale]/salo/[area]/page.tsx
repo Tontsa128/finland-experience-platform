@@ -11,7 +11,7 @@ import { getSaloAreaCategories, saloCategoryCopy, saloCategorySlugs } from "@/li
 import { areaCopy, areaProviderIds, type SaloArea } from "@/lib/salo-areas";
 import { SaloEditorialCard } from "@/components/salo/SaloEditorialCard";
 
-const supportedLocales: Locale[] = ["fi", "en", "es"];
+const supportedLocales: Locale[] = ["fi", "en", "es", "de"];
 const areaSlugs = Object.keys(areaProviderIds) as SaloArea[];
 
 function isSaloArea(value: string): value is SaloArea {
@@ -71,7 +71,7 @@ export async function generateMetadata({
   }
 
   const locale = rawLocale as Locale;
-  const copy = areaCopy[rawArea][locale];
+  const copy = areaCopy[rawArea][locale] ?? areaCopy[rawArea].en;
   return buildLocalizedMetadata({
     locale,
     title: copy.title,
@@ -93,7 +93,7 @@ export default async function SaloAreaPage({
 
   const locale = rawLocale as Locale;
   const area = rawArea;
-  const copy = areaCopy[area][locale];
+  const copy = areaCopy[area][locale] ?? areaCopy[area].en;
   const image = getAreaImage(area);
 
   return (
@@ -148,7 +148,7 @@ export default async function SaloAreaPage({
         </div>
         <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {getSaloAreaCategories(area).map((category) => {
-            const copy = saloCategoryCopy[category][locale];
+            const copy = saloCategoryCopy[category][locale] ?? saloCategoryCopy[category].en;
             const representative = saloProviders.find(
               (provider) =>
                 areaProviderIds[area].includes(provider.id) &&
@@ -161,7 +161,7 @@ export default async function SaloAreaPage({
                 href={`/${locale}/salo/${area}/${saloCategorySlugs[category]}`}
                 image={representative?.image}
                 imageAlt={representative?.nameByLocale?.[locale] || representative?.name || copy.title}
-                eyebrow={areaCopy[area][locale].eyebrow}
+                eyebrow={(areaCopy[area][locale] ?? areaCopy[area].en).eyebrow}
                 title={copy.title}
                 description={copy.intro}
                 actionLabel={locale === "fi" ? "Tutustu kategoriaan" : locale === "es" ? "Explorar categoría" : "Explore category"}

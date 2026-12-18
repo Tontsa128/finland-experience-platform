@@ -6,7 +6,7 @@ import { SaloEditorialCard } from "@/components/salo/SaloEditorialCard";
 
 const areaSlugs = Object.keys(areaProviderIds) as SaloArea[];
 
-const areaNames: Record<SaloArea, Record<Locale, string>> = {
+const areaNames: Record<SaloArea, LocalizedContent<string>> = {
   mathildedal: { fi: "Mathildedal", en: "Mathildedal", es: "Mathildedal" },
   teijo: { fi: "Teijo", en: "Teijo", es: "Teijo" },
   sarkisalo: { fi: "Särkisalo & Förby", en: "Särkisalo & Förby", es: "Särkisalo y Förby" },
@@ -74,7 +74,7 @@ export function SaloAreaGrid({ locale }: { locale: Locale }) {
         </div>
         <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {areaSlugs.map((area) => {
-            const title = areaNames[area][locale];
+            const title = areaNames[area][locale] ?? areaNames[area].en;
             const image = getAreaImage(area);
             return (
               <SaloEditorialCard
@@ -82,9 +82,9 @@ export function SaloAreaGrid({ locale }: { locale: Locale }) {
                 href={`/${locale}/salo/${area}`}
                 image={image?.src}
                 imageAlt={title}
-                eyebrow={areaCopy[area][locale].eyebrow}
+                eyebrow={(areaCopy[area][locale] ?? areaCopy[area].en).eyebrow}
                 title={title}
-                description={areaCopy[area][locale].intro}
+                description={(areaCopy[area][locale] ?? areaCopy[area].en).intro}
                 actionLabel={labels.open}
                 imageCredit={image ? `${labels.photo} ${image.credit}` : undefined}
                 imageSource={image?.source}

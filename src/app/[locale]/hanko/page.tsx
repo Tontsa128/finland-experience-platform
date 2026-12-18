@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bike, Coffee, Flame, Ship, Waves, Wind } from
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 const t = {
   fi: {
@@ -98,14 +99,14 @@ const providers = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const x = t[locale] || t.en;
+  const x = localized(t, locale) ?? t.en;
   return buildLocalizedMetadata({ locale, title: x.title, description: x.description, path: "hanko", image: photoLibrary.hanko });
 }
 
 export default async function HankoPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const x = t[locale] || t.en;
+  const x = localized(t, locale) ?? t.en;
   return (
     <main className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
@@ -165,9 +166,9 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
             <a key={provider.name} href={provider.url} target="_blank" rel="noopener noreferrer" className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-brand-600">{provider.category[locale]}</p>
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-brand-600">{localized(provider.category, locale) ?? provider.category.en}</p>
               <h3 className="mt-2 font-display text-2xl font-bold text-brand-950">{provider.name}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{provider.text[locale]}</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider"}<ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
           ))}

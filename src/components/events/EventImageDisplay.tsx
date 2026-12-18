@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 type Props = {
   imageUrl: string | null;
   alt: string;
-  locale: "fi" | "es" | "en";
+  locale: Locale;
 };
 
 const copy = {
@@ -26,7 +28,7 @@ const copy = {
 
 export function EventImageDisplay({ imageUrl, alt, locale }: Props) {
   const [failed, setFailed] = useState(false);
-  const text = copy[locale];
+  const text = localized(copy, locale) ?? copy.en;
 
   if (!imageUrl || failed) {
     return (

@@ -16,7 +16,7 @@ export const areaProviderIds: Record<SaloArea, string[]> = {
   salo: ["visit-salo", "salon-oppaat", "vuohensaari-camping", "chill-out-fishing"],
 };
 
-export const areaCopy: Record<SaloArea, Record<Locale, { eyebrow: string; title: string; intro: string }>> = {
+export const areaCopy: Record<SaloArea, LocalizedContent<{ eyebrow: string; title: string; intro: string }>> = {
   mathildedal: {
     fi: { eyebrow: "Mathildedal · Salo", title: "Mathildedalin paikat ja palvelut", intro: "Ruukkikylän majoitus, ruoka, satama ja paikalliset elämykset." },
     en: { eyebrow: "Mathildedal · Salo", title: "Places and services in Mathildedal", intro: "Accommodation, food, harbour life and local experiences in the ironworks village." },

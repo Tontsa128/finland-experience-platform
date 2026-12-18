@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Experience } from "@/types";
+import type { Experience, Locale } from "@/types";
 
 type MapItem = Pick<Experience, "id" | "slug" | "name" | "category" | "coordinates" | "address" | "images">;
 
 type Props = {
   items: MapItem[];
-  locale: "fi" | "es" | "en";
+  locale: Locale;
   selectedSlug?: string;
   onSelect?: (slug: string) => void;
   className?: string;

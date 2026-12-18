@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 type Kind = "stay" | "food";
 type Copy = {
@@ -21,7 +22,7 @@ const photos = [
   {src:"https://www.kansakouluun.fi/wp-content/uploads/2017/05/lahiruoka.jpg",alt:{fi:"Kansakoulun lähiruokatuotteita",en:"Local food products at Kansakoulu",es:"Productos locales de Kansakoulu"}},
   {src:"https://www.kansakouluun.fi/wp-content/themes/Kylakoulu/images/b6a5918181e1eb4b7fcb2e76fae3c5d4_kukko1.png",alt:{fi:"Brännbodan Kansakoulun tunnuskuva",en:"Brännboda Kansakoulu's historic schoolhouse identity",es:"Imagen de identidad de la antigua escuela Brännboda"}}
 ];
-const copy:Record<Locale,Record<Kind,Copy>> = {
+const copy:LocalizedContent<Record<Kind,Copy>> = {
  fi:{
   stay:{
    eyebrow:"Brännboda · Västanfjärd · Kemiönsaari",title:"Kansakoulu – persoonallinen majatalo vanhassa koulussa",
@@ -217,7 +218,7 @@ const copy:Record<Locale,Record<Kind,Copy>> = {
 };
 
 export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}) {
- const t=copy[locale][kind];
+ const t=(copy[locale]??copy.en)[kind];
  const isStay=kind==="stay";
  const bookingUrl=isStay?"https://www.booking.com/hotel/fi/kansakoulu.fi.html":"https://www.kansakouluun.fi/ravintolat/";
  const officialUrl=isStay?"https://www.kansakouluun.fi/majoitus/":"https://www.kansakouluun.fi/ravintolat/";
@@ -229,7 +230,7 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
  const galleryPhotos = photos.slice(0,2);
  return <main className="bg-white text-brand-950">
   <section className="relative isolate min-h-[58vh] overflow-hidden bg-brand-950 text-white sm:min-h-[68vh]">
-   {!isStay && <Image src={photos[0].src} alt={photos[0].alt[locale]} fill priority sizes="100vw" className="object-cover"/>}
+   {!isStay && <Image src={photos[0].src} alt={localized(photos[0].alt, locale) ?? photos[0].alt.en} fill priority sizes="100vw" className="object-cover"/>}
    <div className={isStay ? "absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-800 via-brand-950 to-black" : "absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10"}/>
    <div className="container-narrow relative flex min-h-[58vh] items-end py-16 sm:min-h-[68vh] sm:py-24"><div className="max-w-4xl">
     <p className="text-xs font-bold uppercase tracking-[.22em] text-gold-300">{t.eyebrow}</p>
@@ -257,7 +258,7 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
    </div>
   </section>
   {kind==="food"&&<section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.menuTitle}</h2><p className="mt-4 max-w-4xl text-lg leading-8 text-slate-700">{t.menuText}</p><p className="mt-3 rounded-2xl bg-amber-50 p-5 text-sm leading-7 text-amber-950">{t.menuNote}</p><a href="https://www.kansakouluun.fi/ravintolat/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-bold text-brand-800 underline">{t.website} ↗</a></section>}
-  {galleryPhotos.length > 0 && <section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.galleryTitle}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{galleryPhotos.map((photo)=><figure key={photo.src} className="overflow-hidden rounded-2xl bg-stone-100"><div className="relative h-72 sm:h-80"><Image src={photo.src} alt={photo.alt[locale]} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><figcaption className="p-3 text-xs text-slate-500">{photo.alt[locale]} · {t.credit} · kansakouluun.fi</figcaption></figure>)}</div></section>}
+  {galleryPhotos.length > 0 && <section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.galleryTitle}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{galleryPhotos.map((photo)=><figure key={photo.src} className="overflow-hidden rounded-2xl bg-stone-100"><div className="relative h-72 sm:h-80"><Image src={photo.src} alt={localized(photo.alt, locale) ?? photo.alt.en} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><figcaption className="p-3 text-xs text-slate-500">{localized(photo.alt, locale) ?? photo.alt.en} · {t.credit} · kansakouluun.fi</figcaption></figure>)}</div></section>}
   <section className="bg-brand-950 py-12 text-white sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.reviewsTitle}</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-white/75">{t.reviewsIntro}</p><div className="mt-6 grid gap-4 md:grid-cols-2">{t.reviews.map((review)=><article key={review.source} className="rounded-2xl border border-white/15 bg-white/5 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-gold-300">{review.source}</p><div className="mt-3 flex flex-wrap items-baseline gap-3"><strong className="font-display text-3xl">{review.score}</strong><span className="text-sm text-white/70">{review.count}</span></div><p className="mt-3 text-sm leading-7 text-white/80">{review.detail}</p><a href={review.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex font-semibold text-gold-300 underline underline-offset-4">{locale==="fi"?"Lue alkuperäiset arviot":locale==="es"?"Leer opiniones originales":"Read original reviews"} ↗</a></article>)}</div></div></section>
   <section className="border-y border-stone-200 bg-stone-50 py-8"><div className="container-narrow flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-semibold text-brand-700">{t.sourceTitle}</p><p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500">{t.hoursTitle}: {t.hoursText}</p><p className="mt-2 text-xs text-slate-500">{t.contactTitle}: {t.contactText}</p></div><Link href={"/"+locale+"/destinations/kemionsaari/"+backPath} className="font-semibold text-brand-800 underline underline-offset-4">{t.back} →</Link></div></section>
  </main>;

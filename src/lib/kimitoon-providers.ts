@@ -9,9 +9,9 @@ export type KimitoonProvider = {
   id: string;
   kind?: "provider" | "place" | "resource";
   categories: KimitoonCategory[];
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
-  location: Record<Locale, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
+  location: LocalizedContent<string>;
   websiteUrl: string;
   sourceUrl: string;
   image?: string;

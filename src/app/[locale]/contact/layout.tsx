@@ -17,11 +17,15 @@ const copy = {
     title: "Contact Us",
     description: "Tell us what kind of trip you have in mind. We can help you discover suitable destinations and local services.",
   },
+  de: {
+    title: "Kontakt",
+    description: "Erzählen Sie uns, welche Reise Sie planen. Wir helfen Ihnen, passende Reiseziele und lokale Angebote zu entdecken.",
+  },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
-  const locale: Locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : "fi";
+  const locale: Locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : rawLocale === "de" ? "de" : "fi";
   const t = copy[locale];
   return buildLocalizedMetadata({ locale, title: t.title, description: t.description, path: "contact" });
 }

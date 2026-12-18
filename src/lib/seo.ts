@@ -6,7 +6,7 @@ import type { Locale } from "@/types";
 // sitemap/canonical/hreflang never point at a domain that does not exist.
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://finland-experience-platform.vercel.app").replace(/\/$/, "");
 
-const ogLocales: Record<Locale, string> = { fi: "fi_FI", es: "es_ES", en: "en_GB" };
+const ogLocales: LocalizedContent<string> = { fi: "fi_FI", es: "es_ES", en: "en_GB", de: "de_DE" };
 
 export function localizedUrl(locale: Locale, path = "") {
   const clean = path.replace(/^\//, "");
@@ -33,6 +33,7 @@ export function buildLocalizedMetadata(input: {
         fi: localizedUrl("fi", path),
         es: localizedUrl("es", path),
         en: localizedUrl("en", path),
+        de: localizedUrl("de", path),
         "x-default": localizedUrl("en", path),
       },
     },
@@ -41,7 +42,7 @@ export function buildLocalizedMetadata(input: {
       description,
       url: canonical,
       siteName: "Finland Experience",
-      locale: ogLocales[locale],
+      locale: ogLocales[locale] ?? ogLocales.en,
       type: "website",
       images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined,
     },

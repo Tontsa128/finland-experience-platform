@@ -31,7 +31,7 @@ const copy = {
     source: "Abrir la fuente original",
     sourceNote: "Fuente / nota sobre derechos",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies LocalizedContent<Record<string, string>>;
 
 export default async function PhotoCreditsPage({
   params,

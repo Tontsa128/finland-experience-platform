@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 type Village = "mathildedal" | "teijo";
 
-type Photo = { src: string; alt: Record<Locale, string>; credit: string; source: string };
-type Place = { name: string; type: Record<Locale, string>; description: Record<Locale, string>; url: string; image?: Photo["src"]; imageCredit?: string; imageSource?: string };
-type EventItem = { title: string; date: string; description: Record<Locale, string>; url: string; image?: Photo["src"]; imageCredit?: string; imageSource?: string };
+type Photo = { src: string; alt: LocalizedContent<string>; credit: string; source: string };
+type Place = { name: string; type: LocalizedContent<string>; description: LocalizedContent<string>; url: string; image?: Photo["src"]; imageCredit?: string; imageSource?: string };
+type EventItem = { title: string; date: string; description: LocalizedContent<string>; url: string; image?: Photo["src"]; imageCredit?: string; imageSource?: string };
 
 const mathildedalPhotos: Photo[] = [
   { src: "https://visitmathildedal.fi/sites/default/files/bannerikuvat/kahvi-ravintolat-banneri.jpg", alt: { fi: "Mathildedalin kahvilan valoisa sisätila", en: "Bright café interior in Mathildedal", es: "Interior luminoso de una cafetería en Mathildedal" }, credit: "Visit Mathildedal", source: "https://visitmathildedal.fi/en/restaurants-and-cafes" },
@@ -52,10 +53,10 @@ const copy = {
   fi: { title: "Tutustu ruukkikylään", intro: "Historiaa, paikallisia makuja, pieniä puoteja ja tapahtumia. Tarkista palveluiden aukiolo ja tapahtumien tiedot aina järjestäjiltä.", gallery: "Kylän kuvagalleria", places: "Kahvilat, ravintolat ja paikalliset palvelut", events: "Tapahtumat ja kylän ohjelma", source: "Kuva ja lähdetiedot", visit: "Avaa virallinen sivu", eventDate: "Ajankohta", otherVillage: "Tutustu myös Teijon ruukkikylään" },
   en: { title: "Explore the ironworks village", intro: "History, local flavours, independent shops and community events. Always confirm opening times and event details with the organisers.", gallery: "Village photo gallery", places: "Cafés, restaurants and local places", events: "Events and village programme", source: "Photo and source details", visit: "Visit official website", eventDate: "Date", otherVillage: "Explore Teijo Ironworks Village too" },
   es: { title: "Descubre el pueblo siderúrgico", intro: "Historia, sabores locales, pequeñas tiendas y eventos comunitarios. Confirma siempre los horarios y detalles con los organizadores.", gallery: "Galería fotográfica del pueblo", places: "Cafeterías, restaurantes y comercios locales", events: "Eventos y actividades", source: "Datos de la foto y fuente", visit: "Abrir web oficial", eventDate: "Fecha", otherVillage: "Descubre también el pueblo siderúrgico de Teijo" },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies LocalizedContent<Record<string, string>>;
 
 export function RuukkikylaGuide({ village, locale }: { village: Village; locale: Locale }) {
-  const t = copy[locale];
+  const t = localized(copy, locale) ?? copy.en;
   const photos = village === "mathildedal" ? mathildedalPhotos : teijoPhotos;
   const villageName = village === "mathildedal" ? "Mathildedal" : "Teijo";
   return (
@@ -73,10 +74,10 @@ export function RuukkikylaGuide({ village, locale }: { village: Village; locale:
             {photos.map((photo) => (
               <figure key={photo.src} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-xl">
                 <a href={photo.source} target="_blank" rel="noreferrer" aria-label={t.source}>
-                  <img src={photo.src} alt={photo.alt[locale]} loading="lazy" className="h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
+                  <img src={photo.src} alt={photo.alt[locale] ?? photo.alt.en} loading="lazy" className="h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
                 </a>
                 <figcaption className="p-3 text-xs leading-5 text-slate-600">
-                  <span className="block font-semibold text-slate-800">{photo.alt[locale]}</span>
+                  <span className="block font-semibold text-slate-800">{photo.alt[locale] ?? photo.alt.en}</span>
                   <span>{photo.credit}</span>
                   <a className="ml-1 underline underline-offset-2" href={photo.source} target="_blank" rel="noreferrer">{t.source}</a>
                 </figcaption>
@@ -92,9 +93,9 @@ export function RuukkikylaGuide({ village, locale }: { village: Village; locale:
               <article key={place.name} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-xl">
                 {place.image ? <figure><img src={place.image} alt={place.name} loading="lazy" className="h-56 w-full object-cover transition duration-700 group-hover:scale-[1.03]" />{place.imageCredit && place.imageSource ? <figcaption className="px-5 pt-2 text-xs text-slate-500">{t.source}: {place.imageCredit} · <a href={place.imageSource} target="_blank" rel="noreferrer" className="underline underline-offset-2">{t.visit}</a></figcaption> : null}</figure> : null}
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{place.type[locale]}</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{place.type[locale] ?? place.type.en}</p>
                   <h4 className="mt-2 font-display text-xl font-bold text-brand-950">{place.name}</h4>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{place.description[locale]}</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{place.description[locale] ?? place.description.en}</p>
                   <a href={place.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex pt-5 text-sm font-bold text-brand-800 underline underline-offset-4">{t.visit} ↗</a>
                 </div>
               </article>
@@ -111,7 +112,7 @@ export function RuukkikylaGuide({ village, locale }: { village: Village; locale:
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-brand-700">{t.eventDate}: {event.date}</p>
                   <h4 className="mt-2 font-display text-xl font-bold text-brand-950">{event.title}</h4>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{event.description[locale]}</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-600">{event.description[locale] ?? event.description.en}</p>
                   <a href={event.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex pt-5 text-sm font-bold text-brand-800 underline underline-offset-4">{t.visit} ↗</a>
                 </div>
               </article>

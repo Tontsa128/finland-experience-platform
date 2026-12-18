@@ -64,7 +64,7 @@ const copy = {
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  const locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : "fi";
+  const locale = rawLocale === "es" ? "es" : rawLocale === "en" || rawLocale === "de" ? "en" : "fi";
   const t = copy[locale];
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">

@@ -4,17 +4,17 @@ export type LuxuryDirectoryEntry = {
   id: string;
   category: "stay" | "sauna" | "food" | "nature" | "experience";
   location: string;
-  locationByLocale?: Partial<Record<Locale, string>>;
+  locationByLocale?: Partial<LocalizedContent<string>>;
   name: string;
-  nameByLocale?: Partial<Record<Locale, string>>;
-  description: Record<Locale, string>;
+  nameByLocale?: Partial<LocalizedContent<string>>;
+  description: LocalizedContent<string>;
   url: string;
   price?: string;
-  priceByLocale?: Partial<Record<Locale, string>>;
+  priceByLocale?: Partial<LocalizedContent<string>>;
   image?: string;
   imageCredit?: string;
   tags: string[];
-  linkLabel?: Record<Locale, string>;
+  linkLabel?: LocalizedContent<string>;
 };
 
 const cdn = "https://cdn-datahub.visitfinland.com/images/";

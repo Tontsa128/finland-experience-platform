@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const locales = ["fi", "es", "en"] as const;
 type Locale = typeof locales[number];
 type Translation = { name: string; shortDescription?: string; description?: string; locationName?: string; seoTitle?: string; seoDescription?: string };
-type Payload = { id?: string; providerId?: string | null; slug: string; propertyType?: string; region?: string; maxGuests?: number; bedrooms?: number; bathrooms?: number; basePriceEur?: number | null; providerName?: string; providerUrl?: string; featured?: boolean; status?: "draft"|"published"|"archived"; mediaIds?: string[]; translations: Record<Locale, Translation> };
+type Payload = { id?: string; providerId?: string | null; slug: string; propertyType?: string; region?: string; maxGuests?: number; bedrooms?: number; bathrooms?: number; basePriceEur?: number | null; providerName?: string; providerUrl?: string; featured?: boolean; status?: "draft"|"published"|"archived"; mediaIds?: string[]; translations: LocalizedContent<Translation> };
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PROPERTY_TYPES = new Set(["cabin","igloo","hotel","villa","glamping"]);
 

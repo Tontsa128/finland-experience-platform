@@ -5,7 +5,7 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { KimitoonGuide } from "@/components/salo/KimitoonGuide";
 
-const metadataCopy: Record<Locale, { title: string; description: string }> = {
+const metadataCopy: LocalizedContent<{ title: string; description: string }> = {
   fi: {
     title: "Kemiö ja Kemiönsaari – saariston kohteet ja palvelut",
     description: "Tutustu Kemiöön ja Kemiönsaareen, saaristokyliin, majoitukseen, ruokaan, luontoon, kulttuuriin ja merellisiin elämyksiin."
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = rawLocale as Locale;
   return buildLocalizedMetadata({
     locale,
-    title: metadataCopy[locale].title,
-    description: metadataCopy[locale].description,
+    title: (metadataCopy[locale] ?? metadataCopy.en).title,
+    description: (metadataCopy[locale] ?? metadataCopy.en).description,
     path: "kimitoon",
     image: photoLibrary.rosalaVikingCentre
   });

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BedDouble, Camera, Coffee, Flame, Ship, Spark
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 const c = {
   fi: {
@@ -93,14 +94,14 @@ const providers = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const t = c[locale] || c.en;
+  const t = localized(c, locale) ?? c.en;
   return buildLocalizedMetadata({ locale, title: t.title, description: t.description, path: "naantali", image: photoLibrary.naantaliOldTown });
 }
 
 export default async function NaantaliPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const t = c[locale] || c.en;
+  const t = localized(c, locale) ?? c.en;
   const cards = [
     { icon: Camera, title: t.oldTown, text: t.oldTownText },
     { icon: Sparkles, title: t.kultaranta, text: t.kultarantaText },
@@ -165,8 +166,8 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
             <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-              <h3 className="font-display text-2xl font-bold text-brand-950">{provider.name[locale]}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{provider.text[locale]}</p>
+              <h3 className="font-display text-2xl font-bold text-brand-950">{localized(provider.name, locale) ?? provider.name.en}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider"}<ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
           ))}

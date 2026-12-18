@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Locale } from "@/types";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 type Place = "rosala" | "bengtskar";
 
@@ -157,8 +158,8 @@ const ferryUrl = "https://rosala.fi/fi/bilfarjan-ms-aurora/";
 const scheduleUrl = "https://rosala.net/fi/tidtabeller/";
 
 export function KimitoonPlaceDetail({ locale, place }: { locale: Locale; place: Place }) {
-  const t = content[locale][place];
-  const common = content[locale];
+  const common = localized(content, locale) ?? content.en;
+  const t = common[place];
   const heroImage = place === "rosala" ? photoLibrary.rosalaVikingCentre : "https://www.bengtskar.fi/wp-content/uploads/2024/05/SisselOchFyren-2-1024x512.jpg";
   const galleryPhotos = place === "rosala"
     ? [
@@ -238,9 +239,9 @@ export function KimitoonPlaceDetail({ locale, place }: { locale: Locale; place: 
           {galleryPhotos.map((photo) => (
             <figure key={photo.src} className="group overflow-hidden rounded-2xl bg-stone-100">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={photo.src} alt={photo.alt[locale]} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                <img src={photo.src} alt={localized(photo.alt, locale) ?? photo.alt.en} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
               </div>
-              <figcaption className="p-3 text-xs leading-5 text-slate-600">{photo.alt[locale]} · {place === "rosala" ? "rosala.fi" : "bengtskar.fi"}</figcaption>
+              <figcaption className="p-3 text-xs leading-5 text-slate-600">{localized(photo.alt, locale) ?? photo.alt.en} · {place === "rosala" ? "rosala.fi" : "bengtskar.fi"}</figcaption>
             </figure>
           ))}
         </div>

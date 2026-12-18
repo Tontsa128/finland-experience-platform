@@ -12,7 +12,7 @@ export const saloCategorySlugs: Record<SaloCategory, string> = {
   tourism: "matkailuinfo",
 };
 
-export const saloCategoryCopy: Record<SaloCategory, Record<Locale, { title: string; intro: string }>> = {
+export const saloCategoryCopy: Record<SaloCategory, LocalizedContent<{ title: string; intro: string }>> = {
   stay: {
     fi: { title: "Majoitus", intro: "Yövy alueen paikallisissa majoituspaikoissa." },
     en: { title: "Accommodation", intro: "Stay at local accommodation in the area." },

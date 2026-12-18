@@ -4,12 +4,12 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-type Locale = "fi" | "es" | "en";
+type Locale = "fi" | "es" | "en" | "de";
 
 type SaunaSlide = {
   image: string;
-  title: Record<Locale, string>;
-  text: Record<Locale, string>;
+  title: LocalizedContent<string>;
+  text: LocalizedContent<string>;
   credit: string;
   source: string;
 };
@@ -54,7 +54,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
           <Image
             key={item.image}
             src={item.image}
-            alt={item.title[locale]}
+            alt={item.title[locale] ?? item.title.en}
             fill
             priority={active === 0}
             sizes="(max-width: 640px) 100vw, 100vw"
@@ -69,10 +69,10 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
           <div className="absolute bottom-0 left-0 right-0 p-4 text-white sm:p-7 lg:p-12">
             <div className="max-w-3xl">
               <p className="font-display text-xl font-bold leading-tight sm:text-3xl lg:text-5xl">
-                {item.title[locale]}
+                {item.title[locale] ?? item.title.en}
               </p>
               <p className="mt-2 max-w-2xl text-sm leading-5 text-white/85 sm:mt-3 sm:text-base sm:leading-7 lg:text-lg lg:leading-8">
-                {item.text[locale]}
+                {item.text[locale] ?? item.text.en}
               </p>
               <p className="mt-2 text-[9px] font-semibold uppercase tracking-[.1em] text-white/65 sm:mt-4 sm:text-[10px] sm:tracking-[.14em]">
                 {imageLabel}: {item.credit}
@@ -110,7 +110,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
               <button
                 key={slide.source}
                 type="button"
-                aria-label={`${index + 1}: ${slide.title[locale]}`}
+                aria-label={`${index + 1}: ${slide.title[locale] ?? slide.title.en}`}
                 aria-current={index === active}
                 onClick={() => setActive(index)}
                 className={`relative h-1.5 shrink-0 rounded-full transition-all ${index === active ? "w-10 bg-brand-950" : "w-5 bg-slate-300 hover:bg-slate-400"}`}

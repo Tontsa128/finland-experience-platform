@@ -10,10 +10,10 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { locales } from "@/lib/utils";
 
-type Localized = Record<Locale, string>;
+type Localized = LocalizedContent<string>;
 type Slide = { image: string; title: Localized; text: Localized; credit: string; source: string };
 
-const copy: Record<Locale, {
+const copy: LocalizedContent<{
   title: string; description: string; eyebrow: string; heading: string; intro: string;
   listTitle: string; listIntro: string; note: string; explore: string;
 }> = {
@@ -59,7 +59,7 @@ function normalizeLocale(value: string): Locale {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
-  const c = copy[locale];
+  const c = copy[locale] ?? copy.en;
   return buildLocalizedMetadata({ locale, title: c.title, description: c.description, path: "sauna", image: photoLibrary.naturaVivaTeijo });
 }
 
@@ -147,7 +147,7 @@ const galleries: { id: string; title: Localized; intro: Localized; items: Slide[
 export default async function SaunaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
-  const c = copy[locale];
+  const c = copy[locale] ?? copy.en;
 
   return (
     <main className="bg-white text-brand-950">
@@ -178,8 +178,8 @@ export default async function SaunaPage({ params }: { params: Promise<{ locale: 
         <section key={gallery.id} id={gallery.id} className="border-t border-brand-100 py-8 sm:py-12 lg:py-16">
           <div className="container-narrow grid gap-5 lg:grid-cols-[.75fr_1.25fr] lg:items-start">
             <div className="lg:sticky lg:top-24">
-              <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{gallery.title[locale]}</h2>
-              <p className="mt-4 leading-7 text-slate-600">{gallery.intro[locale]}</p>
+              <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{gallery.title[locale] ?? gallery.title.en}</h2>
+              <p className="mt-4 leading-7 text-slate-600">{gallery.intro[locale] ?? gallery.intro.en}</p>
             </div>
             <div className="min-w-0">
               <SaunaCarousel items={gallery.items} locale={locale} imageLabel={locale === "fi" ? "Kuvan lähde" : locale === "es" ? "Fuente de imagen" : "Image source"} />

@@ -34,6 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: "Discover Finland’s Hidden Gems",
       description: "Discover idyllic villages, stays, saunas, local food, nature experiences and events across Finland."
     },
+    de: {
+      title: "Entdecken Sie Finnlands verborgene Schätze",
+      description: "Entdecken Sie idyllische Dörfer, Unterkünfte, Saunen, lokale Küche, Naturerlebnisse und Veranstaltungen in ganz Finnland."
+    },
   }[locale];
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, image: photoLibrary.mathildedalHarbour });
 }
@@ -48,7 +52,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!locales.includes(locale as (typeof locales)[number])) notFound();
   setRequestLocale(locale);
-  const [messages, navigation] = await Promise.all([getMessages(), getPublishedNavigation(locale as "fi" | "es" | "en")]);
+  const [messages, navigation] = await Promise.all([getMessages(), getPublishedNavigation(locale as (typeof locales)[number])]);
   return (
     <NextIntlClientProvider messages={messages}>
       <div className="flex min-h-screen flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
