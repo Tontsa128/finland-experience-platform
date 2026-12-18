@@ -5,7 +5,7 @@ import { heroDefaultSlides } from "@/lib/hero-default-slides";
 test("hero defaults have 5-6 slides with local images and credits", () => {
   assert.ok(heroDefaultSlides.length >= 5 && heroDefaultSlides.length <= 6);
   for (const slide of heroDefaultSlides) {
-    assert.match(slide.image, /^\/images\/hero\/.+\.webp$/);
+    assert.match(slide.image, /^\/images\/hero\/.+\.svg$/);
     assert.ok(slide.credit.length > 0);
     assert.match(slide.creditUrl, /^https:\/\/www\.pexels\.com\/photo\//);
     assert.ok(slide.href.startsWith("/"));

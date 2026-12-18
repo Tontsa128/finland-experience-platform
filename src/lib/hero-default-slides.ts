@@ -32,7 +32,7 @@ export type HeroDefaultSlide = {
 export const heroDefaultSlides: HeroDefaultSlide[] = [
   {
     key: "default-archipelago",
-    image: "/images/hero/archipelago.webp",
+    image: "/images/hero/archipelago.svg",
     href: "/coastal-finland",
     credit: "Raul Ling / Pexels",
     creditUrl: "https://www.pexels.com/photo/archipelago-7-28190261/",
@@ -69,7 +69,7 @@ export const heroDefaultSlides: HeroDefaultSlide[] = [
   },
   {
     key: "default-sauna",
-    image: "/images/hero/sauna.webp",
+    image: "/images/hero/sauna.svg",
     href: "/sauna",
     credit: "HUUM sauna heaters / Pexels",
     creditUrl: "https://www.pexels.com/photo/cozy-winter-sauna-with-ambient-lighting-31092926/",
@@ -106,7 +106,7 @@ export const heroDefaultSlides: HeroDefaultSlide[] = [
   },
   {
     key: "default-cabin",
-    image: "/images/hero/cabin.webp",
+    image: "/images/hero/cabin.svg",
     href: "/accommodations",
     credit: "Eva Bronzini / Pexels",
     creditUrl: "https://www.pexels.com/photo/red-house-by-the-lake-6420088/",
@@ -143,7 +143,7 @@ export const heroDefaultSlides: HeroDefaultSlide[] = [
   },
   {
     key: "default-marina",
-    image: "/images/hero/marina.webp",
+    image: "/images/hero/marina.svg",
     href: "/destinations",
     credit: "Margo Evardson / Pexels",
     creditUrl: "https://www.pexels.com/photo/scenic-summer-marina-in-baronsalmi-finland-37625534/",
@@ -180,7 +180,7 @@ export const heroDefaultSlides: HeroDefaultSlide[] = [
   },
   {
     key: "default-aurora",
-    image: "/images/hero/aurora.webp",
+    image: "/images/hero/aurora.svg",
     href: "/experiences",
     credit: "Stefan Stefancik / Pexels",
     creditUrl: "https://www.pexels.com/photo/brown-cottage-under-aurora-borealis-91216/",
@@ -217,7 +217,7 @@ export const heroDefaultSlides: HeroDefaultSlide[] = [
   },
   {
     key: "default-food",
-    image: "/images/hero/food.webp",
+    image: "/images/hero/food.svg",
     href: "/experiences",
     credit: "Nano Erdozain / Pexels",
     creditUrl: "https://www.pexels.com/photo/gourmet-grilled-salmon-with-fresh-vegetables-29168406/",

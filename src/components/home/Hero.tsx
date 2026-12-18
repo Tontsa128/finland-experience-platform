@@ -242,6 +242,7 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
               priority={index === 0}
               sizes="100vw"
               quality={82}
+              unoptimized={getImage(item).endsWith(".svg")}
               onError={() => markImageFailed(item.key)}
               className="object-cover object-[50%_60%] brightness-[1.08] contrast-[1.02] saturate-[1.08]"
             />

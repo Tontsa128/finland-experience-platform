@@ -83,10 +83,10 @@ export const photoCredits: PhotoCredit[] = [
   { url: photoLibrary.rosalaVikingCentre, credit: "Rosala & Bengtskär Booking Office / Rosala Viking Centre", license: "Provider/partner image", sourcePage: "https://rosala.johku.com/fi_FI/tietoa-varaustoimistosta" },
   { url: photoLibrary.rosalaVikingHall, credit: "Rosala & Bengtskär Booking Office / Rosala Viking Centre", license: "Provider/partner image", sourcePage: "https://rosala.johku.com/fi_FI/tietoa-varaustoimistosta" },
   // Built-in homepage hero carousel (src/lib/hero-default-slides.ts)
-  { url: "/images/hero/archipelago.webp", credit: "Raul Ling / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/archipelago-7-28190261/" },
-  { url: "/images/hero/sauna.webp", credit: "HUUM sauna heaters / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/cozy-winter-sauna-with-ambient-lighting-31092926/" },
-  { url: "/images/hero/cabin.webp", credit: "Eva Bronzini / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/red-house-by-the-lake-6420088/" },
-  { url: "/images/hero/marina.webp", credit: "Margo Evardson / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/scenic-summer-marina-in-baronsalmi-finland-37625534/" },
-  { url: "/images/hero/aurora.webp", credit: "Stefan Stefancik / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/brown-cottage-under-aurora-borealis-91216/" },
-  { url: "/images/hero/food.webp", credit: "Nano Erdozain / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/gourmet-grilled-salmon-with-fresh-vegetables-29168406/" },
+  { url: "/images/hero/archipelago.svg", credit: "Raul Ling / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/archipelago-7-28190261/" },
+  { url: "/images/hero/sauna.svg", credit: "HUUM sauna heaters / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/cozy-winter-sauna-with-ambient-lighting-31092926/" },
+  { url: "/images/hero/cabin.svg", credit: "Eva Bronzini / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/red-house-by-the-lake-6420088/" },
+  { url: "/images/hero/marina.svg", credit: "Margo Evardson / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/scenic-summer-marina-in-baronsalmi-finland-37625534/" },
+  { url: "/images/hero/aurora.svg", credit: "Stefan Stefancik / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/brown-cottage-under-aurora-borealis-91216/" },
+  { url: "/images/hero/food.svg", credit: "Nano Erdozain / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/gourmet-grilled-salmon-with-fresh-vegetables-29168406/" },
 ];
