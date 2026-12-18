@@ -69,7 +69,7 @@ export default function AdminUsersPage() {
       <div className="mx-auto max-w-6xl">
         <Link href="/admin" className="text-sm font-semibold text-emerald-700">← Hallinnan etusivu</Link>
         <div className="mt-5">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">FINNEXPRIENCE · Käyttäjät</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">Finland Experience · Käyttäjät</p>
           <h1 className="mt-2 text-3xl font-bold text-slate-950">Käyttäjät ja käyttöoikeudet</h1>
           <p className="mt-2 max-w-3xl text-slate-500">Kutsu käyttäjä sähköpostilla. Supabase lähettää vahvistus-/kutsulinkin, ja rooli tallennetaan vastaavalle profiilille.</p>
         </div>

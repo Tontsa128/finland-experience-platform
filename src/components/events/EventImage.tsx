@@ -47,7 +47,7 @@ async function getOrganizerImage(sourceUrl: string) {
   try {
     const response = await fetch(sourceUrl, {
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; FINNEXPRIENCE/1.0; event image attribution)",
+        "User-Agent": "Mozilla/5.0 (compatible; Finland Experience/1.0; event image attribution)",
         Accept: "text/html,application/xhtml+xml",
       },
       next: { revalidate: 21600 },

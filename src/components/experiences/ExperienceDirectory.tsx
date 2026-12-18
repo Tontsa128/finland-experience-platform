@@ -40,7 +40,7 @@ const copy = {
   fi: {
     eyebrow: "Salo · Mathildedal · Teijo · Särkisalo",
     title: "Löydä elämys, joka tuntuu Suomelta.",
-    intro: "Metsäpolku, lämmin sauna, saariston hiljaisuus, maatilan aamu tai vauhdikas päivä pyörän päällä. FINNEXPRIENCE kokoaa paikalliset elämykset yhteen – ja ohjaa sinut suoraan paikan omaan palveluun.",
+    intro: "Metsäpolku, lämmin sauna, saariston hiljaisuus, maatilan aamu tai vauhdikas päivä pyörän päällä. Finland Experience kokoaa paikalliset elämykset yhteen – ja ohjaa sinut suoraan paikan omaan palveluun.",
     mapEyebrow: "KARTTA · SALON ELÄMYKSET",
     mapTitle: "Tutki elämyksiä kartalla",
     mapText: "Valitse numero kartalta tai selaa kohteita. Navigointi avautuu puhelimesi tai tietokoneesi karttapalvelussa.",
@@ -58,7 +58,7 @@ const copy = {
   es: {
     eyebrow: "Salo · Mathildedal · Teijo · Särkisalo",
     title: "Descubre una experiencia que se sienta como Finlandia.",
-    intro: "Un sendero en el bosque, una sauna junto al lago, la calma del archipiélago, una granja local o un día de ciclismo. FINNEXPRIENCE reúne experiencias locales y te dirige directamente al proveedor.",
+    intro: "Un sendero en el bosque, una sauna junto al lago, la calma del archipiélago, una granja local o un día de ciclismo. Finland Experience reúne experiencias locales y te dirige directamente al proveedor.",
     mapEyebrow: "MAPA · EXPERIENCIAS EN SALO",
     mapTitle: "Explora las experiencias en el mapa",
     mapText: "Selecciona un número en el mapa o explora la lista. La navegación se abre en el servicio de mapas de tu dispositivo.",
@@ -76,7 +76,7 @@ const copy = {
   en: {
     eyebrow: "Salo · Mathildedal · Teijo · Särkisalo",
     title: "Find an experience that feels like Finland.",
-    intro: "A forest trail, a warm sauna, the quiet of the archipelago, a local farm morning or a day on a bike. FINNEXPRIENCE brings local experiences together and sends you directly to the provider.",
+    intro: "A forest trail, a warm sauna, the quiet of the archipelago, a local farm morning or a day on a bike. Finland Experience brings local experiences together and sends you directly to the provider.",
     mapEyebrow: "MAP · SALO EXPERIENCES",
     mapTitle: "Explore experiences on the map",
     mapText: "Select a number on the map or browse the list. Navigation opens in your device's map service.",
