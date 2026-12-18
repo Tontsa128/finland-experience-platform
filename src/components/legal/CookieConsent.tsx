@@ -11,8 +11,10 @@ export function CookieConsent() {
     setVisible(document.cookie.indexOf("cookie_consent=") === -1);
   }, []);
 
-  function choose() {
-    document.cookie = "cookie_consent=necessary; Path=/; Max-Age=31536000; SameSite=Lax";
+  function choose(value: "necessary" | "analytics") {
+    document.cookie = `cookie_consent=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    // Let consent-gated features (visitor counter) react without a reload.
+    window.dispatchEvent(new CustomEvent("cookie-consent", { detail: value }));
     setVisible(false);
   }
 
@@ -21,18 +23,21 @@ export function CookieConsent() {
   const copy = {
     fi: {
       label: "Evästeasetukset",
-      text: "Käytämme välttämätöntä asetusevästettä, jotta muistamme valintasi. Emme ota analytiikka- tai markkinointievästeitä käyttöön tällä hetkellä.",
-      button: "Selvä",
+      text: "Käytämme välttämätöntä asetusevästettä, jotta muistamme valintasi. Jos hyväksyt, käytämme lisäksi kävijälaskurin evästettä sivuston kävijämäärien mittaamiseen. Markkinointievästeitä emme käytä.",
+      accept: "Hyväksy kävijämittaus",
+      decline: "Vain välttämättömät",
     },
     es: {
       label: "Preferencias de cookies",
-      text: "Usamos una cookie necesaria para recordar tu elección. Actualmente no activamos cookies de analítica o marketing.",
-      button: "Entendido",
+      text: "Usamos una cookie necesaria para recordar tu elección. Si aceptas, usaremos además una cookie de contador de visitantes para medir las visitas al sitio. No usamos cookies de marketing.",
+      accept: "Aceptar medición de visitas",
+      decline: "Solo necesarias",
     },
     en: {
       label: "Cookie settings",
-      text: "We use one necessary preference cookie to remember your choice. Analytics and marketing cookies are not enabled at this time.",
-      button: "Got it",
+      text: "We use one necessary preference cookie to remember your choice. If you accept, we also use a visitor-counter cookie to measure how many people visit the site. We do not use marketing cookies.",
+      accept: "Accept visitor measurement",
+      decline: "Necessary only",
     },
   } as const;
   const t = copy[locale as keyof typeof copy] || copy.en;
@@ -46,9 +51,14 @@ export function CookieConsent() {
     >
       <h2 className="font-semibold text-slate-950">{t.label}</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">{t.text}</p>
-      <button onClick={choose} className="mt-4 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
-        {t.button}
-      </button>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button onClick={() => choose("analytics")} className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
+          {t.accept}
+        </button>
+        <button onClick={() => choose("necessary")} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900">
+          {t.decline}
+        </button>
+      </div>
     </div>
   );
 }

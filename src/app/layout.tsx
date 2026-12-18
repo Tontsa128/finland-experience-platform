@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { getLocale } from "next-intl/server";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 
@@ -14,6 +15,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: "Finland Experience", template: "%s | Finland Experience" },
   description: "Discover destinations, accommodation, saunas, local food, nature, culture and events across Finland. Contact and book directly with local providers.",
   keywords: ["Finland travel","Finland destinations","Finnish accommodation","Finnish sauna","local food Finland","Finnish nature","Finnish culture","Finland events","Mathildedal","Salo","Naantali","Åland"],

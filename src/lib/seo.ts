@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/types";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.finlandexperience.fi").replace(/\/$/, "");
+// Canonical site origin. Set NEXT_PUBLIC_SITE_URL in Vercel once a custom
+// domain is connected; until then fall back to the live deployment URL so
+// sitemap/canonical/hreflang never point at a domain that does not exist.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://finland-experience-platform.vercel.app").replace(/\/$/, "");
 
 const ogLocales: Record<Locale, string> = { fi: "fi_FI", es: "es_ES", en: "en_GB" };
 

@@ -16,9 +16,18 @@ export function VisitorCounter({ locale }: { locale: "fi" | "en" | "es" }) {
 
   useEffect(() => {
     let active = true;
+    let recorded = false;
+    const hasAnalyticsConsent = () =>
+      document.cookie.split(";").some((part) => part.trim() === "cookie_consent=analytics");
     const load = async () => {
       try {
-        await fetch("/api/visitor-stats", { method: "POST", cache: "no-store" });
+        // Recording a visit sets the fx_visitor_id cookie, so it must only
+        // happen after the visitor accepts measurement in the cookie banner.
+        // Displaying already-collected totals needs no consent.
+        if (!recorded && hasAnalyticsConsent()) {
+          recorded = true;
+          await fetch("/api/visitor-stats", { method: "POST", cache: "no-store" });
+        }
         const response = await fetch("/api/visitor-stats", { cache: "no-store" });
         if (!response.ok) return;
         const result = (await response.json()) as VisitorStats;
@@ -29,8 +38,10 @@ export function VisitorCounter({ locale }: { locale: "fi" | "en" | "es" }) {
         // Keep the counter hidden when real statistics are unavailable; never show demo values.
       }
     };
+    const onConsent = () => { void load(); };
+    window.addEventListener("cookie-consent", onConsent);
     void load();
-    return () => { active = false; };
+    return () => { active = false; window.removeEventListener("cookie-consent", onConsent); };
   }, []);
 
   if (!stats) return null;
