@@ -1,4 +1,4 @@
-export type Locale = "fi" | "es" | "en";
+export type Locale = "fi" | "es" | "en" | "de";
 
 export type BookingStatus =
   | "inquiry"
@@ -13,9 +13,9 @@ export interface Destination {
   [key: string]: any;
   id: string | number;
   slug: string;
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
-  shortDescription: Record<Locale, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
+  shortDescription: LocalizedContent<string>;
   region: string;
   images: string[];
   priceFrom: number;
@@ -59,11 +59,11 @@ export interface DestinationTranslation {
 export interface Cabin {
   id: string;
   slug: string;
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
   location: string;
   /** Locale-specific location labels from CMS, when available. */
-  locationByLocale?: Record<Locale, string>;
+  locationByLocale?: LocalizedContent<string>;
   region: string;
   pricePerNight: number;
   images: string[];
@@ -74,7 +74,7 @@ export interface Cabin {
   type: "cabin" | "igloo" | "hotel" | "villa" | "glamping";
   bookingUrl?: string;
   provider?: string;
-  priceNote?: Record<Locale, string>;
+  priceNote?: LocalizedContent<string>;
   verified?: boolean;
 }
 
@@ -85,9 +85,9 @@ export interface Experience {
   id: string | number;
   organization_id?: string;
   slug: string;
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
-  shortDescription: Record<Locale, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
+  shortDescription: LocalizedContent<string>;
   price: number;
   duration: string;
   images: string[];
@@ -374,9 +374,9 @@ export interface User {
 export interface BlogPost {
   id: string;
   slug: string;
-  title: Record<Locale, string>;
-  excerpt: Record<Locale, string>;
-  content: Record<Locale, string>;
+  title: LocalizedContent<string>;
+  excerpt: LocalizedContent<string>;
+  content: LocalizedContent<string>;
   image: string;
   author: string;
   publishedAt: string;

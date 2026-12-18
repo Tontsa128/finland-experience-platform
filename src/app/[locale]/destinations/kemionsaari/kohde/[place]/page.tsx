@@ -8,7 +8,7 @@ import type { Locale } from "@/types";
 const places = ["taalintehdas", "kasnas", "soderlangvik", "sagalund", "oro"] as const;
 type Place = (typeof places)[number];
 
-const metadataCopy: Record<Locale, Record<Place, { title: string; description: string }>> = {
+const metadataCopy: LocalizedContent<Record<Place, { title: string; description: string }>> = {
   fi: {
     taalintehdas: { title: "Taalintehdas – ruukkikylä ja satama", description: "Tutustu Taalintehtaan ruukkihistoriaan, vierasvenesatamaan, ravintoloihin ja merelliseen kyläelämään." },
     kasnas: { title: "Kasnäs – portti ulkosaaristoon", description: "Tutustu Kasnäsiin, Spa Hotel Kasnäsiin, vierasvenesatamaan ja Örön meriyhteyksiin." },
@@ -39,8 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const place = rawPlace as Place;
   return buildLocalizedMetadata({
     locale,
-    title: metadataCopy[locale][place].title,
-    description: metadataCopy[locale][place].description,
+    title: (metadataCopy[locale] ?? metadataCopy.en)[place].title,
+    description: (metadataCopy[locale] ?? metadataCopy.en)[place].description,
     path: `destinations/kemionsaari/kohde/${place}`,
     image: place === "taalintehdas"
       ? "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2024/07/dalsbruk-gasthamn1-1-760x507.jpg"

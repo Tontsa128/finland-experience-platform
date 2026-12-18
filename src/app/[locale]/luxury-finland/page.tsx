@@ -6,6 +6,7 @@ import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { LuxuryDirectory } from "@/components/luxury/LuxuryDirectory";
+import { localized } from "@/lib/utils";
 
 const heroImage = photoLibrary.mathildedalHarbour;
 
@@ -35,15 +36,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = rawLocale as Locale;
   return buildLocalizedMetadata({
     locale,
-    title: copy[locale].title,
-    description: copy[locale].intro,
+    title: (localized(copy, locale) ?? copy.en).title,
+    description: (localized(copy, locale) ?? copy.en).intro,
   });
 }
 
 export default async function LuxuryFinlandPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale];
+  const c = localized(copy, locale) ?? copy.en;
 
   return (
     <div className="bg-white">

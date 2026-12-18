@@ -12,6 +12,7 @@ const languageOptions = [
   { locale: "fi", label: "FI", full: "Suomi", flag: "🇫🇮" },
   { locale: "es", label: "ES", full: "Español", flag: "🇪🇸" },
   { locale: "en", label: "EN", full: "English", flag: "🇬🇧" },
+  { locale: "de", label: "DE", full: "Deutsch", flag: "🇩🇪" },
 ] as const;
 
 export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
@@ -38,19 +39,21 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
     ? { account: "Oma tili", login: "Kirjaudu", close: "Sulje valikko", open: "Avaa valikko", plan: "Suunnittele", languages: "Valitse kieli" }
     : locale === "es"
       ? { account: "Mi cuenta", login: "Iniciar sesión", close: "Cerrar menú", open: "Abrir menú", plan: "Planificar", languages: "Seleccionar idioma" }
-      : { account: "My account", login: "Log in", close: "Close menu", open: "Open menu", plan: "Plan", languages: "Choose language" };
+      : locale === "de"
+        ? { account: "Mein Konto", login: "Anmelden", close: "Menü schließen", open: "Menü öffnen", plan: "Planen", languages: "Sprache wählen" }
+        : { account: "My account", login: "Log in", close: "Close menu", open: "Open menu", plan: "Plan", languages: "Choose language" };
 
   const href = (value: string) => {
     if (/^https?:\/\//i.test(value)) return value;
-    const normalized = value.replace(/^\/(fi|es|en)(?=\/|$)/, "").replace(/^\//, "");
+    const normalized = value.replace(/^\/(fi|es|en|de)(?=\/|$)/, "").replace(/^\//, "");
     return `/${locale}${normalized ? `/${normalized}` : ""}`;
   };
   const languageHref = (targetLocale: string) => {
-    const withoutLocale = path.replace(/^\/(fi|es|en)(?=\/|$)/, "");
+    const withoutLocale = path.replace(/^\/(fi|es|en|de)(?=\/|$)/, "");
     return `/${targetLocale}${withoutLocale || ""}`;
   };
   const labelFor = (key: string) => {
-    if (key === "map") return locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : "Map";
+    if (key === "map") return locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : locale === "de" ? "Karte" : "Map";
     const translatedKeys = new Set(["home", "destinations", "accommodations", "experiences", "sauna", "plan", "coastalFinland", "blog", "contact", "events"]);
     return translatedKeys.has(key) ? t(key) : labels.get(key) || key;
   };
@@ -65,7 +68,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
           </span>
         </Link>
 
-        <nav aria-label={locale === "fi" ? "Päänavigaatio" : locale === "es" ? "Navegación principal" : "Main navigation"} className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex">
+        <nav aria-label={locale === "fi" ? "Päänavigaatio" : locale === "es" ? "Navegación principal" : locale === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex">
           {desktopItems.map(([key, target]) => (
             <Link key={key} href={href(target)} aria-current={path === href(target) ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-0.5 py-2 text-[13px] font-semibold transition ${path === href(target) ? "border-brand-800 text-brand-950" : "border-transparent text-slate-700 hover:border-brand-300 hover:text-brand-900"}`}>
               {labelFor(key)}
@@ -103,7 +106,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
         </div>
       </div>
 
-      {open && <nav aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
+      {open && <nav aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : locale === "de" ? "Mobiles Menü" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
         {items.map(([key, target]) => <Link key={key} href={href(target)} onClick={() => setOpen(false)} aria-current={path === href(target) ? "page" : undefined} className="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-950">{labelFor(key)}</Link>)}
         <Link href={`/${locale}/account/login`} onClick={() => setOpen(false)} className="rounded-xl bg-brand-950 px-3 py-3 text-sm font-bold text-white">{ui.account} · {ui.login}</Link>
       </div></nav>}

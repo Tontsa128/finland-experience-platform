@@ -5,7 +5,7 @@ import { ArrowRight, Compass, Heart, Sparkles, Waves, TreePine, Utensils } from 
 
 type Lang='fi'|'es'|'en';
 type Rec={type:'destination'|'accommodation'|'experience';slug:string;reason:string};
-type Item={slug:string;name:Record<string,string>;description:Record<string,string>;verified?:boolean};
+type Item={slug:string;name:LocalizedContent<string>;description:LocalizedContent<string>;verified?:boolean};
 type Plan={day:number;title:string;items:Rec[]};
 
 const ui={

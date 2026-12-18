@@ -23,7 +23,7 @@ type Form = {
   authorName: string;
   publishedAt: string;
   coverMediaId: string;
-  translations: Record<Locale, Translation>;
+  translations: LocalizedContent<Translation>;
 };
 
 const emptyTranslation = (): Translation => ({ title: "", excerpt: "", content: "", seoTitle: "", seoDescription: "" });

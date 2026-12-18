@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { VisitorCounter } from "@/components/home/VisitorCounter";
 import TravelAdvisor from "@/components/TravelAdvisor";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
+import { OfferBanners } from "@/components/home/OfferBanners";
 import { destinations, cabins, experiences } from "@/lib/data";
 import { photoLibrary } from "@/lib/photo-library";
 import { getHomepagePhotoCredit, getHomepagePhotoUsageNote } from "@/lib/homepage-destination-features";
@@ -15,13 +16,14 @@ import {
   getPublishedProperties,
   getPublishedExperiences,
   getActiveAdCampaigns,
+  getActiveBanners,
 } from "@/lib/public-content";
 
 // Homepage data (including the CMS-managed hero slideshow) must be loaded at request time.
 // Static generation would bake an empty CMS result into the FI/ES/EN production pages.
 export const dynamic = "force-dynamic";
 
-type Locale = "fi" | "es" | "en";
+type Locale = "fi" | "es" | "en" | "de";
 
 const copy = {
   fi: {
@@ -69,16 +71,31 @@ const copy = {
     eventsText: "See what is happening nearby", guidesText: "Plan your trip with ease", favouritesText: "Build your own travel plan",
     locationUnknown: "Explore destination", priceCheck: "Check price", imageSourceLabel: "©",
   },
+  de: {
+    subtitle: "Entdecken Sie lokale Angebote, finden Sie neue Favoriten und gestalten Sie Ihre eigene Reise.",
+    searchPlaceholder: "Reiseziel oder Angebot suchen...",
+    allServices: "Alle Angebote", allAreas: "Alle Regionen", search: "Suchen",
+    categories: ["Unterkünfte", "Essen & Trinken", "Erlebnisse", "Natur", "Saunen", "Kultur", "Lokale Geschäfte", "Veranstaltungen"],
+    categorySub: ["Hotels, Ferienhäuser und Pensionen", "Restaurants und Cafés", "Aktivitäten und Unternehmungen", "Nationalparks und Wanderwege", "Traditionelle und moderne Saunen", "Museen und Sehenswürdigkeiten", "Lokale Produkte und Handwerk", "Veranstaltungen in ganz Finnland"],
+    popular: "Beliebte Reiseziele", stays: "Empfohlene Unterkünfte", experiences: "Empfohlene Erlebnisse",
+    showAll: "Alle ansehen", viewStay: "Unterkunft ansehen", viewExperience: "Mehr erfahren",
+    advisorTitle: "Fragen Sie den Reiseassistenten",
+    advisorText: "Finden Sie ganz einfach die passende Unterkunft, Aktivität oder das passende Restaurant.",
+    advisorQuick: ["Ferienhaus für zwei", "Restaurants in der Nähe", "Aktivitäten für Familien", "Saunaerlebnis"],
+    events: "Veranstaltungen", guides: "Regionsführer", favourites: "Reise planen",
+    eventsText: "Sehen Sie, was in der Umgebung los ist", guidesText: "Planen Sie Ihre Reise ganz einfach", favouritesText: "Stellen Sie Ihren eigenen Reiseplan zusammen",
+    locationUnknown: "Reiseziel entdecken", priceCheck: "Preis prüfen", imageSourceLabel: "©",
+  },
 } as const;
 
 
-function localized(value: Record<string, string> | undefined, locale: Locale): string {
+function localized(value: LocalizedContent<string> | undefined, locale: Locale): string {
   return value?.[locale] || value?.en || "";
 }
 
 function localizedRegion(region: string | undefined, locale: Locale): string {
-  if (!region) return locale === "fi" ? "Koko Suomi" : locale === "es" ? "Toda Finlandia" : "Across Finland";
-  const regions: Record<string, Record<Locale, string>> = {
+  if (!region) return locale === "fi" ? "Koko Suomi" : locale === "es" ? "Toda Finlandia" : locale === "de" ? "Ganz Finnland" : "Across Finland";
+  const regions: Record<string, LocalizedContent<string>> = {
     "Southwest Finland": { fi: "Lounais-Suomi", es: "Suroeste de Finlandia", en: "Southwest Finland" },
     "Western Finland": { fi: "Länsi-Suomi", es: "Oeste de Finlandia", en: "Western Finland" },
     "Southern Finland": { fi: "Etelä-Suomi", es: "Sur de Finlandia", en: "Southern Finland" },
@@ -91,15 +108,16 @@ function localizedRegion(region: string | undefined, locale: Locale): string {
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  const locale = (["fi", "es", "en"].includes(rawLocale) ? rawLocale : "fi") as Locale;
+  const locale = (["fi", "es", "en", "de"].includes(rawLocale) ? rawLocale : "fi") as Locale;
   setRequestLocale(locale);
 
-  const [homepage, cmsDestinations, cmsCabins, cmsExperiences, paidAdCampaigns] = await Promise.all([
+  const [homepage, cmsDestinations, cmsCabins, cmsExperiences, paidAdCampaigns, offerBanners] = await Promise.all([
     getHomepageSettings(),
     getPublishedDestinations(),
     getPublishedProperties(),
     getPublishedExperiences(),
     getActiveAdCampaigns("homepage", "finland"),
+    getActiveBanners(locale),
   ]);
 
   // Prefer published CMS records. Curated local records remain the safe fallback
@@ -172,18 +190,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero settings={homepage} />
 
       <section aria-labelledby="travel-advisor-heading" className="relative z-20 isolate mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-4 pt-5 pb-6 sm:pt-7 sm:pb-8">
-        <div className="mb-3 text-center"><h2 id="travel-advisor-heading" className="font-display text-xl font-bold tracking-tight text-brand-950 sm:text-2xl">{locale === "fi" ? "Suunnittele matkasi tekoälyn avulla" : locale === "es" ? "Planifica tu viaje con ayuda de IA" : "Plan your trip with AI"}</h2><p className="mx-auto mt-1 max-w-2xl text-sm leading-6 text-slate-600">{t.subtitle}</p></div>
+        <div className="mb-3 text-center"><h2 id="travel-advisor-heading" className="font-display text-xl font-bold tracking-tight text-brand-950 sm:text-2xl">{locale === "fi" ? "Suunnittele matkasi tekoälyn avulla" : locale === "es" ? "Planifica tu viaje con ayuda de IA" : locale === "de" ? "Planen Sie Ihre Reise mit KI" : "Plan your trip with AI"}</h2><p className="mx-auto mt-1 max-w-2xl text-sm leading-6 text-slate-600">{t.subtitle}</p></div>
         <div className="mx-auto max-w-4xl rounded-2xl border border-brand-100 bg-[#f4f7f3] p-3 shadow-[0_8px_28px_rgba(20,45,35,.07)] sm:p-4">
           <div className="mb-2 flex items-center gap-2"><Sparkles className="h-5 w-5 shrink-0 text-brand-700" /><h3 className="min-w-0 break-words font-display text-base font-bold text-brand-950 sm:text-lg">{t.advisorTitle}</h3></div>
-          <p className="mb-3 text-sm text-slate-600">{locale === "fi" ? "Kuvaile omin sanoin millaista paikkaa, majoitusta tai elämystä etsit. AI auttaa löytämään sopivia vaihtoehtoja." : locale === "es" ? "Describe el lugar, alojamiento o experiencia que buscas. La IA te ayudará a encontrar opciones adecuadas." : "Describe the place, accommodation or experience you are looking for. AI will help you find suitable options."}</p>
+          <p className="mb-3 text-sm text-slate-600">{locale === "fi" ? "Kuvaile omin sanoin millaista paikkaa, majoitusta tai elämystä etsit. AI auttaa löytämään sopivia vaihtoehtoja." : locale === "es" ? "Describe el lugar, alojamiento o experiencia que buscas. La IA te ayudará a encontrar opciones adecuadas." : locale === "de" ? "Beschreiben Sie in eigenen Worten, welchen Ort, welche Unterkunft oder welches Erlebnis Sie suchen. Die KI hilft Ihnen, passende Optionen zu finden." : "Describe the place, accommodation or experience you are looking for. AI will help you find suitable options."}</p>
           <TravelAdvisor language={locale} catalog={advisorCatalog} embedded suggestions={[...t.advisorQuick]} />
         </div>
       </section>
 
 
 
+      <OfferBanners banners={offerBanners} locale={locale} />
+
       {paidAdCampaigns.length > 0 && (
-        <section className="container-narrow pb-7 sm:pb-9" aria-label={locale === "fi" ? "Esittelyssä olevat kumppanit" : locale === "es" ? "Socios destacados" : "Featured partners"}>
+        <section className="container-narrow pb-7 sm:pb-9" aria-label={locale === "fi" ? "Esittelyssä olevat kumppanit" : locale === "es" ? "Socios destacados" : locale === "de" ? "Ausgewählte Partner" : "Featured partners"}>
           <PaidAdSlideshow campaigns={paidAdCampaigns} locale={locale} />
         </section>
       )}
@@ -236,8 +256,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="container-narrow pb-9 sm:pb-12">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{locale === "fi" ? "Löydä Suomi alueittain" : locale === "es" ? "Descubre Finlandia por regiones" : "Explore Finland by region"}</h2>
-            <p className="mt-1 text-sm text-slate-600">{locale === "fi" ? "Tutustu eri puolilla Suomea sijaitseviin kohteisiin." : locale === "es" ? "Explora destinos de distintas partes de Finlandia." : "Discover destinations in different parts of Finland."}</p>
+            <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{locale === "fi" ? "Löydä Suomi alueittain" : locale === "es" ? "Descubre Finlandia por regiones" : locale === "de" ? "Finnland nach Regionen entdecken" : "Explore Finland by region"}</h2>
+            <p className="mt-1 text-sm text-slate-600">{locale === "fi" ? "Tutustu eri puolilla Suomea sijaitseviin kohteisiin." : locale === "es" ? "Explora destinos de distintas partes de Finlandia." : locale === "de" ? "Entdecken Sie Reiseziele in verschiedenen Teilen Finnlands." : "Discover destinations in different parts of Finland."}</p>
           </div>
           <Link href={`/${locale}/destinations`} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-900 hover:text-brand-600">{t.showAll}<ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -262,7 +282,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             if (!image) return null;
             return <Link key={c.slug} href={`/${locale}/accommodations/${c.slug}`} className="group overflow-hidden rounded-xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1 hover:shadow-card">
             <div className="relative aspect-[16/9] overflow-hidden"><Image src={image} alt={localized(c.name, locale)} fill priority={i === 0} sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
-            <div className="p-4"><h3 className="font-display text-lg font-bold text-brand-950">{localized(c.name, locale)}</h3><p className="mt-1 text-xs text-slate-500">{c.locationByLocale?.[locale] || c.location}</p><div className="mt-3 flex items-center justify-between gap-2"><span className="text-sm font-bold text-brand-900">{c.pricePerNight > 0 ? new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(c.pricePerNight) + (locale === "fi" ? " / yö" : locale === "es" ? " / noche" : " / night") : t.priceCheck}</span><span className="rounded-full bg-brand-950 px-3 py-2 text-[11px] font-bold text-white">{t.viewStay}<ArrowRight className="ml-1 inline h-3 w-3" /></span></div></div>
+            <div className="p-4"><h3 className="font-display text-lg font-bold text-brand-950">{localized(c.name, locale)}</h3><p className="mt-1 text-xs text-slate-500">{c.locationByLocale?.[locale] || c.location}</p><div className="mt-3 flex items-center justify-between gap-2"><span className="text-sm font-bold text-brand-900">{c.pricePerNight > 0 ? new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(c.pricePerNight) + (locale === "fi" ? " / yö" : locale === "es" ? " / noche" : locale === "de" ? " / Nacht" : " / night") : t.priceCheck}</span><span className="rounded-full bg-brand-950 px-3 py-2 text-[11px] font-bold text-white">{t.viewStay}<ArrowRight className="ml-1 inline h-3 w-3" /></span></div></div>
           </Link>;
           })}
         </div>
@@ -283,7 +303,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="container-narrow pb-12 sm:pb-16">
-        <h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Inspiraatiota ja ajankohtaista" : locale === "es" ? "Inspiración y actualidad" : "Inspiration and what’s on"}</h2>
+        <h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Inspiraatiota ja ajankohtaista" : locale === "es" ? "Inspiración y actualidad" : locale === "de" ? "Inspiration und Aktuelles" : "Inspiration and what’s on"}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             { title: t.events, text: t.eventsText, href: `/${locale}/events`, image: photoLibrary.rosalaVikingHall, Icon: CalendarDays },

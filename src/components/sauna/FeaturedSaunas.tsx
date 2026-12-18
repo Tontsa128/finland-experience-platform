@@ -1,7 +1,7 @@
 import { ArrowUpRight, MapPin, Users } from "lucide-react";
 import type { Locale } from "@/types";
 
-type Localized = Record<Locale, string>;
+type Localized = LocalizedContent<string>;
 export type SaunaPlace = {
   name: string;
   location: string;
@@ -341,7 +341,7 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
   }
 ];
 
-const labels: Record<Locale, {
+const labels: LocalizedContent<{
   eyebrow: string; title: string; intro: string; visit: string; source: string; booking: string;
   rental: string; public: string; beach: string; disclaimer: string;
 }> = {
@@ -366,7 +366,7 @@ const labels: Record<Locale, {
 };
 
 export function FeaturedSaunas({ locale }: { locale: Locale }) {
-  const x = labels[locale];
+  const x = labels[locale] ?? labels.en;
   return (
     <div className="container-narrow">
       <div className="max-w-4xl">
@@ -391,10 +391,10 @@ export function FeaturedSaunas({ locale }: { locale: Locale }) {
                 </div>
               </div>
               <div className="p-5 sm:p-6">
-                <p className="leading-7 text-slate-700">{place.description[locale]}</p>
-                <p className="mt-4 text-sm font-semibold text-brand-800">{place.access[locale]}</p>
+                <p className="leading-7 text-slate-700">{place.description[locale] ?? place.description.en}</p>
+                <p className="mt-4 text-sm font-semibold text-brand-800">{place.access[locale] ?? place.access.en}</p>
                 {place.capacity ? <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500"><Users className="h-3.5 w-3.5" />{place.capacity}</p> : null}
-                {place.status ? <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">{place.status[locale]}</p> : null}
+                {place.status ? <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">{place.status[locale] ?? place.status.en}</p> : null}
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   {place.booking ? <a href={place.booking} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2">{x.booking}<ArrowUpRight className="h-4 w-4" /></a> : null}
                   <a href={place.source} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-800 underline underline-offset-4">{x.visit}<ArrowUpRight className="inline h-3.5 w-3.5" /></a>

@@ -11,9 +11,9 @@ type City = {
   name: string;
   image: string;
   place: string;
-  text: Record<Locale, string>;
+  text: LocalizedContent<string>;
   href: string;
-  hrefLabel: Record<Locale, string>;
+  hrefLabel: LocalizedContent<string>;
 };
 
 const cities: City[] = [
@@ -181,10 +181,10 @@ export default async function CityBreaksPage({ params }: { params: Promise<{ loc
                 </div>
               </div>
               <div className="p-6">
-                <p className="leading-7 text-slate-600">{city.text[locale]}</p>
+                <p className="leading-7 text-slate-600">{city.text[locale] ?? city.text.en}</p>
                 <div className="mt-5 flex flex-wrap gap-4">
                   <a href={city.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:text-brand-600">
-                    {city.hrefLabel[locale]}<ArrowUpRight className="h-4 w-4" />
+                    {city.hrefLabel[locale] ?? city.hrefLabel.en}<ArrowUpRight className="h-4 w-4" />
                   </a>
                   {city.key === "turku" ? <Link href={`/${locale}/turku`} className="inline-flex items-center gap-2 text-sm font-bold text-brand-900 hover:text-brand-600">
                     {locale === "fi" ? "Avaa Turku-opas" : locale === "es" ? "Abrir guía de Turku" : "Open Turku guide"}<ArrowRight className="h-4 w-4" />

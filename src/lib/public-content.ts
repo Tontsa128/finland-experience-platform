@@ -130,7 +130,7 @@ function localized<T extends Record<string, unknown>>(translations: Array<T & { 
   ) as Record<string, T | undefined>;
   return Object.fromEntries(
     locales.map((locale) => [locale, String(byLocale[locale]?.[field] ?? "")])
-  ) as Record<Locale, string>;
+  ) as LocalizedContent<string>;
 }
 
 function normalizeTranslation(value: string): string {
@@ -143,7 +143,7 @@ function normalizeTranslation(value: string): string {
  * localized catalogue fallback, or leave the field empty rather than leaking
  * Finnish text to visitors.
  */
-function translatedValue(locale: Locale, values: Record<Locale, string>, fallback = ""): string {
+function translatedValue(locale: Locale, values: LocalizedContent<string>, fallback = ""): string {
   const candidate = (values[locale] ?? "").trim();
   if (!candidate) return fallback;
   if (locale !== "fi") {
@@ -505,12 +505,12 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
 
 export type HomepageSettings = {
   heroImageUrl: string;
-  heroEyebrow: Record<Locale, string>;
-  heroTitle: Record<Locale, string>;
-  heroDescription: Record<Locale, string>;
-  heroCtaLabel: Record<Locale, string>;
+  heroEyebrow: LocalizedContent<string>;
+  heroTitle: LocalizedContent<string>;
+  heroDescription: LocalizedContent<string>;
+  heroCtaLabel: LocalizedContent<string>;
   heroCtaUrl: string;
-  heroSecondaryLabel: Record<Locale, string>;
+  heroSecondaryLabel: LocalizedContent<string>;
   heroSecondaryUrl: string;
   featuredDestinationIds: string[];
   featuredPropertyIds: string[];
@@ -518,7 +518,7 @@ export type HomepageSettings = {
   homepageSlides: HomepageSlide[];
 };
 
-export type HomepageSlide = { id:string; imageUrl:string; credit?:string; creditUrl?:string; href:string; external?:boolean; sortOrder:number; durationMs?:number; enabled?:boolean; copy: Record<Locale,{eyebrow:string;title:string;text:string;cta:string}> };
+export type HomepageSlide = { id:string; imageUrl:string; credit?:string; creditUrl?:string; href:string; external?:boolean; sortOrder:number; durationMs?:number; enabled?:boolean; copy: LocalizedContent<{eyebrow:string;title:string;text:string;cta:string}> };
 
 export async function getHomepageSettings(): Promise<HomepageSettings | null> {
   try {
@@ -582,6 +582,8 @@ export async function getPublishedNavigation(locale: Locale, location = "header"
       .order("sort_order");
     if (error) return [];
     const rows = (data || []) as unknown as NavigationRow[];
+    // New locales (e.g. de) may not have CMS navigation yet: fall back to English labels.
+    if (!rows.length && locale !== "en") return getPublishedNavigation("en", location);
     return rows.map((item) => ({
       id: item.id, locale: item.locale as Locale, label: item.label, href: item.href, sortOrder: item.sort_order,
     }));
@@ -598,7 +600,10 @@ export async function getActiveBanners(locale: Locale): Promise<SiteBanner[]> {
       .eq("locale", locale).eq("active", true).order("sort_order");
     if (error) return [];
     const rows = (data || []) as unknown as BannerRow[];
-    return rows.filter((b) => (!b.start_at || b.start_at <= now) && (!b.end_at || b.end_at >= now)).map((b) => ({
+    const active = rows.filter((b) => (!b.start_at || b.start_at <= now) && (!b.end_at || b.end_at >= now));
+    // Offers created before a locale existed (e.g. de) still show via English fallback.
+    if (!active.length && locale !== "en") return getActiveBanners("en");
+    return active.map((b) => ({
       id: b.id,
       title: b.title,
       text: b.text || "",
@@ -613,10 +618,10 @@ export async function getActiveBanners(locale: Locale): Promise<SiteBanner[]> {
 export type PaidAdSlide = {
   imageUrl: string;
   href: string;
-  title: Record<Locale, string>;
-  text: Record<Locale, string>;
-  ctaLabel: Record<Locale, string>;
-  alt: Record<Locale, string>;
+  title: LocalizedContent<string>;
+  text: LocalizedContent<string>;
+  ctaLabel: LocalizedContent<string>;
+  alt: LocalizedContent<string>;
 };
 export type PaidAdCampaign = {
   id: string;
@@ -629,7 +634,7 @@ export type PaidAdCampaign = {
   slides: PaidAdSlide[];
 };
 
-function localizedAdCopy(value: unknown): Record<Locale, string> {
+function localizedAdCopy(value: unknown): LocalizedContent<string> {
   const source = value && typeof value === "object" ? value as Record<string, unknown> : {};
   return {
     fi: typeof source.fi === "string" ? source.fi.trim() : "",

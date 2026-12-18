@@ -4,6 +4,7 @@ import { ArrowUpRight, ExternalLink, Tag } from "lucide-react";
 import type { Locale } from "@/types";
 import { saloProviders, type SaloProvider } from "@/lib/salo";
 import { areaCopy, areaProviderIds, type SaloArea } from "@/lib/salo-areas";
+import { localized } from "@/lib/utils";
 
 const labels = {
   fi: {
@@ -24,11 +25,11 @@ const labels = {
 } as const;
 
 export function SaloDirectory({ locale, category, area }: { locale: Locale; category?: SaloProvider["category"]; area?: SaloArea }) {
-  const l = labels[locale];
+  const l = localized(labels, locale) ?? labels.en;
   const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
   const providersForArea = area ? saloProviders.filter((provider) => areaProviderIds[area].includes(provider.id)) : saloProviders;
   const providers = category ? providersForArea.filter((provider) => provider.category === category) : providersForArea;
-  const heading = area ? areaCopy[area][locale] : null;
+  const heading = area ? areaCopy[area][locale] ?? areaCopy[area].en : null;
 
   return (
     <section id={area ? `area-${area}` : "salo-providers"} className="bg-brand-50 py-14 sm:py-20">
@@ -50,7 +51,7 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
         {providers.length ? (
           <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {providers.map((provider) => {
-              const name = provider.nameByLocale?.[locale] || provider.name;
+              const name = provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name;
               const profileHref = `/${locale}/providers/salo-${provider.id}`;
               const externalLabel = provider.url.includes("visitsalo.fi") || provider.url.includes("visitmathildedal.fi") || provider.url.includes("luontoon.fi")
                 ? l.guide
@@ -87,11 +88,11 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
                   </Link>
 
                   <div className="flex flex-1 flex-col px-5 pb-5 sm:px-6">
-                    <p className="mt-3 text-sm leading-7 text-slate-600">{provider.description[locale]}</p>
-                    {(provider.priceByLocale?.[locale] || (locale === "fi" ? provider.price : undefined)) ? (
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{provider.description[locale] ?? provider.description.en}</p>
+                    {(provider.priceByLocale?.[locale] || provider.priceByLocale?.en || (locale === "fi" ? provider.price : undefined)) ? (
                       <div className="mt-4 flex gap-2 rounded-2xl bg-brand-50 p-3 text-sm text-brand-900">
                         <Tag className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span><strong>{l.price}:</strong> {provider.priceByLocale?.[locale] || provider.price}</span>
+                        <span><strong>{l.price}:</strong> {provider.priceByLocale?.[locale] || provider.priceByLocale?.en || provider.price}</span>
                       </div>
                     ) : null}
                     <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">

@@ -12,10 +12,10 @@ import { getPublishedDestinations, getPublishedProperties, getPublishedExperienc
 import { getPublishedEvents } from "@/lib/public-events";
 import { naantaliEvents, naantaliProviders } from "@/lib/naantali";
 import { matchesSearchQuery, matchesServiceFilters, normalizeSearchText } from "@/lib/search";
-import { allowDemoFallback } from "@/lib/utils";
+import { allowDemoFallback, localized as localizedCopy } from "@/lib/utils";
 import { featuredSaunaPlaces } from "@/components/sauna/FeaturedSaunas";
 
-type Locale = "fi" | "es" | "en";
+type Locale = "fi" | "es" | "en" | "de";
 type SearchParams = { q?: string; type?: string; area?: string; category?: string; kategoria?: string; palvelut?: string };
 
 type ProviderSearchResult = {
@@ -81,18 +81,18 @@ const labels = {
   en: { title: "Find the right services", results: "Search results", empty: "No results found. Try another search term or area.", stays: "Accommodation", experiences: "Experiences", destinations: "Destinations", search: "Search", placeholder: "What are you looking for?", all: "All services", accommodation: "Accommodation", experience: "Experiences", destination: "Destinations", category: "Experience category", allCategories: "All categories", food: "Food and dining", sauna: "Sauna", wellbeing: "Wellbeing and relaxation", cruise: "Cruises and boating", archipelago: "Archipelago and coast", shopping: "Shops and local shopping", hiking: "Nature and hiking", culture: "Culture", providers: "Local providers", events: "Events", articles: "Articles", eventProvider: "Visit organizer", price: "Check price" },
 };
 
-function localized(value: Record<string, string> | undefined, locale: Locale): string {
+function localized(value: LocalizedContent<string> | undefined, locale: Locale): string {
   return value?.[locale] || value?.en || "";
 }
 
 type SearchableItem = {
   id?: string | number;
   slug?: string;
-  name?: Record<string, string>;
-  description?: Record<string, string>;
-  shortDescription?: Record<string, string>;
+  name?: LocalizedContent<string>;
+  description?: LocalizedContent<string>;
+  shortDescription?: LocalizedContent<string>;
   location?: string;
-  locationByLocale?: Record<string, string>;
+  locationByLocale?: LocalizedContent<string>;
   region?: string;
   category?: string;
   destination_id?: string;
@@ -151,9 +151,9 @@ export default async function SearchPage({
   searchParams: Promise<SearchParams>;
 }) {
   const [{ locale: rawLocale }, paramsValue] = await Promise.all([params, searchParams]);
-  const locale = (["fi", "es", "en"].includes(rawLocale) ? rawLocale : "fi") as Locale;
+  const locale = (["fi", "es", "en", "de"].includes(rawLocale) ? rawLocale : "fi") as Locale;
   setRequestLocale(locale);
-  const t = labels[locale];
+  const t = localizedCopy(labels, locale) ?? labels.en;
   const query = (paramsValue.q || "").trim();
   const typeAliases: Record<string, string> = { majoitus: "accommodation", accommodation: "accommodation", elamykset: "experience", "elämykset": "experience", experience: "experience", kohteet: "destination", destination: "destination", tapahtumat: "event", events: "event", event: "event", blogi: "article", blog: "article", article: "article", articles: "article", kaikki: "all", all: "all" };
   const rawType = (paramsValue.type || paramsValue.kategoria || "all").toLocaleLowerCase();
@@ -227,8 +227,8 @@ export default async function SearchPage({
       if (type === "experience" && provider.category === "stay") return false;
       const providerArea = providerAreaById.get(provider.id);
       if (selectedArea && (!selectedSaloArea || providerArea !== selectedSaloArea)) return false;
-      const name = provider.nameByLocale?.[locale] || provider.name;
-      const haystack = [name, ...Object.values(provider.nameByLocale || {}), ...Object.values(provider.description), provider.category, providerArea ? areaCopy[providerArea][locale].eyebrow : ""];
+      const name = provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name;
+      const haystack = [name, ...Object.values(provider.nameByLocale || {}), ...Object.values(provider.description), provider.category, providerArea ? (areaCopy[providerArea][locale] ?? areaCopy[providerArea].en).eyebrow : ""];
       return matchesSearchQuery(query, haystack) && matchesServiceFilters(serviceFilters, provider.category, haystack);
     })
     .map((provider) => {
@@ -236,14 +236,14 @@ export default async function SearchPage({
       return {
         id: `salo-${provider.id}`,
         href: `/${locale}/providers/salo-${provider.id}`,
-        name: provider.nameByLocale?.[locale] || provider.name,
-        description: provider.description[locale],
-        location: providerArea ? areaCopy[providerArea][locale].eyebrow : "Salo",
+        name: provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name,
+        description: provider.description[locale] ?? provider.description.en,
+        location: providerArea ? (areaCopy[providerArea][locale] ?? areaCopy[providerArea].en).eyebrow : "Salo",
         category: provider.category,
         image: provider.image || (provider.category === "stay" ? photoLibrary.saunaCottage : provider.category === "food" ? photoLibrary.mathildanMarinaDining : provider.category === "nature" ? photoLibrary.teijoNationalPark : photoLibrary.turkuArchipelago),
         imageCredit: provider.imageCredit,
-        price: provider.priceByLocale?.[locale] || provider.price,
-        dedupeKey: providerDedupeKey(provider.nameByLocale?.[locale] || provider.name, providerArea ? areaCopy[providerArea][locale].eyebrow : "Salo"),
+        price: provider.priceByLocale?.[locale] || provider.priceByLocale?.en || provider.price,
+        dedupeKey: providerDedupeKey(provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name, providerArea ? (areaCopy[providerArea][locale] ?? areaCopy[providerArea].en).eyebrow : "Salo"),
       };
     });
 
@@ -252,8 +252,8 @@ export default async function SearchPage({
       if (type === "destination" || type === "event" || type === "article") return false;
       if (type === "accommodation" && provider.category !== "stay") return false;
       if (type === "experience" && provider.category === "stay") return false;
-      const name = provider.nameByLocale?.[locale] || provider.name;
-      const location = provider.locationByLocale?.[locale] || provider.location;
+      const name = provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name;
+      const location = provider.locationByLocale?.[locale] || provider.locationByLocale?.en || provider.location;
       const haystack = [name, ...Object.values(provider.nameByLocale || {}), ...Object.values(provider.description), location, ...Object.values(provider.locationByLocale || {}), ...provider.tags];
       return matchesSearchQuery(query, haystack)
         && matchesServiceFilters(serviceFilters, provider.category, haystack)
@@ -262,14 +262,14 @@ export default async function SearchPage({
     .map((provider) => ({
       id: `directory-${provider.id}`,
       href: `/${locale}/providers/directory-${provider.id}`,
-      name: provider.nameByLocale?.[locale] || provider.name,
-      description: provider.description[locale],
-      location: provider.locationByLocale?.[locale] || provider.location,
+      name: provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name,
+      description: provider.description[locale] ?? provider.description.en,
+      location: provider.locationByLocale?.[locale] || provider.locationByLocale?.en || provider.location,
       category: provider.category,
       image: provider.image || (provider.category === "stay" ? photoLibrary.saunaCottage : provider.category === "food" ? photoLibrary.mathildanMarinaDining : provider.category === "sauna" ? photoLibrary.saunaTraditionalSmoke : photoLibrary.turkuArchipelago),
       imageCredit: provider.imageCredit,
-      price: provider.priceByLocale?.[locale] || provider.price,
-      dedupeKey: providerDedupeKey(provider.nameByLocale?.[locale] || provider.name, provider.locationByLocale?.[locale] || provider.location),
+      price: provider.priceByLocale?.[locale] || provider.priceByLocale?.en || provider.price,
+      dedupeKey: providerDedupeKey(provider.nameByLocale?.[locale] || provider.nameByLocale?.en || provider.name, provider.locationByLocale?.[locale] || provider.locationByLocale?.en || provider.location),
     }));
 
   const kimitoonCategoryMap: Record<KimitoonCategory, string> = {
@@ -293,8 +293,8 @@ export default async function SearchPage({
       const categories = provider.categories.map((item) => kimitoonCategoryMap[item]);
       if (type === "accommodation" && !categories.includes("stay")) return false;
       if (type === "experience" && categories.includes("stay") && categories.length === 1) return false;
-      const location = provider.location[locale];
-      const haystack = [provider.name[locale], ...Object.values(provider.name), ...Object.values(provider.description), location, ...Object.values(provider.location), ...provider.tags, ...provider.categories];
+      const location = provider.location[locale] ?? provider.location.en;
+      const haystack = [provider.name[locale] ?? provider.name.en, ...Object.values(provider.name), ...Object.values(provider.description), location, ...Object.values(provider.location), ...provider.tags, ...provider.categories];
       if (!matchesServiceFilters(serviceFilters, categories, haystack)) return false;
       return matchesSearchQuery(query, haystack)
         && matchesAreaText([provider.location.fi, provider.location.en, provider.location.es].join(" "), selectedArea, locale);
@@ -304,13 +304,13 @@ export default async function SearchPage({
       return {
         id: `kimitoon-${provider.id}`,
         href: `/${locale}/providers/kimitoon-${provider.id}`,
-        name: provider.name[locale],
-        description: provider.description[locale],
-        location: provider.location[locale],
+        name: provider.name[locale] ?? provider.name.en,
+        description: provider.description[locale] ?? provider.description.en,
+        location: provider.location[locale] ?? provider.location.en,
         category: categories[0] || "experience",
         image: provider.image || provider.categoryImages?.[provider.categories[0]] || (categories.includes("sauna") ? photoLibrary.saunaTraditionalSmoke : categories.includes("stay") ? photoLibrary.saunaCottage : photoLibrary.turkuArchipelago),
         imageCredit: provider.imageCredit,
-        dedupeKey: providerDedupeKey(provider.name[locale], provider.location[locale]),
+        dedupeKey: providerDedupeKey(provider.name[locale] ?? provider.name.en, provider.location[locale] ?? provider.location.en),
       };
     });
 
@@ -345,7 +345,7 @@ export default async function SearchPage({
         id: `naantali-${provider.id}`,
         href: provider.url,
         name: provider.name,
-        description: provider.description[locale],
+        description: provider.description[locale] ?? provider.description.en,
         location: "Naantali",
         category,
         image: provider.image || (category === "stay" ? photoLibrary.naantaliOldTown : category === "food" ? photoLibrary.mathildanMarinaDining : photoLibrary.turkuArchipelago),
@@ -368,7 +368,7 @@ export default async function SearchPage({
         id: `sauna-${normalizeSearchText(place.name).replace(/ /g, "-")}`,
         href: place.booking || place.source,
         name: place.name,
-        description: place.status?.[locale] ? `${place.description[locale]} ${place.status[locale]}` : place.description[locale],
+        description: (place.status?.[locale] ?? place.status?.en) ? `${place.description[locale] ?? place.description.en} ${place.status?.[locale] ?? place.status?.en}` : place.description[locale] ?? place.description.en,
         location: place.location,
         category: "sauna",
         image: place.image,
@@ -382,7 +382,7 @@ export default async function SearchPage({
     ...foundDestinations.flatMap((item) => Object.values(item.name || {})),
     ...foundCabins.flatMap((item) => Object.values(item.name || {})),
     ...foundExperiences.flatMap((item) => Object.values(item.name || {})),
-  ].map((name) => normalizeSearchText(name)));
+  ].filter((name): name is string => Boolean(name)).map((name) => normalizeSearchText(name)));
   const eventNames = new Set(foundEvents.map((event) => normalizeSearchText(event.title)));
   const articleNames = new Set(foundArticles.map((article) => normalizeSearchText(article.title)));
   const foundProviders = [...saloProviderResults, ...directoryProviderResults, ...kimitoonProviderResults, ...naantaliProviderResults, ...featuredSaunaResults]
@@ -410,7 +410,7 @@ export default async function SearchPage({
 
       {foundDestinations.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.destinations}</h2><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{foundDestinations.map((item) => <Link key={item.slug} href={`/${locale}/destinations/${item.slug}`} className="group relative isolate flex aspect-[1.3] min-w-0 max-w-full overflow-hidden rounded-xl bg-brand-950 text-white"><Image src={item.images?.[0] || photoLibrary.turkuArchipelago} alt={localized(item.name, locale)} fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover" /><span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 to-transparent" /><span className="mt-auto min-w-0 max-w-full break-words p-3 font-display text-base font-bold leading-tight sm:text-lg">{localized(item.name, locale)}<span className="mt-1 flex min-w-0 items-center gap-1 break-words font-sans text-xs font-normal"><MapPin className="h-3 w-3 shrink-0" />{item.region}</span></span></Link>)}</div></section>}
 
-      {foundCabins.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.stays}</h2><div className="grid gap-4 sm:grid-cols-3">{foundCabins.map((item) => <Link key={item.slug} href={`/${locale}/accommodations/${item.slug}`} className="min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft"><div className="relative aspect-[16/9]"><Image src={item.images?.[0] || photoLibrary.saunaCottage} alt={localized(item.name, locale)} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover" /></div><div className="min-w-0 p-4"><h3 className="break-words font-display text-lg font-bold text-brand-950">{localized(item.name, locale)}</h3><p className="mt-1 break-words text-xs text-slate-500">{item.locationByLocale?.[locale] || item.location}</p><p className="mt-3 text-sm font-bold text-brand-900">{item.pricePerNight > 0 ? new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(item.pricePerNight) : t.price}</p></div></Link>)}</div></section>}
+      {foundCabins.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.stays}</h2><div className="grid gap-4 sm:grid-cols-3">{foundCabins.map((item) => <Link key={item.slug} href={`/${locale}/accommodations/${item.slug}`} className="min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft"><div className="relative aspect-[16/9]"><Image src={item.images?.[0] || photoLibrary.saunaCottage} alt={localized(item.name, locale)} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover" /></div><div className="min-w-0 p-4"><h3 className="break-words font-display text-lg font-bold text-brand-950">{localized(item.name, locale)}</h3><p className="mt-1 break-words text-xs text-slate-500">{item.locationByLocale?.[locale] || item.locationByLocale?.en || item.location}</p><p className="mt-3 text-sm font-bold text-brand-900">{item.pricePerNight > 0 ? new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(item.pricePerNight) : t.price}</p></div></Link>)}</div></section>}
 
       {foundExperiences.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.experiences}</h2><div className="grid gap-4 sm:grid-cols-2">{foundExperiences.map((item) => <Link key={item.slug} href={`/${locale}/experiences/${item.slug}`} className="grid min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft sm:grid-cols-[.9fr_1.1fr]"><div className="relative min-h-40"><Image src={item.images?.[0] || photoLibrary.saunaTraditionalSmoke} alt={localized(item.name, locale)} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" /></div><div className="min-w-0 break-words p-4"><h3 className="break-words font-display text-lg font-bold text-brand-950">{localized(item.name, locale)}</h3><p className="mt-1 break-words text-xs text-slate-500">{item.region}</p><p className="mt-2 break-words text-sm text-slate-600">{localized(item.shortDescription, locale)}</p><span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-900">{locale === "fi" ? "Katso palvelu" : locale === "es" ? "Ver servicio" : "View service"}<ArrowRight className="h-4 w-4" /></span></div></Link>)}</div></section>}
       {foundProviders.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.providers}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{foundProviders.map((provider) => {

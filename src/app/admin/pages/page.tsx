@@ -14,23 +14,32 @@ export default function PagesAdminPage(){
  useEffect(()=>{if(!form.id){setRevisions([]);return;}fetch(`/api/admin/revisions?entity_type=site_page&entity_id=${encodeURIComponent(form.id)}`,{cache:"no-store"}).then(async r=>{const b=await r.json();if(!r.ok)throw new Error(b.error||"Versiohistoriaa ei voitu ladata.");setRevisions(b.revisions||[]);}).catch(e=>setError(e.message));},[form.id]);
  async function save(){setBusy(true);setError("");setNotice("");try{
   if(form.locale==="fi"){
+    const existingTranslations=pages.filter(p=>p.slug===form.slug&&p.locale!=="fi");
+    if(existingTranslations.length&&!confirm("Sivulla on jo käännösversiot ("+existingTranslations.map(p=>p.locale.toUpperCase()).join(", ")+"). Päivitetäänkö ne automaattikäännöksellä? Käsin tehdyt korjaukset menetetään. Peruuta säilyttääksesi ne ja tallenna kieliversiot erikseen.")){
+      const r=await fetch("/api/admin/pages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
+      const b=await r.json();if(!r.ok)throw new Error(b.error||"Tallennus epäonnistui.");
+      setNotice("Vain suomenkielinen sivu tallennettiin. Käännösversiot säilytettiin ennallaan.");
+      await load();return;
+    }
+    const emptyTr={english:"",spanish:"",german:"",translations:{}};
     const [titleTr,contentTr,seoTitleTr,seoDescTr]=await Promise.all([
       translateFinnishText(form.title,"travel"),
-      translateFinnishText(form.content||"","travel"),
-      translateFinnishText(form.seo_title||"","seo"),
-      translateFinnishText(form.seo_description||"","seo"),
+      form.content?.trim()?translateFinnishText(form.content,"travel"):Promise.resolve(emptyTr),
+      form.seo_title?.trim()?translateFinnishText(form.seo_title,"seo"):Promise.resolve(emptyTr),
+      form.seo_description?.trim()?translateFinnishText(form.seo_description,"seo"):Promise.resolve(emptyTr),
     ]);
     const {id: _id, ...base}=form;
     const requests=[
       {...base,locale:"fi"},
       {...base,locale:"en",title:titleTr.english,content:contentTr.english,seo_title:seoTitleTr.english||null,seo_description:seoDescTr.english||null},
-      {...base,locale:"es",title:titleTr.spanish,content:contentTr.spanish,seo_title:seoTitleTr.spanish||null,seo_description:seoDescTr.spanish||null}
+      {...base,locale:"es",title:titleTr.spanish,content:contentTr.spanish,seo_title:seoTitleTr.spanish||null,seo_description:seoDescTr.spanish||null},
+      {...base,locale:"de",title:titleTr.german,content:contentTr.german,seo_title:seoTitleTr.german||null,seo_description:seoDescTr.german||null}
     ];
     for(const payload of requests){
       const r=await fetch("/api/admin/pages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const b=await r.json();if(!r.ok)throw new Error(b.error||"Tallennus epäonnistui.");
     }
-    setNotice("Sivu tallennettu. EN- ja ES-versiot sekä SEO-kentät päivitettiin.");
+    setNotice("Sivu tallennettu. EN-, ES- ja DE-versiot sekä SEO-kentät päivitettiin automaattikäännöksellä.");
   } else {
     const r=await fetch("/api/admin/pages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
     const b=await r.json();if(!r.ok)throw new Error(b.error||"Tallennus epäonnistui.");setNotice("Sivu tallennettu.");setForm(b.page);
@@ -47,7 +56,7 @@ export default function PagesAdminPage(){
     <h2 className="font-semibold">{form.id?"Muokkaa sivua":"Uusi sivu"}</h2>
     <div className="mt-4 grid gap-4 sm:grid-cols-2">
      <label className="text-sm font-semibold">Slug<input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value})} placeholder="yritys" className="mt-2 w-full rounded-xl border px-3 py-3"/></label>
-     <label className="text-sm font-semibold">Kieli<select value={form.locale} onChange={e=>setForm({...form,locale:e.target.value})} className="mt-2 w-full rounded-xl border px-3 py-3"><option value="fi">Suomi</option><option value="es">Español</option><option value="en">English</option></select></label>
+     <label className="text-sm font-semibold">Kieli<select value={form.locale} onChange={e=>setForm({...form,locale:e.target.value})} className="mt-2 w-full rounded-xl border px-3 py-3"><option value="fi">Suomi</option><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
      <label className="text-sm font-semibold sm:col-span-2">Otsikko<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} className="mt-2 w-full rounded-xl border px-3 py-3"/></label>
      <label className="text-sm font-semibold sm:col-span-2">Sisältö<textarea value={form.content||""} onChange={e=>setForm({...form,content:e.target.value})} rows={12} className="mt-2 w-full rounded-xl border px-3 py-3 font-sans leading-6"/></label>
      <label className="text-sm font-semibold">SEO-otsikko<input value={form.seo_title||""} onChange={e=>setForm({...form,seo_title:e.target.value})} className="mt-2 w-full rounded-xl border px-3 py-3"/></label>

@@ -2,16 +2,17 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { X, Sparkles, ArrowUpRight } from 'lucide-react';
-type Language = 'fi' | 'es' | 'en';
+type Language = 'fi' | 'es' | 'en' | 'de';
 const answers = {
   fi: { button:'Kysy avustajalta', title:'Suomen matka-avustaja', placeholder:'Esim. rauhallinen mökkiloma', send:'Etsi', intro:'Kerro mitä etsit. Näytän vaihtoehtoja vain tarkistetusta sisältökatalogista.' },
   es: { button:'Preguntar al asistente', title:'Asistente de viaje en Finlandia', placeholder:'Ej. una cabaña tranquila', send:'Buscar', intro:'Cuéntame qué buscas. Mostraré opciones únicamente del catálogo verificado.' },
   en: { button:'Ask the advisor', title:'Finland travel advisor', placeholder:'E.g. a quiet cottage holiday', send:'Search', intro:'Tell me what you are looking for. I will show options only from the verified catalogue.' },
+  de: { button:'Assistenten fragen', title:'Finnland-Reiseassistent', placeholder:'Z. B. ein ruhiger Ferienhausurlaub', send:'Suchen', intro:'Erzählen Sie mir, wonach Sie suchen. Ich zeige nur Optionen aus dem geprüften Katalog.' },
 };
 type AdvisorCatalog = {
-  destinations: { slug:string; name:Record<string,string>; description:Record<string,string>; tags:string[]; activities:string[]; verified?:boolean }[];
-  accommodations: { slug:string; name:Record<string,string>; description:Record<string,string>; location:string; features:string[]; price:number; verified?:boolean }[];
-  experiences: { slug:string; name:Record<string,string>; description:Record<string,string>; region:string; tags:string[]; price:number; verified?:boolean }[];
+  destinations: { slug:string; name:LocalizedContent<string>; description:LocalizedContent<string>; tags:string[]; activities:string[]; verified?:boolean }[];
+  accommodations: { slug:string; name:LocalizedContent<string>; description:LocalizedContent<string>; location:string; features:string[]; price:number; verified?:boolean }[];
+  experiences: { slug:string; name:LocalizedContent<string>; description:LocalizedContent<string>; region:string; tags:string[]; price:number; verified?:boolean }[];
 };
 
 export default function TravelAdvisor({ language: initialLanguage, catalog, embedded = false, suggestions = [] }: { language?: Language; catalog: AdvisorCatalog; embedded?: boolean; suggestions?: string[] }) {
@@ -22,7 +23,7 @@ export default function TravelAdvisor({ language: initialLanguage, catalog, embe
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
   const [aiRecommendations, setAiRecommendations] = useState<{type:'destination'|'accommodation'|'experience'; slug:string; reason:string}[]>([]);
-  useEffect(() => { const lang = new URLSearchParams(window.location.search).get('lang'); if (lang === 'fi' || lang === 'es' || lang === 'en') setLanguage(lang); }, []);
+  useEffect(() => { const lang = new URLSearchParams(window.location.search).get('lang'); if (lang === 'fi' || lang === 'es' || lang === 'en' || lang === 'de') setLanguage(lang); }, []);
   const t = answers[language];
   async function ask(e: FormEvent) {
     e.preventDefault(); const q = question.trim(); if (!q || aiLoading) return;

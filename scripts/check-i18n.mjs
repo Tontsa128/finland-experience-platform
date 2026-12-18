@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("src/i18n/locales");
-const locales = ["fi", "es", "en"];
+const locales = ["fi", "es", "en", "de"];
 
 function flatten(value, prefix = "", out = new Set()) {
   if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -57,13 +57,14 @@ const nativeLanguageLabels = [
   '{ locale: "fi", label: "FI", full: "Suomi", flag: "🇫🇮" }',
   '{ locale: "en", label: "EN", full: "English", flag: "🇬🇧" }',
   '{ locale: "es", label: "ES", full: "Español", flag: "🇪🇸" }',
+  '{ locale: "de", label: "DE", full: "Deutsch", flag: "🇩🇪" }',
 ].every((label) => headerSource.includes(label));
 const languageSelectorIsTranslationSafe = /<nav aria-label=\{ui\.languages\} translate="no"/.test(headerSource)
   && /lang=\{targetLocale\}/.test(headerSource)
   && /translate="no"/.test(headerSource);
 if (!nativeLanguageLabels || !languageSelectorIsTranslationSafe) {
   failed = true;
-  console.error("Language selector check failed: FI/EN/ES must use native language names and be excluded from automatic browser translation.");
+  console.error("Language selector check failed: FI/EN/ES/DE must use native language names and be excluded from automatic browser translation.");
 }
 
 // Kansakoulu placement regression guard: the user requested that its

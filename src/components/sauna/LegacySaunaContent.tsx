@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Flame, HeartPulse, Leaf, Moon, ShieldCheck } 
 import { photoLibrary } from "@/lib/photo-library";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
+import { localized } from "@/lib/utils";
 
 const gallery = [
   {
@@ -280,7 +281,7 @@ function localeOf(value: string): Locale {
 }
 
 export function LegacySaunaContent({ locale }: { locale: Locale }) {
-  const x = copy[locale];
+  const x = localized(copy, locale) ?? copy.en;
   const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
 
   return (
@@ -490,11 +491,11 @@ export function LegacySaunaContent({ locale }: { locale: Locale }) {
           {gallery.map((item, index) => (
             <figure key={item.title.en} className={index === 0 ? "group overflow-hidden rounded-[2rem] bg-brand-950 sm:col-span-2 lg:row-span-2" : "group overflow-hidden rounded-[1.75rem] bg-brand-950"}>
               <div className={index === 0 ? "relative min-h-[360px] aspect-[4/3] h-full" : "relative aspect-[4/3]"}>
-                <Image src={item.image} alt={item.title[locale]} fill sizes={index === 0 ? "(max-width:1024px) 100vw, 50vw" : "(max-width:1024px) 50vw, 25vw"} className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={item.image} alt={localized(item.title, locale) ?? item.title.en} fill sizes={index === 0 ? "(max-width:1024px) 100vw, 50vw" : "(max-width:1024px) 50vw, 25vw"} className="object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                 <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                  <p className="font-display text-xl font-bold">{item.title[locale]}</p>
-                  <p className="mt-2 text-sm leading-6 text-white/75">{item.text[locale]}</p>
+                  <p className="font-display text-xl font-bold">{localized(item.title, locale) ?? item.title.en}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{localized(item.text, locale) ?? item.text.en}</p>
                   <p className="mt-3 text-[10px] uppercase tracking-[.14em] text-white/50">{x.image}: {item.credit}</p>
                 </figcaption>
               </div>

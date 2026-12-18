@@ -1,6 +1,6 @@
 import { photoLibrary, photoCredits, type PhotoCredit } from "@/lib/photo-library";
 
-export type HomeLocale = "fi" | "en" | "es";
+export type HomeLocale = "fi" | "en" | "es" | "de";
 
 export const homepageDestinationFeatures = {
   "salo-mathildedal": {
@@ -97,9 +97,9 @@ export const homepageDestinationFeatures = {
   "salo-mathildedal" | "naantali" | "turku" | "hanko" | "aland",
   {
     image: string;
-    eyebrow: Record<HomeLocale, string>;
-    imageAlt: Record<HomeLocale, string>;
-    description: Record<HomeLocale, string>;
+    eyebrow: LocalizedContent<string>;
+    imageAlt: LocalizedContent<string>;
+    description: LocalizedContent<string>;
   }
 >;
 
@@ -116,5 +116,5 @@ export function getHomepageDestinationHref(slug: string, locale: string) {
 export function getHomepagePhotoUsageNote(photo: PhotoCredit | undefined, locale: HomeLocale): string {
   if (!photo) return "";
   if (photo.license.startsWith("CC BY") || photo.license === "Public domain") return photo.license;
-  return locale === "fi" ? "Palveluntarjoajan kuva" : locale === "es" ? "Imagen del proveedor" : "Provider image";
+  return locale === "fi" ? "Palveluntarjoajan kuva" : locale === "es" ? "Imagen del proveedor" : locale === "de" ? "Foto des Anbieters" : "Provider image";
 }

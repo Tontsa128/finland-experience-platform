@@ -15,7 +15,7 @@ const SPANISH_COUNTRIES = new Set([
 ]);
 
 function isAdminPath(pathname: string) {
-  return pathname === "/admin" || pathname.startsWith("/admin/") || /^\/(fi|es|en)\/admin(?:\/|$)/.test(pathname);
+  return pathname === "/admin" || pathname.startsWith("/admin/") || /^\/(fi|es|en|de)\/admin(?:\/|$)/.test(pathname);
 }
 
 function getLocaleFromCountry(country: string | null) {
@@ -23,6 +23,7 @@ function getLocaleFromCountry(country: string | null) {
   const code = country.toUpperCase();
   if (code === "FI") return "fi" as const;
   if (SPANISH_COUNTRIES.has(code)) return "es" as const;
+  if (code === "DE" || code === "AT") return "de" as const;
   return "en" as const;
 }
 
@@ -52,7 +53,7 @@ function setLocaleCookie(response: NextResponse, locale: string) {
 
 function handleLocalizedRequest(req: NextRequest) {
   const response = handleI18n(req);
-  const localeMatch = req.nextUrl.pathname.match(/^\/(fi|es|en)(?:\/|$)/);
+  const localeMatch = req.nextUrl.pathname.match(/^\/(fi|es|en|de)(?:\/|$)/);
   if (localeMatch) {
     const locale = (localeMatch[1] ?? defaultLocale) as (typeof locales)[number];
     return setLocaleCookie(response, locale);
@@ -85,8 +86,16 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (isAdminPath(pathname)) {
-    if (/^\/admin\/(?:login|forgot-password|recovery)$/.test(pathname) || /^\/(fi|es|en)\/admin\/(?:login|forgot-password|recovery)$/.test(pathname)) {
-      return handleLocalizedRequest(req);
+    if (/^\/admin\/(?:login|forgot-password|recovery)$/.test(pathname)) {
+      // Admin routes live outside [locale]; next-intl would redirect
+      // /admin/login to /en/admin/login, which does not exist.
+      return NextResponse.next();
+    }
+    const localizedAdmin = pathname.match(/^\/(?:fi|es|en|de)(\/admin(?:\/|$).*)$/);
+    if (localizedAdmin) {
+      const redirectUrl = req.nextUrl.clone();
+      redirectUrl.pathname = localizedAdmin[1];
+      return NextResponse.redirect(redirectUrl);
     }
 
     const auth = await getAdminRole(req);
@@ -117,7 +126,7 @@ export async function middleware(req: NextRequest) {
     return auth.response ?? NextResponse.next();
   }
 
-  const localizedMathildedal = pathname.match(/^\/(fi|es|en)\/mathildedal(?:\/|$)/);
+  const localizedMathildedal = pathname.match(/^\/(fi|es|en|de)\/mathildedal(?:\/|$)/);
   const unlocalizedMathildedal = pathname === "/mathildedal" || pathname.startsWith("/mathildedal/");
   if (localizedMathildedal || unlocalizedMathildedal) {
     const locale = (localizedMathildedal?.[1] ??
@@ -179,7 +188,8 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     "/",
-    "/(fi|es|en)/:path*",
+    "/(fi|es|en|de)/:path*",
+    "/admin",
     "/admin/:path*",
     "/api/admin/:path*",
     "/destinos/:path*",

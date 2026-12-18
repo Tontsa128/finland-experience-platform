@@ -5,12 +5,13 @@ import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { Home, Search, MapPinned, Route, UserRound } from "lucide-react";
 
-type Locale = "fi" | "es" | "en";
+type Locale = "fi" | "es" | "en" | "de";
 
-const copy: Record<Locale, { home: string; search: string; map: string; plan: string; account: string; label: string }> = {
+const copy: LocalizedContent<{ home: string; search: string; map: string; plan: string; account: string; label: string }> = {
   fi: { home: "Etusivu", search: "Haku", map: "Kartta", plan: "Suunnitelma", account: "Oma tili", label: "Päänavigaatio" },
   es: { home: "Inicio", search: "Buscar", map: "Mapa", plan: "Mi viaje", account: "Mi cuenta", label: "Navegación principal" },
   en: { home: "Home", search: "Search", map: "Map", plan: "My trip", account: "Account", label: "Main navigation" },
+  de: { home: "Start", search: "Suche", map: "Karte", plan: "Meine Reise", account: "Konto", label: "Hauptnavigation" },
 };
 
 export function MobileBottomNav() {

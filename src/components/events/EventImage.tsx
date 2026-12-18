@@ -1,10 +1,11 @@
 import { EventImageDisplay } from "@/components/events/EventImageDisplay";
+import type { Locale } from "@/types";
 
 type Props = {
   sourceUrl: string;
   imageUrl?: string;
   alt: string;
-  locale: "fi" | "es" | "en";
+  locale: Locale;
 };
 
 function metaContent(html: string, key: string) {

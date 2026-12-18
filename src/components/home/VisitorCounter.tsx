@@ -9,9 +9,10 @@ const copy = {
   fi: { month: "Kävijää tässä kuussa", total: "Kävijää yhteensä" },
   en: { month: "Visitors this month", total: "Visitors overall" },
   es: { month: "Visitantes este mes", total: "Visitantes en total" },
+  de: { month: "Besucher in diesem Monat", total: "Besucher insgesamt" },
 } as const;
 
-export function VisitorCounter({ locale }: { locale: "fi" | "en" | "es" }) {
+export function VisitorCounter({ locale }: { locale: "fi" | "en" | "es" | "de" }) {
   const [stats, setStats] = useState<VisitorStats | null>(null);
 
   useEffect(() => {
@@ -46,11 +47,11 @@ export function VisitorCounter({ locale }: { locale: "fi" | "en" | "es" }) {
 
   if (!stats) return null;
   const labels = copy[locale];
-  const numberLocale = locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-IE";
+  const numberLocale = locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-IE";
   const format = (value: number) => new Intl.NumberFormat(numberLocale).format(value);
 
   return (
-    <section aria-label={locale === "fi" ? "Sivuston kävijätilastot" : locale === "es" ? "Estadísticas de visitantes" : "Website visitor statistics"} className="border-b border-slate-100 bg-white/90">
+    <section aria-label={locale === "fi" ? "Sivuston kävijätilastot" : locale === "es" ? "Estadísticas de visitantes" : locale === "de" ? "Besucherstatistik der Website" : "Website visitor statistics"} className="border-b border-slate-100 bg-white/90">
       <div className="container-narrow flex flex-wrap items-center justify-end gap-x-5 gap-y-2 py-2 text-[11px] text-slate-600 sm:gap-x-6 sm:text-xs">
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays aria-hidden="true" className="h-3.5 w-3.5 text-brand-600" />

@@ -8,8 +8,8 @@ type MapPoint = {
   lat: number;
   lng: number;
   kind: "destination" | "reference";
-  name: Record<Locale, string>;
-  description: Record<Locale, string>;
+  name: LocalizedContent<string>;
+  description: LocalizedContent<string>;
   href?: string;
 };
 
@@ -22,7 +22,7 @@ const points: MapPoint[] = [
   { id: "helsinki", lat: 60.1699, lng: 24.9384, kind: "reference", name: { fi: "Helsinki", es: "Helsinki", en: "Helsinki" }, description: { fi: "Suomen pääkaupunki ja kansainvälinen saapumiskohde.", es: "La capital de Finlandia y un punto de llegada internacional.", en: "Finland's capital and an international arrival point." } },
 ];
 
-const copy: Record<Locale, { selected: string; hint: string; attribution: string }> = {
+const copy: LocalizedContent<{ selected: string; hint: string; attribution: string }> = {
   fi: { selected: "Lounais-Suomen kohteet", hint: "Valitse kartalta kohde nähdäksesi lisätiedot.", attribution: "Kartta-aineisto © OpenStreetMapin tekijät" },
   es: { selected: "Destinos del suroeste de Finlandia", hint: "Selecciona un lugar en el mapa para ver más información.", attribution: "Datos del mapa © colaboradores de OpenStreetMap" },
   en: { selected: "Southwest Finland destinations", hint: "Select a place on the map to see more information.", attribution: "Map data © OpenStreetMap contributors" },
@@ -55,17 +55,17 @@ export default function FinlandExperienceMap({ locale }: { locale: Locale }) {
             iconAnchor: isDestination ? [12, 12] : [8, 8],
           }),
           keyboard: true,
-          title: point.name[locale],
+          title: point.name[locale] ?? point.name.en,
         }).addTo(map);
 
         const popup = document.createElement("div");
         popup.className = "min-w-40";
         const title = document.createElement("strong");
         title.className = "block text-sm text-slate-900";
-        title.textContent = point.name[locale];
+        title.textContent = point.name[locale] ?? point.name.en;
         const description = document.createElement("p");
         description.className = "mt-1 text-xs leading-5 text-slate-600";
-        description.textContent = point.description[locale];
+        description.textContent = point.description[locale] ?? point.description.en;
         popup.append(title, description);
         if (point.href) {
           const link = document.createElement("a");
@@ -90,7 +90,7 @@ export default function FinlandExperienceMap({ locale }: { locale: Locale }) {
     };
   }, [locale]);
 
-  const labels = copy[locale];
+  const labels = copy[locale] ?? copy.en;
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">

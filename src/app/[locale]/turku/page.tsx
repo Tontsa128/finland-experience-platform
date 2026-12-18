@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bike, Coffee, Flame, Landmark, Ship, Trees, W
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 const contentByLocale = {
   fi: {
@@ -102,14 +103,14 @@ const providers = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = contentByLocale[locale] || contentByLocale.en;
+  const c = localized(contentByLocale, locale) ?? contentByLocale.en;
   return buildLocalizedMetadata({ locale, title: c.title, description: c.description, path: "turku", image: photoLibrary.turkuAura });
 }
 
 export default async function TurkuPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = contentByLocale[locale] || contentByLocale.en;
+  const c = localized(contentByLocale, locale) ?? contentByLocale.en;
 
   const cards = [
     { icon: Waves, title: c.river, text: c.riverText },
@@ -175,8 +176,8 @@ export default async function TurkuPage({ params }: { params: Promise<{ locale: 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
             <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-              <h2 className="font-display text-2xl font-bold text-brand-950">{provider.name[locale]}</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{provider.text[locale]}</p>
+              <h2 className="font-display text-2xl font-bold text-brand-950">{localized(provider.name, locale) ?? provider.name.en}</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider"}<ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
           ))}

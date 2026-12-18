@@ -459,4 +459,4 @@ export const blogPosts: BlogPost[] = [
   { id:"b2", slug:"mathildedal-guide", title:{fi:"Mathildedal: ruukkikylä, jossa loma hidastuu",es:"Mathildedal: el pueblo donde el ritmo se detiene",en:"Mathildedal: the village where the pace slows down"}, excerpt:{fi:"Majoitus, Teijon kansallispuisto, meri, sauna ja paikalliset maut samassa pienessä kylässä.",es:"Alojamiento, parque nacional, mar, sauna y sabores locales en un pequeño pueblo.",en:"Accommodation, national park, sea, sauna and local flavours in one small village."}, content:{fi:"Mathildedalissa historia ja luonto ovat kävelyetäisyydellä toisistaan.",es:"En Mathildedal la historia y la naturaleza están a poca distancia.",en:"In Mathildedal, history and nature are within an easy walk."}, image:summerMathildedal, author:"Finland Experience", publishedAt:"2026-06-15", tags:["mathildedal","salo","summer"] },
 ];
 
-export function getLocalized<T extends Record<Locale, string>>(obj: T, locale: Locale): string { return obj[locale] || obj.en; }
+export function getLocalized<T extends LocalizedContent<string>>(obj: T, locale: Locale): string { return obj[locale] || obj.en; }

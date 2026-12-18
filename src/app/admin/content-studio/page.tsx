@@ -29,7 +29,7 @@ type Item = {
   status: string;
   region: string;
   providerId?: string;
-  translations: Record<Locale, Translation>;
+  translations: LocalizedContent<Translation>;
   raw: any;
 };
 
@@ -39,7 +39,7 @@ const emptyTranslation = (): Translation => ({
   seoTitle: "", seoDescription: "",
 });
 
-function blankTranslations(): Record<Locale, Translation> {
+function blankTranslations(): LocalizedContent<Translation> {
   return { fi: emptyTranslation(), en: emptyTranslation(), es: emptyTranslation() };
 }
 

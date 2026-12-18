@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Locale = "fi" | "es" | "en";
-type Copy = Record<Locale, string>;
+type Copy = LocalizedContent<string>;
 type Slide = { imageUrl: string; href: string; title: Copy; text: Copy; ctaLabel: Copy; alt: Copy };
 type MediaItem = { id: string; filename: string; url: string };
 type Campaign = {
@@ -29,7 +29,7 @@ const blank = (): Form => ({
   slide_interval_ms: 6000, slides: [emptySlide(), emptySlide(), emptySlide()],
 });
 
-const localeNames: Record<Locale, string> = { fi: "Suomi", es: "Español", en: "English" };
+const localeNames: LocalizedContent<string> = { fi: "Suomi", es: "Español", en: "English" };
 const statusNames: Record<Campaign["status"], string> = { draft: "Luonnos", pending: "Odottaa hyväksyntää", approved: "Hyväksytty", paused: "Keskeytetty", archived: "Arkistoitu" };
 function metricsText(campaign: Campaign) {
   const impressions = campaign.metrics?.impressions;

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Landmark, MapPin, Mountain, Ship, Utensils } 
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 type PlaceCard = { name: string; url: string; description: string };
 
@@ -72,7 +73,7 @@ const copy = {
       { name: "Eastern Gulf of Finland archipelago", url: "https://www.visitkotkahamina.fi/en/", description: "Boating, cruises, kayaking and small island communities open up the East Coast." },
     ] as PlaceCard[],
   },
-} satisfies Record<Locale, {
+} satisfies LocalizedContent<{
   eyebrow: string; title: string; intro: string; official: string; direct: string; note: string;
   food: string; nature: string; culture: string; coast: string; next: string; places: PlaceCard[];
 }>;
@@ -80,7 +81,7 @@ const copy = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] ?? copy.en;
+  const c = localized(copy, locale) ?? copy.en;
   return buildLocalizedMetadata({
     locale,
     title: c.title + " | Finland Experience",
@@ -93,7 +94,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function SoutheastFinlandPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] ?? copy.en;
+  const c = localized(copy, locale) ?? copy.en;
   const featureCards = [
     { title: locale === "fi" ? "Ruoka & kahvilat" : locale === "es" ? "Gastronomía y cafés" : "Food & cafés", icon: Utensils, text: c.food },
     { title: locale === "fi" ? "Luonto & ulkoilu" : locale === "es" ? "Naturaleza y aire libre" : "Nature & outdoors", icon: Mountain, text: c.nature },

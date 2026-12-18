@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BedDouble, Coffee, Compass, MapPin, Palette, 
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { localized } from "@/lib/utils";
 
 const copy = {
   fi: {
@@ -52,7 +53,7 @@ const copy = {
     explore: "Explore Porvoo",
     next: "Continue along the coast",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies LocalizedContent<Record<string, string>>;
 
 type SectionKey = "stay" | "food" | "culture" | "nature";
 
@@ -75,20 +76,20 @@ const sections = {
     ["culture", "Old Town, the cathedral, museums and Runeberg's Home tell the story of the city. Porvoo is Finland's second-oldest town after Turku.", "https://www.visitporvoo.fi/en/sights/"],
     ["nature", "The National Urban Park, river valley and archipelago bring nature close to the historic centre. Cruises and kayaking offer another way to reach the sea.", "https://www.visitporvoo.fi/en/activities-and-experiences/"],
   ],
-} satisfies Record<Locale, Array<[string, string, string]>>;
+} satisfies LocalizedContent<Array<[string, string, string]>>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] ?? copy.en;
+  const c = localized(copy, locale) ?? copy.en;
   return buildLocalizedMetadata({ locale, title: c.title + " | Finland Experience", description: c.intro, path: "porvoo" });
 }
 
 export default async function PorvooPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const c = copy[locale] ?? copy.en;
-  const cards = sections[locale] ?? sections.en;
+  const c = localized(copy, locale) ?? copy.en;
+  const cards = localized(sections, locale) ?? sections.en;
 
   const schema = {
     "@context": "https://schema.org",

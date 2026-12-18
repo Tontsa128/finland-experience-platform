@@ -47,13 +47,13 @@ type Slide = {
 };
 
 export function Hero({ settings }: { settings?: HomepageSettings | null }) {
-  const locale = useLocale() as "fi" | "es" | "en";
+  const locale = useLocale() as "fi" | "es" | "en" | "de";
   const [active, setActive] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const cmsSlides = useMemo(() => (settings?.homepageSlides ?? [])
     .filter((item) => {
-      const localized = item.copy?.[locale];
+      const localized = item.copy?.[locale] ?? item.copy?.en;
       const finnishCopy = item.copy?.fi;
       const hasLocalizedCopy =
         typeof localized?.title === "string" &&
@@ -99,7 +99,7 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
           creditUrl: item.creditUrl,
           href: normalizeHomepageHref(item.href || "/destinations"),
           external: item.external ?? (String(item.href || "").startsWith("https://") || String(item.href || "").startsWith("http://")),
-          copy: item.copy[locale],
+          copy: item.copy[locale] ?? item.copy.en,
         }));
       }
 
@@ -116,10 +116,10 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
         credit: "",
         href: normalizeHomepageHref(settings?.heroCtaUrl || "/destinations"),
         copy: {
-          eyebrow: settings?.heroEyebrow?.[locale] || "",
-          title: settings?.heroTitle?.[locale] || "",
-          text: settings?.heroDescription?.[locale] || "",
-          cta: settings?.heroCtaLabel?.[locale] || "",
+          eyebrow: settings?.heroEyebrow?.[locale] || settings?.heroEyebrow?.en || "",
+          title: settings?.heroTitle?.[locale] || settings?.heroTitle?.en || "",
+          text: settings?.heroDescription?.[locale] || settings?.heroDescription?.en || "",
+          cta: settings?.heroCtaLabel?.[locale] || settings?.heroCtaLabel?.en || "",
         },
       }];
     },
@@ -148,10 +148,10 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
           <div className="max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-[#fff3d8]">FINLAND EXPERIENCE</p>
             <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.1rem,7vw,4.6rem)] font-bold leading-[1.02] tracking-[-.035em]">
-              {locale === "fi" ? "Löydä Suomen salaiset helmet" : locale === "es" ? "Descubre los tesoros ocultos de Finlandia" : "Discover Finland’s hidden gems"}
+              {locale === "fi" ? "Löydä Suomen salaiset helmet" : locale === "es" ? "Descubre los tesoros ocultos de Finlandia" : locale === "de" ? "Entdecken Sie Finnlands verborgene Schätze" : "Discover Finland’s hidden gems"}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-white/90">
-              {locale === "fi" ? "Paikkoja, elämyksiä ja tarinoita, jotka tekevät Suomesta unohtumattoman." : locale === "es" ? "Lugares, experiencias e historias para descubrir una Finlandia inolvidable." : "Places, experiences and stories that make Finland unforgettable."}
+              {locale === "fi" ? "Paikkoja, elämyksiä ja tarinoita, jotka tekevät Suomesta unohtumattoman." : locale === "es" ? "Lugares, experiencias e historias para descubrir una Finlandia inolvidable." : locale === "de" ? "Orte, Erlebnisse und Geschichten, die Finnland unvergesslich machen." : "Places, experiences and stories that make Finland unforgettable."}
             </p>
           </div>
         </div>
@@ -175,6 +175,7 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
     fi: { previous: "Edellinen dia", next: "Seuraava dia", goToSlide: (n: number) => `Siirry diaan ${n}`, imageCredit: "Kuva:" },
     es: { previous: "Diapositiva anterior", next: "Diapositiva siguiente", goToSlide: (n: number) => `Ir a la diapositiva ${n}`, imageCredit: "Foto:" },
     en: { previous: "Previous slide", next: "Next slide", goToSlide: (n: number) => `Go to slide ${n}`, imageCredit: "Photo:" },
+    de: { previous: "Vorheriges Bild", next: "Nächstes Bild", goToSlide: (n: number) => `Zu Bild ${n}`, imageCredit: "Foto:" },
   }[locale];
 
   return (
@@ -206,7 +207,7 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
       <div className="relative z-10 flex min-h-[390px] items-end pb-7 pt-28 sm:min-h-[450px] sm:pb-9 sm:pt-28 lg:min-h-[500px] lg:pb-12 lg:pt-28">
         <div className="container-narrow w-full">
           <div key={slide.key} className="max-w-4xl">
-            <h1 className="max-w-4xl font-display text-[clamp(2.1rem,7vw,4.6rem)] font-bold leading-[1.02] tracking-[-.035em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">{locale === "fi" ? "Löydä Suomen salaiset helmet" : locale === "es" ? "Descubre los tesoros ocultos de Finlandia" : "Discover Finland’s hidden gems"}</h1>
+            <h1 className="max-w-4xl font-display text-[clamp(2.1rem,7vw,4.6rem)] font-bold leading-[1.02] tracking-[-.035em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">{locale === "fi" ? "Löydä Suomen salaiset helmet" : locale === "es" ? "Descubre los tesoros ocultos de Finlandia" : locale === "de" ? "Entdecken Sie Finnlands verborgene Schätze" : "Discover Finland’s hidden gems"}</h1>
             <p className="mb-2 mt-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#fff3d8] drop-shadow-sm sm:mb-4 sm:text-xs sm:tracking-[.24em]">{text.eyebrow}</p>
             <h2 className="max-w-3xl font-display text-xl font-bold leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] sm:text-2xl lg:text-3xl">{text.title}</h2>
             <p className="mt-2 max-w-[48ch] text-sm leading-6 text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] sm:mt-3 sm:max-w-2xl sm:text-base sm:leading-7 lg:text-lg lg:leading-8">{text.text}</p>

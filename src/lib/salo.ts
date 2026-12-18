@@ -5,11 +5,11 @@ export type SaloProvider = {
   id: string;
   category: "tourism" | "stay" | "experience" | "nature" | "food";
   name: string;
-  nameByLocale?: Partial<Record<Locale, string>>;
-  description: Record<Locale, string>;
+  nameByLocale?: Partial<LocalizedContent<string>>;
+  description: LocalizedContent<string>;
   url: string;
   price?: string;
-  priceByLocale?: Partial<Record<Locale, string>>;
+  priceByLocale?: Partial<LocalizedContent<string>>;
   image?: string;
   imageCredit?: string;
   imageSource?: string;
@@ -20,9 +20,9 @@ export type SaloEvent = {
   id: string;
   start: string;
   end?: string;
-  title: Record<Locale, string>;
+  title: LocalizedContent<string>;
   location: string;
-  description: Record<Locale, string>;
+  description: LocalizedContent<string>;
   url: string;
   image?: string;
   category: "autumn" | "christmas" | "new-year" | "culture";

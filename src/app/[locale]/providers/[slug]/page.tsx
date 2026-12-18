@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import type { Locale } from "@/types";
-import { locales } from "@/lib/utils";
+import { locales, localized } from "@/lib/utils";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { saloProviders } from "@/lib/salo";
 import { luxuryDirectory } from "@/lib/luxury-directory";
@@ -13,7 +13,7 @@ import { getKimitoonProvider, getKimitoonProviders, type KimitoonCategory } from
 
 type Params = { locale: string; slug: string };
 
-const saloProviderLocations: Record<string, Record<Locale, string>> = {
+const saloProviderLocations: Record<string, LocalizedContent<string>> = {
   "visit-salo": { fi: "Salo", en: "Salo", es: "Salo" },
   "visit-mathildedal": { fi: "Mathildedal · Salo", en: "Mathildedal · Salo", es: "Mathildedal · Salo" },
   "hotel-mathildedal": { fi: "Mathildedal · Salo", en: "Mathildedal · Salo", es: "Mathildedal · Salo" },
@@ -74,18 +74,19 @@ function resolveProvider(slug: string, locale: Locale) {
       experience: { fi: "Elämys", en: "Experience", es: "Experiencia" },
       nature: { fi: "Luonto", en: "Nature", es: "Naturaleza" },
       food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía" },
-    }[item.category][locale];
+    }[item.category];
+    const categoryLabel = localized(category, locale) ?? category.en;
     return {
       kind: "provider" as const,
-      name: item.nameByLocale?.[locale] || item.name,
-      description: item.description[locale],
-      category,
+      name: item.nameByLocale?.[locale] || item.nameByLocale?.en || item.name,
+      description: item.description[locale] ?? item.description.en,
+      category: categoryLabel,
       image: item.image,
       imageCredit: item.imageCredit,
       imageSource: item.imageSource,
-      location: saloProviderLocations[item.id]?.[locale] || (locale === "fi" ? "Salon seutu" : locale === "es" ? "Región de Salo" : "Salo region"),
+      location: saloProviderLocations[item.id]?.[locale] || saloProviderLocations[item.id]?.en || (locale === "fi" ? "Salon seutu" : locale === "es" ? "Región de Salo" : "Salo region"),
       website: item.url,
-      price: item.priceByLocale?.[locale] || (locale === "fi" ? item.price : undefined),
+      price: item.priceByLocale?.[locale] || item.priceByLocale?.en || (locale === "fi" ? item.price : undefined),
       tags: [] as string[],
     };
   }
@@ -98,17 +99,18 @@ function resolveProvider(slug: string, locale: Locale) {
       food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía" },
       nature: { fi: "Luonto", en: "Nature", es: "Naturaleza" },
       experience: { fi: "Elämys", en: "Experience", es: "Experiencia" },
-    }[item.category][locale];
+    }[item.category];
+    const categoryLabel = localized(category, locale) ?? category.en;
     return {
       kind: "provider" as const,
-      name: item.nameByLocale?.[locale] || item.name,
-      description: item.description[locale],
-      category,
+      name: item.nameByLocale?.[locale] || item.nameByLocale?.en || item.name,
+      description: item.description[locale] ?? item.description.en,
+      category: categoryLabel,
       image: item.image,
       imageCredit: item.imageCredit,
-      location: item.locationByLocale?.[locale] || item.location,
+      location: item.locationByLocale?.[locale] || item.locationByLocale?.en || item.location,
       website: item.url,
-      price: item.priceByLocale?.[locale] || (locale === "fi" ? item.price : undefined),
+      price: item.priceByLocale?.[locale] || item.priceByLocale?.en || (locale === "fi" ? item.price : undefined),
       tags: item.tags,
     };
   }
@@ -130,17 +132,18 @@ function resolveProvider(slug: string, locale: Locale) {
       tapahtumapaikat: { fi: "Tapahtumapaikat", en: "Event venues", es: "Espacios para eventos" },
       "muut-palvelut": { fi: "Matkailupalvelut", en: "Visitor services", es: "Servicios para visitantes" },
       tapahtumat: { fi: "Tapahtumat", en: "Events", es: "Eventos" },
-    }[categoryKey][locale];
+    }[categoryKey];
+    const categoryLabel = localized(category, locale) ?? category.en;
     return {
       kind: item.kind ?? "provider",
-      name: item.name[locale],
-      description: item.description[locale],
-      category,
+      name: item.name[locale] ?? item.name.en,
+      description: item.description[locale] ?? item.description.en,
+      category: categoryLabel,
       image: item.image,
       imageCredit: item.imageCredit,
       imageSource: item.imageSource,
       contact: item.contact,
-      location: item.location[locale],
+      location: item.location[locale] ?? item.location.en,
       website: item.websiteUrl,
       websiteLabel: item.kind === "resource"
         ? (locale === "fi" ? "Avaa virallinen kartta tai tietolähde" : locale === "es" ? "Abrir mapa o fuente oficial" : "Open official map or resource")
@@ -159,7 +162,7 @@ function resolveProvider(slug: string, locale: Locale) {
   return null;
 }
 
-type LocalPhoto = { src: string; alt: Record<Locale, string>; credit: string; source: string };
+type LocalPhoto = { src: string; alt: LocalizedContent<string>; credit: string; source: string };
 const mathildedalAreaPhotos: LocalPhoto[] = [
   { src: photoLibrary.mathildedalHarbour, alt: { fi: "Mathildedalin satama auringonlaskussa", en: "Mathildedal harbour at sunset", es: "Puerto de Mathildedal al atardecer" }, credit: "Kotivalo", source: "https://commons.wikimedia.org/wiki/File:Mathildedal_harbour_sunset.jpg" },
   { src: photoLibrary.mathildedalVillage, alt: { fi: "Mathildedalin historialliset työväenasunnot", en: "Historic workers’ houses in Mathildedal", es: "Antiguas viviendas de trabajadores en Mathildedal" }, credit: "Kotivalo", source: "https://commons.wikimedia.org/wiki/File:Anttipoffi_workers%27_quarters_in_Mathildedal.jpg" },
@@ -322,7 +325,7 @@ const teijoRelated = [
 
 type LocalGuide = { intro: string; highlights: string[]; planning: string; highlightsTitle: string; planningTitle: string; nearbyTitle: string };
 
-const mathildedalGuides: Record<string, Record<Locale, LocalGuide>> = {
+const mathildedalGuides: Record<string, LocalizedContent<LocalGuide>> = {
   "salo-hotel-mathildedal": {
     fi: { intro: "Hotel Mathildedal tarjoaa rauhallista boutique-majoitusta Mathildedalin historiallisessa ruukkimiljöössä. Hotellin 13 huonetta jakautuvat neljään tyyliin: Premium-huoneessa on 180 cm parisänky ja oleskelualue, Comfort-huoneessa loft-henkeä ja sadesuihku, Cosy-huone on kompakti vaihtoehto ja Rooftop-huone sijaitsee ruukkikylän kattojen yllä maisemaikkunalla. Huoneet ovat 15–25 m² ja niihin sisältyy aamiainen. Päivä alkaa hotellin omassa Café Mathildedalissa, jonka vastaanoton kautta myös hotellin asiakkaat asioivat. Ruukkikylän ravintolat, kahvilat, putiikit ja tapahtumat ovat lähellä, ja Teijon kansallispuisto tarjoaa retkikohteita lyhyen matkan päässä.", highlights: ["13 yksilöllistä boutique-huonekokonaisuutta: Premium, Comfort, Cosy ja Rooftop", "Aamiainen sisältyy huonehintaan; vastaanotto Café Mathildedalissa", "Historiallinen ruukkikylä, kylän ravintolat ja putiikit kävelyetäisyydellä", "Teijon kansallispuiston järvi- ja metsämaisemat lähellä", "Hotellin omat ryhmä- ja kokouspalvelut"], planning: "Huoneiden tarkat varustelut, hinnat, sisään- ja uloskirjautumisajat, mahdolliset erityistoiveet sekä saatavuus vaihtelevat. Tarkista ajantasaiset tiedot ja tee varaus suoraan Hotel Mathildedalin omassa varauskanavassa. Vastaanotto sijaitsee Café Mathildedalissa ja palvelee kahvilan aukioloaikojen mukaan tai sopimuksesta. Kahvilan ja muiden kylän palveluiden kausittaiset aukioloajat kannattaa varmistaa ennen matkaa.", highlightsTitle: "Huoneet, tunnelma ja palvelut", planningTitle: "Suunnittele majoitus suoraan hotellin kanssa", nearbyTitle: "Tutustu myös Mathildedalin ruukkikylään" },
     en: { intro: "Hotel Mathildedal offers peaceful boutique accommodation in the historic ironworks village of Mathildedal. Its 13 rooms are arranged in four styles: the Premium room features a 180 cm double bed and sitting area; Comfort has a loft-style feel and a rain shower; Cosy is a compact option; and Rooftop sits above the village with a large panoramic window. Rooms range from 15 to 25 m² and breakfast is included. The day begins at the hotel's own Café Mathildedal, which also serves as the reception. Village restaurants, cafés, independent shops and events are close by, while the lakes and forest trails of Teijo National Park are a short journey away.", highlights: ["13 individually styled boutique rooms: Premium, Comfort, Cosy and Rooftop", "Breakfast included; reception is located at Café Mathildedal", "Historic ironworks village, restaurants and independent shops nearby", "Lakes and forest trails of Teijo National Park within easy reach", "Hotel services for groups and meetings"], planning: "Room facilities, rates, check-in and check-out times, special requests and availability may change. Check the latest details and book directly through Hotel Mathildedal's own booking channel. Reception is located at Café Mathildedal and operates during café opening hours or by appointment. Check seasonal opening times for the café and other village services before travelling.", highlightsTitle: "Rooms, atmosphere and services", planningTitle: "Plan your stay directly with the hotel", nearbyTitle: "Explore the Mathildedal ironworks village" },
@@ -365,7 +368,7 @@ const mathildedalGuides: Record<string, Record<Locale, LocalGuide>> = {
   }
 };
 
-const teijoGuides: Record<string, Record<Locale, LocalGuide>> = {
+const teijoGuides: Record<string, LocalizedContent<LocalGuide>> = {
   "salo-teijon-masuuni": {
     fi: { intro: "Teijon Masuuni toimii vuonna 1686 perustetun ruukin historiallisessa miljöössä. Paikalla yhdistyvät vanha masuuni, vaihtuvat taidenäyttelyt, kahvila, taide- ja käsityöputiikki sekä pienyrittäjien työtilat.", highlights: ["Viisi erilaista näyttelytilaa ja vaihtuvia näyttelyitä", "Paikan päällä valmistettuja makeita ja suolaisia leivonnaisia sekä erikoiskahveja", "Taide- ja käsityöputiikki, tapahtumia ja ryhmävierailuja"], planning: "Tarkista ajankohtaiset näyttelyt, kahvilan aukiolo, tapahtumat ja ryhmävierailujen järjestelyt suoraan Teijon Masuunilta. Näyttelyihin on virallisen sivuston mukaan vapaa pääsy.", highlightsTitle: "Taide, kahvila ja ruukkihistoria", planningTitle: "Suunnittele vierailu", nearbyTitle: "Tutustu myös Teijon alueeseen" },
     en: { intro: "Teijo Masuuni is set in the historic ironworks founded in 1686. The site brings together the old blast furnace, changing art exhibitions, a café, an art and craft shop and workspaces for independent makers.", highlights: ["Five exhibition spaces with changing exhibitions", "Sweet and savoury pastries made on site, plus speciality coffee", "An art and craft shop, events and group visits"], planning: "Check current exhibitions, café opening times, events and group-visit arrangements directly with Teijo Masuuni. The official website states that admission to exhibitions is free.", highlightsTitle: "Art, café and ironworks heritage", planningTitle: "Plan your visit", nearbyTitle: "Explore the Teijo area" },
@@ -438,7 +441,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
   const relatedKimitoonProviders = kimitoonProvider
     ? getKimitoonProviders(returnCategory).filter((place) => place.id !== kimitoonProvider.id).slice(0, 4)
     : [];
-  const c = copy[locale];
+  const c = localized(copy, locale) ?? copy.en;
 
   return (
     <main className="min-w-0 overflow-hidden bg-white text-brand-950">
@@ -485,7 +488,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
           {provider.tags.length > 0 ? <div className="mt-5 flex flex-wrap gap-2">{provider.tags.map((tag) => <span key={tag} className="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-800">{tag}</span>)}</div> : null}
           {(() => {
             const isSaloProvider = slug.startsWith("salo-");
-            const guide = mathildedalGuides[slug]?.[locale] || teijoGuides[slug]?.[locale] || (isSaloProvider ? {
+            const guide = (mathildedalGuides[slug]?.[locale] ?? mathildedalGuides[slug]?.en ?? teijoGuides[slug]?.[locale] ?? teijoGuides[slug]?.en) || (isSaloProvider ? {
               intro: provider.description,
               highlightsTitle: locale === "fi" ? "Kohteen palvelut" : locale === "es" ? "Servicios del lugar" : "What the provider offers",
               highlights: [] as string[],
@@ -511,10 +514,10 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                     {galleryPhotos.map((photo, index) => (
                       <figure key={photo.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                         <div className="relative aspect-[4/3] bg-slate-100">
-                          <Image src={photo.src} alt={index === 0 ? (locale === "fi" ? `${provider.name} – kohdekuva` : locale === "es" ? `${provider.name} – imagen del lugar` : `${provider.name} – place photo`) : photo.alt[locale]} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-300 hover:scale-[1.02]" />
+                          <Image src={photo.src} alt={index === 0 ? (locale === "fi" ? `${provider.name} – kohdekuva` : locale === "es" ? `${provider.name} – imagen del lugar` : `${provider.name} – place photo`) : photo.alt[locale] ?? photo.alt.en} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-300 hover:scale-[1.02]" />
                         </div>
                         <figcaption className="space-y-1 px-3 py-2 text-xs text-slate-600">
-                          <p>{index === 0 ? (locale === "fi" ? "Palveluntarjoajan kohdekuva" : locale === "es" ? "Imagen del proveedor" : "Provider photo") : photo.alt[locale]}</p>
+                          <p>{index === 0 ? (locale === "fi" ? "Palveluntarjoajan kohdekuva" : locale === "es" ? "Imagen del proveedor" : "Provider photo") : photo.alt[locale] ?? photo.alt.en}</p>
                           <p>{locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:"} {photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{locale === "fi" ? "lähde" : locale === "es" ? "fuente" : "source"}</a></p>
                         </figcaption>
                       </figure>
@@ -543,7 +546,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                   <h3 className="font-display text-2xl font-bold text-brand-950">{guide.nearbyTitle}</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {slug.startsWith("kimitoon-")
-                      ? relatedKimitoonProviders.map((place) => <Link key={place.id} href={`/${locale}/providers/kimitoon-${place.id}?from=${returnCategory || place.categories[0]}`} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 px-4 py-4 font-semibold text-brand-950 transition hover:border-brand-400 hover:bg-brand-50"><span>{place.name[locale]}</span><ArrowUpRight className="h-4 w-4 shrink-0" /></Link>)
+                      ? relatedKimitoonProviders.map((place) => <Link key={place.id} href={`/${locale}/providers/kimitoon-${place.id}?from=${returnCategory || place.categories[0]}`} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 px-4 py-4 font-semibold text-brand-950 transition hover:border-brand-400 hover:bg-brand-50"><span>{localized(place.name, locale) ?? place.name.en}</span><ArrowUpRight className="h-4 w-4 shrink-0" /></Link>)
                       : (teijoGuides[slug] ? teijoRelated : mathildedalRelated).filter((place) => place.slug !== slug).map((place) => {
                         const relatedId = place.slug.startsWith("salo-") ? place.slug.slice("salo-".length) : "";
                         const relatedProvider = saloProviders.find((candidate) => candidate.id === relatedId);
@@ -558,7 +561,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                                 <>
                                   <Image
                                     src={relatedProvider.image}
-                                    alt={place.name[locale]}
+                                    alt={localized(place.name, locale) ?? place.name.en}
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     className="object-cover transition duration-700 group-hover:scale-105"
@@ -572,9 +575,9 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                               )}
                             </div>
                             <div className="flex flex-1 flex-col p-4 sm:p-5">
-                              <h4 className="font-display text-lg font-bold leading-tight text-brand-950 transition group-hover:text-brand-700 sm:text-xl">{place.name[locale]}</h4>
-                              {relatedProvider?.description?.[locale] ? (
-                                <p className="mt-2 text-sm leading-6 text-slate-600">{relatedProvider.description[locale]}</p>
+                              <h4 className="font-display text-lg font-bold leading-tight text-brand-950 transition group-hover:text-brand-700 sm:text-xl">{localized(place.name, locale) ?? place.name.en}</h4>
+                              {(relatedProvider?.description?.[locale] ?? relatedProvider?.description?.en) ? (
+                                <p className="mt-2 text-sm leading-6 text-slate-600">{relatedProvider.description[locale] ?? relatedProvider.description.en}</p>
                               ) : null}
                               <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-brand-800">
                                 {locale === "fi" ? "Tutustu kohteeseen" : locale === "es" ? "Descubrir el lugar" : "Explore this place"}

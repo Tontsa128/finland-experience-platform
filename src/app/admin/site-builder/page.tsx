@@ -4,8 +4,8 @@ import { useEffect,useMemo,useState } from "react";
 
 type Locale="fi"|"en"|"es";
 type Copy={eyebrow:string;title:string;text:string;buttonLabel:string;buttonUrl:string};
-type Block={id:string;type:string;imageUrl:string;imageAlt:string;layout:string;visible:boolean;content:Record<Locale,Copy>;items:any[]};
-type Slide={id:string;imageUrl:string;credit?:string;creditUrl?:string;href:string;external?:boolean;durationMs?:number;enabled?:boolean;imageReviewed?:boolean;copy:Record<Locale,{eyebrow:string;title:string;text:string;cta:string}>};
+type Block={id:string;type:string;imageUrl:string;imageAlt:string;layout:string;visible:boolean;content:LocalizedContent<Copy>;items:any[]};
+type Slide={id:string;imageUrl:string;credit?:string;creditUrl?:string;href:string;external?:boolean;durationMs?:number;enabled?:boolean;imageReviewed?:boolean;copy:LocalizedContent<{eyebrow:string;title:string;text:string;cta:string}>};
 
 const locales:[Locale,string][]=[["fi","Suomi"],["es","Español"],["en","English"]];
 const emptyCopy=():Copy=>({eyebrow:"",title:"",text:"",buttonLabel:"",buttonUrl:""});

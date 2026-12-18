@@ -4,7 +4,7 @@ export type NaantaliProvider = {
   id: string;
   category: "tourism" | "sight" | "stay" | "experience" | "nature" | "food";
   name: string;
-  description: Record<Locale, string>;
+  description: LocalizedContent<string>;
   url: string;
   image?: string;
   imageCredit?: string;
@@ -15,9 +15,9 @@ export type NaantaliEvent = {
   id: string;
   start: string;
   end?: string;
-  title: Record<Locale, string>;
+  title: LocalizedContent<string>;
   location: string;
-  description: Record<Locale, string>;
+  description: LocalizedContent<string>;
   url: string;
   image?: string;
   category: "autumn" | "christmas" | "culture";

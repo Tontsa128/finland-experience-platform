@@ -6,9 +6,9 @@ import { SaloAreaGrid } from "@/components/salo/SaloAreaGrid";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 
-const supportedLocales: Locale[] = ["fi", "es", "en"];
+const supportedLocales: Locale[] = ["fi", "es", "en", "de"];
 
-const copy: Record<Locale, { title: string; description: string; back: string }> = {
+const copy: LocalizedContent<{ title: string; description: string; back: string }> = {
   fi: {
     title: "Salon kylät ja alueet",
     description: "Valitse kylä tutustuaksesi sen palveluihin, paikallisiin makuihin, luontoon ja elämyksiin.",
@@ -36,8 +36,8 @@ export async function generateMetadata({
   const locale = rawLocale as Locale;
   return buildLocalizedMetadata({
     locale,
-    title: copy[locale].title,
-    description: copy[locale].description,
+    title: (copy[locale] ?? copy.en).title,
+    description: (copy[locale] ?? copy.en).description,
     path: "salo/kylat",
   });
 }
@@ -60,11 +60,11 @@ export default async function SaloVillagesPage({
             className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 transition hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            {copy[locale].back}
+            {(copy[locale] ?? copy.en).back}
           </Link>
           <p className="mt-7 text-xs font-bold uppercase tracking-[.24em] text-gold-300">SALO · FINLAND</p>
-          <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">{copy[locale].title}</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-white/75">{copy[locale].description}</p>
+          <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">{(copy[locale] ?? copy.en).title}</h1>
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-white/75">{(copy[locale] ?? copy.en).description}</p>
         </div>
       </section>
       <SaloAreaGrid locale={locale} />
