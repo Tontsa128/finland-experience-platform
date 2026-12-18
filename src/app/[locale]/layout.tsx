@@ -4,6 +4,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales } from "@/lib/utils";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { photoLibrary } from "@/lib/photo-library";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Footer } from "@/components/layout/Footer";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: "Discover idyllic villages, stays, saunas, local food, nature experiences and events across Finland."
     },
   }[locale];
-  return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description });
+  return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, image: photoLibrary.mathildedalHarbour });
 }
 
 export default async function LocaleLayout({

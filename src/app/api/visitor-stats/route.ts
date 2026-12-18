@@ -10,6 +10,11 @@ function isUuid(value: string | undefined): value is string {
 }
 
 export async function POST(request: NextRequest) {
+  // Defence in depth: never record a visit or set the visitor cookie
+  // without the analytics consent given in the cookie banner.
+  if (request.cookies.get("cookie_consent")?.value !== "analytics") {
+    return NextResponse.json({ ok: false, error: "Consent required." }, { status: 403 });
+  }
   try {
     const existingId = request.cookies.get("fx_visitor_id")?.value;
     const visitorId = isUuid(existingId) ? existingId : randomUUID();
