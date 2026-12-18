@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { HomepageSettings } from "@/lib/public-content";
+import { heroDefaultSlides } from "@/lib/hero-default-slides";
 
-type SlideCopy = { eyebrow: string; title: string; text: string; cta: string };
+type SlideCopy = { eyebrow: string; title: string; text: string; cta: string; alt?: string };
 function normalizeHomepageHref(href: string): string {
   // Keep CMS and built-in homepage links on the canonical public routes.
   // External provider URLs must never be rewritten.
@@ -50,6 +51,17 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
   const locale = useLocale() as "fi" | "es" | "en" | "de";
   const [active, setActive] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(media.matches);
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   const cmsSlides = useMemo(() => (settings?.homepageSlides ?? [])
     .filter((item) => {
@@ -103,11 +115,23 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
         }));
       }
 
-      // Do not fall back to unrelated stock/Commons slides. The configured
-      // homepage image and its localized copy are a single CMS-managed pair.
-      // If no matching hero image is configured, render no image carousel.
       const configuredImage = settings?.heroImageUrl?.trim();
-      if (!configuredImage || failedImages["configured-homepage"]) return [];
+      if (!configuredImage || failedImages["configured-homepage"]) {
+        // No CMS slides configured yet: show the built-in slides so the
+        // front page always opens with imagery. Publishing slides in the
+        // CMS replaces these defaults completely.
+        return heroDefaultSlides
+          .filter((item) => !failedImages[item.key])
+          .map((item) => ({
+            key: item.key,
+            image: item.image,
+            durationMs: 6000,
+            credit: item.credit,
+            creditUrl: item.creditUrl,
+            href: item.href,
+            copy: item.copy[locale] ?? item.copy.en,
+          }));
+      }
 
       return [{
         key: "configured-homepage",
@@ -133,13 +157,22 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
   }, [slideCount]);
 
   useEffect(() => {
-    if (slideCount < 2) return;
+    if (slideCount < 2 || paused || reducedMotion) return;
     const duration = activeSlides[active]?.durationMs ?? 5500;
     const timer = window.setTimeout(() => {
-      setActive((current) => (current + 1) % slideCount);
+      if (document.visibilityState === "visible") {
+        setActive((current) => (current + 1) % slideCount);
+      }
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [active, activeSlides, slideCount]);
+  }, [active, activeSlides, slideCount, paused, reducedMotion]);
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (slideCount) setActive(((index % slideCount) + slideCount) % slideCount);
+    },
+    [slideCount],
+  );
 
   if (!slideCount) {
     return (
@@ -179,7 +212,22 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
   }[locale];
 
   return (
-    <section className="relative isolate z-0 overflow-hidden bg-[#dfe8df] text-white">
+    <section
+      className="relative isolate z-0 overflow-hidden bg-[#dfe8df] text-white"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+      onTouchEnd={(event) => {
+        const startX = touchStartX.current;
+        touchStartX.current = null;
+        if (startX === null || slideCount < 2) return;
+        const deltaX = (event.changedTouches[0]?.clientX ?? startX) - startX;
+        if (Math.abs(deltaX) > 48) goTo(active + (deltaX < 0 ? 1 : -1));
+      }}
+    >
       <div className="absolute inset-0">
         {activeSlides.map((item, index) => (
           <div
@@ -189,12 +237,12 @@ export function Hero({ settings }: { settings?: HomepageSettings | null }) {
           >
             <Image
               src={getImage(item)}
-              alt={item.copy.title}
+              alt={item.copy.alt || item.copy.title}
               fill
               priority={index === 0}
               sizes="100vw"
-              quality={100}
-              unoptimized
+              quality={82}
+              unoptimized={getImage(item).endsWith(".svg")}
               onError={() => markImageFailed(item.key)}
               className="object-cover object-[50%_60%] brightness-[1.08] contrast-[1.02] saturate-[1.08]"
             />
