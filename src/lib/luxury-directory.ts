@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { applyProviderImage } from "@/lib/provider-images";
 
 export type LuxuryDirectoryEntry = {
   id: string;
@@ -213,3 +214,5 @@ export const luxuryDirectory: LuxuryDirectoryEntry[] = [
     tags: ["national park", "fishing", "campfire", "kayaking"]
   }
 ];
+
+luxuryDirectory.forEach((entry) => applyProviderImage("luxury", entry));

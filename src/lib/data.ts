@@ -1,5 +1,6 @@
 import { Destination, Cabin, Experience, BlogPost, Locale } from "@/types";
 import { photoLibrary } from "@/lib/photo-library";
+import { providerImages } from "@/lib/provider-images";
 
 const summerMathildedal = photoLibrary.mathildedalHarbour;
 const finnishSummerLake = photoLibrary.teijoNationalPark;
@@ -442,6 +443,8 @@ export const cabins: Cabin[] = [
     priceNote: { fi: "Esimerkkihinta. Kohdekohtainen kesähinta tarkistetaan palveluntarjoajalta.", es: "Precio orientativo; confirma la tarifa de verano con el proveedor.", en: "Indicative rate; confirm the property-specific summer price with the provider." }
   }
 ];
+
+cabins.forEach((cabin) => { const found = providerImages[`cabins:${cabin.id}`]; if (found) cabin.images = [found.image, ...cabin.images.slice(1)]; });
 
 export const experiences: Experience[] = [
   { id:"e1", slug:"smoke-sauna-summer", name:{fi:"Savusauna ja järvi-ilta",es:"Sauna de humo y lago",en:"Smoke Sauna & Lake Evening"}, description:{fi:"Aito suomalainen savusauna, rauhallinen uintipaikka ja pitkä kesäilta. Sisältö ja saatavuus määräytyvät palveluntarjoajan mukaan.",es:"Una auténtica sauna de humo finlandesa, baño y una larga tarde de verano.",en:"An authentic Finnish smoke sauna, a swim and a long Nordic summer evening."}, shortDescription:{fi:"Pehmeät löylyt ja uinti luonnon keskellä",es:"Sauna suave y baño en la naturaleza",en:"Soft sauna heat and a swim in nature"}, price:45, duration:"2–3 h", images:[photoLibrary.sauna], category:"sauna", region:"Southwest Finland", maxParticipants:10 },

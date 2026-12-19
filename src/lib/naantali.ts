@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { applyProviderImage } from "@/lib/provider-images";
 
 export type NaantaliProvider = {
   id: string;
@@ -376,6 +377,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     url: "https://visitnaantali.com"
   }
 ];
+
+naantaliProviders.forEach((provider) => applyProviderImage("naantali", provider));
 
 export const naantaliEvents: NaantaliEvent[] = [
   {
