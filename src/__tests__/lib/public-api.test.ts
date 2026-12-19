@@ -43,3 +43,10 @@ test("llms.txt describes the site and API without contact details", () => {
   assert.ok(!text.includes("@gmail"));
   assert.ok(llmsFullTxt().includes("All listed local providers"));
 });
+
+test("public API responses vary the CDN cache by query string", async () => {
+  const { publicApiJson } = await import("../../lib/public-api-http");
+  const response = publicApiJson(new Request("https://example.com/api/v1/search?q=sauna"), { ok: true });
+  assert.equal(response.headers.get("netlify-vary"), "query");
+  assert.match(response.headers.get("cache-control") ?? "", /s-maxage=3600/);
+});
