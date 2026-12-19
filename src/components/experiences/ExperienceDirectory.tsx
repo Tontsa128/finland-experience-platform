@@ -149,12 +149,12 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
         <div className="sticky top-16 z-20 -mx-4 mb-8 border-y border-slate-200 bg-white/95 px-4 py-4 backdrop-blur sm:static sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
           <div className="flex flex-col gap-3">
             <label className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search} className="w-full rounded-full border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm outline-none focus:border-brand-500 focus:bg-white" />
             </label>
             <div className="grid gap-3 lg:grid-cols-3">
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-400">{locale==="fi"?"Teema":locale==="es"?"Tema":"Theme"}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-500">{locale==="fi"?"Teema":locale==="es"?"Tema":"Theme"}</p>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   <button onClick={() => setCategory("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${category === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {categories.map((value) => (
@@ -165,7 +165,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                 </div>
               </div>
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-400">{t.audience}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-500">{t.audience}</p>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   <button onClick={() => setAudience("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${audience === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {Object.keys(audienceLabels).map((value) => (
@@ -176,7 +176,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
                 </div>
               </div>
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-400">{t.season}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-500">{t.season}</p>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   <button onClick={() => setSeason("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${season === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {Object.keys(seasonLabels).map((value) => (

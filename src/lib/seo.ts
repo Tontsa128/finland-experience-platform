@@ -58,3 +58,20 @@ export function buildLocalizedMetadata(input: {
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
+
+/** schema.org BreadcrumbList for a page, home first. */
+export function breadcrumbSchema(locale: Locale, trail: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Finland Experience", item: localizedUrl(locale) },
+      ...trail.map((step, index) => ({
+        "@type": "ListItem",
+        position: index + 2,
+        name: step.name,
+        item: localizedUrl(locale, step.path),
+      })),
+    ],
+  };
+}

@@ -44,7 +44,7 @@ export default async function PhotoCreditsPage({
   const c = copy[locale];
 
   return (
-    <main className="bg-snow py-16 sm:py-24">
+    <div className="bg-snow py-16 sm:py-24">
       <div className="container-narrow">
         <p className="text-xs font-bold uppercase tracking-[.22em] text-brand-600">{c.eyebrow}</p>
         <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold text-brand-950 sm:text-6xl">{c.title}</h1>
@@ -65,6 +65,6 @@ export default async function PhotoCreditsPage({
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

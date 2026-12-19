@@ -120,7 +120,7 @@ export default async function TurkuPage({ params }: { params: Promise<{ locale: 
   ];
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image src={photoLibrary.turkuAura} alt={locale === "fi" ? "Aurajoki Turussa" : locale === "es" ? "Río Aura de Turku" : "Aura River in Turku"} fill priority sizes="100vw" className="object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10" />
@@ -197,6 +197,6 @@ export default async function TurkuPage({ params }: { params: Promise<{ locale: 
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

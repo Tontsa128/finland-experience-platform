@@ -71,7 +71,7 @@ export function SaloEditorialCard({
             href={imageSource}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] text-slate-400 underline underline-offset-2 transition hover:text-brand-800"
+            className="inline-flex items-center gap-1 text-[11px] text-slate-500 underline underline-offset-2 transition hover:text-brand-800"
           >
             {imageCredit}
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

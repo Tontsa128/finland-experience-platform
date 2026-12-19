@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import TripPlanner from "@/components/TripPlanner";
+import { FavoritesList } from "@/components/FavoritesList";
 import type { Metadata } from "next";
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -44,8 +45,9 @@ export default async function PlanPage({
   const experienceSource = cmsExperiences.filter((item) => item.verified === true);
 
   return (
-    <main className="bg-snow py-12 sm:py-20">
+    <div className="bg-snow py-12 sm:py-20">
       <div className="container-narrow">
+        <FavoritesList locale={locale} />
         <TripPlanner
           language={lang}
           catalog={{
@@ -55,6 +57,6 @@ export default async function PlanPage({
           }}
         />
       </div>
-    </main>
+    </div>
   );
 }

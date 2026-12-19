@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import type { Locale } from "@/types";
 import { locales, localized } from "@/lib/utils";
-import { buildLocalizedMetadata } from "@/lib/seo";
+import { breadcrumbSchema, buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { saloProviders } from "@/lib/salo";
 import { luxuryDirectory } from "@/lib/luxury-directory";
 import { photoLibrary } from "@/lib/photo-library";
 import { getKimitoonProvider, getKimitoonProviders, type KimitoonCategory } from "@/lib/kimitoon-providers";
+import { FavoriteButton } from "@/components/FavoriteButton";
 
 type Params = { locale: string; slug: string };
 
@@ -81,6 +82,7 @@ function resolveProvider(slug: string, locale: Locale) {
       name: item.nameByLocale?.[locale] || item.nameByLocale?.en || item.name,
       description: item.description[locale] ?? item.description.en,
       category: categoryLabel,
+      categoryKey: item.category as string,
       image: item.image,
       imageCredit: item.imageCredit,
       imageSource: item.imageSource,
@@ -106,6 +108,7 @@ function resolveProvider(slug: string, locale: Locale) {
       name: item.nameByLocale?.[locale] || item.nameByLocale?.en || item.name,
       description: item.description[locale] ?? item.description.en,
       category: categoryLabel,
+      categoryKey: item.category as string,
       image: item.image,
       imageCredit: item.imageCredit,
       location: item.locationByLocale?.[locale] || item.locationByLocale?.en || item.location,
@@ -139,6 +142,7 @@ function resolveProvider(slug: string, locale: Locale) {
       name: item.name[locale] ?? item.name.en,
       description: item.description[locale] ?? item.description.en,
       category: categoryLabel,
+      categoryKey: categoryKey as string,
       image: item.image,
       imageCredit: item.imageCredit,
       imageSource: item.imageSource,
@@ -451,15 +455,22 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
   const c = localized(copy, locale) ?? copy.en;
 
   return (
-    <main className="min-w-0 overflow-hidden bg-white text-brand-950">
+    <div className="min-w-0 overflow-hidden bg-white text-brand-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": provider.kind === "resource" ? "WebPage" : provider.kind === "place" ? "TouristAttraction" : "LocalBusiness",
-        name: provider.name,
-        description: provider.description,
-        url: provider.website,
-        image: provider.image ? [provider.image] : undefined,
-        ...(provider.kind !== "resource" ? { address: { "@type": "PostalAddress", addressLocality: provider.location, addressCountry: "FI" } } : {}),
+        "@graph": [{
+          "@type": provider.kind === "resource" ? "WebPage" : provider.kind === "place" ? "TouristAttraction" : provider.categoryKey === "majoitus" || provider.categoryKey === "stay" ? "LodgingBusiness" : provider.categoryKey === "ruoka" || provider.categoryKey === "food" ? "Restaurant" : "LocalBusiness",
+          name: provider.name,
+          description: provider.description,
+          url: provider.website,
+          mainEntityOfPage: siteUrl + "/" + locale + "/providers/" + slug,
+          inLanguage: locale,
+          image: provider.image ? [provider.image] : undefined,
+          ...(provider.kind !== "resource" ? { address: { "@type": "PostalAddress", addressLocality: provider.location, addressCountry: "FI" } } : {}),
+        }, breadcrumbSchema(locale, [
+          { name: locale === "fi" ? "Kohteet" : locale === "es" ? "Destinos" : locale === "de" ? "Reiseziele" : "Destinations", path: "destinations" },
+          { name: provider.name, path: "providers/" + slug },
+        ])],
       }).replace(/</g, "\\u003c") }} />
       <section className="relative isolate min-h-[42svh] overflow-hidden bg-brand-950 text-white sm:min-h-[54svh]">
         {provider.image ? <Image src={provider.image} alt={provider.name} fill priority sizes="100vw" className="object-cover" /> : null}
@@ -470,6 +481,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
               <Link href={slug.startsWith("kimitoon-") ? (returnCategory ? `/${locale}/destinations/kemionsaari/${returnCategory}` : `/${locale}/kimitoon`) : `/${locale}/destinations`} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm font-semibold text-white hover:bg-black/40">
                 <ArrowLeft className="h-4 w-4" />{slug.startsWith("kimitoon-") ? (locale === "fi" ? "Takaisin tähän teemaan" : locale === "es" ? "Volver a esta categoría" : "Back to this category") : c.back}
               </Link>
+              <FavoriteButton id={"provider:" + slug} title={provider.name} href={"/" + locale + "/providers/" + slug} location={provider.location} locale={locale} />
               {slug.startsWith("kimitoon-") ? <Link href={`/${locale}/kimitoon`} className="inline-flex rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm font-semibold text-white hover:bg-black/40">{locale === "fi" ? "Kemiönsaaren pääopas" : locale === "es" ? "Guía principal de Kimitoön" : "Kimitoön main guide"}</Link> : null}
             </div>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">{c.eyebrow} · {provider.category}</p>
@@ -591,7 +603,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                                 <ArrowUpRight className="h-4 w-4" />
                               </span>
                               {relatedProvider?.imageCredit ? (
-                                <span className="mt-3 text-[11px] text-slate-400">{locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:"} {relatedProvider.imageCredit}</span>
+                                <span className="mt-3 text-[11px] text-slate-500">{locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:"} {relatedProvider.imageCredit}</span>
                               ) : null}
                             </div>
                           </Link>
@@ -622,6 +634,6 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
           <p className="mt-3 break-all text-xs text-slate-500">{provider.website}</p>
         </aside>
       </section>
-    </main>
+    </div>
   );
 }

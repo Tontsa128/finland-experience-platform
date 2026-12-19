@@ -61,31 +61,20 @@ export default function ContactPage() {
           onSubmit={submit}
           className="space-y-4 rounded-2xl border bg-white p-6 shadow-soft"
         >
-          <input
-            name="name"
-            required
-            maxLength={100}
-            placeholder={t("name")}
-            className="w-full rounded-xl border px-4 py-3"
-          />
-          <input
-            name="email"
-            required
-            type="email"
-            maxLength={254}
-            placeholder={t("email")}
-            className="w-full rounded-xl border px-4 py-3"
-          />
-          <textarea
-            name="message"
-            required
-            minLength={5}
-            maxLength={5000}
-            placeholder={t("message")}
-            rows={6}
-            className="w-full rounded-xl border px-4 py-3"
-          />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          <div>
+            <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-slate-700">{t("name")}</label>
+            <input id="contact-name" name="name" required maxLength={100} autoComplete="name" className="w-full rounded-xl border px-4 py-3" />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-slate-700">{t("email")}</label>
+            <input id="contact-email" name="email" required type="email" maxLength={254} autoComplete="email" className="w-full rounded-xl border px-4 py-3" />
+          </div>
+          <div>
+            <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-slate-700">{t("message")}</label>
+            <textarea id="contact-message" name="message" required minLength={5} maxLength={5000} rows={6} className="w-full rounded-xl border px-4 py-3" />
+          </div>
+          {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+          {sent && <p role="status" className="text-sm font-medium text-emerald-700">{t("success")}</p>}
           <button
             type="submit"
             disabled={loading || sent}

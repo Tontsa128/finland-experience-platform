@@ -21,6 +21,20 @@ export const metadata: Metadata = {
   keywords: ["Finland travel","Finland destinations","Finnish accommodation","Finnish sauna","local food Finland","Finnish nature","Finnish culture","Finland events","Mathildedal","Salo","Naantali","Åland"],
   openGraph: { type: "website", locale: "en_IE", siteName: "Finland Experience" },
   manifest: "/manifest.json",
+  // Search-engine ownership verification. Set these in Vercel/Netlify after
+  // adding the site in Google Search Console / Bing Webmaster Tools; the
+  // meta tags are only rendered when the variables exist.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
+    ...(process.env.YANDEX_SITE_VERIFICATION ? { yandex: process.env.YANDEX_SITE_VERIFICATION } : {}),
+  },
+  other: {
+    // Machine-readable entry points for AI search and assistants.
+    "llms-txt": siteUrl + "/llms.txt",
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

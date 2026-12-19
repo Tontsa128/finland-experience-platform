@@ -25,7 +25,7 @@ export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }
         <h3 className="font-display text-xl font-semibold text-brand-900">{cabin.name[locale as keyof typeof cabin.name] || cabin.name.en}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{cabin.description[locale as keyof typeof cabin.description] || cabin.description.en}</p>
         <div className="mt-4 text-sm font-semibold text-brand-900">{price}</div>
-        <div className="mt-2 text-xs text-slate-400">{locale === "fi" ? "Varaus palveluntarjoajalta" : locale === "es" ? "Reserva con el proveedor" : "Booking with provider"}</div>
+        <div className="mt-2 text-xs text-slate-500">{locale === "fi" ? "Varaus palveluntarjoajalta" : locale === "es" ? "Reserva con el proveedor" : "Booking with provider"}</div>
       </div>
     </Link>
   );

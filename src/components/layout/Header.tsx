@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, UserRound, X, Waves, Heart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type NavigationItem = { id: string; label: string; href: string; sortOrder: number };
 
@@ -19,7 +19,15 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   const locale = useLocale();
   const t = useTranslations("nav");
   const path = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const fallbackItems = [
     ["home", ""], ["destinations", "destinations"], ["kemionsaari", "kimitoon"], ["experiences", "experiences"],
@@ -88,6 +96,11 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
                 <Link
                   key={targetLocale}
                   href={languageHref(targetLocale)}
+                  onClick={(event) => {
+                    // Preserve search filters etc. when switching language.
+                    const search = window.location.search;
+                    if (search) { event.preventDefault(); router.push(languageHref(targetLocale) + search); }
+                  }}
                   aria-current={active ? "page" : undefined}
                   aria-label={`${full} (${label})`}
                   title={full}
@@ -104,13 +117,13 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
           </nav>
           <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden h-10 w-10 items-center justify-center rounded-full text-brand-950 transition hover:bg-brand-50 sm:flex"><Heart className="h-5 w-5" strokeWidth={1.8} /></Link>
           <Link href={`/${locale}/account/login`} className="hidden min-h-10 items-center gap-2 rounded-full bg-brand-950 px-4 text-xs font-bold text-white transition hover:bg-brand-800 sm:inline-flex"><UserRound className="h-4 w-4" />{ui.account}</Link>
-          <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-950 shadow-sm sm:h-10 sm:w-10 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? ui.close : ui.open} aria-expanded={open}>
+          <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-950 shadow-sm sm:h-10 sm:w-10 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? ui.close : ui.open} aria-expanded={open} aria-controls="mobile-menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {open && <nav aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : locale === "de" ? "Mobiles Menü" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
+      {open && <nav id="mobile-menu" aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : locale === "de" ? "Mobiles Menü" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
         {items.map(([key, target]) => <Link key={key} href={href(target)} onClick={() => setOpen(false)} aria-current={path === href(target) ? "page" : undefined} className="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-950">{labelFor(key)}</Link>)}
         <Link href={`/${locale}/account/login`} onClick={() => setOpen(false)} className="rounded-xl bg-brand-950 px-3 py-3 text-sm font-bold text-white">{ui.account} · {ui.login}</Link>
       </div></nav>}

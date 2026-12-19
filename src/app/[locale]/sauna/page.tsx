@@ -150,7 +150,7 @@ export default async function SaunaPage({ params }: { params: Promise<{ locale: 
   const c = copy[locale] ?? copy.en;
 
   return (
-    <main className="bg-white text-brand-950">
+    <div className="bg-white text-brand-950">
       <section className="relative isolate min-h-[48svh] sm:min-h-[56svh] overflow-hidden bg-brand-950 text-white">
         <Image src="https://cdn.johku.com/naturaviva/files/589/w374-h237-s/image.Matildanj%C3%A4rvensauna-2.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950/95 via-brand-950/45 to-brand-950/10" />
@@ -205,6 +205,6 @@ export default async function SaunaPage({ params }: { params: Promise<{ locale: 
         </div>
         <LegacySaunaContent locale={locale} />
       </section>
-    </main>
+    </div>
   );
 }

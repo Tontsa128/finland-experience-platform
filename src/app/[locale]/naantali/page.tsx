@@ -110,7 +110,7 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
   ];
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image src={photoLibrary.naantaliOldTown} alt={locale === "fi" ? "Naantalin vanhakaupunki" : locale === "es" ? "Casco antiguo de Naantali" : "Naantali Old Town"} fill priority sizes="100vw" className="object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10" />
@@ -188,6 +188,6 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
           </a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

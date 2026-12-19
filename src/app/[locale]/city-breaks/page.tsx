@@ -132,7 +132,7 @@ export default async function CityBreaksPage({ params }: { params: Promise<{ loc
   };
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="relative overflow-hidden bg-brand-950 text-white">
@@ -226,6 +226,6 @@ export default async function CityBreaksPage({ params }: { params: Promise<{ loc
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

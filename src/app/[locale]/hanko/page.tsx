@@ -108,7 +108,7 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
   const locale = rawLocale as Locale;
   const x = localized(t, locale) ?? t.en;
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image src={photoLibrary.hanko} alt={locale === "fi" ? "Hanko ilmasta" : locale === "es" ? "Hanko desde el aire" : "Hanko from the air"} fill priority sizes="100vw" className="object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10" />
@@ -183,6 +183,6 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

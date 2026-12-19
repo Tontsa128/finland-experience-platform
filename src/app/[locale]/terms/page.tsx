@@ -67,7 +67,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const locale = rawLocale === "es" ? "es" : rawLocale === "en" || rawLocale === "de" ? "en" : "fi";
   const t = copy[locale];
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
+    <div className="mx-auto max-w-3xl px-5 py-16">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-600">{t.eyebrow}</p>
       <h1 className="mt-2 text-4xl font-bold text-brand-950">{t.title}</h1>
       <div className="mt-8 space-y-6 text-base leading-8 text-slate-700">
@@ -78,6 +78,6 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         <section><h2 className="text-xl font-bold text-brand-950">{t.contentTitle}</h2><p className="mt-2">{t.content}</p></section>
         <p className="rounded-2xl bg-amber-50 p-5 text-sm leading-7 text-amber-900">{t.note}</p>
       </div>
-    </main>
+    </div>
   );
 }

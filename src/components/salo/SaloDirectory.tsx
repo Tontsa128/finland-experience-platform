@@ -104,7 +104,7 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
                       </a>
                     </div>
                     {provider.imageCredit ? (
-                      <p className="mt-4 text-[11px] text-slate-400">
+                      <p className="mt-4 text-[11px] text-slate-500">
                         {photoCreditLabel} {provider.imageCredit}
                         {provider.imageSource && /^https?:\/\//i.test(provider.imageSource) ? (
                           <>

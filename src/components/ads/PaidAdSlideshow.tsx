@@ -86,7 +86,7 @@ export default function PaidAdSlideshow({ campaigns, locale }: { campaigns: Paid
     <section className="container-narrow py-8 sm:py-10" aria-label={heading}>
       <div className="mb-4 flex items-end justify-between gap-3">
         <h2 className="font-display text-xl font-bold text-brand-950 sm:text-2xl">{heading}</h2>
-        <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-slate-400">{locale === "fi" ? "Mainoksia" : locale === "es" ? "Anuncios" : "Sponsored"}</span>
+        <span className="text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500">{locale === "fi" ? "Mainoksia" : locale === "es" ? "Anuncios" : "Sponsored"}</span>
       </div>
       <div className="grid gap-5">{campaigns.map((campaign) => <CampaignSlideshow key={campaign.id} campaign={campaign} locale={locale} />)}</div>
     </section>
