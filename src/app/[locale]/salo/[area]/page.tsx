@@ -97,7 +97,7 @@ export default async function SaloAreaPage({
   const image = getAreaImage(area);
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative isolate overflow-hidden bg-brand-950 text-white">
         {image ? (
           <Image
@@ -189,6 +189,6 @@ export default async function SaloAreaPage({
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

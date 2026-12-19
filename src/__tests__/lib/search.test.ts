@@ -40,3 +40,12 @@ test("service filters support multilingual categories and AND combinations", () 
   assert.equal(matchesServiceFilters(["sauna", "cruise"], "experience", ["savusauna", "boat trip"]), true);
   assert.equal(matchesServiceFilters(["sauna", "food"], "experience", ["savusauna", "boat trip"]), false);
 });
+
+test("natural-language queries in fi/en/es/de match by intent", () => {
+  assert.equal(matchesSearchQuery("missä voin yöpyä koiran kanssa", ["Majoitus", "koirat tervetulleita"]), true);
+  assert.equal(matchesSearchQuery("where can I stay with kids", ["Perhemajoitus lapsille"]), true);
+  assert.equal(matchesSearchQuery("busco alojamiento con perro", ["Majoitus, koira sallittu"]), true);
+  assert.equal(matchesSearchQuery("wo kann ich im Winter Nordlichter sehen", ["Talvi ja revontulet"]), true);
+  assert.equal(matchesSearchQuery("ilmainen uimaranta lapsille", ["Uimaranta, ilmainen sisäänpääsy, lastenallas"]), true);
+  assert.equal(matchesSearchQuery("esteetön majoitus aamiaisella", ["Esteetön majoitus, aamiainen sisältyy"]), true);
+});

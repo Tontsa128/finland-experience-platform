@@ -56,8 +56,9 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages}>
       <div className="flex min-h-screen flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand-950 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white">{locale === "fi" ? "Siirry sisältöön" : locale === "es" ? "Saltar al contenido" : locale === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>
         <Header navigation={navigation} />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer />
         <MobileBottomNav />
         <WhatsAppButton locale={locale} />

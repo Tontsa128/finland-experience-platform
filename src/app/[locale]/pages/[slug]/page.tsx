@@ -33,7 +33,7 @@ export default async function CustomPage({ params }: Props) {
  if (!data) notFound();
  const blocks = Array.isArray(data.blocks) ? data.blocks.filter((b: any) => b?.visible !== false) : [];
  const copy = (b: any) => b?.content?.[locale] || {};
- return <main className="min-h-[70vh] bg-white">
+ return <div className="min-h-[70vh] bg-white">
  <article>
  {blocks.length === 0 ? <div className="mx-auto max-w-4xl px-4 py-10 sm:py-16"><h1 className="font-display text-4xl font-bold text-brand-900 sm:text-6xl">{data.title}</h1><div className="mt-8 whitespace-pre-wrap text-base leading-8 text-slate-700 sm:text-lg">{data.content || ""}</div></div> :
  blocks.map((b: any) => <section key={b.id} className={b.type === "spacer" ? "h-16 sm:h-24" : "relative overflow-hidden"}>
@@ -44,5 +44,5 @@ export default async function CustomPage({ params }: Props) {
  {b.type === "gallery" && <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 py-10 sm:grid-cols-3 sm:px-8">{(b.items || []).map((it: any, i: number) => <img key={i} src={it.url} alt={it.alt || ""} className="aspect-[4/3] w-full rounded-2xl object-cover"/>)}</div>}
  {b.type === "cta" && <div className="mx-auto my-8 max-w-6xl rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12"><p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">{copy(b).eyebrow}</p><h2 className="mt-2 text-3xl font-bold sm:text-5xl">{copy(b).title}</h2><p className="mt-4 max-w-2xl text-lg text-white/75">{copy(b).text}</p>{copy(b).buttonLabel && <a href={copy(b).buttonUrl || "#"} className="mt-7 inline-flex rounded-full bg-white px-6 py-3 font-bold text-slate-950">{copy(b).buttonLabel}</a>}</div>}
  </section>)}
- </article></main>;
+ </article></div>;
 }

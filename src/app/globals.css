@@ -6,6 +6,13 @@
   html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
   body { @apply bg-snow text-slate-900 antialiased; font-feature-settings: "rlig" 1, "calt" 1; width: 100%; max-width: 100%; overflow-x: clip; }
   ::selection { @apply bg-brand-200 text-brand-900; }
+  /* Visible keyboard focus everywhere, including inputs that remove the
+     default outline with Tailwind's outline-none. */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+  textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+  }
 }
 @layer components {
   .container-narrow { @apply mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8; }

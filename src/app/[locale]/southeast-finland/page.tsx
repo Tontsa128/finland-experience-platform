@@ -103,7 +103,7 @@ export default async function SoutheastFinlandPage({ params }: { params: Promise
   ];
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image
           src={photoLibrary.hamina}
@@ -177,6 +177,6 @@ export default async function SoutheastFinlandPage({ params }: { params: Promise
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

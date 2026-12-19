@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { getAdminContext } from '@/lib/admin-auth';
+import { validateCmsPublish } from '@/lib/cms-publish-validation';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,14 @@ function validatePayload(body: DestinationPayload) {
   for (const lang of LANGUAGES) {
     if (!body.translations?.[lang]?.name?.trim()) errors.push(`${lang} name is required`);
   }
+  // Publish pre-check: complete descriptions and a non-broken hero image.
+  errors.push(...validateCmsPublish({
+    status: body.status,
+    imageUrls: [body.heroImageUrl],
+    hasMedia: Boolean(body.mediaIds?.length),
+    translations: body.translations,
+    requiredFields: ['name', 'shortDescription'],
+  }).errors);
   return errors;
 }
 

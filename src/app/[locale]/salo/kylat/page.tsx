@@ -52,7 +52,7 @@ export default async function SaloVillagesPage({
   const locale = rawLocale as Locale;
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="bg-brand-950 text-white">
         <div className="container-narrow py-10 sm:py-14">
           <Link
@@ -68,6 +68,6 @@ export default async function SaloVillagesPage({
         </div>
       </section>
       <SaloAreaGrid locale={locale} />
-    </main>
+    </div>
   );
 }

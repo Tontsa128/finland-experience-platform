@@ -115,7 +115,7 @@ export function LuxuryDirectory({ locale }: { locale: Locale }) {
                     {entry.linkLabel?.[locale] || entry.linkLabel?.en || l.visit}<ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
-                {entry.imageCredit ? <p className="mt-4 text-[11px] text-slate-400">{photoCreditLabel} {entry.imageCredit}</p> : null}
+                {entry.imageCredit ? <p className="mt-4 text-[11px] text-slate-500">{photoCreditLabel} {entry.imageCredit}</p> : null}
               </div>
             </article>
           ))}

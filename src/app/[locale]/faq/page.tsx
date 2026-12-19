@@ -85,7 +85,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     })),
   };
   return (
-    <main className="container-narrow py-10 sm:py-14">
+    <div className="container-narrow py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <h1 className="font-display text-3xl font-bold text-brand-950 sm:text-4xl">{c.heading}</h1>
       <div className="mt-8 grid gap-4">
@@ -97,6 +97,6 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         ))}
       </div>
       <Link href={`/${locale}/destinations`} className="mt-8 inline-flex rounded-full bg-brand-950 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">{c.cta}</Link>
-    </main>
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminContext } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { firstValidHttpUrl } from "@/lib/utils";
+import { validateCmsPublish } from "@/lib/cms-publish-validation";
 
 export const dynamic = "force-dynamic";
 const locales = ["fi","es","en"] as const;
@@ -46,6 +47,12 @@ function validate(body: Payload) {
   for (const locale of locales) {
     if (!body.translations?.[locale]?.title?.trim()) errors.push(locale + " title is required");
   }
+  errors.push(...validateCmsPublish({
+    status: body.status,
+    hasMedia: Boolean(body.mediaIds?.length),
+    translations: body.translations,
+    requiredFields: ["title", "shortDescription"],
+  }).errors);
   return errors;
 }
 

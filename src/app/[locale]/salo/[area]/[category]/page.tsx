@@ -38,7 +38,7 @@ export default async function SaloCategoryPage({ params }: { params: Promise<{ l
   const content = saloCategoryCopy[category][locale] ?? saloCategoryCopy[category].en;
   const areaContent = areaCopy[area][locale] ?? areaCopy[area].en;
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="bg-brand-950 text-white">
         <div className="container-narrow py-14 sm:py-20">
           <Link href={`/${locale}/salo/${area}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 transition hover:text-white">
@@ -51,6 +51,6 @@ export default async function SaloCategoryPage({ params }: { params: Promise<{ l
         </div>
       </section>
       <SaloDirectory locale={locale} area={area} category={category} />
-    </main>
+    </div>
   );
 }

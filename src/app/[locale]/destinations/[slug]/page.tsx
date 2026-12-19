@@ -7,7 +7,7 @@ import { getPublishedDestinations } from "@/lib/public-content";
 import { destinations as fallbackDestinations, getLocalized } from "@/lib/data";
 import type { Locale } from "@/types";
 import { locales } from "@/lib/utils";
-import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbSchema, buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { SaloDirectory } from "@/components/salo/SaloDirectory";
 import { NaantaliDirectory } from "@/components/naantali/NaantaliDirectory";
@@ -61,7 +61,10 @@ export default async function DestinationDetail({ params }: { params: Promise<{ 
 
   const destinationSchema = {
     "@context": "https://schema.org",
+    "@graph": [{
     "@type": "TouristDestination",
+    url: siteUrl + "/" + locale + "/destinations/" + d.slug,
+    inLanguage: locale,
     name: getLocalized(d.name, locale),
     description: getLocalized(d.shortDescription, locale),
     image: d.images,
@@ -69,6 +72,10 @@ export default async function DestinationDetail({ params }: { params: Promise<{ 
       ? { "@type": "GeoCoordinates", latitude: d.coordinates.lat, longitude: d.coordinates.lng }
       : undefined,
     touristType: locale === "es" ? "Spanish travellers" : "International travellers",
+    }, breadcrumbSchema(locale, [
+      { name: locale === "fi" ? "Kohteet" : locale === "es" ? "Destinos" : locale === "de" ? "Reiseziele" : "Destinations", path: "destinations" },
+      { name: getLocalized(d.name, locale), path: "destinations/" + d.slug },
+    ])],
   };
 
   const copy = locale === "fi"

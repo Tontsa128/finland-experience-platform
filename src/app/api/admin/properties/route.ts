@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getAdminContext } from "@/lib/admin-auth";
 import { firstValidHttpUrl } from "@/lib/utils";
+import { validateCmsPublish } from "@/lib/cms-publish-validation";
 
 export const dynamic = "force-dynamic";
 const locales = ["fi", "es", "en"] as const;
@@ -36,6 +37,12 @@ function validate(body: Payload) {
   if (body.mediaIds && (!Array.isArray(body.mediaIds) || body.mediaIds.some((id) => typeof id !== "string" || !id.trim()))) {
     errors.push("mediaIds must contain non-empty IDs");
   }
+  errors.push(...validateCmsPublish({
+    status: body.status,
+    hasMedia: Boolean(body.mediaIds?.length),
+    translations: body.translations,
+    requiredFields: ["name", "shortDescription"],
+  }).errors);
   return errors;
 }
 

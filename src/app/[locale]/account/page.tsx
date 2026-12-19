@@ -65,9 +65,9 @@ export default function AccountPage() {
     router.refresh();
   }
 
-  if(loading)return <main className="min-h-[70vh] grid place-items-center bg-slate-50"><div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-500"/></main>;
+  if(loading)return <div className="min-h-[70vh] grid place-items-center bg-slate-50"><div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-500"/></div>;
 
-  return <main className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16"><div className="mx-auto max-w-3xl">
+  return <div className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16"><div className="mx-auto max-w-3xl">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div><p className="text-sm font-semibold uppercase tracking-[.18em] text-emerald-700">{copy.eyebrow}</p><h1 className="mt-2 text-3xl font-bold text-slate-950">{copy.title}</h1><p className="mt-2 text-slate-500">{copy.intro}</p></div>
       <button onClick={logout} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700">{copy.logout}</button>
@@ -88,5 +88,5 @@ export default function AccountPage() {
       <h2 className="font-semibold text-slate-900">{copy.travelRequests}</h2>
       <p className="mt-1 leading-6">{copy.travelRequestsText}</p>
     </section>
-  </div></main>;
+  </div></div>;
 }

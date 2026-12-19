@@ -110,7 +110,7 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
   ];
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="relative overflow-hidden bg-brand-950 py-24 text-white sm:py-32">
@@ -167,6 +167,6 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
       <section className="container-narrow py-14 text-sm leading-7 text-slate-600 sm:py-20">
         <p>{isEs ? "cabañas exclusivas con sauna en Finlandia · alquiler de cabañas junto al lago · casas tradicionales del archipiélago finlandés · sauna de humo tradicional · retiro de bienestar y naturaleza · kayak en el Parque Nacional de Teijo · ciclismo por el archipiélago · gastronomía local · eventos de otoño y Navidad" : isEn ? "Private cottages with sauna · lakeside accommodation · traditional archipelago cabins · smoke sauna · nature retreats · Teijo kayaking · archipelago cycling · local food · seasonal events" : "Saunamökit · järvi- ja merenrantamajoitus · saariston mökit · savusaunat · luontoretket · Teijon melonta · saaristopyöräily · lähiruoka · syksyn ja joulun tapahtumat"}</p>
       </section>
-    </main>
+    </div>
   );
 }

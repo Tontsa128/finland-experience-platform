@@ -16,6 +16,26 @@ import { getSaloAreaCategories, saloCategorySlugs } from "@/lib/salo-categories"
 
 export const revalidate = 3600;
 
+/** hreflang alternates for a locale-independent path, incl. x-default. */
+function alternates(path: string) {
+  return {
+    languages: {
+      ...Object.fromEntries(locales.map((locale) => [locale, siteUrl + "/" + locale + (path ? "/" + path : "")])),
+      "x-default": siteUrl + "/en" + (path ? "/" + path : ""),
+    },
+  };
+}
+
+function entry(path: string, locale: string, changeFrequency: "daily" | "weekly" | "monthly", priority: number, images?: string[]) {
+  return {
+    url: siteUrl + "/" + locale + (path ? "/" + path : ""),
+    changeFrequency,
+    priority,
+    alternates: alternates(path),
+    ...(images && images.length ? { images } : {}),
+  };
+}
+
 const basePaths = [
   "",
   "destinations",
@@ -80,34 +100,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   );
   const staticEntries = locales.flatMap((locale) =>
-    [...basePaths, ...saloAreaPaths, ...saloCategoryPaths].map((path) => ({
-      url: siteUrl + "/" + locale + (path ? "/" + path : ""),
-      changeFrequency: path === "" ? "daily" as const : "weekly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })),
+    [...basePaths, ...saloAreaPaths, ...saloCategoryPaths].map((path) =>
+      entry(path, locale, path === "" ? "daily" : "weekly", path === "" ? 1 : 0.8),
+    ),
   );
 
   const providerEntries: MetadataRoute.Sitemap = [
     ...saloProviders.flatMap((provider) =>
-      locales.map((locale) => ({
-        url: siteUrl + "/" + locale + "/providers/salo-" + provider.id,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      })),
+      locales.map((locale) => entry("providers/salo-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
     ),
     ...kimitoonProviders.flatMap((provider) =>
-      locales.map((locale) => ({
-        url: siteUrl + "/" + locale + "/providers/kimitoon-" + provider.id,
-        changeFrequency: "monthly" as const,
-        priority: 0.65,
-      })),
+      locales.map((locale) => entry("providers/kimitoon-" + provider.id, locale, "monthly", 0.65, provider.image ? [provider.image] : undefined)),
     ),
     ...luxuryDirectory.flatMap((provider) =>
-      locales.map((locale) => ({
-        url: siteUrl + "/" + locale + "/providers/directory-" + provider.id,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      })),
+      locales.map((locale) => entry("providers/directory-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
     ),
   ];
 
@@ -127,33 +133,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const dynamicEntries: MetadataRoute.Sitemap = [
       ...destinations.flatMap((item) =>
-        locales.map((locale) => ({
-          url: siteUrl + "/" + locale + "/destinations/" + canonicalDestinationSlug(item.slug),
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-        })),
+        locales.map((locale) => entry("destinations/" + canonicalDestinationSlug(item.slug), locale, "weekly", 0.7)),
       ),
       ...properties.flatMap((item) =>
-        locales.map((locale) => ({
-          url: siteUrl + "/" + locale + "/accommodations/" + item.slug,
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-        })),
+        locales.map((locale) => entry("accommodations/" + item.slug, locale, "weekly", 0.7)),
       ),
       ...experiences.flatMap((item) =>
-        locales.map((locale) => ({
-          url: siteUrl + "/" + locale + "/experiences/" + item.slug,
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-        })),
+        locales.map((locale) => entry("experiences/" + item.slug, locale, "weekly", 0.7)),
       ),
 
       ...blogPosts.flatMap((post) =>
-        locales.map((locale) => ({
-          url: siteUrl + "/" + locale + "/blog/" + post.slug,
-          changeFrequency: "monthly" as const,
-          priority: 0.6,
-        })),
+        locales.map((locale) => entry("blog/" + post.slug, locale, "monthly", 0.6)),
       ),
       ...((pagesResult.data ?? []).map((page) => ({
         url: siteUrl + "/" + page.locale + "/pages/" + page.slug,

@@ -57,7 +57,7 @@ export default function CustomerLoginPage() {
   }
 
   return (
-    <main className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16">
+    <div className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16">
       <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[.18em] text-emerald-700">Finland Experience</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950">{copy.title}</h1>
@@ -65,13 +65,13 @@ export default function CustomerLoginPage() {
         <form onSubmit={submit} className="mt-7 space-y-4">
           <label className="block text-sm font-semibold text-slate-700">{copy.email}
             <span className="mt-2 flex items-center rounded-xl border border-slate-200 px-3">
-              <Mail className="h-4 w-4 text-slate-400" />
+              <Mail className="h-4 w-4 text-slate-500" />
               <input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full px-3 py-3 outline-none" placeholder={copy.emailPlaceholder} />
             </span>
           </label>
           <label className="block text-sm font-semibold text-slate-700">{copy.password}
             <span className="mt-2 flex items-center rounded-xl border border-slate-200 px-3">
-              <LockKeyhole className="h-4 w-4 text-slate-400" />
+              <LockKeyhole className="h-4 w-4 text-slate-500" />
               <input required type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-3 py-3 outline-none" />
             </span>
           </label>
@@ -80,6 +80,6 @@ export default function CustomerLoginPage() {
         </form>
         <p className="mt-5 text-center text-sm text-slate-500">{copy.registerPrompt} <Link className="font-semibold text-emerald-700" href={`/${locale}/account/register`}>{copy.register}</Link></p>
       </section>
-    </main>
+    </div>
   );
 }

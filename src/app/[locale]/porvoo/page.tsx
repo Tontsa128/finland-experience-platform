@@ -103,7 +103,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
   const icons = [BedDouble, Coffee, Palette, Waves];
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image
@@ -176,6 +176,6 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

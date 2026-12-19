@@ -50,7 +50,7 @@ export default function CustomerRegisterPage() {
   const set = (key: "firstName" | "lastName" | "email" | "password" | "confirm", value: string) => setForm(current => ({ ...current, [key]: value }));
 
   return (
-    <main className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16">
+    <div className="min-h-[calc(100svh-4rem)] bg-slate-50 px-4 py-10 sm:py-16">
       <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[.18em] text-emerald-700">Finland Experience</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950">{copy.title}</h1>
@@ -69,6 +69,6 @@ export default function CustomerRegisterPage() {
         </form>
         <p className="mt-5 text-center text-sm text-slate-500">{copy.loginPrompt} <Link className="font-semibold text-emerald-700" href={`/${locale}/account/login`}>{copy.login}</Link></p>
       </section>
-    </main>
+    </div>
   );
 }
