@@ -6,7 +6,8 @@ import {
   getPublishedExperiences,
 } from "@/lib/public-content";
 
-const languages = new Set(["fi", "en", "es"]);
+const languages = new Set(["fi", "en", "es", "de"]);
+import { searchAdvisorCatalog, type AdvisorLanguage } from "@/lib/travel-advisor-search";
 
 export async function POST(request: Request) {
   const limit = rateLimit(requestKey(request,"travel-advisor"),20,60_000);
@@ -80,8 +81,15 @@ export async function POST(request: Request) {
     );
   }
 
+  const fallback = () =>
+    NextResponse.json({
+      ...searchAdvisorCatalog(catalog, question, language as AdvisorLanguage),
+      verifiedOnly: true,
+      source: "catalogue-search",
+    });
+
   const languageName =
-    language === "es" ? "European Spanish" : language === "en" ? "English" : "Finnish";
+    language === "es" ? "European Spanish" : language === "en" ? "English" : language === "de" ? "German" : "Finnish";
   const prompt = [
     "You are Finland Experience's factual travel advisor.",
     "Answer ONLY from the VERIFIED CATALOGUE JSON below.",
@@ -98,7 +106,9 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    return NextResponse.json({ error: "AI advisor is not configured." }, { status: 503 });
+    // No paid AI key configured: answer from the verified catalogue with the
+    // deterministic multilingual search instead of failing.
+    return fallback();
   }
 
   let response: Response;
@@ -121,26 +131,17 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(20000),
     });
   } catch {
-    return NextResponse.json(
-      { error: "AI advisor is temporarily unavailable." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   if (!response.ok) {
-    return NextResponse.json(
-      { error: "AI advisor is temporarily unavailable." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   const data = await response.json();
   const raw = typeof data.output_text === "string" ? data.output_text.trim() : "";
   if (!raw) {
-    return NextResponse.json(
-      { error: "AI advisor returned no answer." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   let parsed: { answer?: unknown; recommendations?: unknown };
@@ -181,10 +182,7 @@ export async function POST(request: Request) {
 
   const answer = typeof parsed.answer === "string" ? parsed.answer.trim() : "";
   if (!answer) {
-    return NextResponse.json(
-      { error: "AI advisor returned no answer." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   return NextResponse.json({ answer, recommendations, verifiedOnly: true });
