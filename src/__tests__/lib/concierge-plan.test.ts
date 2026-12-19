@@ -90,8 +90,10 @@ test("concierge builds a proposal without an AI key in Finnish", () => {
     budget: 250,
     language: "fi",
   });
-  assert.match(plan.summary, /5 päivän/);
   assert.ok(plan.days.length > 0);
+  assert.ok(plan.days.length <= 5);
+  assert.match(plan.summary, new RegExp(`${plan.days.length} päivän`));
+  if (plan.days.length < 5) assert.match(plan.summary, /Pyysit 5 päivää/);
   const slugs = plan.days.flatMap((day) => day.items.map((item) => item.slug));
   assert.ok(slugs.includes("mokki"), "stay included");
   assert.equal(new Set(slugs).size, slugs.length, "no duplicate cards");
@@ -124,6 +126,32 @@ test("concierge proposal works in Spanish and German", () => {
   });
   assert.match(de.summary, /Vorschlag für 2 Tage/);
   assert.equal(de.days[0].title, "Tag 1");
+});
+
+test("concierge summary matches the days actually populated by the catalogue", () => {
+  const plan = buildConciergePlan(catalog, {
+    question: "Rauhallinen mökki saunalla",
+    interests: ["sauna", "sea", "food"],
+    days: 10,
+    people: 2,
+    budget: 0,
+    language: "fi",
+  });
+  assert.ok(plan.days.length > 0 && plan.days.length < 10);
+  assert.match(plan.summary, new RegExp(`${plan.days.length} päivän`));
+  assert.match(plan.summary, /Pyysit 10 päivää/);
+});
+
+test("concierge handles invalid day counts without producing NaN", () => {
+  const plan = buildConciergePlan(catalog, {
+    question: "sauna",
+    interests: ["sauna"],
+    days: Number.NaN,
+    people: 1,
+    budget: 0,
+    language: "en",
+  });
+  assert.doesNotMatch(plan.summary, /NaN/);
 });
 
 test("concierge reports an empty result in the user's language, not a technical error", () => {

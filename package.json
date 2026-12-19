@@ -2,7 +2,7 @@
   "name": "finland-experience-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "Multilingual Finnish travel destination marketplace and concierge platform (FI/ES/EN)",
+  "description": "Multilingual Finnish travel destination marketplace and concierge platform (FI/EN/ES/DE)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
