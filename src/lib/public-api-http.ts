@@ -34,6 +34,10 @@ export function publicApiJson(request: Request, body: unknown, status = 200) {
     headers: {
       ...CORS_HEADERS,
       "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+      // Netlify's durable cache otherwise keys only on the path and would
+      // serve one query's response (e.g. ?q=sauna) for every other query.
+      "Netlify-Vary": "query",
+      "CDN-Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
       "X-RateLimit-Limit": "120",
       "X-RateLimit-Remaining": String(limit.remaining),
     },
