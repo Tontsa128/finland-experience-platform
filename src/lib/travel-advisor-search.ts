@@ -88,6 +88,11 @@ export function searchAdvisorCatalog(
       if (score > 0) scored.push({ type: group.type, item, score });
     }
   }
+  if (!scored.length && tokens.some((t) => matchesSearchQuery(t, ["family activities perheaktiviteetit"]))) {
+    // Quick-suggestion intent ("Perheaktiviteetit") with no explicit family
+    // tags in the catalogue: surface verified experiences as activities.
+    for (const item of catalog.experiences) scored.push({ type: "experience", item, score: 1 });
+  }
   scored.sort((a, b) => b.score - a.score);
   const recommendations = scored.slice(0, limit).map(({ type, item }) => ({
     type,

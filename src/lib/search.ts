@@ -8,7 +8,7 @@ const synonymGroups: Record<string, string[]> = {
   hiking: ["nature", "luonto", "retkeily", "vaellus", "hiking", "trail", "outdoors", "naturaleza", "senderismo", "forest", "metsa", "natur", "wandern", "wanderweg", "wald", "nationalpark"],
   culture: ["culture", "kulttuuri", "museo", "museum", "historia", "history", "heritage", "ruukki", "cultura", "kultur", "geschichte", "sehenswurdigkeiten"],
   stay: ["stay", "overnight", "yopya", "yopyminen", "yopymispaikka", "majoitus", "majoitukset", "alojamiento", "accommodation", "hotel", "hotellit", "cabin", "cottage", "mokki", "guesthouse", "unterkunft", "unterkunfte", "ferienhaus", "pension", "ubernachtung"],
-  family: ["family", "families", "kids", "children", "child", "perhe", "perheille", "lapset", "lapsille", "lasten", "familia", "ninos", "familie", "kinder", "familienfreundlich"],
+  family: ["perheaktiviteetit", "perheaktiviteetti", "aktiviteetit", "aktiviteetti", "activities", "activity", "actividades", "aktivitaten", "family", "families", "kids", "children", "child", "perhe", "perheille", "lapset", "lapsille", "lasten", "familia", "ninos", "familie", "kinder", "familienfreundlich"],
   pets: ["dog", "dogs", "pet", "pets", "koira", "koiran", "koirat", "lemmikki", "lemmikit", "perro", "perros", "mascotas", "hund", "hunde", "haustiere"],
   winter: ["winter", "talvi", "talvella", "revontulet", "aurora", "northern lights", "hiihto", "lumikenkaily", "invierno", "auroras", "boreales", "nordlichter", "polarlichter", "schnee", "ski"],
   beach: ["beach", "swimming", "swim", "uimaranta", "ranta", "uinti", "uiminen", "playa", "nadar", "strand", "schwimmen", "badestrand"],

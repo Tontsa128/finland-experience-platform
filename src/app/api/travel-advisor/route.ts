@@ -64,7 +64,7 @@ export async function POST(request: Request) {
         name: item.name,
         description: item.description,
         region: item.region,
-        tags: [item.category],
+        tags: [item.category, ...(item.audienceTags ?? []), ...(item.experienceTags ?? []), ...(item.seasonTags ?? [])],
         price: item.price,
         verified: true,
       })),
