@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, MapPin, Sparkles, Tag } from "lucide-react";
 import type { Locale } from "@/types";
+import { providerImageAlt } from "@/lib/image-alt";
 import { luxuryDirectory } from "@/lib/luxury-directory";
 import { localized } from "@/lib/utils";
 
@@ -79,7 +80,7 @@ export function LuxuryDirectory({ locale }: { locale: Locale }) {
             <article key={entry.id} className="group overflow-hidden rounded-[1.75rem] bg-white shadow-soft">
               {entry.image ? (
                 <Link href={`/${locale}/providers/directory-${entry.id}`} aria-label={`${entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name} — ${l.details}`} className="relative block aspect-[16/10] overflow-hidden bg-brand-100">
-                  <Image src={entry.image} alt={entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={entry.image} alt={providerImageAlt(entry.nameByLocale?.[locale] || entry.nameByLocale?.en || entry.name, locale)} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </Link>
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center bg-brand-950 p-8 text-white">

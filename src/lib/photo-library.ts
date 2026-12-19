@@ -6,7 +6,6 @@ export type PhotoCredit = {
 };
 
 export const photoLibrary = {
-  hero: "https://upload.wikimedia.org/wikipedia/commons/9/91/Mathildedal_harbour_sunset.jpg",
   helsinkiHarbour: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Helsinki_Harbour,_Satama,_Finland,_Suomi.jpg",
   tampereTammerkoski: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tammerkoski_Tampere.jpg",
   mathildedalVillage: "https://upload.wikimedia.org/wikipedia/commons/0/08/Anttipoffi_workers%27_quarters_in_Mathildedal.jpg",
@@ -14,7 +13,6 @@ export const photoLibrary = {
   mathildanMarinaDining: "https://cdn-datahub.visitfinland.com/images/8d9a8210-e7a8-11ef-a1a5-c5de292a73ba.jpeg?s=1280",
   naantaliOldTown: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Old_Town_of_Naantali%2C_Finland.jpg",
   turkuAura: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Aura_river_in_Turku.jpg",
-  hanko: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hanko_aerial_1.jpg",
   aland: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kastelholm_2026-08-09_image12.jpg",
   teijoNationalPark: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Punassuo2.jpg",
   porvoo: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Porvoo_old_town.jpg",
@@ -43,6 +41,14 @@ export const photoLibrary = {
   matildanKesakauppa: "https://visitmathildedal.fi/sites/default/files/styles/390_s_c/public/listauskuvat/kesakauppa.png?itok=8IAi9w4T",
   rosalaVikingCentre: "https://cdn.johku.com/rosala/largefiles/577.jpg",
   rosalaVikingHall: "https://cdn.johku.com/rosala/largefiles/44-RVC%20hallen%20forneldar%202017.jpg",
+  alandBadhusparken: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Badhusparken_Mariehamn_2011-10-11_image10.jpg",
+  turkuCastle: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Turku_Castle.jpg",
+  loviisaWoodenHouses: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Loviisa_Holzh_4%2B.JPG",
+  bengtskarLighthouse: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bengtsk%C3%A4r_2007.jpg",
+  midsummerBonfire: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Midsummer_bonfire_in_Pielavasi%2C_Finland.JPG",
+  archipelagoCycling: "https://cdn-datahub.visitfinland.com/images/1d02a290-5286-11ec-ae70-f70f11991cb8-cycling-along-the-archipelago-trail%20(1).jpg?s=1024",
+  sarkisaloFishing: "https://www.ylostalo.fi/wp-content/uploads/2026/04/HeroKalastus-4-1024x768.webp",
+  dalsbrukIronworks: "https://teollisuusperintoreitti.fi/wp-content/uploads/2025/04/Taalintehdas_20191004_163354-1024x576.jpg",
 } as const;
 
 export const photoCredits: PhotoCredit[] = [
@@ -53,7 +59,6 @@ export const photoCredits: PhotoCredit[] = [
   { url: photoLibrary.mathildedalVillage, credit: "Kotivalo", license: "CC BY-SA 3.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Anttipoffi_workers%27_quarters_in_Mathildedal.jpg" },
   { url: photoLibrary.naantaliOldTown, credit: "Tatu Kosonen", license: "CC BY-SA 4.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Old_Town_of_Naantali,_Finland.jpg" },
   { url: photoLibrary.turkuAura, credit: "Anssi Koskinen", license: "CC BY 2.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Aura_river_in_Turku.jpg" },
-  { url: photoLibrary.hanko, credit: "Kallerna", license: "CC BY-SA 4.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Hanko_aerial_1.jpg" },
   { url: photoLibrary.aland, credit: "Håkan Skogsjö", license: "CC BY-SA 4.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Kastelholm_2026-08-09_image12.jpg" },
   { url: photoLibrary.teijoNationalPark, credit: "Vnnen", license: "CC BY-SA 4.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Punassuo2.jpg" },
   { url: photoLibrary.porvoo, credit: "Teemu Eskola", license: "CC BY-SA 3.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Porvoo_old_town.jpg" },
@@ -82,6 +87,14 @@ export const photoCredits: PhotoCredit[] = [
   { url: photoLibrary.matildanKesakauppa, credit: "Visit Mathildedal", license: "Visit Mathildedal website image", sourcePage: "https://visitmathildedal.fi/fi/ostokset" },
   { url: photoLibrary.rosalaVikingCentre, credit: "Rosala & Bengtskär Booking Office / Rosala Viking Centre", license: "Provider/partner image", sourcePage: "https://rosala.johku.com/fi_FI/tietoa-varaustoimistosta" },
   { url: photoLibrary.rosalaVikingHall, credit: "Rosala & Bengtskär Booking Office / Rosala Viking Centre", license: "Provider/partner image", sourcePage: "https://rosala.johku.com/fi_FI/tietoa-varaustoimistosta" },
+  { url: photoLibrary.alandBadhusparken, credit: "Håkan Skogsjö", license: "CC BY-SA 4.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Badhusparken_Mariehamn_2011-10-11_image10.jpg" },
+  { url: photoLibrary.turkuCastle, credit: "Markus Koljonen (Dilaudid)", license: "CC BY-SA 3.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Turku_Castle.jpg" },
+  { url: photoLibrary.loviisaWoodenHouses, credit: "Beckstet", license: "CC BY-SA 3.0", sourcePage: "https://commons.wikimedia.org/wiki/File:Loviisa_Holzh_4%2B.JPG" },
+  { url: photoLibrary.bengtskarLighthouse, credit: "Ville Mustonen", license: "CC BY (see source page)", sourcePage: "https://commons.wikimedia.org/wiki/File:Bengtsk%C3%A4r_2007.jpg" },
+  { url: photoLibrary.midsummerBonfire, credit: "Tumi-1983", license: "CC BY-SA / GFDL (see source page)", sourcePage: "https://commons.wikimedia.org/wiki/File:Midsummer_bonfire_in_Pielavasi,_Finland.JPG" },
+  { url: photoLibrary.archipelagoCycling, credit: "Visit Finland DataHub / Archipelago Trail", license: "Visit Finland DataHub partner image", sourcePage: "https://www.visitfinland.com/en/product/777caa29-951a-479f-b9b5-7c5bd729153c/the-archipelago-trail" },
+  { url: photoLibrary.sarkisaloFishing, credit: "Ylöstalo", license: "Provider website image", sourcePage: "https://www.ylostalo.fi/" },
+  { url: photoLibrary.dalsbrukIronworks, credit: "Teollisuusperintöreitti", license: "Industrial heritage route website image", sourcePage: "https://teollisuusperintoreitti.fi/kohteet/taalintehtaan-ruukkimuseo/" },
   // Built-in homepage hero carousel (src/lib/hero-default-slides.ts)
   { url: "/images/hero/archipelago.svg", credit: "Raul Ling / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/archipelago-7-28190261/" },
   { url: "/images/hero/sauna.svg", credit: "HUUM sauna heaters / Pexels", license: "Pexels License (free to use)", sourcePage: "https://www.pexels.com/photo/cozy-winter-sauna-with-ambient-lighting-31092926/" },

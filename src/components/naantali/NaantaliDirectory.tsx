@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink, Tag } from "lucide-react";
 import type { Locale } from "@/types";
+import { providerImageAlt } from "@/lib/image-alt";
 import { naantaliProviders } from "@/lib/naantali";
 import { localized } from "@/lib/utils";
 
@@ -30,7 +31,7 @@ export function NaantaliDirectory({ locale }: { locale: Locale }) {
             <article key={provider.id} className="group overflow-hidden rounded-[1.75rem] bg-white shadow-soft">
               {provider.image ? (
                 <div className="relative aspect-[16/10] overflow-hidden bg-brand-100">
-                  <Image src={provider.image} alt={provider.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={provider.image} alt={providerImageAlt(provider.name, locale)} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center bg-brand-950 p-8 text-center text-white"><ExternalLink className="h-9 w-9 text-gold-300" /></div>

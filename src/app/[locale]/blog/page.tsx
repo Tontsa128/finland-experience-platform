@@ -109,7 +109,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={post.image || editorialImages[index % editorialImages.length]}
-                    alt={getLocalized(post.title, locale)}
+                    alt={post.imageAlt?.[locale] || getLocalized(post.title, locale)}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition duration-700 group-hover:scale-105"

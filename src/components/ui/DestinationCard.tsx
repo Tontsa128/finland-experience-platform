@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "next-intl";
-import type { Destination } from "@/types";
+import type { Destination, Locale } from "@/types";
+import { providerImageAlt } from "@/lib/image-alt";
 import { photoLibrary } from "@/lib/photo-library";
 import { canonicalDestinationSlug } from "@/lib/utils";
 
@@ -24,10 +25,11 @@ function destinationFallback(slug: string): string {
 }
 
 export function DestinationCard({ destination, index = 0 }: { destination: Destination; index?: number }) {
-  const locale = useLocale() as "fi" | "es" | "en";
+  const locale = useLocale() as Locale;
   const fallbackImage = destinationFallback(destination.slug);
   const [imageSrc, setImageSrc] = useState(destination.images?.[0] || fallbackImage);
   const name = destination.name[locale] || destination.name.en;
+  const alt = destination.imageAlts?.[0]?.[locale] || providerImageAlt(name, locale);
   const description = destination.shortDescription[locale] || destination.shortDescription.en;
 
   return (
@@ -37,7 +39,7 @@ export function DestinationCard({ destination, index = 0 }: { destination: Desti
     >
       <Image
         src={imageSrc}
-        alt={name}
+        alt={alt}
         fill
         priority={index < 2}
         sizes="(max-width:768px) 100vw, (max-width: 1024px) 50vw, 33vw"

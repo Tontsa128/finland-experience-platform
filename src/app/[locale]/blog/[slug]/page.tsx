@@ -62,7 +62,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <article>
         <section className="relative min-h-[60vh] overflow-hidden bg-brand-950 text-white">
-          {post.image ? <Image src={post.image} alt={title} fill priority sizes="100vw" className="object-cover opacity-60" /> : null}
+          {post.image ? <Image src={post.image} alt={post.imageAlt?.[locale] || title} fill priority sizes="100vw" className="object-cover opacity-60" /> : null}
           <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/40 to-transparent" />
           <div className="container-narrow relative flex min-h-[60vh] items-end py-16 sm:py-24">
             <div className="max-w-4xl">

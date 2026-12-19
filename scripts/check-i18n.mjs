@@ -204,7 +204,8 @@ const providerImageCount = [...providerArraySource.matchAll(/^\s+image:\s*/gm)].
 const providerCreditCount = [...providerArraySource.matchAll(/^\s+imageCredit:\s*/gm)].length;
 // An image may be omitted intentionally while its reuse rights are being confirmed.
 // Keep this allow-list exact so other accidental image removals still fail CI.
-const approvedNoImageProviderIds = new Set(["meri-teijo-golf"]);
+// kruuvan-mokit: provider site/image did not respond on 2026-12-19; imageless card instead of a generic photo.
+const approvedNoImageProviderIds = new Set(["meri-teijo-golf", "kruuvan-mokit"]);
 const missingImageProviderIds = providerBlocks
   .filter((match) => !/^\s+image:\s*/m.test(match[2]))
   .map((match) => match[1]);

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Tag } from "lucide-react";
 import type { Locale } from "@/types";
+import { providerImageAlt } from "@/lib/image-alt";
 import { saloProviders, type SaloProvider } from "@/lib/salo";
 import { areaCopy, areaProviderIds, type SaloArea } from "@/lib/salo-areas";
 import { localized } from "@/lib/utils";
@@ -65,7 +66,7 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
                         <>
                           <Image
                             src={provider.image}
-                            alt={name}
+                            alt={providerImageAlt(name, locale)}
                             fill
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover transition duration-700 ease-out group-hover:scale-105"

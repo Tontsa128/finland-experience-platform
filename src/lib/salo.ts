@@ -65,8 +65,8 @@ export const saloProviders: SaloProvider[] = [
       en: "Local tourism and events guide for Mathildedal.",
     },
     url: "https://visitmathildedal.fi",
-    image: photoLibrary.mathildedalHarbour,
-    imageCredit: "Visit Mathildedal / Wikimedia Commons licensed harbour photo",
+    image: photoLibrary.mathildedalChristmas,
+    imageCredit: "Visit Mathildedal",
   },
   {
     id: "hotel-mathildedal",
@@ -679,9 +679,8 @@ export const saloProviders: SaloProvider[] = [
       en: "Villa Kruuva for eight by a sea bay, equipped for year-round stays and sauna relaxation.",
     },
     url: "https://www.kruuvanmokit.fi",
-    image: "https://www.kruuvanmokit.fi/wp-content/uploads/2022/08/Villa_Kruuva-maisema-01-3-819x1024.webp",
-    imageCredit: "Kruuvan mökit — official provider website",
-    imageSource: "https://www.kruuvanmokit.fi/",
+    // No image: the provider site/image did not respond on 2026-12-19, so the
+    // card renders imageless instead of showing a generic photo as its own.
   },
   {
     id: "meri-veikko",

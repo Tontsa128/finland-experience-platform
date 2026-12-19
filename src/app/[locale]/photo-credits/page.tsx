@@ -54,8 +54,8 @@ export default async function PhotoCreditsPage({
           <p className="mt-2 text-sm leading-7 text-slate-700">{c.note}</p>
         </aside>
         <div className="mt-10 grid gap-4">
-          {[...photoCredits, { credit: "Majatalo ja Ravintola Kansakoulu / palveluntarjoajan oma kuva", license: "Provider website image", sourcePage: "https://www.majatalokansakoulu.fi/" }, ...Object.values(providerImages).map((p) => ({ credit: p.credit, license: "Provider website image", sourcePage: p.source }))].map((photo) => (
-            <article key={photo.sourcePage} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-soft">
+          {[...photoCredits, { credit: "Majatalo ja Ravintola Kansakoulu / palveluntarjoajan oma kuva", license: "Provider website image", sourcePage: "https://www.majatalokansakoulu.fi/" }, ...Object.values(providerImages).map((p) => ({ credit: p.credit, license: "Provider website image", sourcePage: p.source }))].map((photo, index) => (
+            <article key={`${photo.sourcePage}-${index}`} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-soft">
               <p className="font-semibold text-brand-950">{photo.credit}</p>
               <p className="mt-1 text-sm text-slate-600">{c.sourceNote}: {photo.license}</p>
               <Link href={photo.sourcePage} target="_blank" rel="noreferrer" className="mt-4 inline-flex text-sm font-bold text-brand-700 hover:text-brand-950">

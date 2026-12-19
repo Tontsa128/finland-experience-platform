@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/types";
+import { providerImageAlt } from "@/lib/image-alt";
 import { getKimitoonProviders, type KimitoonCategory } from "@/lib/kimitoon-providers";
 
 const labels: LocalizedContent<{ title: string; open: string; source: string; recordSource: string; empty: string }> = {
@@ -45,7 +46,7 @@ export function KimitoonProviderCards({ locale, category }: { locale: Locale; ca
             <Link href={`/${locale}/providers/kimitoon-${item.id}?from=${category}`} className="block">
               <div className="relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800">
                 {cardImage ? (
-                  <img src={cardImage} alt={item.name[locale] ?? item.name.en} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src={cardImage} alt={providerImageAlt(item.name[locale] ?? item.name.en, locale)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 ) : (
                   <div className="px-6 text-center text-white">
                     <p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">{item.kind === "resource" ? (locale === "fi" ? "Virallinen tietolähde" : locale === "es" ? "Fuente oficial" : "Official resource") : item.kind === "place" ? (locale === "fi" ? "Kohde" : locale === "es" ? "Lugar" : "Place") : (locale === "fi" ? "Palveluntarjoaja" : locale === "es" ? "Proveedor" : "Provider")}</p>

@@ -18,6 +18,8 @@ export interface Destination {
   shortDescription: LocalizedContent<string>;
   region: string;
   images: string[];
+  /** Alt text per image, aligned with `images`, in fi/en/es/de. */
+  imageAlts?: LocalizedContent<string>[];
   priceFrom: number;
   featured: boolean;
   coordinates?: { lat: number; lng: number };
@@ -67,6 +69,10 @@ export interface Cabin {
   region: string;
   pricePerNight: number;
   images: string[];
+  /** Alt text per image, aligned with `images`, in fi/en/es/de. */
+  imageAlts?: LocalizedContent<string>[];
+  /** True when the card image is a neutral generic illustration, not the provider's own photo. */
+  imageIsGeneric?: boolean;
   features: string[];
   maxGuests: number;
   bedrooms: number;
@@ -91,6 +97,8 @@ export interface Experience {
   price: number;
   duration: string;
   images: string[];
+  /** Alt text per image, aligned with `images`, in fi/en/es/de. */
+  imageAlts?: LocalizedContent<string>[];
   category: string;
   region: string;
   maxParticipants?: number;
@@ -378,6 +386,7 @@ export interface BlogPost {
   excerpt: LocalizedContent<string>;
   content: LocalizedContent<string>;
   image: string;
+  imageAlt?: LocalizedContent<string>;
   author: string;
   publishedAt: string;
   tags: string[];

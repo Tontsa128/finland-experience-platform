@@ -24,7 +24,7 @@ type Place = {
   region: Localized;
   image: string;
   imageAlt: Localized;
-  gallery: string[];
+  gallery: Array<{ src: string; alt: Localized }>;
   intro: Localized;
   stay: Localized;
   food: Localized;
@@ -43,7 +43,7 @@ const places: Place[] = [
     region: { fi: "Salo · Lounais-Suomi", es: "Salo · Suroeste de Finlandia", en: "Salo · Southwest Finland" },
     image: photoLibrary.mathildedalHarbour,
     imageAlt: { fi: "Mathildedalin satama ja meri", es: "Puerto y mar de Mathildedal", en: "Mathildedal harbour and sea" },
-    gallery: [photoLibrary.mathildedalVillage, photoLibrary.teijoNationalPark, photoLibrary.sauna],
+    gallery: [{ src: photoLibrary.mathildedalVillage, alt: { fi: "Mathildedalin historiallisia työläisasuntoja", en: "Historic workers' housing in Mathildedal", es: "Viviendas históricas de obreros en Mathildedal", de: "Historische Arbeiterhäuser in Mathildedal" } },{ src: photoLibrary.teijoNationalPark, alt: { fi: "Punassuon suo Teijon kansallispuistossa", en: "Punassuo bog in Teijo National Park", es: "Turbera de Punassuo en el Parque Nacional de Teijo", de: "Punassuo-Moor im Nationalpark Teijo" } },{ src: photoLibrary.sarkisalo, alt: { fi: "Ulkoluodon silta Särkisalossa", en: "Ulkoluoto Bridge in Särkisalo", es: "Puente de Ulkoluoto en Särkisalo", de: "Ulkoluoto-Brücke in Särkisalo" } }],
     intro: {
       fi: "Mathildedal on historiallinen ruukkikylä meren ja Teijon kansallispuiston välissä. Ruukkimiljöö, pienet putiikit, kahvilat, ravintolat ja luonto tekevät paikasta poikkeuksellisen helposti lähestyttävän Slow Finland -kohteen.",
       es: "Mathildedal es un histórico pueblo siderúrgico entre el mar y el Parque Nacional de Teijo. Su mezcla de patrimonio industrial, pequeñas tiendas, cafés, restaurantes y naturaleza convierte el lugar en una escapada muy especial.",
@@ -96,7 +96,7 @@ const places: Place[] = [
     region: { fi: "Naantali · Turun seutu", es: "Naantali · Región de Turku", en: "Naantali · Turku region" },
     image: photoLibrary.naantaliOldTown,
     imageAlt: { fi: "Naantalin vanhakaupunki", es: "Casco antiguo de Naantali", en: "Old Town of Naantali" },
-    gallery: [photoLibrary.naantaliHarbour, photoLibrary.turkuArchipelagoHouse],
+    gallery: [{ src: photoLibrary.naantaliHarbour, alt: { fi: "Naantalin satama ja kirkko", en: "Naantali harbour and church", es: "Puerto e iglesia de Naantali", de: "Hafen und Kirche von Naantali" } }],
     intro: {
       fi: "Naantali yhdistää vanhankaupungin, sataman, meren ja saariston. Se on helppo paikka aloittaa saaristopäivä, ja pienempi Saariston rengastie tarjoaa yhden tai kahden päivän oman retken.",
       es: "Naantali combina casco antiguo, puerto, mar y archipiélago. Es un punto de partida natural para el mar y para la Small Archipelago Trail.",
@@ -141,7 +141,7 @@ const places: Place[] = [
     region: { fi: "Turku · Aurajoki · saaristo", es: "Turku · río Aura · archipiélago", en: "Turku · Aura River · archipelago" },
     image: photoLibrary.turkuAura,
     imageAlt: { fi: "Aurajoki Turussa", es: "Río Aura en Turku", en: "Aura River in Turku" },
-    gallery: [photoLibrary.turkuArchipelago, photoLibrary.turkuArchipelagoHouse],
+    gallery: [{ src: photoLibrary.turkuArchipelago, alt: { fi: "Kallioinen saaristoranta Saaristomerellä", en: "Rocky archipelago shore in the Archipelago Sea", es: "Costa rocosa en el mar del Archipiélago", de: "Felsige Schärenküste in der Schärensee" } },{ src: photoLibrary.turkuCastle, alt: { fi: "Turun linna", en: "Turku Castle", es: "Castillo de Turku", de: "Burg Turku" } }],
     intro: {
       fi: "Turku on rannikkokaupunki, jossa kaupungin historia ja saaristo liittyvät toisiinsa luonnollisesti. Aurajoki, Turun linna, museot, ruoka ja saaristopäivät tekevät siitä vahvan tukikohdan.",
       es: "Turku es una ciudad costera donde historia y archipiélago están estrechamente conectados. El río Aura, el castillo, los museos, la gastronomía y las islas forman una base muy completa.",
@@ -184,9 +184,9 @@ const places: Place[] = [
     slug: "hanko",
     name: { fi: "Hanko & läntinen rannikko", es: "Hanko y la costa oeste", en: "Hanko & the Western Coast" },
     region: { fi: "Hanko · Suomen eteläkärki", es: "Hanko · extremo sur de Finlandia", en: "Hanko · southernmost Finland" },
-    image: photoLibrary.hanko,
+    image: photoLibrary.hankoAerial,
     imageAlt: { fi: "Hanko ilmasta", es: "Hanko desde el aire", en: "Hanko from the air" },
-    gallery: [photoLibrary.hanko],
+    gallery: [{ src: photoLibrary.hankoRegattaBeach, alt: { fi: "Regattanrannan hiekkaranta Hangossa", en: "Regatta Beach in Hanko", es: "Playa de Regatta en Hanko", de: "Regatta-Strand in Hanko" } }],
     intro: {
       fi: "Hanko on meri kolmelta suunnalta. Eteläinen sijainti, hiekkarannat, sileät kalliot, huvilat ja satamat antavat kaupungille oman kylpyläkaupunkimaisen tunnelmansa.",
       es: "Hanko está rodeado por el mar en tres lados. Su costa, playas, rocas, villas y puertos crean una identidad propia de ciudad balnearia.",
@@ -229,7 +229,7 @@ const places: Place[] = [
     region: { fi: "Saaristomeri · Ahvenanmaa", es: "Mar del Archipiélago · Åland", en: "Archipelago Sea · Åland" },
     image: photoLibrary.aland,
     imageAlt: { fi: "Ahvenanmaan saaristomaisema", es: "Paisaje del archipiélago de Åland", en: "Åland archipelago landscape" },
-    gallery: [photoLibrary.aland],
+    gallery: [{ src: photoLibrary.alandBadhusparken, alt: { fi: "Badhusparkenin paviljonki Maarianhaminassa", en: "Badhusparken pavilion in Mariehamn", es: "Pabellón de Badhusparken en Mariehamn", de: "Pavillon im Badhusparken in Mariehamn" } }],
     intro: {
       fi: "Ahvenanmaa on kokonainen saaristomaailma: pienet kylät, sillat, lautat, punainen graniitti, meri, pyöräily ja ruokapaikat tekevät hitaasta liikkumisesta osan itse matkaa.",
       es: "Åland es un mundo de islas, pequeños pueblos, puentes, ferris, granito rojo, mar, ciclismo y restaurantes. El desplazamiento lento forma parte de la experiencia.",
@@ -419,8 +419,8 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {place.gallery.map((image) => (
-                <div key={image} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-100">
-                  <Image src={image} alt={place.imageAlt[locale] ?? place.imageAlt.en} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+                <div key={image.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-100">
+                  <Image src={image.src} alt={image.alt[locale] ?? image.alt.en} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                 </div>
               ))}
             </div>
