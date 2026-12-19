@@ -40,6 +40,7 @@ const copy: Record<
   AdvisorLanguage,
   {
     summary: (days: number, people: number, interests: string) => string;
+    limited: (requested: number, available: number) => string;
     none: string;
     dayTitle: (day: number) => string;
     fits: (interests: string) => string;
@@ -48,6 +49,7 @@ const copy: Record<
   fi: {
     summary: (days, people, interests) =>
       `Kokosin sinulle ${days} päivän lähtökohdan ${people} henkilölle tarkistetusta katalogista${interests ? ` kiinnostuksilla: ${interests}` : ""}. Tarkista hinnat, saatavuus ja aukiolot aina kohteen sivulta tai suoraan palveluntarjoajalta — tämä ei ole varaus.`,
+    limited: (requested, available) => `Pyysit ${requested} päivää, mutta tarkistetusta katalogista löytyi sisältöä ${available} päivälle. En lisää keksittyjä kohteita tyhjien päivien täytteeksi.`,
     none: "Tarkistetusta katalogista ei löytynyt sopivaa ehdotusta tällä pyynnöllä. Kokeile esimerkiksi sanoja sauna, mökki, ravintola, saaristo tai luonto, tai valitse kiinnostuksia yllä.",
     dayTitle: (day) => `Päivä ${day}`,
     fits: (interests) => `Sopii kiinnostuksiisi: ${interests}.`,
@@ -55,6 +57,7 @@ const copy: Record<
   en: {
     summary: (days, people, interests) =>
       `Here is a ${days}-day starting point for ${people} ${people === 1 ? "person" : "people"} from the verified catalogue${interests ? `, based on your interests: ${interests}` : ""}. Always check prices, availability and opening hours on the item page or directly with the provider — this is not a booking.`,
+    limited: (requested, available) => `You requested ${requested} days, but the verified catalogue only provided content for ${available} days. No unverified places have been added to fill the gaps.`,
     none: "No suitable proposal was found in the verified catalogue for this request. Try words such as sauna, cottage, restaurant, archipelago or nature, or select interests above.",
     dayTitle: (day) => `Day ${day}`,
     fits: (interests) => `Matches your interests: ${interests}.`,
@@ -62,6 +65,7 @@ const copy: Record<
   es: {
     summary: (days, people, interests) =>
       `He preparado una propuesta de ${days} días para ${people} ${people === 1 ? "persona" : "personas"} a partir del catálogo verificado${interests ? `, según tus intereses: ${interests}` : ""}. Consulta siempre los precios, la disponibilidad y los horarios en la página del destino o directamente con el proveedor: esto no es una reserva.`,
+    limited: (requested, available) => `Has solicitado ${requested} días, pero el catálogo verificado solo ofrece contenido para ${available} días. No añadimos lugares sin verificar para rellenar los días vacíos.`,
     none: "No se ha encontrado una propuesta adecuada en el catálogo verificado para esta solicitud. Prueba con palabras como sauna, cabaña, restaurante, archipiélago o naturaleza, o selecciona intereses arriba.",
     dayTitle: (day) => `Día ${day}`,
     fits: (interests) => `Encaja con tus intereses: ${interests}.`,
@@ -69,6 +73,7 @@ const copy: Record<
   de: {
     summary: (days, people, interests) =>
       `Hier ist ein Vorschlag für ${days} Tage für ${people} ${people === 1 ? "Person" : "Personen"} aus dem geprüften Katalog${interests ? `, passend zu Ihren Interessen: ${interests}` : ""}. Prüfen Sie Preise, Verfügbarkeit und Öffnungszeiten immer auf der Detailseite oder direkt beim Anbieter — dies ist keine Buchung.`,
+    limited: (requested, available) => `Sie haben ${requested} Tage angefragt, aber der geprüfte Katalog enthält nur Inhalte für ${available} Tage. Zum Auffüllen werden keine ungeprüften Orte hinzugefügt.`,
     none: "Für diese Anfrage wurde im geprüften Katalog kein passender Vorschlag gefunden. Versuchen Sie es mit Begriffen wie Sauna, Ferienhaus, Restaurant, Schären oder Natur oder wählen Sie oben Interessen aus.",
     dayTitle: (day) => `Tag ${day}`,
     fits: (interests) => `Passt zu Ihren Interessen: ${interests}.`,
@@ -113,7 +118,8 @@ export function buildConciergePlan(
     language: AdvisorLanguage;
   },
 ): ConciergePlan {
-  const { question, days, people, budget, language } = options;
+  const { question, people, budget, language } = options;
+  const requestedDays = Number.isFinite(options.days) ? Math.max(1, Math.floor(options.days)) : 1;
   const interests = options.interests.filter(
     (item): item is ConciergeInterest => item in interestTerms,
   );
@@ -201,7 +207,7 @@ export function buildConciergePlan(
   const place = pick((entry) => entry.type === "destination" || entry.type === "event");
   if (place) anchors.push(place);
 
-  const dayCount = Math.min(Math.max(days, 1), 6);
+  const dayCount = Math.min(requestedDays, 6);
   const planDays: ConciergePlanDay[] = Array.from({ length: dayCount }, (_, index) => ({
     day: index + 1,
     title: copy[language].dayTitle(index + 1),
@@ -219,9 +225,11 @@ export function buildConciergePlan(
   }
 
   const recommendations = anchors.slice(0, 3).map(toRecommendation);
+  const populatedDays = planDays.filter((day) => day.items.length > 0);
+  const summary = copy[language].summary(populatedDays.length, people, interestText);
   return {
-    summary: copy[language].summary(days, people, interestText),
-    days: planDays.filter((day) => day.items.length > 0),
+    summary: requestedDays > populatedDays.length ? `${summary} ${copy[language].limited(requestedDays, populatedDays.length)}` : summary,
+    days: populatedDays,
     recommendations,
   };
 }
