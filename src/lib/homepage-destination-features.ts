@@ -14,6 +14,7 @@ export const homepageDestinationFeatures = {
       fi: "Ulkoluodon silta ja merellinen saaristomaisema Särkisalossa",
       en: "Ulkoluoto Bridge and the coastal archipelago scenery in Särkisalo",
       es: "El puente de Ulkoluoto y el paisaje del archipiélago en Särkisalo",
+      de: "Ulkoluoto-Brücke und Schärenlandschaft in Särkisalo",
     },
     description: {
       fi: "Tutustu Salon monipuoliseen seutuun: saaristokyliin, metsäisiin luontopolkuihin, paikallisiin makuihin ja historiallisiin miljöihin. Löydä rauhallisia retkikohteita, merellisiä elämyksiä ja paikallista elämänmenoa.",
@@ -32,6 +33,7 @@ export const homepageDestinationFeatures = {
       fi: "Naantalin vanhankaupungin historialliset puutalot",
       en: "Historic wooden houses in Naantali Old Town",
       es: "Casas históricas de madera en el casco antiguo de Naantali",
+      de: "Historische Holzhäuser in der Altstadt von Naantali",
     },
     description: {
       fi: "Kulje vanhankaupungin puutalokujilla, nauti sataman tunnelmasta ja suuntaa saaristoon. Naantalissa yhdistyvät merellinen kaupunkielämä, kulttuuri ja koko perheelle sopivat elämykset.",
@@ -50,6 +52,7 @@ export const homepageDestinationFeatures = {
       fi: "Aurajoki ja Turun kaupunkimaisema",
       en: "The Aura River and cityscape of Turku",
       es: "El río Aura y el paisaje urbano de Turku",
+      de: "Der Fluss Aura und das Stadtbild von Turku",
     },
     description: {
       fi: "Aurajoen rantareitit, Turun linna, museot ja ravintolat tekevät kaupungista kiinnostavan pysähdyksen. Täältä on helppo jatkaa merelle ja Turun saariston kyliin.",
@@ -68,6 +71,7 @@ export const homepageDestinationFeatures = {
       fi: "Regattanrannan hiekkaranta Hangossa",
       en: "Regatta Beach in Hanko",
       es: "La playa de Regatta en Hanko",
+      de: "Regatta-Strand in Hanko",
     },
     description: {
       fi: "Hiekkarannat, avomeren läheisyys, historialliset huvilat ja vierassatama luovat Hangolle oman merellisen tunnelman. Tutustu rantareitteihin, luontoon ja paikallisiin ruokapaikkoihin.",
@@ -86,6 +90,7 @@ export const homepageDestinationFeatures = {
       fi: "Kastelholman historiallinen ympäristö Ahvenanmaalla",
       en: "The historic Kastelholm area in Åland",
       es: "El entorno histórico de Kastelholm en Åland",
+      de: "Die historische Umgebung von Kastelholm auf Åland",
     },
     description: {
       fi: "Punaiset graniittikalliot, pienet satamat, pyöräilyreitit ja Kastelholman historiallinen ympäristö tekevät Ahvenanmaasta omanlaisensa saaristokohteen. Löydä paikallisia makuja ja reittejä saarelta toiselle.",

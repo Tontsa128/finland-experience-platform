@@ -684,7 +684,7 @@ export const kimitoonProviders: KimitoonProvider[] = [
     },
     location:{fi:"Taalintehdas, Kemiönsaari",en:"Dalsbruk, Kimitoön",es:"Dalsbruk, Kimitoön"},
     websiteUrl:"https://www.visitkimitoon.fi/fi/nae-ja-koe/vierailukohteet/",sourceUrl:"https://www.visitkimitoon.fi/fi/nae-ja-koe/vierailukohteet/",
-    image:"https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2024/07/dalsbruk-gasthamn1-1-760x507.jpg",imageCredit:"Visit Kemiönsaari",imageSource:"https://www.visitkimitoon.fi/fi/nae-ja-koe/vierailukohteet/",tags:["historia","ruukki","kävely"]
+    image:"https://teollisuusperintoreitti.fi/wp-content/uploads/2025/04/Taalintehdas_20191004_163354-1024x576.jpg",imageCredit:"Teollisuusperintöreitti",imageSource:"https://teollisuusperintoreitti.fi/kohteet/taalintehtaan-ruukkimuseo/",tags:["historia","ruukki","kävely"]
   },
 
 

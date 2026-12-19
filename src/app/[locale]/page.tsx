@@ -167,16 +167,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return "";
   };
 
+  const altForImage = (
+    item: { name: LocalizedContent<string>; images?: string[]; imageAlts?: LocalizedContent<string>[] },
+    image: string,
+  ) => {
+    const index = item.images?.indexOf(image) ?? -1;
+    return (index >= 0 ? item.imageAlts?.[index]?.[locale] : undefined) || localized(item.name, locale);
+  };
+
   const categoryCards = [
     // Provider images are used where we have a known provider-owned asset.
-    { title: t.categories[0], subtitle: t.categorySub[0], href: `/${locale}/search?type=accommodation`, image: uniqueHomepageImage([featuredCabins[0]?.images?.[1], featuredCabins[0]?.images?.[0], photoLibrary.storfinnhova]), icon: BedDouble },
-    { title: t.categories[1], subtitle: t.categorySub[1], href: `/${locale}/search?type=experience&category=food`, image: uniqueHomepageImage([photoLibrary.mathildanMarinaDining]), icon: Utensils },
-    { title: t.categories[2], subtitle: t.categorySub[2], href: `/${locale}/search?type=experience`, image: uniqueHomepageImage([photoLibrary.saunaBoat]), icon: Waves },
-    { title: t.categories[3], subtitle: t.categorySub[3], href: `/${locale}/search?palvelut=hiking`, image: uniqueHomepageImage([photoLibrary.teijoNationalPark]), icon: TreePine },
-    { title: t.categories[4], subtitle: t.categorySub[4], href: `/${locale}/search?palvelut=sauna`, image: uniqueHomepageImage([photoLibrary.herrankukkaroSauna, photoLibrary.saunaTraditionalSmoke]), icon: Flame },
-    { title: t.categories[5], subtitle: t.categorySub[5], href: `/${locale}/search?palvelut=culture`, image: uniqueHomepageImage([photoLibrary.rosalaVikingCentre]), icon: Landmark },
-    { title: t.categories[6], subtitle: t.categorySub[6], href: `/${locale}/search?palvelut=shopping`, image: uniqueHomepageImage([photoLibrary.matildanKesakauppa]), icon: ShoppingBag },
-    { title: t.categories[7], subtitle: t.categorySub[7], href: `/${locale}/search?type=event`, image: uniqueHomepageImage([photoLibrary.pumpkinWeeks]), icon: CalendarDays },
+    { title: t.categories[0], subtitle: t.categorySub[0], href: `/${locale}/search?type=accommodation`, image: uniqueHomepageImage([featuredCabins[0]?.images?.[1], featuredCabins[0]?.images?.[0], photoLibrary.storfinnhova]), alt: { fi: "Majoitus Mathildedalissa", en: "Accommodation in Mathildedal", es: "Alojamiento en Mathildedal", de: "Unterkunft in Mathildedal" }, icon: BedDouble },
+    { title: t.categories[1], subtitle: t.categorySub[1], href: `/${locale}/search?type=experience&category=food`, image: uniqueHomepageImage(["https://flopshots.1g.fi/kuvat/Jukkas+pictures/Olut+sekalaisia/Mathildedalin+Kyl%C3%A4panimo.jpg?img=img2048"]), alt: { fi: "Mathildedalin Kyläpanimo", en: "Mathildedal Village Brewery", es: "Cervecería del pueblo de Mathildedal", de: "Dorfbrauerei Mathildedal" }, icon: Utensils },
+    { title: t.categories[2], subtitle: t.categorySub[2], href: `/${locale}/search?type=experience`, image: uniqueHomepageImage([photoLibrary.saunaBoat]), alt: { fi: "Saunalautta vedellä", en: "A sauna boat on the water", es: "Una sauna flotante en el agua", de: "Ein Saunaboot auf dem Wasser" }, icon: Waves },
+    { title: t.categories[3], subtitle: t.categorySub[3], href: `/${locale}/search?palvelut=hiking`, image: uniqueHomepageImage([photoLibrary.teijoNationalPark]), alt: { fi: "Punassuon suo Teijon kansallispuistossa", en: "Punassuo bog in Teijo National Park", es: "Turbera de Punassuo en el Parque Nacional de Teijo", de: "Punassuo-Moor im Nationalpark Teijo" }, icon: TreePine },
+    { title: t.categories[4], subtitle: t.categorySub[4], href: `/${locale}/search?palvelut=sauna`, image: uniqueHomepageImage([photoLibrary.herrankukkaroSauna, photoLibrary.saunaTraditionalSmoke]), alt: { fi: "Savusauna meren rannalla", en: "A smoke sauna by the sea", es: "Una sauna de humo junto al mar", de: "Eine Rauchsauna am Meer" }, icon: Flame },
+    { title: t.categories[5], subtitle: t.categorySub[5], href: `/${locale}/search?palvelut=culture`, image: uniqueHomepageImage([photoLibrary.rosalaVikingCentre]), alt: { fi: "Rosalan Viikinkikeskus", en: "Rosala Viking Centre", es: "Centro Vikingo de Rosala", de: "Wikingerzentrum Rosala" }, icon: Landmark },
+    { title: t.categories[6], subtitle: t.categorySub[6], href: `/${locale}/search?palvelut=shopping`, image: uniqueHomepageImage([photoLibrary.matildanKesakauppa]), alt: { fi: "Matildan kesäkauppa Mathildedalissa", en: "Matilda summer shop in Mathildedal", es: "Tienda de verano Matilda en Mathildedal", de: "Sommerladen Matilda in Mathildedal" }, icon: ShoppingBag },
+    { title: t.categories[7], subtitle: t.categorySub[7], href: `/${locale}/search?type=event`, image: uniqueHomepageImage([photoLibrary.pumpkinWeeks]), alt: { fi: "Kurpitsaviikot Salossa", en: "Pumpkin Weeks in Salo", es: "Semanas de la calabaza en Salo", de: "Kürbiswochen in Salo" }, icon: CalendarDays },
   ];
 
   const advisorCatalog = {
@@ -237,13 +245,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="container-narrow py-8 sm:py-10">
         <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {categoryCards.map(({ title, subtitle, href, image, icon: Icon }) => {
+          {categoryCards.map(({ title, subtitle, href, image, alt, icon: Icon }) => {
             const photo = getHomepagePhotoCredit(image);
             const usageNote = getHomepagePhotoUsageNote(photo, locale);
             return (
               <article key={title} className="min-w-0 overflow-hidden rounded-2xl bg-white shadow-soft">
                 <Link href={href} className="group relative isolate flex min-h-40 min-w-0 max-w-full overflow-hidden rounded-2xl bg-brand-950 text-white transition hover:-translate-y-1 hover:shadow-card sm:min-h-48">
-                  <Image src={image} alt={title} fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={image} alt={alt[locale] || alt.en} fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/15 to-black/5" />
                   <span className="mt-auto w-full p-4 sm:p-5"><Icon className="mb-3 h-6 w-6" /><span className="block break-words font-display text-base font-bold leading-tight sm:text-xl">{title}</span><span className="mt-1 block break-words text-xs leading-snug text-white/85">{subtitle}</span></span>
                 </Link>
@@ -267,7 +275,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             return (
               <article key={d.slug} className="overflow-hidden rounded-xl bg-white shadow-soft">
                 <Link href={`/${locale}/destinations/${d.slug}`} className="group relative isolate flex aspect-[1.35] overflow-hidden bg-brand-950 text-white">
-                  <Image src={image} alt={localized(d.name, locale)} fill priority={i < 2} sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={image} alt={altForImage(d, image)} fill priority={i < 2} sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                   <span className="mt-auto p-3 sm:p-4"><span className="block font-display text-lg font-bold">{localized(d.name, locale)}</span><span className="mt-1 flex items-center gap-1 text-xs text-white/85"><MapPin className="h-3 w-3" />{localizedRegion(d.region, locale)}</span></span>
                 </Link>
@@ -284,7 +292,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="container-narrow pb-9 sm:pb-12" aria-labelledby="kemionsaari-heading">
         <div className="grid overflow-hidden rounded-3xl bg-brand-950 text-white shadow-card sm:grid-cols-2">
           <div className="relative min-h-56 sm:min-h-full">
-            <Image src="/images/hero/marina.svg" alt={locale === "fi" ? "Kesäinen venesatama Kemiönsaaren saaristossa" : locale === "es" ? "Puerto deportivo de verano en el archipiélago de Kimitoön" : locale === "de" ? "Sommerlicher Yachthafen im Schärengebiet von Kimitoön" : "Summer marina in the Kimitoön archipelago"} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" />
+            <Image src={photoLibrary.bengtskarLighthouse} alt={locale === "fi" ? "Bengtskärin majakka Kemiönsaaren ulkosaaristossa" : locale === "es" ? "Faro de Bengtskär en el archipiélago exterior de Kimitoön" : locale === "de" ? "Leuchtturm Bengtskär in den äußeren Schären von Kimitoön" : "Bengtskär lighthouse in the outer archipelago of Kimitoön"} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200">{locale === "fi" ? "Saariston helmi" : locale === "es" ? "La joya del archipiélago" : locale === "de" ? "Die Perle der Schären" : "Jewel of the archipelago"}</p>
@@ -318,7 +326,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             const image = uniqueHomepageImage(destination.images || []);
             if (!image) return null;
             return <Link key={destination.slug} href={`/${locale}/search?area=${encodeURIComponent(destination.slug)}`} className="group relative isolate flex min-h-36 overflow-hidden rounded-xl bg-brand-950 text-white shadow-soft sm:min-h-44">
-              <Image src={image} alt={localized(destination.name, locale)} fill sizes="(max-width:640px) 50vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={image} alt={altForImage(destination, image)} fill sizes="(max-width:640px) 50vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
               <span className="mt-auto p-3 sm:p-4"><strong className="block font-display text-lg">{localized(destination.name, locale)}</strong><span className="mt-1 flex items-center gap-1 text-xs text-white/85"><MapPin className="h-3 w-3" />{localizedRegion(destination.region, locale)}</span></span>
             </Link>;
@@ -333,7 +341,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             const image = uniqueHomepageImage(c.images || []);
             if (!image) return null;
             return <Link key={c.slug} href={`/${locale}/accommodations/${c.slug}`} className="group overflow-hidden rounded-xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1 hover:shadow-card">
-            <div className="relative aspect-[16/9] overflow-hidden"><Image src={image} alt={localized(c.name, locale)} fill priority={i === 0} sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
+            <div className="relative aspect-[16/9] overflow-hidden"><Image src={image} alt={altForImage(c, image)} fill priority={i === 0} sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
             <div className="p-4"><h3 className="font-display text-lg font-bold text-brand-950">{localized(c.name, locale)}</h3><p className="mt-1 text-xs text-slate-500">{c.locationByLocale?.[locale] || c.location}</p><div className="mt-3 flex items-center justify-between gap-2"><span className="text-sm font-bold text-brand-900">{c.pricePerNight > 0 ? new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(c.pricePerNight) + (locale === "fi" ? " / yö" : locale === "es" ? " / noche" : locale === "de" ? " / Nacht" : " / night") : t.priceCheck}</span><span className="rounded-full bg-brand-950 px-3 py-2 text-[11px] font-bold text-white">{t.viewStay}<ArrowRight className="ml-1 inline h-3 w-3" /></span></div></div>
           </Link>;
           })}
@@ -347,7 +355,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             const image = uniqueHomepageImage(e.images || []);
             if (!image) return null;
             return <Link key={e.slug} href={`/${locale}/experiences/${e.slug}`} className="group grid overflow-hidden rounded-xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] sm:grid-cols-[.95fr_1.05fr]">
-            <div className="relative min-h-44 overflow-hidden"><Image src={image} alt={localized(e.name, locale)} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
+            <div className="relative min-h-44 overflow-hidden"><Image src={image} alt={altForImage(e, image)} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
             <div className="flex flex-col justify-center p-4"><h3 className="font-display text-lg font-bold text-brand-950">{localized(e.name, locale)}</h3><p className="mt-1 text-xs text-slate-500">{e.region}</p><p className="mt-2 line-clamp-2 text-sm text-slate-600">{localized(e.shortDescription, locale)}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-900">{t.viewExperience}<ArrowRight className="h-4 w-4" /></span></div>
           </Link>;
           })}
@@ -359,13 +367,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 id="seasons-heading" className="mb-4 font-display text-2xl font-bold text-brand-950 sm:text-3xl">{locale === "fi" ? "Neljä vuodenaikaa, neljä erilaista matkaa" : locale === "es" ? "Cuatro estaciones, cuatro viajes distintos" : locale === "de" ? "Vier Jahreszeiten, vier verschiedene Reisen" : "Four seasons, four different journeys"}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {[
-            { img: "/images/hero/marina.svg", href: `/${locale}/search?palvelut=cruise`, title: { fi: "Kesä", es: "Verano", en: "Summer", de: "Sommer" }, text: { fi: "Satamat, saaristoristeilyt ja valoisat illat", es: "Puertos, cruceros por el archipiélago y noches luminosas", en: "Harbours, archipelago cruises and light evenings", de: "Häfen, Schärenkreuzfahrten und helle Abende" } },
-            { img: "/images/hero/food.svg", href: `/${locale}/events`, title: { fi: "Syksy", es: "Otoño", en: "Autumn", de: "Herbst" }, text: { fi: "Lähiruoka, markkinat ja ruskan värit", es: "Gastronomía local, mercados y colores de otoño", en: "Local food, markets and autumn colours", de: "Regionale Küche, Märkte und Herbstfarben" } },
-            { img: "/images/hero/aurora.svg", href: `/${locale}/sauna`, title: { fi: "Talvi", es: "Invierno", en: "Winter", de: "Winter" }, text: { fi: "Sauna, lumi ja revontulten mahdollisuus", es: "Sauna, nieve y posibilidad de auroras", en: "Sauna, snow and a chance of northern lights", de: "Sauna, Schnee und die Chance auf Nordlichter" } },
-            { img: "/images/hero/cabin.svg", href: `/${locale}/search?palvelut=hiking`, title: { fi: "Kevät", es: "Primavera", en: "Spring", de: "Frühling" }, text: { fi: "Luontopolut heräävät ja linnut palaavat", es: "Los senderos despiertan y vuelven las aves", en: "Trails wake up and the birds return", de: "Die Wege erwachen und die Vögel kehren zurück" } },
+            { img: "/images/hero/marina.svg", alt: { fi: "Yleiskuva: venesatama kesällä", es: "Imagen genérica: puerto deportivo en verano", en: "Generic illustration: a marina in summer", de: "Symbolbild: ein Yachthafen im Sommer" }, href: `/${locale}/search?palvelut=cruise`, title: { fi: "Kesä", es: "Verano", en: "Summer", de: "Sommer" }, text: { fi: "Satamat, saaristoristeilyt ja valoisat illat", es: "Puertos, cruceros por el archipiélago y noches luminosas", en: "Harbours, archipelago cruises and light evenings", de: "Häfen, Schärenkreuzfahrten und helle Abende" } },
+            { img: "/images/hero/food.svg", alt: { fi: "Yleiskuva: lähiruokaa syksyllä", es: "Imagen genérica: comida local en otoño", en: "Generic illustration: local food in autumn", de: "Symbolbild: regionale Küche im Herbst" }, href: `/${locale}/events`, title: { fi: "Syksy", es: "Otoño", en: "Autumn", de: "Herbst" }, text: { fi: "Lähiruoka, markkinat ja ruskan värit", es: "Gastronomía local, mercados y colores de otoño", en: "Local food, markets and autumn colours", de: "Regionale Küche, Märkte und Herbstfarben" } },
+            { img: "/images/hero/aurora.svg", alt: { fi: "Yleiskuva: revontulet talviyönä", es: "Imagen genérica: auroras en una noche de invierno", en: "Generic illustration: northern lights on a winter night", de: "Symbolbild: Nordlichter in einer Winternacht" }, href: `/${locale}/sauna`, title: { fi: "Talvi", es: "Invierno", en: "Winter", de: "Winter" }, text: { fi: "Sauna, lumi ja revontulten mahdollisuus", es: "Sauna, nieve y posibilidad de auroras", en: "Sauna, snow and a chance of northern lights", de: "Sauna, Schnee und die Chance auf Nordlichter" } },
+            { img: "/images/hero/cabin.svg", alt: { fi: "Yleiskuva: mökki järven rannalla keväällä", es: "Imagen genérica: cabaña junto a un lago en primavera", en: "Generic illustration: a cottage by a lake in spring", de: "Symbolbild: Ferienhaus am See im Frühling" }, href: `/${locale}/search?palvelut=hiking`, title: { fi: "Kevät", es: "Primavera", en: "Spring", de: "Frühling" }, text: { fi: "Luontopolut heräävät ja linnut palaavat", es: "Los senderos despiertan y vuelven las aves", en: "Trails wake up and the birds return", de: "Die Wege erwachen und die Vögel kehren zurück" } },
           ].map((season) => (
             <Link key={season.title.en} href={season.href} className="group relative isolate flex min-h-40 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft sm:min-h-48">
-              <Image src={season.img} alt="" fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={season.img} alt={season.alt[locale] || season.alt.en} fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
               <span className="mt-auto p-4"><strong className="block font-display text-xl">{season.title[locale]}</strong><span className="mt-1 block text-xs leading-snug text-white/85">{season.text[locale]}</span></span>
             </Link>
@@ -377,10 +385,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Inspiraatiota ja ajankohtaista" : locale === "es" ? "Inspiración y actualidad" : locale === "de" ? "Inspiration und Aktuelles" : "Inspiration and what’s on"}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            { title: t.events, text: t.eventsText, href: `/${locale}/events`, image: photoLibrary.rosalaVikingHall, Icon: CalendarDays },
-            { title: t.guides, text: t.guidesText, href: `/${locale}/destinations`, image: uniqueHomepageImage([photoLibrary.turkuAura]), Icon: MapPin },
-            { title: t.favourites, text: t.favouritesText, href: `/${locale}/plan`, image: photoLibrary.aland, Icon: CalendarDays },
-          ].map(({ title, text, href, image, Icon }) => <Link key={title} href={href} className="group relative isolate flex min-h-32 overflow-hidden rounded-xl bg-brand-950 text-white"><Image src={image} alt="" fill sizes="(max-width:640px) 100vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" /><span className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 to-black/20" /><span className="m-auto w-full p-5"><Icon className="mb-2 h-6 w-6" /><strong className="block font-display text-lg">{title}</strong><span className="mt-1 block text-xs text-white/85">{text}</span></span></Link>)}
+            { title: t.events, text: t.eventsText, href: `/${locale}/events`, image: uniqueHomepageImage([photoLibrary.mathildedalChristmas]), alt: { fi: "Mathildedalin valimo jouluna", es: "La fundición de Mathildedal en Navidad", en: "Mathildedal foundry at Christmas", de: "Die Gießerei von Mathildedal zu Weihnachten" }, Icon: CalendarDays },
+            { title: t.guides, text: t.guidesText, href: `/${locale}/destinations`, image: uniqueHomepageImage([photoLibrary.turkuCastle]), alt: { fi: "Turun linna", es: "Castillo de Turku", en: "Turku Castle", de: "Burg Turku" }, Icon: MapPin },
+            { title: t.favourites, text: t.favouritesText, href: `/${locale}/plan`, image: uniqueHomepageImage([photoLibrary.alandBadhusparken]), alt: { fi: "Badhusparken Maarianhaminassa", es: "Badhusparken en Mariehamn", en: "Badhusparken in Mariehamn", de: "Badhusparken in Mariehamn" }, Icon: CalendarDays },
+          ].map(({ title, text, href, image, alt, Icon }) => <Link key={title} href={href} className="group relative isolate flex min-h-32 overflow-hidden rounded-xl bg-brand-950 text-white"><Image src={image} alt={alt[locale] || alt.en} fill sizes="(max-width:640px) 100vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" /><span className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 to-black/20" /><span className="m-auto w-full p-5"><Icon className="mb-2 h-6 w-6" /><strong className="block font-display text-lg">{title}</strong><span className="mt-1 block text-xs text-white/85">{text}</span></span></Link>)}
         </div>
       </section>
     </>

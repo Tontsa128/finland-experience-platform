@@ -93,8 +93,8 @@ export const luxuryDirectory: LuxuryDirectoryEntry[] = [
       en: "An 1840 boutique house with six individually designed rooms in the heart of Mathildedal."
     },
     url: "https://matrihouse.fi",
-    image: `${cdn}532d5770-1b9a-11f1-b3a4-6d11235fc921.jpeg?s=1280`,
-    imageCredit: "Visit Salo / Visit Finland DataHub",
+    image: "/images/providers/cabins-c2.svg",
+    imageCredit: "Matri House",
     tags: ["boutique", "design", "Mathildedal", "slow travel"]
   },
   {
@@ -123,8 +123,8 @@ export const luxuryDirectory: LuxuryDirectoryEntry[] = [
       en: "Harbour hotel with sauna, sea terrace, restaurant and guest marina."
     },
     url: "https://www.mathildanmarina.fi",
-    image: `${cdn}e6b2c520-c1cf-11ed-8fb6-cd05a147400e.jpeg?s=1280`,
-    imageCredit: "Visit Salo / Visit Finland DataHub",
+    image: "/images/providers/cabins-c3.svg",
+    imageCredit: "Mathildan Marina",
     tags: ["harbour", "sauna", "sea", "restaurant"]
   },
   {
@@ -154,8 +154,8 @@ export const luxuryDirectory: LuxuryDirectoryEntry[] = [
       en: "A village brewery in the heart of Mathildedal, with local beers to taste and take home."
     },
     url: "https://kylapanimo.fi",
-    image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Kyl%C3%A4panimo-laatikko-web.jpg",
-    imageCredit: "Visit Salo",
+    image: "https://flopshots.1g.fi/kuvat/Jukkas+pictures/Olut+sekalaisia/Mathildedalin+Kyl%C3%A4panimo.jpg?img=img2048",
+    imageCredit: "Mathildedalin Kyläpanimo",
     tags: ["craft beer", "village life", "local food", "Mathildedal"]
   },
   {

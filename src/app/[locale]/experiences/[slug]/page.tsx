@@ -59,7 +59,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ l
         url: siteUrl + "/" + locale + "/experiences/" + experience.slug,
       }) }} />
       <section className="relative isolate min-h-[64vh] overflow-hidden">
-        {experience.images[0] ? <Image src={experience.images[0]} alt={getLocalized(experience.name, locale)} fill priority sizes="100vw" className="object-cover" /> : null}
+        {experience.images[0] ? <Image src={experience.images[0]} alt={experience.imageAlts?.[0]?.[locale] || getLocalized(experience.name, locale)} fill priority sizes="100vw" className="object-cover" /> : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
         <div className="container-narrow relative flex min-h-[64vh] items-end py-14 text-white sm:py-20">
           <div className="max-w-4xl">

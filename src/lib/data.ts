@@ -3,11 +3,9 @@ import { photoLibrary } from "@/lib/photo-library";
 import { providerImages } from "@/lib/provider-images";
 
 const summerMathildedal = photoLibrary.mathildedalHarbour;
-const finnishSummerLake = photoLibrary.teijoNationalPark;
 const naantaliSummer = photoLibrary.naantaliOldTown;
 const alandSea = photoLibrary.aland;
 const archipelagoRoad = photoLibrary.turkuAura;
-const finnishCottage = photoLibrary.sarkisalo;
 const mathildedalHouse = photoLibrary.mathildedalVillage;
 
 export const destinations: Destination[] = [
@@ -27,6 +25,7 @@ export const destinations: Destination[] = [
     },
     region: "Southwest Finland",
     images: [summerMathildedal, mathildedalHouse],
+    imageAlts: [{ fi: "Mathildedalin satama auringonlaskussa", en: "Mathildedal harbour at sunset", es: "Puerto de Mathildedal al atardecer", de: "Hafen von Mathildedal bei Sonnenuntergang" },{ fi: "Mathildedalin historiallisia työläisasuntoja", en: "Historic workers' housing in Mathildedal", es: "Viviendas históricas de obreros en Mathildedal", de: "Historische Arbeiterhäuser in Mathildedal" }],
     priceFrom: 149,
     featured: true,
     coordinates: { lat: 60.166, lng: 22.954 },
@@ -49,7 +48,8 @@ export const destinations: Destination[] = [
       en: "Old town, archipelago, Moominworld and long summer evenings"
     },
     region: "Southwest Finland",
-    images: [naantaliSummer, naantaliSummer],
+    images: [naantaliSummer, photoLibrary.naantaliHarbour],
+    imageAlts: [{ fi: "Naantalin vanhankaupungin puutaloja", en: "Wooden houses in Naantali Old Town", es: "Casas de madera en el casco antiguo de Naantali", de: "Holzhäuser in der Altstadt von Naantali" },{ fi: "Naantalin satama ja kirkko", en: "Naantali harbour and church", es: "Puerto e iglesia de Naantali", de: "Hafen und Kirche von Naantali" }],
     priceFrom: 69,
     featured: true,
     coordinates: { lat: 60.467, lng: 22.025 },
@@ -72,7 +72,8 @@ export const destinations: Destination[] = [
       en: "Sea, red granite, cycling and island calm"
     },
     region: "Åland",
-    images: [alandSea, alandSea],
+    images: [alandSea, photoLibrary.alandBadhusparken],
+    imageAlts: [{ fi: "Kastelholman linna Ahvenanmaalla", en: "Kastelholm Castle in Åland", es: "Castillo de Kastelholm en Åland", de: "Schloss Kastelholm auf Åland" },{ fi: "Badhusparkenin paviljonki ja polkupyörä Maarianhaminassa", en: "Badhusparken pavilion and a bicycle in Mariehamn", es: "Pabellón de Badhusparken y una bicicleta en Mariehamn", de: "Pavillon im Badhusparken und ein Fahrrad in Mariehamn" }],
     priceFrom: 180,
     featured: true,
     coordinates: { lat: 60.178, lng: 19.915 },
@@ -95,7 +96,8 @@ export const destinations: Destination[] = [
       en: "Beaches, sea and western-coast summer"
     },
     region: "Western Finland",
-    images: [photoLibrary.hankoAerial, photoLibrary.hanko],
+    images: [photoLibrary.hankoAerial, photoLibrary.hankoRegattaBeach],
+    imageAlts: [{ fi: "Hanko ilmasta nähtynä", en: "Hanko seen from the air", es: "Hanko visto desde el aire", de: "Hanko aus der Luft" },{ fi: "Regattanrannan hiekkaranta Hangossa", en: "Regatta Beach in Hanko", es: "Playa de Regatta en Hanko", de: "Regatta-Strand in Hanko" }],
     priceFrom: 120,
     featured: false,
     coordinates: { lat: 59.823, lng: 22.969 },
@@ -119,6 +121,7 @@ export const destinations: Destination[] = [
     },
     region: "Kemiönsaari · Southwest Finland",
     images: [photoLibrary.rosalaVikingCentre, photoLibrary.rosalaVikingHall],
+    imageAlts: [{ fi: "Rosalan Viikinkikeskus", en: "Rosala Viking Centre", es: "Centro Vikingo de Rosala", de: "Wikingerzentrum Rosala" },{ fi: "Rosalan Viikinkikeskuksen päällikön halli illalla", en: "The chieftain's hall at Rosala Viking Centre in the evening", es: "La sala del jefe del Centro Vikingo de Rosala al anochecer", de: "Die Häuptlingshalle des Wikingerzentrums Rosala am Abend" }],
     priceFrom: 0,
     featured: false,
     tags: ["rosala", "viking", "archipelago", "history", "kemionsaari"],
@@ -140,6 +143,7 @@ export const destinations: Destination[] = [
     },
     region: "Eastern Uusimaa · Southern Finland",
     images: [photoLibrary.porvoo],
+    imageAlts: [{ fi: "Porvoon vanhakaupunki ja jokirannan makasiinit", en: "Old Porvoo and its riverside warehouses", es: "Casco antiguo de Porvoo y sus almacenes junto al río", de: "Altstadt von Porvoo und die Lagerhäuser am Fluss" }],
     priceFrom: 0,
     featured: false,
     coordinates: { lat: 60.393, lng: 25.665 },
@@ -161,7 +165,8 @@ export const destinations: Destination[] = [
       en: "Archipelago, history and quiet nature"
     },
     region: "Southeast Finland",
-    images: [photoLibrary.hamina, photoLibrary.porvoo],
+    images: [photoLibrary.hamina, photoLibrary.loviisaWoodenHouses],
+    imageAlts: [{ fi: "Raittiustalo Haminassa", en: "The Raittiustalo building in Hamina", es: "El edificio Raittiustalo en Hamina", de: "Das Raittiustalo-Gebäude in Hamina" },{ fi: "Loviisan puutalokatu", en: "A wooden-house street in Loviisa", es: "Una calle de casas de madera en Loviisa", de: "Eine Holzhäuserstraße in Loviisa" }],
     priceFrom: 100,
     featured: false,
     coordinates: { lat: 60.466, lng: 26.945 },
@@ -184,7 +189,8 @@ export const destinations: Destination[] = [
       en: "Aura River, history and gateway to the islands"
     },
     region: "Southwest Finland",
-    images: [archipelagoRoad, archipelagoRoad],
+    images: [archipelagoRoad, photoLibrary.turkuCastle],
+    imageAlts: [{ fi: "Aurajoki Turussa", en: "The Aura River in Turku", es: "El río Aura en Turku", de: "Der Fluss Aura in Turku" },{ fi: "Turun linna", en: "Turku Castle", es: "Castillo de Turku", de: "Burg Turku" }],
     priceFrom: 110,
     featured: false,
     coordinates: { lat: 60.452, lng: 22.267 },
@@ -207,7 +213,8 @@ export const destinations: Destination[] = [
       en: "Island villages, harbours, local food and sea adventures"
     },
     region: "Southwest Finland",
-    images: [photoLibrary.rosalaVikingCentre, photoLibrary.turkuArchipelago],
+    images: [photoLibrary.bengtskarLighthouse, photoLibrary.turkuArchipelago],
+    imageAlts: [{ fi: "Bengtskärin majakka Kemiönsaaren ulkosaaristossa", en: "Bengtskär lighthouse in the outer archipelago of Kimitoön", es: "Faro de Bengtskär en el archipiélago exterior de Kimitoön", de: "Leuchtturm Bengtskär in den äußeren Schären von Kimitoön" },{ fi: "Kallioinen saaristoranta Saaristomerellä", en: "Rocky archipelago shore in the Archipelago Sea", es: "Costa rocosa en el mar del Archipiélago", de: "Felsige Schärenküste in der Schärensee" }],
     priceFrom: 0,
     featured: true,
     coordinates: { lat: 60.167, lng: 22.729 },
@@ -228,7 +235,8 @@ export const cabins: Cabin[] = [
     location: "Mathildedal, Salo",
     region: "Southwest Finland",
     pricePerNight: 190,
-    images: [summerMathildedal, "https://cdn-datahub.visitfinland.com/images/f9ad30d0-0a6f-11f0-88da-256e05b1f1a0.jpeg?s=1600"],
+    images: [providerImages["cabins:c1"].image, "https://cdn-datahub.visitfinland.com/images/f9ad30d0-0a6f-11f0-88da-256e05b1f1a0.jpeg?s=1600"],
+    imageAlts: [{ fi: "Matilda Villas Mathildedalissa", en: "Matilda Villas in Mathildedal", es: "Matilda Villas en Mathildedal", de: "Matilda Villas in Mathildedal" },{ fi: "Matilda Villasin huvila Mathildedalissa", en: "A Matilda Villas villa in Mathildedal", es: "Una villa de Matilda Villas en Mathildedal", de: "Eine Villa der Matilda Villas in Mathildedal" }],
     features: ["private sauna", "fireplace", "kitchen", "terrace", "beach", "bicycles"],
     maxGuests: 6, bedrooms: 2, coordinates: { lat: 60.166, lng: 22.954 }, type: "villa",
     bookingUrl: "https://www.matildavillas.fi/en", provider: "Matilda Villas",
@@ -244,7 +252,8 @@ export const cabins: Cabin[] = [
     location: "Mathildedal, Salo",
     region: "Southwest Finland",
     pricePerNight: 180,
-    images: [mathildedalHouse, photoLibrary.mathildedalHarbour],
+    images: [providerImages["cabins:c2"].image],
+    imageAlts: [{ fi: "Matri House Mathildedalissa", en: "Matri House in Mathildedal", es: "Matri House en Mathildedal", de: "Matri House in Mathildedal" }],
     features: ["historic house", "breakfast", "garden", "design", "village centre"],
     maxGuests: 4, bedrooms: 1, coordinates: { lat: 60.166, lng: 22.956 }, type: "hotel",
     bookingUrl: "https://matrihouse.fi/", provider: "Matri House",
@@ -260,7 +269,8 @@ export const cabins: Cabin[] = [
     location: "Mathildedal harbour",
     region: "Southwest Finland",
     pricePerNight: 179,
-    images: [photoLibrary.mathildedalHarbour, photoLibrary.mathildedalVillage],
+    images: [providerImages["cabins:c3"].image],
+    imageAlts: [{ fi: "Mathildan Marina Mathildedalin satamassa", en: "Mathildan Marina in Mathildedal harbour", es: "Mathildan Marina en el puerto de Mathildedal", de: "Mathildan Marina im Hafen von Mathildedal" }],
     features: ["harbour", "breakfast", "sea view", "restaurant", "wifi"],
     maxGuests: 4, bedrooms: 1, coordinates: { lat: 60.166, lng: 22.960 }, type: "hotel",
     bookingUrl: "https://mathildanmarina.fi/majoitus/", provider: "Mathildan Marina",
@@ -276,7 +286,8 @@ export const cabins: Cabin[] = [
     location: "Teijo National Park, Salo",
     region: "Southwest Finland",
     pricePerNight: 100,
-    images: [finnishSummerLake, summerMathildedal],
+    images: [providerImages["cabins:c4"].image],
+    imageAlts: [{ fi: "Matildanjärven mökit Teijon kansallispuistossa", en: "Matildanjärvi cabins in Teijo National Park", es: "Cabañas de Matildanjärvi en el Parque Nacional de Teijo", de: "Ferienhäuser am Matildanjärvi im Nationalpark Teijo" }],
     features: ["national park", "lake", "sauna", "hiking", "fishing"],
     maxGuests: 4, bedrooms: 2, coordinates: { lat: 60.190, lng: 23.020 }, type: "cabin",
     bookingUrl: "https://www.visitfinland.com/en/product/6d0c1b5e-9f34-4a50-8d4f-0c2c0e4f6a8b/rental-cabins-at-lake-matildanjarvi/", provider: "Natura Viva / Matildanjärvi cabins",
@@ -292,7 +303,8 @@ export const cabins: Cabin[] = [
     location: "Särkisalo, Salo",
     region: "Southwest Finland",
     pricePerNight: 0,
-    images: [finnishCottage, archipelagoRoad],
+    images: [providerImages["cabins:c5"].image],
+    imageAlts: [{ fi: "Särkisalon merenrantamökit", en: "Särkisalo seaside cottages", es: "Cabañas junto al mar en Särkisalo", de: "Ferienhäuser am Meer in Särkisalo" }],
     features: ["sea", "private sauna", "pier", "rowing boat", "privacy"],
     maxGuests: 10, bedrooms: 4, coordinates: { lat: 60.080, lng: 22.950 }, type: "villa",
     bookingUrl: "https://www.ylostalo.fi/en/vuokramokit", provider: "Ylöstalo Farm",
@@ -308,7 +320,8 @@ export const cabins: Cabin[] = [
     location: "Kimitoön, near Salo region",
     region: "Southwest Finland",
     pricePerNight: 70,
-    images: [photoLibrary.sarkisalo, photoLibrary.teijoNationalPark],
+    images: [providerImages["cabins:c6"].image],
+    imageAlts: [{ fi: "Storfinnhovan tila Kemiönsaarella", en: "Storfinnhova farm on Kimitoön", es: "Granja Storfinnhova en Kimitoön", de: "Hof Storfinnhova auf Kimitoön" }],
     features: ["glamping", "forest", "smoke sauna", "villas", "slow travel"],
     maxGuests: 6, bedrooms: 1, coordinates: { lat: 60.160, lng: 22.740 }, type: "glamping",
     bookingUrl: "https://www.storfinnhova.com/majoitus/", provider: "Storfinnhova Gård",
@@ -324,7 +337,8 @@ export const cabins: Cabin[] = [
     location: "Naantali",
     region: "Southwest Finland",
     pricePerNight: 69,
-    images: [naantaliSummer, finnishCottage],
+    images: [providerImages["cabins:c7"].image],
+    imageAlts: [{ fi: "Naantali Camping meren äärellä", en: "Naantali Camping by the sea", es: "Naantali Camping junto al mar", de: "Naantali Camping am Meer" }],
     features: ["sea", "cabin", "tent", "sauna", "beach"],
     maxGuests: 6, bedrooms: 2, coordinates: { lat: 60.462, lng: 22.015 }, type: "cabin",
     bookingUrl: "https://naantalicamping.bookingonline.fi/stable/index.jsp?kieli=UKN", provider: "Naantali Camping",
@@ -340,7 +354,8 @@ export const cabins: Cabin[] = [
     location: "Naantali archipelago",
     region: "Southwest Finland",
     pricePerNight: 120,
-    images: [photoLibrary.sarkisalo, photoLibrary.turkuArchipelago],
+    images: [providerImages["cabins:c8"].image],
+    imageAlts: [{ fi: "Taattisten tilan saaristomökit", en: "Taattisten farm archipelago cottages", es: "Cabañas de la granja Taattisten", de: "Ferienhäuser des Hofs Taattisten" }],
     features: ["wood sauna", "fireplace", "forest", "quiet", "breakfast optional"],
     maxGuests: 4, bedrooms: 1, coordinates: { lat: 60.450, lng: 21.900 }, type: "cabin",
     bookingUrl: "https://www.taattistentila.fi/lomamkit", provider: "Taattisten tila",
@@ -356,7 +371,8 @@ export const cabins: Cabin[] = [
     location: "Naantali archipelago",
     region: "Southwest Finland",
     pricePerNight: 50,
-    images: [photoLibrary.sarkisalo, photoLibrary.teijoNationalPark],
+    images: [providerImages["cabins:c9"].image],
+    imageAlts: [{ fi: "Taattisten puuteltta puiden oksilla", en: "Taattisten tree tent among the branches", es: "Tienda entre los árboles de Taattisten", de: "Baumzelt von Taattisten in den Ästen" }],
     features: ["tree tent", "nature", "campfire hut", "quiet", "eco"],
     maxGuests: 3, bedrooms: 1, coordinates: { lat: 60.450, lng: 21.900 }, type: "glamping",
     bookingUrl: "https://www.taattistentila.fi/puuteltta", provider: "Taattisten tila",
@@ -372,7 +388,9 @@ export const cabins: Cabin[] = [
     location: "Åland archipelago",
     region: "Åland",
     pricePerNight: 180,
-    images: [alandSea, finnishCottage],
+    images: [photoLibrary.saunaCottage],
+    imageIsGeneric: true,
+    imageAlts: [{ fi: "Yleiskuva: mökki järven rannalla", en: "Generic illustration: a cottage by a lake", es: "Imagen genérica: una cabaña junto a un lago", de: "Symbolbild: ein Ferienhaus am See" }],
     features: ["sea view", "sauna", "boat", "privacy", "cycling"],
     maxGuests: 6, bedrooms: 2, coordinates: { lat: 60.180, lng: 19.900 }, type: "villa",
     bookingUrl: "https://visitaland.com/en/accommodation/cottage/", provider: "Visit Åland accommodation network",
@@ -388,7 +406,8 @@ export const cabins: Cabin[] = [
     location: "Geta, Åland",
     region: "Åland",
     pricePerNight: 200,
-    images: [alandSea, photoLibrary.aland],
+    images: [providerImages["cabins:c11"].image],
+    imageAlts: [{ fi: "Havsvidden Ahvenanmaan kalliorannalla", en: "Havsvidden on the Åland sea cliffs", es: "Havsvidden en la costa rocosa de Åland", de: "Havsvidden an der Felsenküste von Åland" }],
     features: ["sea cliffs", "sauna", "restaurant", "pool", "nature"],
     maxGuests: 4, bedrooms: 2, coordinates: { lat: 60.380, lng: 19.820 }, type: "villa",
     bookingUrl: "https://www.havsvidden.com/en", provider: "Havsvidden Resort",
@@ -404,7 +423,8 @@ export const cabins: Cabin[] = [
     location: "Åland archipelago",
     region: "Åland",
     pricePerNight: 180,
-    images: [finnishSummerLake, alandSea],
+    images: [providerImages["cabins:c12"].image],
+    imageAlts: [{ fi: "Snäckö Canvas Hotelin telttasviitti", en: "A Snäckö Canvas Hotel tent suite", es: "Suite de lona de Snäckö Canvas Hotel", de: "Zeltsuite des Snäckö Canvas Hotel" }],
     features: ["canvas suite", "sea", "nature", "glamping", "quiet"],
     maxGuests: 2, bedrooms: 1, coordinates: { lat: 60.250, lng: 20.050 }, type: "glamping",
     bookingUrl: "https://visitaland.com/en/accommodation/cottage/", provider: "Visit Åland accommodation network",
@@ -420,7 +440,9 @@ export const cabins: Cabin[] = [
     location: "Hanko",
     region: "Western Finland",
     pricePerNight: 120,
-    images: [photoLibrary.hankoAerial, photoLibrary.hanko],
+    images: [photoLibrary.turkuArchipelagoHouse],
+    imageIsGeneric: true,
+    imageAlts: [{ fi: "Yleiskuva: talo saaristossa", en: "Generic illustration: a house in the archipelago", es: "Imagen genérica: una casa en el archipiélago", de: "Symbolbild: ein Haus in den Schären" }],
     features: ["beach", "cycling", "sea", "terrace", "summer"],
     maxGuests: 6, bedrooms: 3, coordinates: { lat: 59.823, lng: 22.969 }, type: "villa",
     bookingUrl: "https://visithanko.fi/", provider: "Visit Hanko accommodation network",
@@ -436,7 +458,9 @@ export const cabins: Cabin[] = [
     location: "Kotka–Hamina–Loviisa area",
     region: "Southeast Finland",
     pricePerNight: 100,
-    images: [photoLibrary.teijoNationalPark, photoLibrary.turkuArchipelago],
+    images: ["/images/hero/cabin.svg"],
+    imageIsGeneric: true,
+    imageAlts: [{ fi: "Yleiskuva: punainen mökki järven rannalla", en: "Generic illustration: a red cottage by a lake", es: "Imagen genérica: una cabaña roja junto a un lago", de: "Symbolbild: ein rotes Ferienhaus am See" }],
     features: ["sauna", "lake/sea", "privacy", "nature", "long stay"],
     maxGuests: 6, bedrooms: 2, coordinates: { lat: 60.470, lng: 26.950 }, type: "cabin",
     bookingUrl: "https://www.visitkotka.fi/", provider: "Regional accommodation providers",
@@ -447,19 +471,19 @@ export const cabins: Cabin[] = [
 cabins.forEach((cabin) => { const found = providerImages[`cabins:${cabin.id}`]; if (found) cabin.images = [found.image, ...cabin.images.slice(1)]; });
 
 export const experiences: Experience[] = [
-  { id:"e1", slug:"smoke-sauna-summer", name:{fi:"Savusauna ja järvi-ilta",es:"Sauna de humo y lago",en:"Smoke Sauna & Lake Evening"}, description:{fi:"Aito suomalainen savusauna, rauhallinen uintipaikka ja pitkä kesäilta. Sisältö ja saatavuus määräytyvät palveluntarjoajan mukaan.",es:"Una auténtica sauna de humo finlandesa, baño y una larga tarde de verano.",en:"An authentic Finnish smoke sauna, a swim and a long Nordic summer evening."}, shortDescription:{fi:"Pehmeät löylyt ja uinti luonnon keskellä",es:"Sauna suave y baño en la naturaleza",en:"Soft sauna heat and a swim in nature"}, price:45, duration:"2–3 h", images:[photoLibrary.sauna], category:"sauna", region:"Southwest Finland", maxParticipants:10 },
-  { id:"e2", slug:"teijo-kayaking", name:{fi:"Melonta Teijon vesillä",es:"Kayak en Teijo",en:"Kayaking in Teijo"}, description:{fi:"Vuokraa kanootti, kajakki tai SUP-lauta ja lähde Matildanjärven rauhallisille vesille. Natura Viva tarjoaa välinevuokrausta Teijon kansallispuiston alueella.",es:"Alquila un kayak, canoa o SUP y explora las tranquilas aguas de Teijo.",en:"Rent a kayak, canoe or SUP and explore the calm waters around Teijo National Park."}, shortDescription:{fi:"Vesi, metsä ja oma retki omaan tahtiin",es:"Agua, bosque y aventura a tu ritmo",en:"Water, forest and an adventure at your own pace"}, price:35, duration:"2–6 h", images:[finnishSummerLake], category:"cruise", region:"Southwest Finland", maxParticipants:8, providerName:"Natura Viva", providerUrl:"https://www.naturaviva.fi/" },
-  { id:"e3", slug:"archipelago-cycling", name:{fi:"Saaristopyöräily",es:"Ciclismo por el archipiélago",en:"Archipelago Cycling"}, description:{fi:"Rauhallinen pyöräilypäivä saaristoteillä, kylissä ja satamissa. Reitin voi rakentaa lyhyeksi päiväretkeksi tai useamman päivän lomaksi.",es:"Un día tranquilo en bicicleta por islas, pueblos y puertos. Puedes hacer una excursión o varios días.",en:"A relaxed cycling day through islands, villages and harbours, from a day trip to a multi-day ride."}, shortDescription:{fi:"Pyörällä meren, kylien ja saariston keskellä",es:"En bici entre mar, pueblos e islas",en:"Cycle between sea, villages and islands"}, price:25, duration:"1 päivä", images:[archipelagoRoad], category:"hiking", region:"Southwest Finland", maxParticipants:10 },
-  { id:"e4", slug:"viking-island-naantali", name:{fi:"Viikinkisaari-päivä",es:"Día en la isla vikinga",en:"Viking Island Day"}, description:{fi:"Kesäinen saaristopäivä, jossa yhdistyvät veneily, saaritunnelma ja historiallinen ohjelma. Saatavuus ja ohjelma tarkistetaan palveluntarjoajalta.",es:"Un día de verano en una isla con barco, ambiente de archipiélago y programa histórico.",en:"A summer island day combining a boat trip, archipelago atmosphere and historical activities."}, shortDescription:{fi:"Saaripäivä ja pala viikinkiajan tunnelmaa",es:"Un día de isla con ambiente vikingo",en:"An island day with a touch of Viking history"}, price:55, duration:"puolipäivä", images:[naantaliSummer], category:"culture", region:"Naantali", maxParticipants:20, providerName:"Visit Naantali", providerUrl:"https://visitnaantali.com/" },
-  { id:"e5", slug:"moominworld-naantali", name:{fi:"Muumimaailma Naantalissa",es:"Moominworld en Naantali",en:"Moominworld in Naantali"}, description:{fi:"Naantalin kesän klassikko. Tarkista päiväliput ja aukiolo suoraan Muumimaailmasta.",es:"Un clásico del verano en Naantali. Comprueba entradas y horarios directamente con Moominworld.",en:"A classic Naantali summer day. Check tickets and opening times directly with Moominworld."}, shortDescription:{fi:"Kesäpäivä Muumien maailmassa",es:"Un día de verano en el mundo de los Moomins",en:"A summer day in the Moomin world"}, price:0, duration:"1 päivä", images:[photoLibrary.naantaliHarbour], category:"culture", region:"Naantali", maxParticipants:0, providerName:"Muumimaailma", providerUrl:"https://www.muumimaailma.fi/" },
-  { id:"e6", slug:"local-food-mathildedal", name:{fi:"Mathildedalin paikalliset maut",es:"Sabores locales de Mathildedal",en:"Local Flavours of Mathildedal"}, description:{fi:"Kyläpanimo, kahvilat, ravintolat, leipomot ja pienet puodit. Rakennetaan lomapäivä paikallisten palveluiden ympärille ilman valmista matkapakettia.",es:"Cervecería, cafés, restaurantes, panadería y pequeñas tiendas. Diseña tu propio día con negocios locales.",en:"Brewery, cafés, restaurants, bakery and small shops. Build your own day around local businesses instead of a package."}, shortDescription:{fi:"Syö, kahvittele ja tutustu ruukkikylän pienyrittäjiin",es:"Come, toma café y descubre los pequeños negocios",en:"Eat, drink coffee and discover local makers"}, price:0, duration:"oma tahti", images:[mathildedalHouse], category:"food", region:"Mathildedal", maxParticipants:0, providerName:"Visit Mathildedal", providerUrl:"https://visitmathildedal.fi/" },
-  { id:"e7", slug:"summer-fishing-sarkisalo", name:{fi:"Kalastus Särkisalon saaristossa",es:"Pesca en Särkisalo",en:"Fishing in Särkisalo"}, description:{fi:"Särkisalon saaristo sopii rauhalliseen kalastuslomaan. Mökkimajoitukseen voi yhdistää veneen tai kalastusoppaan palveluntarjoajan kautta.",es:"El archipiélago de Särkisalo es ideal para unas vacaciones tranquilas de pesca.",en:"The Särkisalo archipelago is a strong setting for a quiet fishing holiday, with boats and guides available through local providers."}, shortDescription:{fi:"Meri, mökki, vene ja rauhallinen kalastuspäivä",es:"Mar, cabaña, barco y pesca tranquila",en:"Sea, cottage, boat and a quiet day of fishing"}, price:0, duration:"1 päivä", images:[finnishCottage], category:"cruise", region:"Särkisalo", maxParticipants:6, providerName:"Chill Out Fishing", providerUrl:"https://www.chilloutfishing.fi/" },
-  { id:"e8", slug:"juhannus-by-the-sea", name:{fi:"Juhannus meren rannalla",es:"San Juan junto al mar",en:"Midsummer by the Sea"}, description:{fi:"Kokko, sauna, savukala, uudet perunat, uinti ja valoisa ilta – vain silloin kun palveluntarjoaja järjestää nämä palvelut. Sivusto auttaa löytämään paikan, ei myy pakettia.",es:"Hoguera, sauna, pescado ahumado, patatas nuevas, baño y una noche luminosa, según la oferta local.",en:"Bonfire, sauna, smoked fish, new potatoes, swimming and a bright Nordic evening, depending on local providers."}, shortDescription:{fi:"Suomalainen juhannus – meri, sauna ja valoisa yö",es:"San Juan finlandés: mar, sauna y noche luminosa",en:"Finnish Midsummer: sea, sauna and a bright night"}, price:0, duration:"kesäilta", images:[summerMathildedal], category:"culture", region:"Southern Finland", maxParticipants:0 }
+  { id:"e1", slug:"smoke-sauna-summer", name:{fi:"Savusauna ja järvi-ilta",es:"Sauna de humo y lago",en:"Smoke Sauna & Lake Evening"}, description:{fi:"Aito suomalainen savusauna, rauhallinen uintipaikka ja pitkä kesäilta. Sisältö ja saatavuus määräytyvät palveluntarjoajan mukaan.",es:"Una auténtica sauna de humo finlandesa, baño y una larga tarde de verano.",en:"An authentic Finnish smoke sauna, a swim and a long Nordic summer evening."}, shortDescription:{fi:"Pehmeät löylyt ja uinti luonnon keskellä",es:"Sauna suave y baño en la naturaleza",en:"Soft sauna heat and a swim in nature"}, price:45, duration:"2–3 h", images:[photoLibrary.saunaTraditionalSmoke], imageAlts:[{ fi: "Perinteinen savusauna", en: "A traditional Finnish smoke sauna", es: "Una sauna de humo tradicional finlandesa", de: "Eine traditionelle finnische Rauchsauna" }], category:"sauna", region:"Southwest Finland", maxParticipants:10 },
+  { id:"e2", slug:"teijo-kayaking", name:{fi:"Melonta Teijon vesillä",es:"Kayak en Teijo",en:"Kayaking in Teijo"}, description:{fi:"Vuokraa kanootti, kajakki tai SUP-lauta ja lähde Matildanjärven rauhallisille vesille. Natura Viva tarjoaa välinevuokrausta Teijon kansallispuiston alueella.",es:"Alquila un kayak, canoa o SUP y explora las tranquilas aguas de Teijo.",en:"Rent a kayak, canoe or SUP and explore the calm waters around Teijo National Park."}, shortDescription:{fi:"Vesi, metsä ja oma retki omaan tahtiin",es:"Agua, bosque y aventura a tu ritmo",en:"Water, forest and an adventure at your own pace"}, price:35, duration:"2–6 h", images:[photoLibrary.naturaVivaTeijo], imageAlts:[{ fi: "SUP-lautailua Matildanjärvellä Teijossa", en: "Stand-up paddleboarding on Lake Matildanjärvi in Teijo", es: "Paddle surf en el lago Matildanjärvi, Teijo", de: "Stand-up-Paddling auf dem Matildanjärvi in Teijo" }], category:"cruise", region:"Southwest Finland", maxParticipants:8, providerName:"Natura Viva", providerUrl:"https://www.naturaviva.fi/" },
+  { id:"e3", slug:"archipelago-cycling", name:{fi:"Saaristopyöräily",es:"Ciclismo por el archipiélago",en:"Archipelago Cycling"}, description:{fi:"Rauhallinen pyöräilypäivä saaristoteillä, kylissä ja satamissa. Reitin voi rakentaa lyhyeksi päiväretkeksi tai useamman päivän lomaksi.",es:"Un día tranquilo en bicicleta por islas, pueblos y puertos. Puedes hacer una excursión o varios días.",en:"A relaxed cycling day through islands, villages and harbours, from a day trip to a multi-day ride."}, shortDescription:{fi:"Pyörällä meren, kylien ja saariston keskellä",es:"En bici entre mar, pueblos e islas",en:"Cycle between sea, villages and islands"}, price:25, duration:"1 päivä", images:[photoLibrary.archipelagoCycling], imageAlts:[{ fi: "Pyöräilijä Saariston rengastiellä", en: "A cyclist on the Archipelago Trail", es: "Una ciclista en la ruta del archipiélago", de: "Eine Radfahrerin auf der Schärenringstraße" }], category:"hiking", region:"Southwest Finland", maxParticipants:10 },
+  { id:"e4", slug:"viking-island-naantali", name:{fi:"Rosalan Viikinkikeskus -päivä",es:"Día en el Centro Vikingo de Rosala",en:"Rosala Viking Centre Day"}, description:{fi:"Kesäinen saaristopäivä Kemiönsaaren Rosalassa: viikinkikylä, näyttelyt, kahvila ja museokauppa. Saatavuus ja ohjelma tarkistetaan palveluntarjoajalta.",es:"Un día de verano en Rosala, Kimitoön: pueblo vikingo, exposiciones, café y tienda. Consulta la disponibilidad con el proveedor.",en:"A summer island day in Rosala on Kimitoön: Viking village, exhibitions, café and museum shop. Check availability and programme with the provider."}, shortDescription:{fi:"Viikinkikylä ja saaristopäivä Rosalassa",es:"Pueblo vikingo y día de isla en Rosala",en:"Viking village and island day in Rosala"}, price:55, duration:"puolipäivä", images:[photoLibrary.rosalaVikingHall], imageAlts:[{ fi: "Rosalan Viikinkikeskuksen päällikön halli illalla", en: "The chieftain's hall at Rosala Viking Centre in the evening", es: "La sala del jefe del Centro Vikingo de Rosala al anochecer", de: "Die Häuptlingshalle des Wikingerzentrums Rosala am Abend" }], category:"culture", region:"Kemiönsaari", maxParticipants:20, providerName:"Rosala Viking Centre", providerUrl:"https://rosala.fi/fi/" },
+  { id:"e5", slug:"moominworld-naantali", name:{fi:"Muumimaailma Naantalissa",es:"Moominworld en Naantali",en:"Moominworld in Naantali"}, description:{fi:"Naantalin kesän klassikko. Tarkista päiväliput ja aukiolo suoraan Muumimaailmasta.",es:"Un clásico del verano en Naantali. Comprueba entradas y horarios directamente con Moominworld.",en:"A classic Naantali summer day. Check tickets and opening times directly with Moominworld."}, shortDescription:{fi:"Kesäpäivä Muumien maailmassa",es:"Un día de verano en el mundo de los Moomins",en:"A summer day in the Moomin world"}, price:0, duration:"1 päivä", images:["/images/providers/naantali-muumimaailma.svg"], imageAlts:[{ fi: "Muumimaailma Naantalissa", en: "Moominworld in Naantali", es: "Moominworld en Naantali", de: "Moominworld in Naantali" }], category:"culture", region:"Naantali", maxParticipants:0, providerName:"Muumimaailma", providerUrl:"https://www.muumimaailma.fi/" },
+  { id:"e6", slug:"local-food-mathildedal", name:{fi:"Mathildedalin paikalliset maut",es:"Sabores locales de Mathildedal",en:"Local Flavours of Mathildedal"}, description:{fi:"Kyläpanimo, kahvilat, ravintolat, leipomot ja pienet puodit. Rakennetaan lomapäivä paikallisten palveluiden ympärille ilman valmista matkapakettia.",es:"Cervecería, cafés, restaurantes, panadería y pequeñas tiendas. Diseña tu propio día con negocios locales.",en:"Brewery, cafés, restaurants, bakery and small shops. Build your own day around local businesses instead of a package."}, shortDescription:{fi:"Syö, kahvittele ja tutustu ruukkikylän pienyrittäjiin",es:"Come, toma café y descubre los pequeños negocios",en:"Eat, drink coffee and discover local makers"}, price:0, duration:"oma tahti", images:[photoLibrary.mathildanMarinaDining], imageAlts:[{ fi: "Ruokailua Mathildan Marinan terassilla meren äärellä", en: "Dining on the Mathildan Marina terrace by the sea", es: "Comida en la terraza de Mathildan Marina junto al mar", de: "Essen auf der Terrasse der Mathildan Marina am Meer" }], category:"food", region:"Mathildedal", maxParticipants:0, providerName:"Visit Mathildedal", providerUrl:"https://visitmathildedal.fi/" },
+  { id:"e7", slug:"summer-fishing-sarkisalo", name:{fi:"Kalastus Särkisalon saaristossa",es:"Pesca en Särkisalo",en:"Fishing in Särkisalo"}, description:{fi:"Särkisalon saaristo sopii rauhalliseen kalastuslomaan. Mökkimajoitukseen voi yhdistää veneen tai kalastusoppaan palveluntarjoajan kautta.",es:"El archipiélago de Särkisalo es ideal para unas vacaciones tranquilas de pesca.",en:"The Särkisalo archipelago is a strong setting for a quiet fishing holiday, with boats and guides available through local providers."}, shortDescription:{fi:"Meri, mökki, vene ja rauhallinen kalastuspäivä",es:"Mar, cabaña, barco y pesca tranquila",en:"Sea, cottage, boat and a quiet day of fishing"}, price:0, duration:"1 päivä", images:[photoLibrary.sarkisaloFishing], imageAlts:[{ fi: "Vene Särkisalon saaristossa auringonlaskussa", en: "A boat in the Särkisalo archipelago at sunset", es: "Un barco en el archipiélago de Särkisalo al atardecer", de: "Ein Boot in den Schären von Särkisalo bei Sonnenuntergang" }], category:"cruise", region:"Särkisalo", maxParticipants:6, providerName:"Ylöstalo", providerUrl:"https://www.ylostalo.fi/en/vuokramokit" },
+  { id:"e8", slug:"juhannus-by-the-sea", name:{fi:"Juhannus meren rannalla",es:"San Juan junto al mar",en:"Midsummer by the Sea"}, description:{fi:"Kokko, sauna, savukala, uudet perunat, uinti ja valoisa ilta – vain silloin kun palveluntarjoaja järjestää nämä palvelut. Sivusto auttaa löytämään paikan, ei myy pakettia.",es:"Hoguera, sauna, pescado ahumado, patatas nuevas, baño y una noche luminosa, según la oferta local.",en:"Bonfire, sauna, smoked fish, new potatoes, swimming and a bright Nordic evening, depending on local providers."}, shortDescription:{fi:"Suomalainen juhannus – meri, sauna ja valoisa yö",es:"San Juan finlandés: mar, sauna y noche luminosa",en:"Finnish Midsummer: sea, sauna and a bright night"}, price:0, duration:"kesäilta", images:[photoLibrary.midsummerBonfire], imageAlts:[{ fi: "Juhannuskokko veden äärellä valoisana kesäiltana", en: "A Midsummer bonfire by the water on a bright summer evening", es: "Hoguera de San Juan junto al agua en una noche luminosa de verano", de: "Mittsommerfeuer am Wasser an einem hellen Sommerabend" }], category:"culture", region:"Southern Finland", maxParticipants:0 }
 ];
 
 export const blogPosts: BlogPost[] = [
-  { id:"b1", slug:"finnish-summer-holiday", title:{fi:"Suomen kesä: näin vietät viikon tai kaksi rauhassa",es:"Verano finlandés: una o dos semanas sin prisas",en:"Finnish summer: how to spend one or two weeks slowly"}, excerpt:{fi:"Mökki, sauna, meri, pyöräily ja pitkät illat – et tarvitse kiireistä ohjelmaa hyvään lomaan.",es:"Cabaña, sauna, mar, ciclismo y largas tardes: no necesitas un itinerario lleno.",en:"Cottage, sauna, sea, cycling and long evenings – you do not need a packed itinerary for a great holiday."}, content:{fi:"Suomen kesä toimii parhaiten silloin, kun jätät kalenteriin tilaa.",es:"El verano finlandés funciona mejor cuando dejas espacio en el calendario.",en:"Finnish summer works best when you leave space in the calendar."}, image:summerMathildedal, author:"Finland Experience", publishedAt:"2026-06-01", tags:["summer","slow-travel","sauna","cottages"] },
-  { id:"b2", slug:"mathildedal-guide", title:{fi:"Mathildedal: ruukkikylä, jossa loma hidastuu",es:"Mathildedal: el pueblo donde el ritmo se detiene",en:"Mathildedal: the village where the pace slows down"}, excerpt:{fi:"Majoitus, Teijon kansallispuisto, meri, sauna ja paikalliset maut samassa pienessä kylässä.",es:"Alojamiento, parque nacional, mar, sauna y sabores locales en un pequeño pueblo.",en:"Accommodation, national park, sea, sauna and local flavours in one small village."}, content:{fi:"Mathildedalissa historia ja luonto ovat kävelyetäisyydellä toisistaan.",es:"En Mathildedal la historia y la naturaleza están a poca distancia.",en:"In Mathildedal, history and nature are within an easy walk."}, image:summerMathildedal, author:"Finland Experience", publishedAt:"2026-06-15", tags:["mathildedal","salo","summer"] },
+  { id:"b1", slug:"finnish-summer-holiday", title:{fi:"Suomen kesä: näin vietät viikon tai kaksi rauhassa",es:"Verano finlandés: una o dos semanas sin prisas",en:"Finnish summer: how to spend one or two weeks slowly"}, excerpt:{fi:"Mökki, sauna, meri, pyöräily ja pitkät illat – et tarvitse kiireistä ohjelmaa hyvään lomaan.",es:"Cabaña, sauna, mar, ciclismo y largas tardes: no necesitas un itinerario lleno.",en:"Cottage, sauna, sea, cycling and long evenings – you do not need a packed itinerary for a great holiday."}, content:{fi:"Suomen kesä toimii parhaiten silloin, kun jätät kalenteriin tilaa.",es:"El verano finlandés funciona mejor cuando dejas espacio en el calendario.",en:"Finnish summer works best when you leave space in the calendar."}, image:photoLibrary.turkuArchipelago, imageAlt:{fi:"Kallioinen saaristoranta Saaristomerellä",en:"Rocky archipelago shore in the Archipelago Sea",es:"Costa rocosa en el mar del Archipiélago",de:"Felsige Schärenküste in der Schärensee"}, author:"Finland Experience", publishedAt:"2026-06-01", tags:["summer","slow-travel","sauna","cottages"] },
+  { id:"b2", slug:"mathildedal-guide", title:{fi:"Mathildedal: ruukkikylä, jossa loma hidastuu",es:"Mathildedal: el pueblo donde el ritmo se detiene",en:"Mathildedal: the village where the pace slows down"}, excerpt:{fi:"Majoitus, Teijon kansallispuisto, meri, sauna ja paikalliset maut samassa pienessä kylässä.",es:"Alojamiento, parque nacional, mar, sauna y sabores locales en un pequeño pueblo.",en:"Accommodation, national park, sea, sauna and local flavours in one small village."}, content:{fi:"Mathildedalissa historia ja luonto ovat kävelyetäisyydellä toisistaan.",es:"En Mathildedal la historia y la naturaleza están a poca distancia.",en:"In Mathildedal, history and nature are within an easy walk."}, image:summerMathildedal, imageAlt:{fi:"Mathildedalin satama auringonlaskussa",en:"Mathildedal harbour at sunset",es:"Puerto de Mathildedal al atardecer",de:"Hafen von Mathildedal bei Sonnenuntergang"}, author:"Finland Experience", publishedAt:"2026-06-15", tags:["mathildedal","salo","summer"] },
 ];
 
 export function getLocalized<T extends LocalizedContent<string>>(obj: T, locale: Locale): string { return obj[locale] || obj.en; }

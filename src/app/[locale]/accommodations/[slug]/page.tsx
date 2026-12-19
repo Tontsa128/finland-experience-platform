@@ -52,7 +52,7 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
         address: { "@type": "PostalAddress", addressCountry: "FI" },
       }) }} />
       <section className="relative isolate min-h-[62vh] overflow-hidden">
-        {c.images[0] ? <Image src={c.images[0]} alt={getLocalized(c.name, locale)} fill priority sizes="100vw" className="object-cover" /> : null}
+        {c.images[0] ? <Image src={c.images[0]} alt={c.imageAlts?.[0]?.[locale] || getLocalized(c.name, locale)} fill priority sizes="100vw" className="object-cover" /> : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
         <div className="container-narrow relative flex min-h-[62vh] items-end py-14 text-white sm:py-20">
           <div className="max-w-4xl">
@@ -68,7 +68,7 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
           <div>
             {c.images.length > 1 && (
               <div className="grid gap-3 sm:grid-cols-2">
-                {c.images.slice(1, 3).map((image) => <div key={image} className="relative aspect-[16/10] overflow-hidden rounded-2xl"><Image src={image} alt={getLocalized(c.name, locale)} fill sizes="50vw" className="object-cover" /></div>)}
+                {c.images.slice(1, 3).map((image, imageIndex) => <div key={image} className="relative aspect-[16/10] overflow-hidden rounded-2xl"><Image src={image} alt={c.imageAlts?.[imageIndex + 1]?.[locale] || getLocalized(c.name, locale)} fill sizes="50vw" className="object-cover" /></div>)}
               </div>
             )}
             <p className="mt-8 text-sm font-semibold uppercase tracking-[.18em] text-brand-600">{copy.sectionEyebrow}</p>
