@@ -126,6 +126,32 @@ test("concierge proposal works in Spanish and German", () => {
   assert.equal(de.days[0].title, "Tag 1");
 });
 
+test("concierge summary matches the days actually populated by the catalogue", () => {
+  const plan = buildConciergePlan(catalog, {
+    question: "Rauhallinen mökki saunalla",
+    interests: ["sauna", "sea", "food"],
+    days: 10,
+    people: 2,
+    budget: 0,
+    language: "fi",
+  });
+  assert.equal(plan.days.length, 3);
+  assert.match(plan.summary, /3 päivän/);
+  assert.match(plan.summary, /Pyysit 10 päivää/);
+});
+
+test("concierge handles invalid day counts without producing NaN", () => {
+  const plan = buildConciergePlan(catalog, {
+    question: "sauna",
+    interests: ["sauna"],
+    days: Number.NaN,
+    people: 1,
+    budget: 0,
+    language: "en",
+  });
+  assert.doesNotMatch(plan.summary, /NaN/);
+});
+
 test("concierge reports an empty result in the user's language, not a technical error", () => {
   const plan = buildConciergePlan(catalog, {
     question: "avaruusraketti kuuhun",
