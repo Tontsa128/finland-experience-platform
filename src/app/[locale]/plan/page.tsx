@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ? { title: "Suunnittele matkasi Suomeen | Finland Experience", description: "Luo inspiraatiopohjainen matkasuunnitelma tarkistetusta mökki-, elämyksiä ja kohteita sisältävästä katalogista." }
     : locale === "es"
       ? { title: "Diseña tu viaje a Finlandia | Finland Experience", description: "Crea una propuesta de viaje usando un catálogo verificado de alojamientos, experiencias y destinos." }
-      : { title: "Plan Your Finland Trip | Finland Experience", description: "Create a trip starting point from a verified catalogue of stays, experiences and destinations." };
+      : locale === "de"
+        ? { title: "Planen Sie Ihre Finnland-Reise | Finland Experience", description: "Erstellen Sie einen Reisevorschlag aus einem geprüften Katalog von Unterkünften, Erlebnissen und Reisezielen." }
+        : { title: "Plan Your Finland Trip | Finland Experience", description: "Create a trip starting point from a verified catalogue of stays, experiences and destinations." };
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "plan" });
 }
 
@@ -27,10 +29,11 @@ export default async function PlanPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const lang = (locale === "de" ? "en" : locale === "es" || locale === "en" ? locale : "fi") as
+  const lang = (locale === "de" || locale === "es" || locale === "en" ? locale : "fi") as
     | "fi"
     | "es"
-    | "en";
+    | "en"
+    | "de";
 
   const [cmsDestinations, cmsCabins, cmsExperiences] = await Promise.all([
     getPublishedDestinations(),
