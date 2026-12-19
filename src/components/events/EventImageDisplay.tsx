@@ -4,11 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Locale } from "@/types";
 import { localized } from "@/lib/utils";
+import { genericImageLabel } from "@/lib/image-alt";
 
 type Props = {
   imageUrl: string | null;
   alt: string;
   locale: Locale;
+  /** Labelled category generic, not the organizer's own photo. */
+  isGeneric?: boolean;
 };
 
 const copy = {
@@ -24,9 +27,13 @@ const copy = {
     missing: "The organizer's event image could not be loaded.",
     credit: "Organizer image",
   },
+  de: {
+    missing: "Das Veranstaltungsbild des Organisators konnte nicht geladen werden.",
+    credit: "Bild des Veranstalters",
+  },
 };
 
-export function EventImageDisplay({ imageUrl, alt, locale }: Props) {
+export function EventImageDisplay({ imageUrl, alt, locale, isGeneric }: Props) {
   const [failed, setFailed] = useState(false);
   const text = localized(copy, locale) ?? copy.en;
 
@@ -54,7 +61,7 @@ export function EventImageDisplay({ imageUrl, alt, locale }: Props) {
         onError={() => setFailed(true)}
       />
       <div className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-white backdrop-blur-sm">
-        {text.credit}
+        {isGeneric ? genericImageLabel[locale] ?? genericImageLabel.en : text.credit}
       </div>
     </div>
   );

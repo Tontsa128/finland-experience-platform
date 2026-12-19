@@ -10,6 +10,7 @@ const languages = new Set(["fi", "en", "es", "de"]);
 import { searchAdvisorCatalog, type AdvisorLanguage } from "@/lib/travel-advisor-search";
 import { buildContextQuery, clarifyingCopy, detectChatLanguage, isVagueRequest, sanitizeHistory } from "@/lib/chatbot";
 import { getPublishedEvents } from "@/lib/public-events";
+import { resolveEventImage } from "@/lib/event-images";
 
 export async function POST(request: Request) {
   const limit = rateLimit(requestKey(request,"travel-advisor"),20,60_000);
@@ -99,7 +100,7 @@ export async function POST(request: Request) {
       description: item.description,
       tags: ["tapahtuma", "event", "evento", "veranstaltung"],
       location: item.location,
-      image: item.image,
+      image: resolveEventImage(item).image,
       href: `/${language}/events`,
       externalUrl: item.url,
       meta: [item.location, item.start?.slice(0, 10)].filter(Boolean).join(" · "),

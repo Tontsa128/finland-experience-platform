@@ -5,7 +5,7 @@ import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { Locale } from "@/types";
 import { saloEvents } from "@/lib/salo";
 import { naantaliEvents } from "@/lib/naantali";
-import { EventImage } from "@/components/events/EventImage";
+import { resolveEventImage } from "@/lib/event-images";
 import { EventImageDisplay } from "@/components/events/EventImageDisplay";
 import { getPublishedEvents } from "@/lib/public-events";
 import { buildLocalizedMetadata } from "@/lib/seo";
@@ -150,7 +150,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
           {events.map((event) => (
             <article key={event.id} className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
               <div className="p-6 pb-0">
-                {managedEvents.length ? <EventImageDisplay imageUrl={event.image || null} alt={localizedEventText(event.title, locale)} locale={locale} /> : <EventImage sourceUrl={event.url} imageUrl={event.image} alt={localizedEventText(event.title, locale)} locale={locale} />}
+                {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} />; })()}
               </div>
               <div className="p-6 pt-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-brand-600">
