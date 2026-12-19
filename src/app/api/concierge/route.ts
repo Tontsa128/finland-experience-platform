@@ -5,13 +5,22 @@ import {
   getPublishedProperties,
   getPublishedExperiences,
 } from "@/lib/public-content";
+import { getPublishedEvents } from "@/lib/public-events";
+import { resolveEventImage } from "@/lib/event-images";
+import { buildConciergePlan } from "@/lib/concierge-plan";
+import type { AdvisorLanguage } from "@/lib/travel-advisor-search";
 
-const languages = new Set(["fi", "en", "es"]);
+const languages = new Set(["fi", "en", "es", "de"]);
 
 type Recommendation = {
-  type: "destination" | "accommodation" | "experience";
+  type: "destination" | "accommodation" | "experience" | "event";
   slug: string;
   reason: string;
+  name?: string;
+  image?: string;
+  href?: string;
+  externalUrl?: string;
+  meta?: string;
 };
 type ModelPlan = {
   summary?: unknown;
@@ -28,7 +37,7 @@ export async function POST(request: Request) {
     });
   }
   const body = await request.json().catch(() => ({}));
-  const language = languages.has(body.language) ? body.language : "fi";
+  const language = (languages.has(body.language) ? body.language : "fi") as AdvisorLanguage;
   const question =
     typeof body.question === "string" ? body.question.trim().slice(0, 1500) : "";
   const rawDays = Number(body.days);
@@ -55,10 +64,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Question is required." }, { status: 400 });
   }
 
-  const [destinations, properties, experiences] = await Promise.all([
+  const [destinations, properties, experiences, events] = await Promise.all([
     getPublishedDestinations(),
     getPublishedProperties(),
     getPublishedExperiences(),
+    getPublishedEvents(),
   ]);
 
   const catalog = {
@@ -71,6 +81,8 @@ export async function POST(request: Request) {
         description: item.description,
         tags: item.tags,
         activities: item.activities,
+        image: item.images?.[0],
+        href: `/${language}/destinations/${item.slug}`,
         verified: true,
       })),
     accommodations: properties
@@ -83,6 +95,9 @@ export async function POST(request: Request) {
         location: item.location,
         features: item.features,
         price: item.pricePerNight,
+        image: item.images?.[0],
+        href: `/${language}/accommodations/${item.slug}`,
+        externalUrl: item.bookingUrl,
         verified: true,
       })),
     experiences: experiences
@@ -93,16 +108,32 @@ export async function POST(request: Request) {
         name: item.name,
         description: item.description,
         region: item.region,
-        tags: [item.category],
+        tags: [item.category, ...(item.audienceTags ?? []), ...(item.experienceTags ?? []), ...(item.seasonTags ?? [])],
         price: item.price,
+        image: item.images?.[0],
+        href: `/${language}/experiences/${item.slug}`,
+        externalUrl: item.providerUrl,
         verified: true,
       })),
+    events: events.slice(0, 100).map((item) => ({
+      slug: item.id,
+      name: item.title,
+      description: item.description,
+      tags: ["tapahtuma", "event", "evento", "veranstaltung"],
+      location: item.location,
+      image: resolveEventImage(item).image,
+      href: `/${language}/events`,
+      externalUrl: item.url,
+      meta: [item.location, item.start?.slice(0, 10)].filter(Boolean).join(" · "),
+      verified: true,
+    })),
   };
 
   if (
     !catalog.destinations.length &&
     !catalog.accommodations.length &&
-    !catalog.experiences.length
+    !catalog.experiences.length &&
+    !catalog.events.length
   ) {
     return NextResponse.json(
       { error: "Verified catalogue is temporarily unavailable." },
@@ -110,14 +141,38 @@ export async function POST(request: Request) {
     );
   }
 
+  // Without a paid AI key (or if the AI call fails) the proposal is built
+  // deterministically from the verified catalogue, like the homepage
+  // advisor and chatbot — the Concierge never dead-ends on configuration.
+  const fallback = () =>
+    NextResponse.json({
+      ...buildConciergePlan(catalog, {
+        question,
+        interests,
+        days,
+        people,
+        budget,
+        language,
+      }),
+      language,
+      verifiedOnly: true,
+      source: "catalogue-search",
+    });
+
   const langName =
-    language === "es" ? "European Spanish" : language === "en" ? "English" : "Finnish";
+    language === "es"
+      ? "European Spanish"
+      : language === "en"
+        ? "English"
+        : language === "de"
+          ? "German"
+          : "Finnish";
 
   const prompt = [
     "You are a premium Finland travel concierge.",
     "Use ONLY the VERIFIED CATALOGUE. Never invent services, availability, opening hours, prices, distances, amenities or booking conditions.",
     "Create a practical inspiration plan for the requested number of days. This is not a booking and must not imply availability.",
-    'Return ONLY JSON: {"summary":"string","days":[{"day":1,"title":"string","items":[{"type":"destination"|"accommodation"|"experience","slug":"exact catalog slug","reason":"catalog-based reason"}]}],"recommendations":[{"type":"destination"|"accommodation"|"experience","slug":"exact catalog slug","reason":"short catalog-based reason"}]}',
+    'Return ONLY JSON: {"summary":"string","days":[{"day":1,"title":"string","items":[{"type":"destination"|"accommodation"|"experience"|"event","slug":"exact catalog slug","reason":"catalog-based reason"}]}],"recommendations":[{"type":"destination"|"accommodation"|"experience"|"event","slug":"exact catalog slug","reason":"short catalog-based reason"}]}',
     "Use 1-2 catalog items per day, maximum 6 days in the response. Use at most 3 recommendations. Every slug must exist in the verified catalogue.",
     "If the catalogue lacks enough matching content, keep the plan shorter rather than inventing content.",
     "Write in " + langName + ".",
@@ -128,7 +183,7 @@ export async function POST(request: Request) {
 
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
-    return NextResponse.json({ error: "AI concierge is not configured." }, { status: 503 });
+    return fallback();
   }
 
   let response: Response;
@@ -151,42 +206,31 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(20000),
     });
   } catch {
-    return NextResponse.json(
-      { error: "AI concierge is temporarily unavailable." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   if (!response.ok) {
-    return NextResponse.json(
-      { error: "AI concierge is temporarily unavailable." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   const data = await response.json();
   const raw = typeof data.output_text === "string" ? data.output_text.trim() : "";
   if (!raw) {
-    return NextResponse.json(
-      { error: "AI concierge returned no answer." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   let parsed: ModelPlan;
   try {
     parsed = JSON.parse(raw) as ModelPlan;
   } catch {
-    return NextResponse.json(
-      { error: "AI concierge returned invalid plan." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   const valid = new Set<string>([
     ...catalog.destinations.map((item) => "destination:" + item.slug),
     ...catalog.accommodations.map((item) => "accommodation:" + item.slug),
     ...catalog.experiences.map((item) => "experience:" + item.slug),
+    ...catalog.events.map((item) => "event:" + item.slug),
   ]);
 
   const cleanRecommendation = (value: unknown): Recommendation | null => {
@@ -195,17 +239,39 @@ export async function POST(request: Request) {
     if (
       (item.type !== "destination" &&
         item.type !== "accommodation" &&
-        item.type !== "experience") ||
+        item.type !== "experience" &&
+        item.type !== "event") ||
       typeof item.slug !== "string" ||
       !valid.has(item.type + ":" + item.slug)
     ) {
       return null;
     }
 
+    const pool =
+      item.type === "destination"
+        ? catalog.destinations
+        : item.type === "accommodation"
+          ? catalog.accommodations
+          : item.type === "event"
+            ? catalog.events
+            : catalog.experiences;
+    const found = pool.find((entry) => entry.slug === item.slug);
     return {
       type: item.type,
       slug: item.slug,
       reason: typeof item.reason === "string" ? item.reason.slice(0, 300) : "",
+      name: found?.name[language] || found?.name.en || found?.name.fi || item.slug,
+      image: found?.image,
+      href: found?.href,
+      externalUrl: found && "externalUrl" in found ? found.externalUrl : undefined,
+      meta:
+        found && "meta" in found
+          ? found.meta
+          : found && "location" in found
+            ? found.location
+            : found && "region" in found
+              ? found.region
+              : undefined,
     };
   };
 
@@ -239,16 +305,15 @@ export async function POST(request: Request) {
     typeof parsed.summary === "string" ? parsed.summary.trim().slice(0, 1000) : "";
 
   if (!summary && !plan.length) {
-    return NextResponse.json(
-      { error: "AI concierge returned no usable plan." },
-      { status: 503 },
-    );
+    return fallback();
   }
 
   return NextResponse.json({
     summary,
     days: plan,
     recommendations,
+    language,
     verifiedOnly: true,
+    source: "ai",
   });
 }

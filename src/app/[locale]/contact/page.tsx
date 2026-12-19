@@ -28,12 +28,12 @@ export default function ContactPage() {
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || t("error"));
+      await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(t("error"));
 
       setSent(true);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : t("error"));
+    } catch {
+      setError(t("error"));
     } finally {
       setLoading(false);
     }

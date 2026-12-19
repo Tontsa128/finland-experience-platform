@@ -3,9 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 type Rec = {
-  type: "destination" | "accommodation" | "experience";
+  type: "destination" | "accommodation" | "experience" | "event";
   slug: string;
   reason: string;
+  name?: string;
+  image?: string;
+  href?: string;
+  externalUrl?: string;
+  meta?: string;
 };
 type Item = {
   slug: string;
@@ -16,7 +21,7 @@ type Item = {
 };
 type Day = { day: number; title: string; items: Rec[] };
 type Props = {
-  language: "fi" | "en" | "es";
+  language: "fi" | "en" | "es" | "de";
   days: Day[];
   recommendations: Rec[];
   catalog: {
@@ -42,7 +47,9 @@ export default function ConciergeItinerary({
         ? catalog.destinations
         : recommendation.type === "accommodation"
           ? catalog.accommodations
-          : catalog.experiences;
+          : recommendation.type === "experience"
+            ? catalog.experiences
+            : [];
 
     return list.find(
       (item) =>
@@ -55,7 +62,16 @@ export default function ConciergeItinerary({
       ? "destinations"
       : recommendation.type === "accommodation"
         ? "accommodations"
-        : "experiences";
+        : recommendation.type === "event"
+          ? "events"
+          : "experiences";
+
+  const labels = {
+    fi: { day: "Päivä", explore: "Tutustu", book: "Varaa palveluntarjoajalta" },
+    en: { day: "Day", explore: "Explore", book: "Book with the provider" },
+    es: { day: "Día", explore: "Descubrir", book: "Reservar con el proveedor" },
+    de: { day: "Tag", explore: "Entdecken", book: "Beim Anbieter buchen" },
+  }[language];
 
   return (
     <div className="mt-6 space-y-5">
@@ -67,7 +83,7 @@ export default function ConciergeItinerary({
           <div className="grid lg:grid-cols-[92px_1fr]">
             <div className="bg-brand-950 p-5 text-white lg:p-6">
               <div className="text-xs font-bold uppercase tracking-[.16em] text-gold-300">
-                Day
+                {labels.day}
               </div>
               <div className="mt-1 font-display text-4xl font-bold">{day.day}</div>
             </div>
@@ -77,19 +93,25 @@ export default function ConciergeItinerary({
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {day.items.map((recommendation, index) => {
                   const item = resolve(recommendation);
-                  if (!item) return null;
-                  const image = item.images?.[0];
+                  const name =
+                    recommendation.name ||
+                    item?.name[language] ||
+                    item?.name.en ||
+                    recommendation.slug;
+                  const image = recommendation.image || item?.images?.[0];
+                  const href =
+                    recommendation.href ||
+                    "/" + language + "/" + path(recommendation) + "/" + recommendation.slug;
 
                   return (
-                    <Link
+                    <article
                       key={recommendation.type + recommendation.slug + index}
-                      href={"/" + language + "/" + path(recommendation) + "/" + recommendation.slug}
                       className="group overflow-hidden rounded-2xl border border-slate-100 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-card"
                     >
                       {image ? (
                         <Image
                           src={image}
-                          alt={item.name[language] || item.name.en || ""}
+                          alt={name}
                           width={900}
                           height={520}
                           sizes="(max-width: 640px) 100vw, 50vw"
@@ -101,15 +123,31 @@ export default function ConciergeItinerary({
                           <Check className="h-3.5 w-3.5" />
                           {verifiedLabel}
                         </div>
-                        <h3 className="mt-2 font-bold text-brand-950">
-                          {item.name[language] || item.name.en}
-                        </h3>
+                        <h3 className="mt-2 font-bold text-brand-950">{name}</h3>
+                        {recommendation.meta ? (
+                          <p className="mt-1 text-xs font-medium text-slate-500">{recommendation.meta}</p>
+                        ) : null}
                         <p className="mt-2 text-sm leading-6 text-slate-600">{recommendation.reason}</p>
-                        <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700">
-                          Tutustu <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                        </span>
+                        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                          <Link
+                            href={href}
+                            className="inline-flex items-center gap-1 text-sm font-bold text-brand-700"
+                          >
+                            {labels.explore} <ArrowRight className="h-4 w-4" />
+                          </Link>
+                          {recommendation.externalUrl ? (
+                            <a
+                              href={recommendation.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 underline-offset-2 hover:underline"
+                            >
+                              {labels.book} <ArrowRight className="h-4 w-4" />
+                            </a>
+                          ) : null}
+                        </div>
                       </div>
-                    </Link>
+                    </article>
                   );
                 })}
               </div>
@@ -124,21 +162,26 @@ export default function ConciergeItinerary({
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {recommendations.map((recommendation, index) => {
               const item = resolve(recommendation);
-              if (!item) return null;
+              const name =
+                recommendation.name ||
+                item?.name[language] ||
+                item?.name.en ||
+                recommendation.slug;
+              const href =
+                recommendation.href ||
+                "/" + language + "/" + path(recommendation) + "/" + recommendation.slug;
 
               return (
                 <Link
                   key={recommendation.type + recommendation.slug + index}
-                  href={"/" + language + "/" + path(recommendation) + "/" + recommendation.slug}
+                  href={href}
                   className="rounded-2xl border bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-card"
                 >
                   <div className="flex items-center gap-1 text-xs font-bold text-emerald-700">
                     <Check className="h-3.5 w-3.5" />
                     {verifiedLabel}
                   </div>
-                  <div className="mt-2 font-bold text-brand-950">
-                    {item.name[language] || item.name.en}
-                  </div>
+                  <div className="mt-2 font-bold text-brand-950">{name}</div>
                   <p className="mt-1 text-xs leading-5 text-slate-500">{recommendation.reason}</p>
                 </Link>
               );
