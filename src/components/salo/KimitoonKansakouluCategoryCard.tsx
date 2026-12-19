@@ -5,8 +5,8 @@ import { localized } from "@/lib/utils";
 export function KimitoonKansakouluCategoryCard({locale,category}:{locale:Locale;category:"majoitus"|"ruoka"}) {
  const stay=category==="majoitus";
  const titleCopy=stay
-  ? {fi:"Kansakoulu – majatalo vanhassa koulussa",en:"Kansakoulu – guesthouse in a former school",es:"Kansakoulu – alojamiento en una antigua escuela"}
-  : {fi:"Kansakoulun ravintola – saariston makuja",en:"Kansakoulu Restaurant – flavours of the archipelago",es:"Restaurante Kansakoulu – sabores del archipiélago"};
+  ? {fi:"Kansakoulu – majatalo vanhassa koulussa",en:"Kansakoulu – guesthouse in a former school",es:"Kansakoulu – alojamiento en una antigua escuela",de:"Kansakoulu – Gästehaus in einer alten Schule"}
+  : {fi:"Kansakoulun ravintola – saariston makuja",en:"Kansakoulu Restaurant – flavours of the archipelago",es:"Restaurante Kansakoulu – sabores del archipiélago",de:"Restaurant Kansakoulu – Aromen des Archipels"};
  const title=localized(titleCopy,locale)??titleCopy.en;
  const descriptionCopy=stay
   ? {fi:"Persoonalliset huoneet, vanhan kansakoulun tunnelma ja rauhallinen tukikohta saaristomatkalle. Tutustu huonetyyppeihin ja yhteisiin pesutiloihin.",en:"Individual rooms, historic schoolhouse character and a peaceful base for exploring the islands. Discover room types and shared facilities.",es:"Habitaciones con personalidad, ambiente histórico y una base tranquila para descubrir el archipiélago. Conoce los tipos de habitación y los baños compartidos."}
@@ -18,8 +18,8 @@ export function KimitoonKansakouluCategoryCard({locale,category}:{locale:Locale;
    {stay ? (
     <div className="relative h-64 overflow-hidden bg-stone-100">
      <img
-      src="https://www.kansakouluun.fi/wp-content/uploads/2017/05/ravintola.jpg"
-      alt={locale==="fi"?"Kansakoulun vanhan koulurakennuksen ravintola- ja yhteistila":locale==="es"?"Comedor y espacio común de la antigua escuela Kansakoulu":"Dining and shared space inside the former Kansakoulu schoolhouse"}
+      src="/images/providers/kansakoulu-majatalo.svg"
+      alt={locale==="fi"?"Majatalo Kansakoulun vanha koulurakennus Västanfjärdissä":locale==="es"?"Antigua escuela del alojamiento Kansakoulu en Västanfjärd":locale==="de"?"Das alte Schulgebäude des Gästehauses Kansakoulu in Västanfjärd":"The former schoolhouse of Kansakoulu guesthouse in Västanfjärd"}
       loading="eager"
       decoding="async"
       className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
@@ -30,8 +30,8 @@ export function KimitoonKansakouluCategoryCard({locale,category}:{locale:Locale;
     </div>
    ) : (
     <div className="grid h-64 grid-cols-2 overflow-hidden bg-stone-100">
-     <img src="https://www.kansakouluun.fi/wp-content/uploads/2017/05/ravintola.jpg" alt={locale==="fi"?"Kansakoulun ravintolan historiallinen miljöö":locale==="es"?"Ambiente histórico del restaurante Kansakoulu":"The historic restaurant setting at Kansakoulu"} loading="eager" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"/>
-     <img src="https://www.kansakouluun.fi/wp-content/uploads/2017/05/lahiruoka.jpg" alt={locale==="fi"?"Kansakoulun lähiruokatuotteita":locale==="es"?"Productos locales de Kansakoulu":"Local food products at Kansakoulu"} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"/>
+     <img src="/images/providers/kansakoulu-ravintola.svg" alt={locale==="fi"?"Kansakoulun ravintolan noutopöytä ja kala-annoksia":locale==="es"?"Bufé del restaurante Kansakoulu con platos de pescado":locale==="de"?"Buffet des Restaurants Kansakoulu mit Fischgerichten":"The Kansakoulu restaurant buffet with fish dishes"} loading="eager" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"/>
+     <img src="/images/providers/kansakoulu-lahiruoka.svg" alt={locale==="fi"?"Kori tuoreita kanttarelleja Kansakoulun lähiruoasta":locale==="es"?"Una cesta de rebozuelos frescos de Kansakoulu":locale==="de"?"Ein Korb frischer Pfifferlinge im Kansakoulu":"A basket of fresh chanterelles at Kansakoulu"} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"/>
     </div>
    )}
    <div className="p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-700">Västanfjärd · Kemiönsaari</p><h2 className="mt-2 font-display text-2xl font-bold text-brand-950">{title}</h2><p className="mt-3 leading-7 text-slate-600">{description}</p><span className="mt-5 inline-flex text-sm font-bold text-brand-800">{locale==="fi"?"Tutustu palveluntarjoajaan":locale==="es"?"Descubrir el establecimiento":"Explore this provider"} →</span>
