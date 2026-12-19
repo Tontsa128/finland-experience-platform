@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BedDouble, Coffee, Compass, MapPin, Palette, 
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 const copy = {
@@ -137,6 +138,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
             const title = c[key as SectionKey];
             return (
               <article key={key} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                <ThemedCardImage topic={title + " Porvoo"} />
                 <Icon className="h-6 w-6 text-brand-700" />
                 <h2 className="mt-4 font-display text-2xl font-bold text-brand-950">{title}</h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>

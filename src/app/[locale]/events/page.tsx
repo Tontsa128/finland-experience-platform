@@ -9,6 +9,7 @@ import { resolveEventImage } from "@/lib/event-images";
 import { EventImageDisplay } from "@/components/events/EventImageDisplay";
 import { getPublishedEvents } from "@/lib/public-events";
 import { buildLocalizedMetadata } from "@/lib/seo";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 
 const heroImage = "https://cdn-datahub.visitfinland.com/images/2c7e7830-f614-11f0-ad78-29bd5b45e175.jpeg?s=1800";
 
@@ -170,12 +171,14 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       <section className="bg-brand-50 py-14">
         <div className="container-narrow grid gap-8 md:grid-cols-2">
           <div className="rounded-[2rem] bg-white p-8 shadow-soft">
+            <ThemedCardImage topic="Mathildedal harbour event" />
             <p className="text-xs font-bold uppercase tracking-[.18em] text-terracotta">Mathildedal</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-brand-950">{copy.mathildedalTitle}</h2>
             <p className="mt-4 leading-7 text-slate-600">{copy.mathildedalText}</p>
             <a href="https://visitmathildedal.fi/fi/tapahtumat" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.mathildedalCta}<ArrowRight className="h-4 w-4" /></a>
           </div>
           <div className="rounded-[2rem] bg-white p-8 shadow-soft">
+            <ThemedCardImage topic="Naantali harbour event" />
             <p className="text-xs font-bold uppercase tracking-[.18em] text-terracotta">Naantali</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-brand-950">{copy.naantaliTitle}</h2>
             <p className="mt-4 leading-7 text-slate-600">{copy.naantaliText}</p>

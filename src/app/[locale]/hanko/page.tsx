@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bike, Coffee, Flame, Ship, Waves, Wind } from
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 const t = {
@@ -100,7 +101,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   const x = localized(t, locale) ?? t.en;
-  return buildLocalizedMetadata({ locale, title: x.title, description: x.description, path: "hanko", image: photoLibrary.hankoAerial });
+  return buildLocalizedMetadata({ locale, title: x.title, description: x.description, path: "hanko", image: photoLibrary.hankoRegattaBeach });
 }
 
 export default async function HankoPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -110,7 +111,7 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="bg-white">
       <section className="relative overflow-hidden bg-brand-950 text-white">
-        <Image src={photoLibrary.hankoAerial} alt={locale === "fi" ? "Hanko ilmasta" : locale === "es" ? "Hanko desde el aire" : "Hanko from the air"} fill priority sizes="100vw" className="object-cover opacity-45" />
+        <Image src={photoLibrary.hankoRegattaBeach} alt={locale === "fi" ? "Hanko ilmasta" : locale === "es" ? "Hanko desde el aire" : "Hanko from the air"} fill priority sizes="100vw" className="object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10" />
         <div className="container-narrow relative py-24 sm:py-32">
           <p className="text-xs font-bold uppercase tracking-[.24em] text-gold-300">{x.eyebrow}</p>
@@ -132,7 +133,7 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
             [Bike, x.bike, x.bikeText],
           ].map(([Icon, title, text]) => {
             const I = Icon as typeof Waves;
-            return <article key={title as string} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft"><I className="h-7 w-7 text-brand-700" /><h2 className="mt-5 font-display text-2xl font-bold text-brand-950">{title as string}</h2><p className="mt-3 text-sm leading-7 text-slate-600">{text as string}</p></article>;
+            return <article key={title as string} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft"><ThemedCardImage topic={title as string} /><I className="h-7 w-7 text-brand-700" /><h2 className="mt-5 font-display text-2xl font-bold text-brand-950">{title as string}</h2><p className="mt-3 text-sm leading-7 text-slate-600">{text as string}</p></article>;
           })}
         </div>
       </section>
@@ -152,8 +153,8 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
 
       <section className="container-narrow py-16 sm:py-24">
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-[2rem] bg-white p-7 shadow-soft"><Coffee className="h-7 w-7 text-brand-700" /><h2 className="mt-4 font-display text-3xl font-bold text-brand-950">{x.food}</h2><p className="mt-4 leading-8 text-slate-700">{x.foodText}</p></article>
-          <article className="rounded-[2rem] bg-white p-7 shadow-soft"><Flame className="h-7 w-7 text-amber-500" /><h2 className="mt-4 font-display text-3xl font-bold text-brand-950">{x.sauna}</h2><p className="mt-4 leading-8 text-slate-700">{x.saunaText}</p></article>
+          <article className="rounded-[2rem] bg-white p-7 shadow-soft"><ThemedCardImage topic={x.food} /><Coffee className="h-7 w-7 text-brand-700" /><h2 className="mt-4 font-display text-3xl font-bold text-brand-950">{x.food}</h2><p className="mt-4 leading-8 text-slate-700">{x.foodText}</p></article>
+          <article className="rounded-[2rem] bg-white p-7 shadow-soft"><ThemedCardImage topic={x.sauna} /><Flame className="h-7 w-7 text-amber-500" /><h2 className="mt-4 font-display text-3xl font-bold text-brand-950">{x.sauna}</h2><p className="mt-4 leading-8 text-slate-700">{x.saunaText}</p></article>
         </div>
       </section>
 
@@ -166,6 +167,7 @@ export default async function HankoPage({ params }: { params: Promise<{ locale: 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
             <a key={provider.name} href={provider.url} target="_blank" rel="noopener noreferrer" className="group rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+              <ThemedCardImage topic={provider.name + " " + (localized(provider.category, locale) ?? provider.category.en)} alt={provider.name} className="mb-4 h-28" />
               <p className="text-xs font-bold uppercase tracking-[.16em] text-brand-600">{localized(provider.category, locale) ?? provider.category.en}</p>
               <h3 className="mt-2 font-display text-2xl font-bold text-brand-950">{provider.name}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>

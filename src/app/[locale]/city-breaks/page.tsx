@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { ArrowRight, ArrowUpRight, Building2, Coffee, MapPin, Sparkles, Waves } from "lucide-react";
 
 type City = {
@@ -199,16 +200,19 @@ export default async function CityBreaksPage({ params }: { params: Promise<{ loc
       <section className="bg-brand-50 py-14 sm:py-20">
         <div className="container-narrow grid gap-6 md:grid-cols-3">
           <article className="rounded-[2rem] bg-white p-7 shadow-soft">
+            <ThemedCardImage topic="Helsinki harbour" />
             <Building2 className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-2xl font-bold text-brand-950">Helsinki</h2>
             <p className="mt-3 leading-7 text-slate-600">{locale === "fi" ? "Lyhyt kaupunkiloma, jossa meri ja kaupunkikulttuuri ovat lähellä toisiaan." : locale === "es" ? "Una escapada corta donde el mar y la vida urbana están siempre cerca." : "A short city break where the sea and urban culture stay close."}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft">
+            <ThemedCardImage topic="Tampere sauna" />
             <Waves className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-2xl font-bold text-brand-950">Tampere</h2>
             <p className="mt-3 leading-7 text-slate-600">{locale === "fi" ? "Järvimaisemaa, Tammerkoski ja sauna samassa kompaktissa kaupunkikohteessa." : locale === "es" ? "Lagos, Tammerkoski y sauna en una escapada urbana compacta." : "Lakes, Tammerkoski and sauna in a compact city break."}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft">
+            <ThemedCardImage topic="Turku Aura river" />
             <Coffee className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-2xl font-bold text-brand-950">Turku</h2>
             <p className="mt-3 leading-7 text-slate-600">{locale === "fi" ? "Aurajoki, ravintolat, historia ja saariston läheisyys antavat viikonlopulle monta rytmiä." : locale === "es" ? "Río Aura, restaurantes, historia y archipiélago ofrecen varios ritmos para el fin de semana." : "The Aura River, food, history and the archipelago give the weekend several different rhythms."}</p>

@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BedDouble, Camera, Coffee, Flame, Ship, Spark
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 const c = {
@@ -129,6 +130,7 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, text }) => (
             <article key={title} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft">
+              <ThemedCardImage topic={title} />
               <Icon className="h-7 w-7 text-brand-700" />
               <h2 className="mt-5 font-display text-2xl font-bold text-brand-950">{title}</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
@@ -140,16 +142,19 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
       <section className="bg-brand-50 py-16 sm:py-24">
         <div className="container-narrow grid gap-6 lg:grid-cols-3">
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={t.stay} />
             <BedDouble className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{t.stay}</h2>
             <p className="mt-4 leading-8 text-slate-700">{t.stayText}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={t.food} />
             <Coffee className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{t.food}</h2>
             <p className="mt-4 leading-8 text-slate-700">{t.foodText}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={t.sauna} />
             <Flame className="h-7 w-7 text-amber-500" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{t.sauna}</h2>
             <p className="mt-4 leading-8 text-slate-700">{t.saunaText}</p>
@@ -166,6 +171,7 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
             <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+              <ThemedCardImage topic={(localized(provider.name, locale) ?? provider.name.en) + " " + (localized(provider.text, locale) ?? provider.text.en)} alt={localized(provider.name, locale) ?? provider.name.en} className="mb-4 h-28" />
               <h3 className="font-display text-2xl font-bold text-brand-950">{localized(provider.name, locale) ?? provider.name.en}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider"}<ArrowUpRight className="h-3.5 w-3.5" /></span>

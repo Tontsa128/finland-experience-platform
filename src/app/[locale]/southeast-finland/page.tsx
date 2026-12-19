@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Landmark, MapPin, Mountain, Ship, Utensils } 
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 type PlaceCard = { name: string; url: string; description: string };
@@ -133,7 +134,8 @@ export default async function SoutheastFinlandPage({ params }: { params: Promise
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {c.places.map((place) => (
             <article key={place.name} className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-soft">
-              <div className="flex items-center gap-4 border-b border-slate-100 bg-brand-50 p-5">
+              <div className="p-5 pb-0"><ThemedCardImage topic={place.name} className="mb-0 h-36" /></div>
+              <div className="flex items-center gap-4 border-b border-slate-100 bg-white p-5">
                 <MapPin className="h-6 w-6 text-brand-700" />
                 <h2 className="font-display text-2xl font-bold text-brand-950">{place.name}</h2>
               </div>
@@ -152,6 +154,7 @@ export default async function SoutheastFinlandPage({ params }: { params: Promise
         <div className="container-narrow grid gap-5 md:grid-cols-2">
           {featureCards.map(({ title, icon: Icon, text }) => (
             <article key={title} className="rounded-[1.75rem] bg-white p-7 shadow-soft">
+              <ThemedCardImage topic={title} />
               <Icon className="h-6 w-6 text-brand-700" />
               <h2 className="mt-4 font-display text-2xl font-bold text-brand-950">{title}</h2>
               <p className="mt-3 leading-7 text-slate-600">{text}</p>
