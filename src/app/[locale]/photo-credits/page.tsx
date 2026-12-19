@@ -2,7 +2,7 @@ import Link from "next/link";
 import { photoCredits } from "@/lib/photo-library";
 import { providerImages } from "@/lib/provider-images";
 
-type Locale = "fi" | "en" | "es";
+type Locale = "fi" | "en" | "es" | "de";
 
 const copy = {
   fi: {
@@ -32,6 +32,15 @@ const copy = {
     source: "Abrir la fuente original",
     sourceNote: "Fuente / nota sobre derechos",
   },
+  de: {
+    eyebrow: "Bildquellen",
+    title: "Bildquellen und Urheberangaben",
+    intro: "Diese Seite listet die in der gemeinsamen Fotobibliothek erfassten Quellen und Nutzungsbedingungen. Öffnen Sie die Originalquelle und prüfen Sie deren aktuelle Bedingungen.",
+    noteTitle: "Bildnutzung und Quellenangaben",
+    note: "Der Projekteigentümer hat die Erlaubnis zur Nutzung der für den Mathildedal-Führer ausgewählten Bilder bestätigt. Quellen- und Fotografenangaben werden gemäß den jeweiligen Bildbedingungen gezeigt. Diese Liste enthält die in der gemeinsamen Fotobibliothek erfassten Quellen und möglicherweise nicht jedes auf der Website verwendete Kartenbild.",
+    source: "Originalquelle öffnen",
+    sourceNote: "Quelle / Rechtehinweis",
+  },
 } satisfies LocalizedContent<Record<string, string>>;
 
 export default async function PhotoCreditsPage({
@@ -40,7 +49,7 @@ export default async function PhotoCreditsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
-  const locale: Locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : "fi";
+  const locale: Locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : rawLocale === "de" ? "de" : "fi";
   const c = copy[locale];
 
   return (

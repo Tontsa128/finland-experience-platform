@@ -9,10 +9,11 @@ import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 export default function CustomerLoginPage() {
   const router = useRouter();
   const { locale } = useParams<{ locale: string }>();
-  const language = locale === "es" ? "es" : locale === "en" ? "en" : "fi";
+  const language = locale === "es" ? "es" : locale === "en" ? "en" : locale === "de" ? "de" : "fi";
   const copy = {
     fi: { title: "Kirjaudu sisään", intro: "Kirjaudu asiakastilillesi hallitaksesi tietojasi ja matkatoiveitasi.", email: "Sähköposti", emailPlaceholder: "sinä@example.com", password: "Salasana", submit: "Kirjaudu", loading: "Kirjaudutaan…", registerPrompt: "Eikö sinulla ole tiliä?", register: "Rekisteröidy", error: "Kirjautuminen epäonnistui. Tarkista sähköposti ja salasana." },
     es: { title: "Iniciar sesión", intro: "Accede a tu cuenta para gestionar tus datos y tus preferencias de viaje.", email: "Correo electrónico", emailPlaceholder: "tu@ejemplo.com", password: "Contraseña", submit: "Iniciar sesión", loading: "Iniciando sesión…", registerPrompt: "¿No tienes una cuenta?", register: "Registrarse", error: "No se pudo iniciar sesión. Comprueba el correo y la contraseña." },
+    de: { title: "Anmelden", intro: "Melden Sie sich an, um Ihre Kontodaten und Reisewünsche zu verwalten.", email: "E-Mail", emailPlaceholder: "sie@beispiel.de", password: "Passwort", submit: "Anmelden", loading: "Anmeldung läuft…", registerPrompt: "Noch kein Konto?", register: "Konto erstellen", error: "Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen." },
     en: { title: "Log in", intro: "Log in to manage your account details and travel preferences.", email: "Email", emailPlaceholder: "you@example.com", password: "Password", submit: "Log in", loading: "Logging in…", registerPrompt: "Don't have an account?", register: "Create an account", error: "Log in failed. Check your email and password." },
   }[language];
   const [email, setEmail] = useState("");

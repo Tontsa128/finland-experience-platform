@@ -5,11 +5,11 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const safeLocale: Locale = locale === "es" ? "es" : locale === "en" ? "en" : "fi";
+  const safeLocale: Locale = locale === "es" ? "es" : locale === "en" ? "en" : locale === "de" ? "de" : "fi";
   return buildLocalizedMetadata({
     locale: safeLocale,
-    title: safeLocale === "es" ? "Términos de uso | Finland Experience" : safeLocale === "en" ? "Terms of Use | Finland Experience" : "Käyttöehdot | Finland Experience",
-    description: safeLocale === "es" ? "Condiciones generales de uso de Finland Experience y su modelo de servicio." : safeLocale === "en" ? "Finland Experience terms of use and service model." : "Finland Experience -sivuston käyttöehdot ja palvelumalli.",
+    title: safeLocale === "es" ? "Términos de uso | Finland Experience" : safeLocale === "en" ? "Terms of Use | Finland Experience" : safeLocale === "de" ? "Nutzungsbedingungen | Finland Experience" : "Käyttöehdot | Finland Experience",
+    description: safeLocale === "es" ? "Condiciones generales de uso de Finland Experience y su modelo de servicio." : safeLocale === "en" ? "Finland Experience terms of use and service model." : safeLocale === "de" ? "Nutzungsbedingungen und Servicemodell von Finland Experience." : "Finland Experience -sivuston käyttöehdot ja palvelumalli.",
     path: "terms",
   });
 }
@@ -60,11 +60,26 @@ const copy = {
     content: "Site text, images, branding and other content may only be used in accordance with applicable rights and terms. Rights in images and provider materials remain with their respective rights holders.",
     note: "These are the site's general use principles. Company-specific contact and liability terms must be reviewed and completed before final production launch.",
   },
+  de: {
+    eyebrow: "Finland Experience",
+    title: "Nutzungsbedingungen",
+    purposeTitle: "Zweck des Dienstes",
+    purpose: "Finland Experience ist eine Plattform für Inspiration, Reiseziele und Angebote. Sie stellt Reiseziele, Unterkünfte und Erlebnisse vor und leitet Nutzer gegebenenfalls zur Website eines externen Anbieters weiter.",
+    bookingTitle: "Buchungen und Zahlungen",
+    booking: "Die Website verkauft keine Pauschalreisen und wickelt die Zahlung für eine Anbieterbuchung nicht über eine eigene Kaufabwicklung ab. Sobald ein Nutzer zum Anbieter wechselt, gelten für Buchung, Zahlung, Stornierungen und Vertragsangelegenheiten die eigenen Systeme und Bedingungen des Anbieters.",
+    infoTitle: "Informationen und Preise",
+    info: "Beschreibungen, Preise, Öffnungszeiten und Verfügbarkeiten können sich ändern. Nutzer sollten aktuelle Informationen vor der Buchung direkt beim Anbieter bestätigen.",
+    linksTitle: "Externe Links",
+    links: "Die Website kann auf Websites Dritter verlinken. Inhalt, Verfügbarkeit und Bedingungen dieser Websites liegen in der Verantwortung der jeweiligen Anbieter.",
+    contentTitle: "Inhalte",
+    content: "Texte, Bilder, Marken und andere Inhalte der Website dürfen nur im Einklang mit den geltenden Rechten und Bedingungen verwendet werden. Rechte an Bildern und Anbietermaterialien verbleiben bei den jeweiligen Rechteinhabern.",
+    note: "Dies sind die allgemeinen Nutzungsgrundsätze der Website. Firmenspezifische Kontakt- und Haftungsbedingungen müssen vor dem endgültigen Produktionsstart geprüft und ergänzt werden.",
+  },
 } as const;
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  const locale = rawLocale === "es" ? "es" : rawLocale === "en" || rawLocale === "de" ? "en" : "fi";
+  const locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : rawLocale === "de" ? "de" : "fi";
   const t = copy[locale];
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">

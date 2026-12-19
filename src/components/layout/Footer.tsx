@@ -44,7 +44,7 @@ export function Footer() {
           <div className="space-y-3 text-sm text-brand-100">
             <Link href={`/${locale}/contact`} className="inline-flex items-center gap-2 hover:text-white">
               <MapPin className="h-4 w-4" aria-hidden="true" />
-              {locale === "fi" ? "Avaa yhteydenottolomake" : locale === "es" ? "Abrir formulario de contacto" : "Open contact form"}
+              {locale === "fi" ? "Avaa yhteydenottolomake" : locale === "es" ? "Abrir formulario de contacto" : locale === "de" ? "Kontaktformular öffnen" : "Open contact form"}
             </Link>
             <p className="text-xs leading-5 text-brand-200">Finland</p>
           </div>
@@ -53,6 +53,7 @@ export function Footer() {
         <div>
           <h3 className="mb-4 font-semibold">{t("legal")}</h3>
           <nav className="space-y-2 text-sm text-brand-100" aria-label={t("legal")}>
+            <Link href={`/${locale}/travel-guide`} className="block hover:text-white">{locale === "fi" ? "Käytännön matkaopas" : locale === "es" ? "Guía práctica de viaje" : locale === "de" ? "Praktischer Reiseführer" : "Practical travel guide"}</Link>
             <Link href={`/${locale}/faq`} className="block hover:text-white">{locale === "fi" ? "Usein kysytyt kysymykset" : locale === "es" ? "Preguntas frecuentes" : locale === "de" ? "Häufige Fragen" : "FAQ"}</Link>
             <Link href={`/${locale}/privacy`} className="block hover:text-white">{t("privacy")}</Link>
             <Link href={`/${locale}/terms`} className="block hover:text-white">{t("terms")}</Link>

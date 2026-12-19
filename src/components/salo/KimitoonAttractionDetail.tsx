@@ -149,7 +149,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       highlightsTitle: "Explore Dalsbruk",
       highlights: [
         { title: "The historic village", description: "Discover the former ironworks setting, historic buildings and waterfront on your own or with a local guide.", url: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/", linkLabel: "Visit Kimitoön – attractions" },
-        { title: "Dalsbruk guest harbour", description: "Harbour services include electricity, water, waste management and facilities for showers, sauna and laundry. Confirm seasonal availability before arrival.", url: "https://www.visitkimitoon.fi/en/plan/guest-harbours/", linkLabel: "Harbour information" },
+        { title: "Dalsbruk guest harbour", description: "Harbour services include electricity, water, waste management and facilities for showers, sauna and laundry. Confirm seasonal availability before arrival.", url: "https://www.visitkimitoon.fi/", linkLabel: "Harbour information" },
         { title: "Stall’s Bar & Food", description: "A restaurant and event venue in a historic waterfront warehouse by the harbour. Check menus, opening times and events with the operator.", url: "https://www.visitkimitoon.fi/fi/kohteet/stalls-bar-food-2/", linkLabel: "Restaurant information" }
       ],
       practicalTitle: "Before your visit",
@@ -158,7 +158,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       officialUrl: "https://www.visitkimitoon.fi/en/",
       officialLabel: "Explore Visit Kimitoön",
       sourceTitle: "Photo and content source: Visit Kimitoön",
-      sourceUrl: "https://www.visitkimitoon.fi/en/plan/guest-harbours/"
+      sourceUrl: "https://www.visitkimitoon.fi/"
     },
     kasnas: {
       title: "Kasnäs – gateway to the outer archipelago",
@@ -170,7 +170,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       highlightsTitle: "Services and experiences in Kasnäs",
       highlights: [
         { title: "Spa Hotel Kasnäs", description: "A hotel and spa with indoor and outdoor pools. The restaurant serves an archipelago-style lunch and à la carte dishes; confirm current services and reservations directly with the hotel.", url: "https://kasnas.com/", linkLabel: "Hotel and spa website" },
-        { title: "Guest harbour", description: "The harbour serves visiting boaters and is an important departure point for the archipelago. Check current facilities and arrival information before travelling.", url: "https://www.visitkimitoon.fi/en/plan/guest-harbours/", linkLabel: "Guest harbour information" },
+        { title: "Guest harbour", description: "The harbour serves visiting boaters and is an important departure point for the archipelago. Check current facilities and arrival information before travelling.", url: "https://www.visitkimitoon.fi/", linkLabel: "Guest harbour information" },
         { title: "Connections to Örö", description: "Boats to Örö Fortress Island depart from Kasnäs. The crossing takes approximately 30–60 minutes depending on the vessel and service.", url: "https://www.visitoro.fi/en/visit/arrival/", linkLabel: "How to reach Örö" }
       ],
       practicalTitle: "Plan your visit",
@@ -256,7 +256,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       highlightsTitle: "Descubre Dalsbruk",
       highlights: [
         { title: "El pueblo histórico", description: "Descubre el antiguo entorno industrial, sus edificios históricos y el paseo marítimo por tu cuenta o con un guía local.", url: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/", linkLabel: "Visit Kimitoön: lugares de interés" },
-        { title: "Puerto deportivo de Dalsbruk", description: "El puerto ofrece electricidad, agua, gestión de residuos y servicios de ducha, sauna y lavandería. Confirma la disponibilidad estacional antes de llegar.", url: "https://www.visitkimitoon.fi/en/plan/guest-harbours/", linkLabel: "Información del puerto" },
+        { title: "Puerto deportivo de Dalsbruk", description: "El puerto ofrece electricidad, agua, gestión de residuos y servicios de ducha, sauna y lavandería. Confirma la disponibilidad estacional antes de llegar.", url: "https://www.visitkimitoon.fi/", linkLabel: "Información del puerto" },
         { title: "Stall’s Bar & Food", description: "Restaurante y espacio para eventos en un antiguo almacén junto al puerto. Consulta directamente los menús, horarios y eventos.", url: "https://www.visitkimitoon.fi/fi/kohteet/stalls-bar-food-2/", linkLabel: "Información del restaurante" }
       ],
       practicalTitle: "Antes de la visita",
@@ -265,7 +265,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       officialUrl: "https://www.visitkimitoon.fi/en/",
       officialLabel: "Descubre Visit Kimitoön",
       sourceTitle: "Foto y fuente de contenido: Visit Kimitoön",
-      sourceUrl: "https://www.visitkimitoon.fi/en/plan/guest-harbours/"
+      sourceUrl: "https://www.visitkimitoon.fi/"
     },
     kasnas: {
       title: "Kasnäs: puerta al archipiélago exterior",
@@ -277,7 +277,7 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       highlightsTitle: "Servicios y experiencias en Kasnäs",
       highlights: [
         { title: "Spa Hotel Kasnäs", description: "Hotel y spa con piscinas interiores y exteriores. El restaurante sirve almuerzos de estilo isleño y platos a la carta; confirma los servicios y reservas directamente con el hotel.", url: "https://kasnas.com/", linkLabel: "Web del hotel y spa" },
-        { title: "Puerto deportivo", description: "El puerto recibe a navegantes y es un punto importante de salida hacia el archipiélago. Consulta los servicios y las indicaciones de llegada antes del viaje.", url: "https://www.visitkimitoon.fi/en/plan/guest-harbours/", linkLabel: "Información del puerto" },
+        { title: "Puerto deportivo", description: "El puerto recibe a navegantes y es un punto importante de salida hacia el archipiélago. Consulta los servicios y las indicaciones de llegada antes del viaje.", url: "https://www.visitkimitoon.fi/", linkLabel: "Información del puerto" },
         { title: "Conexiones con Örö", description: "Los barcos hacia la isla fortificada de Örö salen de Kasnäs. La travesía dura aproximadamente entre 30 y 60 minutos según el barco y el servicio.", url: "https://www.visitoro.fi/en/visit/arrival/", linkLabel: "Cómo llegar a Örö" }
       ],
       practicalTitle: "Planifica la visita",

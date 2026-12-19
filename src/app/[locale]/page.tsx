@@ -97,12 +97,12 @@ function localized(value: LocalizedContent<string> | undefined, locale: Locale):
 function localizedRegion(region: string | undefined, locale: Locale): string {
   if (!region) return locale === "fi" ? "Koko Suomi" : locale === "es" ? "Toda Finlandia" : locale === "de" ? "Ganz Finnland" : "Across Finland";
   const regions: Record<string, LocalizedContent<string>> = {
-    "Southwest Finland": { fi: "Lounais-Suomi", es: "Suroeste de Finlandia", en: "Southwest Finland" },
-    "Western Finland": { fi: "Länsi-Suomi", es: "Oeste de Finlandia", en: "Western Finland" },
-    "Southern Finland": { fi: "Etelä-Suomi", es: "Sur de Finlandia", en: "Southern Finland" },
-    "Eastern Uusimaa": { fi: "Itä-Uusimaa", es: "Uusimaa oriental", en: "Eastern Uusimaa" },
-    "Åland": { fi: "Ahvenanmaa", es: "Åland", en: "Åland" },
-    "Mathildedal harbour": { fi: "Mathildedalin satama", es: "Puerto de Mathildedal", en: "Mathildedal harbour" },
+    "Southwest Finland": { fi: "Lounais-Suomi", es: "Suroeste de Finlandia", en: "Southwest Finland", de: "Südwestfinnland" },
+    "Western Finland": { fi: "Länsi-Suomi", es: "Oeste de Finlandia", en: "Western Finland", de: "Westfinnland" },
+    "Southern Finland": { fi: "Etelä-Suomi", es: "Sur de Finlandia", en: "Southern Finland", de: "Südfinnland" },
+    "Eastern Uusimaa": { fi: "Itä-Uusimaa", es: "Uusimaa oriental", en: "Eastern Uusimaa", de: "Ost-Uusimaa" },
+    "Åland": { fi: "Ahvenanmaa", es: "Åland", en: "Åland", de: "Åland" },
+    "Mathildedal harbour": { fi: "Mathildedalin satama", es: "Puerto de Mathildedal", en: "Mathildedal harbour", de: "Hafen von Mathildedal" },
   };
   return regions[region]?.[locale] || region;
 }
