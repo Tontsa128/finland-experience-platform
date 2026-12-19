@@ -18,9 +18,10 @@ type Copy = {
   booking:string; website:string; map:string; back:string; credit:string;
 };
 const photos = [
-  {src:"https://www.kansakouluun.fi/wp-content/uploads/2017/05/ravintola.jpg",alt:{fi:"Kansakoulun ravintolan historiallinen miljöö",en:"The historic restaurant setting at Kansakoulu",es:"El ambiente histórico del restaurante Kansakoulu"}},
-  {src:"https://www.kansakouluun.fi/wp-content/uploads/2017/05/lahiruoka.jpg",alt:{fi:"Kansakoulun lähiruokatuotteita",en:"Local food products at Kansakoulu",es:"Productos locales de Kansakoulu"}},
-  {src:"https://www.kansakouluun.fi/wp-content/themes/Kylakoulu/images/b6a5918181e1eb4b7fcb2e76fae3c5d4_kukko1.png",alt:{fi:"Brännbodan Kansakoulun tunnuskuva",en:"Brännboda Kansakoulu's historic schoolhouse identity",es:"Imagen de identidad de la antigua escuela Brännboda"}}
+  {src:"/images/providers/kansakoulu-majatalo.svg",alt:{fi:"Majatalo Kansakoulun vanha koulurakennus Västanfjärdissä",en:"The former schoolhouse of Kansakoulu guesthouse in Västanfjärd",es:"Antigua escuela del alojamiento Kansakoulu en Västanfjärd",de:"Das alte Schulgebäude des Gästehauses Kansakoulu in Västanfjärd"}},
+  {src:"/images/providers/kansakoulu-huone.svg",alt:{fi:"Kansakoulun persoonallinen majoitushuone",en:"A characterful guest room at Kansakoulu",es:"Una habitación con personalidad en Kansakoulu",de:"Ein charaktervolles Gästezimmer im Kansakoulu"}},
+  {src:"/images/providers/kansakoulu-ravintola.svg",alt:{fi:"Kansakoulun ravintolan noutopöytä ja saariston kala-annoksia",en:"The Kansakoulu restaurant buffet with archipelago fish dishes",es:"Bufé del restaurante Kansakoulu con platos de pescado del archipiélago",de:"Buffet des Restaurants Kansakoulu mit Fischgerichten aus dem Archipel"}},
+  {src:"/images/providers/kansakoulu-lahiruoka.svg",alt:{fi:"Kori tuoreita kanttarelleja Kansakoulun lähiruoasta",en:"A basket of fresh chanterelles, local food at Kansakoulu",es:"Una cesta de rebozuelos frescos, producto local de Kansakoulu",de:"Ein Korb frischer Pfifferlinge, regionale Küche im Kansakoulu"}}
 ];
 const copy:LocalizedContent<Record<Kind,Copy>> = {
  fi:{
@@ -43,14 +44,14 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
     {title:"Saapuminen",text:"Osoite on Brännbodantie 71, 25830 Västanfjärd. Tarkista sisäänkirjautumisen ajankohta ja saapumisohjeet varausvahvistuksesta tai suoraan majoittajalta."}
    ],
    practicalTitle:"Matkailijan tiedot",
-   practical:[{label:"Osoite",value:"Brännbodantie 71, 25830 Västanfjärd, Kemiönsaari"},{label:"Puhelin",value:"+358 44 977 6810"},{label:"Sähköposti",value:"info@kansakouluun.fi"},{label:"Majoitusmuoto",value:"Bed & Breakfast / majatalo"},{label:"WC ja suihku",value:"Yhteiset tilat käytävällä – tarkista huonekohtaiset tiedot"}],
+   practical:[{label:"Osoite",value:"Brännbodantie 71, 25830 Västanfjärd, Kemiönsaari"},{label:"Puhelin",value:"+358 44 977 6810"},{label:"Sähköposti",value:"majatalokansakoulu@gmail.com"},{label:"Majoitusmuoto",value:"Bed & Breakfast / majatalo"},{label:"Hinnat",value:"2 hh 69 €, 3 hh 89 €, 4 hh 99 €, aamiainen 9,90 €/hlö (majatalokansakoulu.fi)"},{label:"WC ja suihku",value:"Yhteiset tilat käytävällä – tarkista huonekohtaiset tiedot"}],
    galleryTitle:"Ravintola ja lähiruoka saman katon alla",reviewsTitle:"Vieraiden arviot",reviewsIntro:"Arviot ovat ulkopuolisten arvostelupalvelujen omia lukuja. Luvut tarkistettu 30.10.2026; pistemäärät ja arvostelumäärät voivat muuttua, joten tarkista aina alkuperäinen palvelu ennen varausta.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 arvostelua",detail:"Google Travelin kohdeprofiilissa näkyvä kokonaisarvio. Arvio koskee Kansakoulun majoitus- ja ravintolakohdetta.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Booking.com",score:"8,6 / 10",count:"275 majoitusarviota",detail:"Majoittujien arviot Booking.comissa. Sivulla korostuvat muun muassa henkilökunnan ystävällisyys ja aamupala.",url:"https://www.booking.com/hotel/fi/kansakoulu.fi.html"}
    ],
    sourceTitle:"Sisältö ja kuvat: Kansakoulun oma verkkosivusto sekä erikseen nimetyt arvostelupalvelut",
-   hoursTitle:"Aukiolo ja varaus",hoursText:"Majoituksen saatavuus, sisäänkirjautuminen, hinnat ja huonekohtaiset ehdot vaihtelevat. Kansakoulun vanha verkkosivusto ei tarjoa luotettavaa reaaliaikaista varaustilannetta. Tarkista vapaat huoneet ja ehdot suoraan varauspalvelusta.",
+   hoursTitle:"Aukiolo ja varaus",hoursText:"Majoituksen saatavuus, sisäänkirjautuminen, hinnat ja huonekohtaiset ehdot vaihtelevat. Kansakoulun verkkosivusto ei tarjoa reaaliaikaista varaustilannetta. Tarkista vapaat huoneet ja ehdot suoraan varauspalvelusta.",
    contactTitle:"Ota yhteyttä ja varaa suoraan",contactText:"Kysy huonetyypistä, yhteisistä pesutiloista, aamiaisesta, lemmikeistä, esteettömyydestä ja saapumisesta ennen varausta.",
    booking:"Tarkista huoneet ja varaa",website:"Kansakoulun verkkosivut",map:"Avaa kartta",back:"Takaisin majoituskohteisiin",credit:"Kansakoulun alkuperäiset kuvat"
   },
@@ -71,10 +72,10 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    facilities:[
     {title:"Juhlat ja tilaisuudet",text:"Ravintola kertoo tarjoavansa juhlia avaimet käteen -periaatteella ja voivansa välittää ohjelmaa tilaisuuksiin. Pyydä aina erillinen tarjous ja vahvista sisältö suoraan järjestäjältä."},
     {title:"Anniskeluoikeudet",text:"Virallisella ravintolasivulla ilmoitetaan tilojen A-oikeuksista. Sivun mukaan omien juomien tai ulkopuolisen pitopalvelun tuominen ei siksi ole mahdollista juhlatiloihin."},
-    {title:"Ruokalista ja erityisruokavaliot",text:"Kansakoulun vanhoilla verkkosivuilla ei ole julkaistuna ajantasaista ruokalistaa tai hintoja. Kerro allergioista ja erityisruokavalioista suoraan ravintolalle ennen saapumista."}
+    {title:"Ruokalista ja erityisruokavaliot",text:"Kansakoulun verkkosivuilla ei ole julkaistuna ajantasaista ruokalistaa tai annoshintoja. Kerro allergioista ja erityisruokavalioista suoraan ravintolalle ennen saapumista."}
    ],
    practicalTitle:"Ravintolan yhteystiedot",
-   practical:[{label:"Osoite",value:"Brännbodantie 71, 25830 Västanfjärd, Kemiönsaari"},{label:"Puhelin",value:"+358 44 977 6810"},{label:"Sähköposti",value:"info@kansakouluun.fi"},{label:"Ruokakonsepti",value:"Ravintola, lounas sesongin mukaan, juhla- ja ryhmäpalvelut"},{label:"Lähiruoka",value:"Kemiönsaaren lähituottajien raaka-aineita ja tuotteita"}],
+   practical:[{label:"Osoite",value:"Brännbodantie 71, 25830 Västanfjärd, Kemiönsaari"},{label:"Puhelin",value:"+358 44 977 6810"},{label:"Sähköposti",value:"majatalokansakoulu@gmail.com"},{label:"Ruokakonsepti",value:"Ravintola, lounas sesongin mukaan, juhla- ja ryhmäpalvelut"},{label:"Lähiruoka",value:"Kemiönsaaren lähituottajien raaka-aineita ja tuotteita"}],
    galleryTitle:"Ravintolan ja lähiruoan kuvia",reviewsTitle:"Asiakkaiden ravintola-arviot",reviewsIntro:"Arvostelupalvelujen arvosanat ovat ulkopuolisten palvelujen ilmoittamia. Luvut tarkistettu 30.10.2026. Arvostelut eivät ole Finland Experiencen kirjoittamia tai muokkaamia.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 arvostelua",detail:"Google Travelin kohdeprofiilin kokonaisarvio Kansakoulun kohteelle. Luku ei ole erillinen vain ravintolalle.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
@@ -107,14 +108,14 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
     {title:"Arrival",text:"The address is Brännbodantie 71, 25830 Västanfjärd. Confirm check-in arrangements and arrival instructions in your booking confirmation or with the property."}
    ],
    practicalTitle:"Visitor information",
-   practical:[{label:"Address",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Phone",value:"+358 44 977 6810"},{label:"Email",value:"info@kansakouluun.fi"},{label:"Accommodation",value:"Bed & Breakfast / guesthouse"},{label:"Bathroom",value:"Shared corridor facilities – confirm room details"}],
+   practical:[{label:"Address",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Phone",value:"+358 44 977 6810"},{label:"Email",value:"majatalokansakoulu@gmail.com"},{label:"Accommodation",value:"Bed & Breakfast / guesthouse"},{label:"Prices",value:"Double 69 €, triple 89 €, quadruple 99 €, breakfast 9.90 €/person (majatalokansakoulu.fi)"},{label:"Bathroom",value:"Shared corridor facilities – confirm room details"}],
    galleryTitle:"Restaurant and local food at the guesthouse",reviewsTitle:"Guest ratings",reviewsIntro:"Ratings are published by independent review platforms. Figures checked on 30 October 2026; scores and review counts may change, so always check the original platform before booking.",
    reviews:[
     {source:"Google",score:"4.5 / 5",count:"423 reviews",detail:"Overall score shown on the Google Travel property profile. It refers to the combined Kansakoulu property, not accommodation alone.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Booking.com",score:"8.6 / 10",count:"275 accommodation reviews",detail:"Guest ratings on Booking.com. The listing highlights friendly staff and breakfast among its positive features.",url:"https://www.booking.com/hotel/fi/kansakoulu.fi.html"}
    ],
    sourceTitle:"Content and photos: Kansakoulu's own website and the review platforms listed",
-   hoursTitle:"Availability and booking",hoursText:"Room availability, check-in, rates and room-specific conditions may vary. The older official website does not provide live availability. Check current rooms and terms directly through the booking service.",
+   hoursTitle:"Availability and booking",hoursText:"Room availability, check-in, rates and room-specific conditions may vary. The official website does not provide live availability. Check current rooms and terms directly through the booking service.",
    contactTitle:"Contact and book direct",contactText:"Before booking, ask about room type, shared bathrooms, breakfast, pets, accessibility and arrival arrangements.",
    booking:"Check rooms and book",website:"Kansakoulu official website",map:"Open map",back:"Back to accommodation",credit:"Original Kansakoulu images"
   },
@@ -135,10 +136,10 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    facilities:[
     {title:"Celebrations and events",text:"The restaurant says it can arrange turnkey celebrations and help source entertainment. Request a tailored quotation and confirm all arrangements directly."},
     {title:"Alcohol licence",text:"The official restaurant page states that the venue has an A alcohol licence. It therefore says guests cannot bring their own drinks or use an outside catering provider for functions."},
-    {title:"Menu and dietary needs",text:"The older official website does not publish a current menu or prices. Contact the restaurant directly about allergies and dietary requirements before visiting."}
+    {title:"Menu and dietary needs",text:"The official website does not publish a current menu or dish prices. Contact the restaurant directly about allergies and dietary requirements before visiting."}
    ],
    practicalTitle:"Restaurant contact details",
-   practical:[{label:"Address",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Phone",value:"+358 44 977 6810"},{label:"Email",value:"info@kansakouluun.fi"},{label:"Dining",value:"Restaurant, seasonal lunch, private events and group services"},{label:"Local food",value:"Ingredients and products from producers on Kimitoön"}],
+   practical:[{label:"Address",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Phone",value:"+358 44 977 6810"},{label:"Email",value:"majatalokansakoulu@gmail.com"},{label:"Dining",value:"Restaurant, seasonal lunch, private events and group services"},{label:"Local food",value:"Ingredients and products from producers on Kimitoön"}],
    galleryTitle:"Restaurant and local-food photographs",reviewsTitle:"Restaurant guest reviews",reviewsIntro:"Ratings are provided by independent review platforms. Figures checked on 30 October 2026. Finland Experience does not write or alter customer reviews.",
    reviews:[
     {source:"Google",score:"4.5 / 5",count:"423 reviews",detail:"Overall score on the Google Travel property profile. This is not a restaurant-only rating.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
@@ -171,14 +172,14 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
     {title:"Llegada",text:"La dirección es Brännbodantie 71, 25830 Västanfjärd. Confirma la hora de llegada y las instrucciones en la reserva o directamente con el establecimiento."}
    ],
    practicalTitle:"Información para visitantes",
-   practical:[{label:"Dirección",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Teléfono",value:"+358 44 977 6810"},{label:"Correo",value:"info@kansakouluun.fi"},{label:"Alojamiento",value:"Bed & Breakfast / casa de huéspedes"},{label:"Baños",value:"Instalaciones compartidas en el pasillo; confirma los detalles"}],
+   practical:[{label:"Dirección",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Teléfono",value:"+358 44 977 6810"},{label:"Correo",value:"majatalokansakoulu@gmail.com"},{label:"Alojamiento",value:"Bed & Breakfast / casa de huéspedes"},{label:"Precios",value:"Doble 69 €, triple 89 €, cuádruple 99 €, desayuno 9,90 €/persona (majatalokansakoulu.fi)"},{label:"Baños",value:"Instalaciones compartidas en el pasillo; confirma los detalles"}],
    galleryTitle:"Restaurante y productos locales en el alojamiento",reviewsTitle:"Valoraciones de huéspedes",reviewsIntro:"Las puntuaciones proceden de plataformas de reseñas independientes. Datos comprobados el 30/10/2026; pueden cambiar, así que consulta siempre la fuente original antes de reservar.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 opiniones",detail:"Valoración general que aparece en el perfil de Google Travel. Se refiere al establecimiento Kansakoulu en conjunto, no solo al alojamiento.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
     {source:"Booking.com",score:"8,6 / 10",count:"275 opiniones de alojamiento",detail:"Valoraciones de huéspedes en Booking.com. El perfil destaca, entre otros aspectos, la amabilidad del personal y el desayuno.",url:"https://www.booking.com/hotel/fi/kansakoulu.fi.html"}
    ],
    sourceTitle:"Contenido e imágenes: web oficial de Kansakoulu y plataformas de reseñas indicadas",
-   hoursTitle:"Disponibilidad y reservas",hoursText:"La disponibilidad, el registro de entrada, los precios y las condiciones dependen de la habitación. La antigua web oficial no muestra disponibilidad en tiempo real. Comprueba las habitaciones y condiciones en el servicio de reservas.",
+   hoursTitle:"Disponibilidad y reservas",hoursText:"La disponibilidad, el registro de entrada, los precios y las condiciones dependen de la habitación. La web oficial no muestra disponibilidad en tiempo real. Comprueba las habitaciones y condiciones en el servicio de reservas.",
    contactTitle:"Contacto y reserva directa",contactText:"Antes de reservar, pregunta por el tipo de habitación, baños compartidos, desayuno, mascotas, accesibilidad y llegada.",
    booking:"Consultar habitaciones y reservar",website:"Web oficial de Kansakoulu",map:"Abrir mapa",back:"Volver a alojamientos",credit:"Fotografías originales de Kansakoulu"
   },
@@ -199,10 +200,10 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    facilities:[
     {title:"Celebraciones y eventos",text:"El restaurante ofrece organizar celebraciones con un servicio integral y ayudar a encontrar actividades para los eventos. Solicita un presupuesto personalizado y confirma los detalles directamente."},
     {title:"Licencia de alcohol",text:"La página oficial indica que el establecimiento dispone de licencia A. Por ello, señala que no se pueden llevar bebidas propias ni contratar un servicio de catering externo para las celebraciones."},
-    {title:"Menú y dietas especiales",text:"La web antigua no publica un menú ni precios actuales. Consulta directamente las alergias y necesidades dietéticas antes de acudir."}
+    {title:"Menú y dietas especiales",text:"La web oficial no publica un menú ni precios de platos actuales. Consulta directamente las alergias y necesidades dietéticas antes de acudir."}
    ],
    practicalTitle:"Contacto del restaurante",
-   practical:[{label:"Dirección",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Teléfono",value:"+358 44 977 6810"},{label:"Correo",value:"info@kansakouluun.fi"},{label:"Servicios",value:"Restaurante, almuerzo de temporada, eventos y grupos"},{label:"Productos locales",value:"Ingredientes y productos de productores de Kimitoön"}],
+   practical:[{label:"Dirección",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Teléfono",value:"+358 44 977 6810"},{label:"Correo",value:"majatalokansakoulu@gmail.com"},{label:"Servicios",value:"Restaurante, almuerzo de temporada, eventos y grupos"},{label:"Productos locales",value:"Ingredientes y productos de productores de Kimitoön"}],
    galleryTitle:"Imágenes del restaurante y productos locales",reviewsTitle:"Opiniones sobre el restaurante",reviewsIntro:"Las puntuaciones pertenecen a plataformas independientes. Datos comprobados el 30/10/2026. Finland Experience no redacta ni modifica las opiniones de los clientes.",
    reviews:[
     {source:"Google",score:"4,5 / 5",count:"423 opiniones",detail:"Valoración general del perfil de Google Travel. No es una puntuación exclusiva del restaurante.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
@@ -220,18 +221,18 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
 export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}) {
  const t=(copy[locale]??copy.en)[kind];
  const isStay=kind==="stay";
- const bookingUrl=isStay?"https://www.booking.com/hotel/fi/kansakoulu.fi.html":"https://www.kansakouluun.fi/ravintolat/";
- const officialUrl=isStay?"https://www.kansakouluun.fi/majoitus/":"https://www.kansakouluun.fi/ravintolat/";
+ const bookingUrl=isStay?"https://www.booking.com/hotel/fi/kansakoulu.fi.html":"https://www.majatalokansakoulu.fi/ravintola/";
+ const officialUrl=isStay?"https://www.majatalokansakoulu.fi/majoitus/":"https://www.majatalokansakoulu.fi/ravintola/";
  const mapUrl="https://www.google.com/maps/search/?api=1&query=Br%C3%A4nnbodantie+71%2C+25830+V%C3%A4stanfj%C3%A4rd";
  const backPath=isStay?"majoitus":"ruoka";
- // The official site exposes verified restaurant and local-food photographs.
- // Both provider pages show them only in a clearly labelled shared-venue section;
- // they are not presented as guest-room photographs.
- const galleryPhotos = photos.slice(0,2);
+ // Photographs are the provider's own images from majatalokansakoulu.fi,
+ // stored locally under public/images/providers/.
+ const galleryPhotos = isStay ? photos.slice(0,2) : photos.slice(2,4);
+ const heroPhoto = isStay ? photos[0] : photos[2];
  return <main className="bg-white text-brand-950">
   <section className="relative isolate min-h-[58vh] overflow-hidden bg-brand-950 text-white sm:min-h-[68vh]">
-   {!isStay && <Image src={photos[0].src} alt={localized(photos[0].alt, locale) ?? photos[0].alt.en} fill priority sizes="100vw" className="object-cover"/>}
-   <div className={isStay ? "absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-800 via-brand-950 to-black" : "absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10"}/>
+   <Image src={heroPhoto.src} alt={localized(heroPhoto.alt, locale) ?? heroPhoto.alt.en} fill priority sizes="100vw" className="object-cover"/>
+   <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/65 to-brand-950/10"/>
    <div className="container-narrow relative flex min-h-[58vh] items-end py-16 sm:min-h-[68vh] sm:py-24"><div className="max-w-4xl">
     <p className="text-xs font-bold uppercase tracking-[.22em] text-gold-300">{t.eyebrow}</p>
     <h1 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-6xl">{t.title}</h1>
@@ -250,15 +251,15 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
    <h2 className="font-display text-2xl font-bold">{locale==="fi"?"Tutustu myös Kansakoulun muihin palveluihin":locale==="es"?"Otros servicios de Kansakoulu":"More from Kansakoulu"}</h2>
    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     {[
-     {href:"https://www.kansakouluun.fi/juhlasali/",label:locale==="fi"?"Rehtorin juhlasali":locale==="es"?"Salón de celebraciones":"Function hall"},
-     {href:"https://www.kansakouluun.fi/matkailuautot/",label:locale==="fi"?"Matkailuautot ja -vaunut":locale==="es"?"Autocaravanas":"Motorhomes and caravans"},
-     {href:"https://www.kansakouluun.fi/tapahtumat/",label:locale==="fi"?"Tapahtumat":locale==="es"?"Eventos":"Events"},
-     {href:"https://www.kansakouluun.fi/lahiruoka/",label:locale==="fi"?"Lähiruoka ja puoti":locale==="es"?"Productos locales":"Local food and shop"}
+     {href:"https://www.majatalokansakoulu.fi/ravintola/",label:locale==="fi"?"Ravintola":locale==="es"?"Restaurante":locale==="de"?"Restaurant":"Restaurant"},
+     {href:"https://www.majatalokansakoulu.fi/majoitus/",label:locale==="fi"?"Majoitus ja hinnat":locale==="es"?"Alojamiento y precios":locale==="de"?"Unterkunft und Preise":"Accommodation and prices"},
+     {href:"https://www.majatalokansakoulu.fi/meista/",label:locale==="fi"?"Meistä":locale==="es"?"Sobre nosotros":locale==="de"?"Über uns":"About the venue"},
+     {href:"https://www.majatalokansakoulu.fi/yhteydenotto/",label:locale==="fi"?"Yhteydenotto":locale==="es"?"Contacto":locale==="de"?"Kontakt":"Contact"}
     ].map((item)=><a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-stone-200 p-4 font-semibold text-brand-800 transition hover:border-brand-400 hover:bg-stone-50">{item.label} ↗</a>)}
    </div>
   </section>
-  {kind==="food"&&<section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.menuTitle}</h2><p className="mt-4 max-w-4xl text-lg leading-8 text-slate-700">{t.menuText}</p><p className="mt-3 rounded-2xl bg-amber-50 p-5 text-sm leading-7 text-amber-950">{t.menuNote}</p><a href="https://www.kansakouluun.fi/ravintolat/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-bold text-brand-800 underline">{t.website} ↗</a></section>}
-  {galleryPhotos.length > 0 && <section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.galleryTitle}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{galleryPhotos.map((photo)=><figure key={photo.src} className="overflow-hidden rounded-2xl bg-stone-100"><div className="relative h-72 sm:h-80"><Image src={photo.src} alt={localized(photo.alt, locale) ?? photo.alt.en} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><figcaption className="p-3 text-xs text-slate-500">{localized(photo.alt, locale) ?? photo.alt.en} · {t.credit} · kansakouluun.fi</figcaption></figure>)}</div></section>}
+  {kind==="food"&&<section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.menuTitle}</h2><p className="mt-4 max-w-4xl text-lg leading-8 text-slate-700">{t.menuText}</p><p className="mt-3 rounded-2xl bg-amber-50 p-5 text-sm leading-7 text-amber-950">{t.menuNote}</p><a href="https://www.majatalokansakoulu.fi/ravintola/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-bold text-brand-800 underline">{t.website} ↗</a></section>}
+  {galleryPhotos.length > 0 && <section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.galleryTitle}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{galleryPhotos.map((photo)=><figure key={photo.src} className="overflow-hidden rounded-2xl bg-stone-100"><div className="relative h-72 sm:h-80"><Image src={photo.src} alt={localized(photo.alt, locale) ?? photo.alt.en} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><figcaption className="p-3 text-xs text-slate-500">{localized(photo.alt, locale) ?? photo.alt.en} · {t.credit} · majatalokansakoulu.fi</figcaption></figure>)}</div></section>}
   <section className="bg-brand-950 py-12 text-white sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.reviewsTitle}</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-white/75">{t.reviewsIntro}</p><div className="mt-6 grid gap-4 md:grid-cols-2">{t.reviews.map((review)=><article key={review.source} className="rounded-2xl border border-white/15 bg-white/5 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-gold-300">{review.source}</p><div className="mt-3 flex flex-wrap items-baseline gap-3"><strong className="font-display text-3xl">{review.score}</strong><span className="text-sm text-white/70">{review.count}</span></div><p className="mt-3 text-sm leading-7 text-white/80">{review.detail}</p><a href={review.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex font-semibold text-gold-300 underline underline-offset-4">{locale==="fi"?"Lue alkuperäiset arviot":locale==="es"?"Leer opiniones originales":"Read original reviews"} ↗</a></article>)}</div></div></section>
   <section className="border-y border-stone-200 bg-stone-50 py-8"><div className="container-narrow flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-semibold text-brand-700">{t.sourceTitle}</p><p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500">{t.hoursTitle}: {t.hoursText}</p><p className="mt-2 text-xs text-slate-500">{t.contactTitle}: {t.contactText}</p></div><Link href={"/"+locale+"/destinations/kemionsaari/"+backPath} className="font-semibold text-brand-800 underline underline-offset-4">{t.back} →</Link></div></section>
  </main>;

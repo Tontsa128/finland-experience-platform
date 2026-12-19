@@ -14,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
   es:{title:"Alojamiento Kansakoulu en Västanfjärd",description:"Descubre el alojamiento con personalidad de la antigua escuela de Brännboda, sus habitaciones y opiniones de huéspedes."}
  };
  const meta=localized(metaCopy,locale)??metaCopy.en;
- return buildLocalizedMetadata({locale,...meta,path:"destinations/kemionsaari/kohde/kansakoulu"});
+ return buildLocalizedMetadata({locale,...meta,path:"destinations/kemionsaari/kohde/kansakoulu",image:"/images/providers/kansakoulu-majatalo.svg"});
 }
 export default async function Page({params}:{params:Promise<{locale:string}>}){
  const {locale:raw}=await params;

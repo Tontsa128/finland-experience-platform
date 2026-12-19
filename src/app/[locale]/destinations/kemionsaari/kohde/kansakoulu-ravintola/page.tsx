@@ -14,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
   es:{title:"Restaurante Kansakoulu – productos locales en Kimitoön",description:"Conoce el restaurante Kansakoulu, los productos locales, el salón de celebraciones y las opiniones."}
  };
  const meta=localized(metaCopy,locale)??metaCopy.en;
- return buildLocalizedMetadata({locale,...meta,path:"destinations/kemionsaari/kohde/kansakoulu-ravintola",image:"https://www.kansakouluun.fi/wp-content/uploads/2017/05/ravintola.jpg"});
+ return buildLocalizedMetadata({locale,...meta,path:"destinations/kemionsaari/kohde/kansakoulu-ravintola",image:"/images/providers/kansakoulu-ravintola.svg"});
 }
 export default async function Page({params}:{params:Promise<{locale:string}>}){
  const {locale:raw}=await params;
