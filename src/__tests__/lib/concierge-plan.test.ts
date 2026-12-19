@@ -90,8 +90,10 @@ test("concierge builds a proposal without an AI key in Finnish", () => {
     budget: 250,
     language: "fi",
   });
-  assert.match(plan.summary, /5 päivän/);
   assert.ok(plan.days.length > 0);
+  assert.ok(plan.days.length <= 5);
+  assert.match(plan.summary, new RegExp(`${plan.days.length} päivän`));
+  if (plan.days.length < 5) assert.match(plan.summary, /Pyysit 5 päivää/);
   const slugs = plan.days.flatMap((day) => day.items.map((item) => item.slug));
   assert.ok(slugs.includes("mokki"), "stay included");
   assert.equal(new Set(slugs).size, slugs.length, "no duplicate cards");
