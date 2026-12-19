@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Bike, Coffee, Flame, Landmark, Ship, Trees, W
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 const contentByLocale = {
@@ -139,6 +140,7 @@ export default async function TurkuPage({ params }: { params: Promise<{ locale: 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, text }) => (
             <article key={title} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft">
+              <ThemedCardImage topic={title} />
               <Icon className="h-7 w-7 text-brand-700" />
               <h2 className="mt-5 font-display text-2xl font-bold text-brand-950">{title}</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
@@ -150,21 +152,25 @@ export default async function TurkuPage({ params }: { params: Promise<{ locale: 
       <section className="bg-brand-50 py-16 sm:py-24">
         <div className="container-narrow grid gap-8 lg:grid-cols-2">
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={c.sauna} />
             <Flame className="h-7 w-7 text-amber-500" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{c.sauna}</h2>
             <p className="mt-4 text-lg leading-8 text-slate-700">{c.saunaText}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={c.food} />
             <Coffee className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{c.food}</h2>
             <p className="mt-4 text-lg leading-8 text-slate-700">{c.foodText}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={c.stay} />
             <Landmark className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{c.stay}</h2>
             <p className="mt-4 text-lg leading-8 text-slate-700">{c.stayText}</p>
           </article>
           <article className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-9">
+            <ThemedCardImage topic={c.cycling} />
             <Bike className="h-7 w-7 text-brand-700" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950">{c.cycling}</h2>
             <p className="mt-4 text-lg leading-8 text-slate-700">{c.cyclingText}</p>

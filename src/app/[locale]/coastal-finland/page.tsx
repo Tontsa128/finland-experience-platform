@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BedDouble, Bike, Coffee, Leaf, MapPin, Waves,
 import type { Locale } from "@/types";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { saloProviders, type SaloProvider } from "@/lib/salo";
 import { getPageOverride, PageOverride } from "@/components/cms/PageOverride";
 import { localized } from "@/lib/utils";
@@ -184,7 +185,7 @@ const places: Place[] = [
     slug: "hanko",
     name: { fi: "Hanko & läntinen rannikko", es: "Hanko y la costa oeste", en: "Hanko & the Western Coast" },
     region: { fi: "Hanko · Suomen eteläkärki", es: "Hanko · extremo sur de Finlandia", en: "Hanko · southernmost Finland" },
-    image: photoLibrary.hankoAerial,
+    image: photoLibrary.hankoRegattaBeach,
     imageAlt: { fi: "Hanko ilmasta", es: "Hanko desde el aire", en: "Hanko from the air" },
     gallery: [{ src: photoLibrary.hankoRegattaBeach, alt: { fi: "Regattanrannan hiekkaranta Hangossa", en: "Regatta Beach in Hanko", es: "Playa de Regatta en Hanko", de: "Regatta-Strand in Hanko" } }],
     intro: {
@@ -404,6 +405,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
                 { icon: Leaf, title: labels.nature, text: place.nature[locale] ?? place.nature.en },
               ].map(({ icon: Icon, title, text }) => (
                 <article key={title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                  <ThemedCardImage topic={title} />
                   <Icon className="h-6 w-6 text-brand-700" />
                   <h3 className="mt-4 font-display text-xl font-bold text-brand-950">{title}</h3>
                   <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
@@ -430,6 +432,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
               <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {place.providers.map((provider) => (
                   <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+                    <ThemedCardImage topic={(localized(provider.name, locale) ?? provider.name.en) + " " + (localized(provider.text, locale) ?? provider.text.en)} alt={localized(provider.name, locale) ?? provider.name.en} className="mb-4 h-28" />
                     <h4 className="font-semibold text-brand-950">{provider.name[locale] ?? provider.name.en}</h4>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{provider.text[locale] ?? provider.text.en}</p>
                     <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{provider.officialGuide ? (isFi ? "Avaa virallinen opas" : locale === "es" ? "Abrir guía oficial" : "Open official guide") : (isFi ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider")}<ArrowUpRight className="h-3.5 w-3.5" /></span>
@@ -478,7 +481,7 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
                   <div className="relative -mx-5 -mt-5 mb-4 aspect-[16/10] overflow-hidden rounded-t-3xl">
                     <Image src={provider.image} alt={provider.nameByLocale?.[locale] || provider.name} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   </div>
-                ) : null}
+                ) : <ThemedCardImage topic={provider.name} alt={provider.name} className="mb-4 h-28" />}
                 <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">{(providerCategoryLabels[locale] ?? providerCategoryLabels.en)[provider.category]}</p>
                 <h3 className="mt-2 font-display text-xl font-bold text-brand-950">{provider.nameByLocale?.[locale] || provider.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale] ?? provider.description.en}</p>
@@ -489,7 +492,8 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {sarkisaloProviders.slice(8, 14).map((provider) => (
-              <a key={provider.id} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-white bg-white/80 p-5 shadow-sm">
+              <a key={provider.id} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-white bg-white p-5 shadow-sm">
+                <ThemedCardImage topic={provider.name} alt={provider.name} className="mb-4 h-24" />
                 <h3 className="font-semibold text-brand-950">{provider.nameByLocale?.[locale] || provider.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{provider.description[locale] ?? provider.description.en}</p>
               </a>
@@ -517,7 +521,8 @@ export default async function CoastalFinlandPage({ params }: { params: Promise<{
               ["Åland", "aland", locale === "fi" ? "Pyöräily, saaristoreitti, mökit, ruoka ja pienet saaret." : locale === "es" ? "Ciclismo, ruta del archipiélago, cabañas, gastronomía e islas." : "Cycling, archipelago trail, cottages, food and small islands."],
               ["Porvoo", "porvoo", locale === "fi" ? "Vanha Porvoo, jokiranta, ruoka, kulttuuri ja saariston läheisyys." : locale === "es" ? "Casco antiguo, río, gastronomía, cultura y archipiélago." : "Old Town, riverside life, food, culture and the nearby archipelago."],
             ].map(([name, href, text]) => (
-              <Link key={href} href={`/${locale}/${href}`} className="group rounded-3xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-card">
+              <Link key={href} href={`/${locale}/${href}`} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+                <ThemedCardImage topic={name} alt={name} />
                 <h3 className="font-display text-2xl font-bold text-brand-950">{name}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{locale === "fi" ? "Avaa opas" : locale === "es" ? "Abrir guía" : "Open guide"}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>

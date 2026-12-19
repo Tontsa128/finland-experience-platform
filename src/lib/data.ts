@@ -104,8 +104,8 @@ export const destinations: Destination[] = [
       de: "Strände, Meer und Sommer an der Westküste"
     },
     region: "Western Finland",
-    images: [photoLibrary.hankoAerial, photoLibrary.hankoRegattaBeach],
-    imageAlts: [{ fi: "Hanko ilmasta nähtynä", en: "Hanko seen from the air", es: "Hanko visto desde el aire", de: "Hanko aus der Luft" },{ fi: "Regattanrannan hiekkaranta Hangossa", en: "Regatta Beach in Hanko", es: "Playa de Regatta en Hanko", de: "Regatta-Strand in Hanko" }],
+    images: [photoLibrary.hankoRegattaBeach, photoLibrary.hankoAerial],
+    imageAlts: [{ fi: "Regattanrannan hiekkaranta Hangossa kesäpäivänä", en: "Regatta Beach in Hanko on a summer day", es: "Playa de Regatta en Hanko en un día de verano", de: "Regatta-Strand in Hanko an einem Sommertag" },{ fi: "Hanko ilmasta nähtynä", en: "Hanko seen from the air", es: "Hanko visto desde el aire", de: "Hanko aus der Luft" }],
     priceFrom: 120,
     featured: false,
     coordinates: { lat: 59.823, lng: 22.969 },

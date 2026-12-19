@@ -11,6 +11,7 @@ import { photoLibrary } from "@/lib/photo-library";
 import { SaloDirectory } from "@/components/salo/SaloDirectory";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
 import { localized } from "@/lib/utils";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 
 const copy = {
   fi: {
@@ -141,6 +142,7 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
       <section className="bg-slate-50">
         <div className="container-narrow py-14 sm:py-20">
           <div className="rounded-[2rem] bg-white p-7 shadow-soft sm:p-10">
+            <ThemedCardImage topic="cottage stay accommodation" className="mb-6 h-44" />
             <Sparkles className="h-7 w-7 text-amber-500" />
             <h2 className="mt-5 font-display text-3xl font-bold text-brand-950 sm:text-4xl">{c.idea}</h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{c.ideaText}</p>

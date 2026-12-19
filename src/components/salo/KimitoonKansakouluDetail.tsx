@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/types";
 import { localized } from "@/lib/utils";
+import { ThemedCardImage } from "@/components/ThemedCardImage";
 
 type Kind = "stay" | "food";
 type Copy = {
@@ -246,7 +247,7 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
    </div>
    <aside className="h-fit rounded-3xl bg-slate-50 p-6 sm:p-8"><h2 className="font-display text-2xl font-bold">{t.practicalTitle}</h2><dl className="mt-4 space-y-4">{t.practical.map((item)=><div key={item.label}><dt className="text-xs font-bold uppercase tracking-wide text-brand-700">{item.label}</dt><dd className="mt-1 leading-6 text-slate-700">{item.value}</dd></div>)}</dl><a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-brand-950 px-5 py-3 text-center font-semibold text-white hover:bg-brand-800">{t.map} ↗</a></aside>
   </section>
-  <section className="bg-stone-50 py-12 sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.facilitiesTitle}</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{t.facilities.map((item)=><article key={item.title} className="rounded-2xl border border-stone-200 bg-white p-5"><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p></article>)}</div></div></section>
+  <section className="bg-stone-50 py-12 sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.facilitiesTitle}</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{t.facilities.map((item)=><article key={item.title} className="rounded-2xl border border-stone-200 bg-white p-5"><ThemedCardImage topic={item.title + " " + item.text} alt={item.title} className="mb-4 h-28" /><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p></article>)}</div></div></section>
   <section className="container-narrow py-10">
    <h2 className="font-display text-2xl font-bold">{locale==="fi"?"Tutustu myös Kansakoulun muihin palveluihin":locale==="es"?"Otros servicios de Kansakoulu":"More from Kansakoulu"}</h2>
    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
