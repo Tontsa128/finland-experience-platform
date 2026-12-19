@@ -144,7 +144,7 @@ export const saloExperienceFallback: Experience[] = [
     id:"fallback-wiurila", slug:"wiurila-manor", category:"culture-history", region:"Halikko", image:img.wiurila,
     name:{fi:"Wiurilan kartano",es:"Mansión Wiurila",en:"Wiurila Manor"},
     description:{fi:"Kartano, historia, näyttelyt, juhlat, majoitus ja golf historiallisessa miljöössä.",es:"Patrimonio, exposiciones, eventos, alojamiento y golf en un entorno histórico.",en:"Manor heritage, exhibitions, events, accommodation and golf in a historic setting."},
-    providerName:"Wiurila Manor", providerUrl:"https://wiurilankartano.fi/", sourceUrl:"https://visitsalo.fi/halikko-ja-wiurila/",
+    providerName:"Wiurila Manor", providerUrl:"https://wiurilankartano.fi/", sourceUrl:"https://visitsalo.fi/",
     address:"Viurilantie 126, 24910 Halikko", coordinates:{lat:60.3890,lng:23.0820}, tags:["manor","culture","history"], duration:"2–4 h"
   }),
   make({

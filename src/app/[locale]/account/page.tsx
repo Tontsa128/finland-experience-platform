@@ -10,7 +10,7 @@ type Customer = { first_name:string; last_name:string; email:string; phone:strin
 export default function AccountPage() {
   const router = useRouter();
   const { locale } = useParams<{ locale: string }>();
-  const language = locale === "es" ? "es" : locale === "en" ? "en" : "fi";
+  const language = locale === "es" ? "es" : locale === "en" ? "en" : locale === "de" ? "de" : "fi";
   const copy = {
     fi: {
       eyebrow:"Asiakastili", title:"Omat tietoni", intro:"Pidä yhteystietosi ja kieliasetuksesi ajan tasalla.",
@@ -23,6 +23,12 @@ export default function AccountPage() {
       logout:"Cerrar sesión", firstName:"Nombre", lastName:"Apellidos", email:"Correo electrónico", phone:"Teléfono", language:"Idioma",
       save:"Guardar datos", saving:"Guardando…", saved:"Datos guardados.", loadingError:"No se pudieron cargar tus datos.", genericError:"No se pudo cargar la cuenta.", saveError:"No se pudieron guardar los datos.",
       travelRequests:"Preferencias de viaje", travelRequestsText:"Cuando nos envías una solicitud de viaje, la tratamos como una consulta independiente. La reserva, el contrato y el pago se realizan siempre directamente con el proveedor.",
+    },
+    de: {
+      eyebrow:"Kundenkonto", title:"Meine Daten", intro:"Halten Sie Ihre Kontaktdaten und Spracheinstellung aktuell.",
+      logout:"Abmelden", firstName:"Vorname", lastName:"Nachname", email:"E-Mail", phone:"Telefon", language:"Sprache",
+      save:"Daten speichern", saving:"Speichern…", saved:"Daten gespeichert.", loadingError:"Ihre Daten konnten nicht geladen werden.", genericError:"Das Konto konnte nicht geladen werden.", saveError:"Ihre Daten konnten nicht gespeichert werden.",
+      travelRequests:"Reisewünsche", travelRequestsText:"Wenn Sie uns einen Reisewunsch senden, wird er als separate Anfrage behandelt. Buchung, Vertrag und Zahlung erfolgen immer direkt beim Anbieter.",
     },
     en: {
       eyebrow:"Account", title:"My details", intro:"Keep your contact details and language preference up to date.",

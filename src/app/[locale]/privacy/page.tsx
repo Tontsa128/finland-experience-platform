@@ -5,11 +5,11 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const safeLocale: Locale = locale === "es" ? "es" : locale === "en" ? "en" : "fi";
+  const safeLocale: Locale = locale === "es" ? "es" : locale === "en" ? "en" : locale === "de" ? "de" : "fi";
   return buildLocalizedMetadata({
     locale: safeLocale,
-    title: safeLocale === "es" ? "Privacidad | Finland Experience" : safeLocale === "en" ? "Privacy | Finland Experience" : "Tietosuoja | Finland Experience",
-    description: safeLocale === "es" ? "Resumen de privacidad de Finland Experience." : safeLocale === "en" ? "Finland Experience privacy overview." : "Finland Experience -sivuston tietosuojan yhteenveto.",
+    title: safeLocale === "es" ? "Privacidad | Finland Experience" : safeLocale === "en" ? "Privacy | Finland Experience" : safeLocale === "de" ? "Datenschutz | Finland Experience" : "Tietosuoja | Finland Experience",
+    description: safeLocale === "es" ? "Resumen de privacidad de Finland Experience." : safeLocale === "en" ? "Finland Experience privacy overview." : safeLocale === "de" ? "Datenschutzübersicht von Finland Experience." : "Finland Experience -sivuston tietosuojan yhteenveto.",
     path: "privacy",
   });
 }
@@ -57,11 +57,25 @@ const copy = {
     provider: "Finland Experience directs users to external provider websites. Booking, payment and the contract are completed directly with the provider under the provider's own systems and terms.",
     note: "Before final production launch, this page must be completed with the legal controller details, contact information, retention periods and data-subject rights following a professional review.",
   },
+  de: {
+    eyebrow: "Finland Experience",
+    title: "Datenschutz",
+    intro: "Diese Seite fasst die wichtigsten Arten zusammen, wie die Website Finland Experience Daten verarbeiten kann. Verantwortlicher ist Toni Jukka. [Kontaktdaten vor dem endgültigen Start zu ergänzen.]",
+    dataTitle: "Welche Daten kann die Website verarbeiten?",
+    data: "Kontaktformulare können Angaben wie Name, E-Mail-Adresse und Nachricht zur Bearbeitung der Anfrage verarbeiten. Planungs- und Concierge-Formulare können außerdem Reisedauer, Personenzahl, Budget, Interessen und Reisewünsche enthalten.",
+    aiTitle: "KI-Dienste",
+    ai: "Der Reiseassistent und die Übersetzungsfunktionen nutzen einen externen KI-Dienst, wenn sie über die entsprechenden Umgebungsvariablen aktiviert sind. Personenbezogene Daten sollten nicht in KI-Felder eingegeben werden, es sei denn, die jeweilige Funktion ist ausdrücklich dafür vorgesehen.",
+    cookiesTitle: "Cookies",
+    cookies: "Die Website verwendet ein notwendiges Einstellungs-Cookie, um Ihre Cookie-Wahl zu speichern. Wenn Sie die Besuchermessung im Cookie-Banner akzeptieren, setzt die Website außerdem ein Besucherzähler-Cookie (fx_visitor_id, ein Jahr gültig) und speichert den Besuch, damit Besucherzahlen gezählt werden können. Ohne Ihre Einwilligung wird dieses Cookie nicht gesetzt und der Besuch nicht gespeichert. Marketing-Cookies werden nicht verwendet.",
+    providerTitle: "Buchungen bei Anbietern",
+    provider: "Finland Experience leitet Nutzer zu den Websites externer Anbieter weiter. Buchung, Zahlung und Vertrag erfolgen direkt beim Anbieter nach dessen eigenen Systemen und Bedingungen.",
+    note: "Vor dem endgültigen Produktionsstart muss diese Seite nach professioneller Prüfung um die rechtlichen Angaben zum Verantwortlichen, Kontaktinformationen, Aufbewahrungsfristen und Rechte der betroffenen Personen ergänzt werden.",
+  },
 } as const;
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  const locale = rawLocale === "es" ? "es" : rawLocale === "en" || rawLocale === "de" ? "en" : "fi";
+  const locale = rawLocale === "es" ? "es" : rawLocale === "en" ? "en" : rawLocale === "de" ? "de" : "fi";
   const t = copy[locale];
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">

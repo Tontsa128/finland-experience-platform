@@ -246,7 +246,7 @@ const providerPhotoGalleries: Record<string, LocalPhoto[]> = {
     { src:"https://www.visitkimitoon.fi/wp-content/uploads/sites/2/kemionsaari-datahub/43554690-4a95-11f0-9fff-ed17829cd958.jpeg-760x570.jpeg", alt:{fi:"Ekniemen lomakylän ranta- ja vapaa-ajan ympäristö",en:"Beach and leisure surroundings at Ekniemi Holiday Village",es:"Playa y entorno recreativo de Ekniemi"}, credit:"Visit Kemiönsaari", source:"https://www.visitkimitoon.fi/fi/kohteet/ekniemen-lomakyla-luonnonrauhaa-majoitusta-ja-elamyksia-meren-aarella/" }
   ],
   "kimitoon-merikruunu-hotel": [
-    { src:"https://static.wixstatic.com/media/53869d_6f42583e26fc4ffb920ac44e2fc25ec2~mv2.jpg/v1/fill/w_382%2Ch_509%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/53869d_6f42583e26fc4ffb920ac44e2fc25ec2~mv2.jpg", alt:{fi:"Hotel Merikruunun ravintolan tapasannos",en:"Tapas served at Hotel Merikruunu's restaurant",es:"Tapas del restaurante Hotel Merikruunu"}, credit:"Hotel Merikruunu", source:"https://www.merikruunu.fi/ravintola" }
+    { src:"https://static.wixstatic.com/media/53869d_6f42583e26fc4ffb920ac44e2fc25ec2~mv2.jpg/v1/fill/w_382%2Ch_509%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/53869d_6f42583e26fc4ffb920ac44e2fc25ec2~mv2.jpg", alt:{fi:"Hotel Merikruunun ravintolan tapasannos",en:"Tapas served at Hotel Merikruunu's restaurant",es:"Tapas del restaurante Hotel Merikruunu"}, credit:"Hotel Merikruunu", source:"https://www.merikruunu.fi/" }
   ],
   "kimitoon-labbnas-lomakoti": [
     { src:"https://ksg.fi/wp-content/uploads/2026/01/1-1024x768.jpeg", alt:{fi:"Labbnäsin Lomakodin kuva",en:"Labbnäs Holiday Home photo",es:"Imagen del alojamiento Labbnäs"}, credit:"Labbnäs", source:"https://ksg.fi/fi/foretag/labbnas-semesterhem/" },

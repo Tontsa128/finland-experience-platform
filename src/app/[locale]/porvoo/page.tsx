@@ -59,10 +59,10 @@ type SectionKey = "stay" | "food" | "culture" | "nature";
 
 const sections = {
   fi: [
-    ["stay", "Majoitukseen kuuluu pieniä hotelleja, B&B-kohteita ja persoonallisia majoituksia. Vanhan Porvoon tunnelma toimii parhaiten, kun kaupungille antaa aikaa.", "https://www.visitporvoo.fi/fi/"],
-    ["food", "Porvoo tunnetaan ravintoloista, kahviloista ja suklaasta. Jokikatu ja Välikatu sekä jokirannan ympäristö tarjoavat runsaasti pysähdyspaikkoja.", "https://www.visitporvoo.fi/fi/"],
-    ["culture", "Vanha Porvoo, tuomiokirkko, museot ja Runebergin koti kertovat kaupungin pitkästä historiasta. Porvoo on Turun jälkeen Suomen toiseksi vanhin kaupunki.", "https://www.visitporvoo.fi/fi/nahtavyydet/"],
-    ["nature", "Porvoon kansallinen kaupunkipuisto, jokilaakso ja saaristo tuovat historiallisen keskustan rinnalle luontoa. Merelle voi lähteä myös risteilylle tai melomaan.", "https://www.visitporvoo.fi/fi/aktiviteetit-ja-elamykset/"],
+    ["stay", "Majoitukseen kuuluu pieniä hotelleja, B&B-kohteita ja persoonallisia majoituksia. Vanhan Porvoon tunnelma toimii parhaiten, kun kaupungille antaa aikaa.", "https://www.visitporvoo.fi/"],
+    ["food", "Porvoo tunnetaan ravintoloista, kahviloista ja suklaasta. Jokikatu ja Välikatu sekä jokirannan ympäristö tarjoavat runsaasti pysähdyspaikkoja.", "https://www.visitporvoo.fi/"],
+    ["culture", "Vanha Porvoo, tuomiokirkko, museot ja Runebergin koti kertovat kaupungin pitkästä historiasta. Porvoo on Turun jälkeen Suomen toiseksi vanhin kaupunki.", "https://www.visitporvoo.fi/"],
+    ["nature", "Porvoon kansallinen kaupunkipuisto, jokilaakso ja saaristo tuovat historiallisen keskustan rinnalle luontoa. Merelle voi lähteä myös risteilylle tai melomaan.", "https://www.visitporvoo.fi/"],
   ],
   es: [
     ["stay", "La oferta incluye hoteles pequeños, B&B y alojamientos con carácter. Quedarse más tiempo permite disfrutar del ambiente del casco antiguo sin prisas.", "https://www.visitporvoo.fi/en/"],

@@ -85,6 +85,7 @@ const basePaths = [
   "events",
   "contact",
   "faq",
+  "travel-guide",
   "photo-credits",
   "privacy",
   "terms",
