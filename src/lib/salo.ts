@@ -1,5 +1,6 @@
 import type { Locale } from "@/types";
 import { photoLibrary } from "@/lib/photo-library";
+import { applyProviderImage } from "@/lib/provider-images";
 
 export type SaloProvider = {
   id: string;
@@ -698,6 +699,8 @@ export const saloProviders: SaloProvider[] = [
   },
 
 ];
+
+saloProviders.forEach((provider) => applyProviderImage("salo", provider));
 
 export const saloEvents: SaloEvent[] = [
   {

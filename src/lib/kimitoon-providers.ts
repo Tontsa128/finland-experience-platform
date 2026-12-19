@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { applyProviderImage } from "@/lib/provider-images";
 
 export type KimitoonCategory =
   | "majoitus" | "ruoka" | "aktiviteetit" | "saaristo" | "luonto"
@@ -2155,6 +2156,8 @@ export const kimitoonProviders: KimitoonProvider[] = [
   }
 
 ];
+
+kimitoonProviders.forEach((provider) => applyProviderImage("kimitoon", provider));
 
 export function getKimitoonProviders(category?: KimitoonCategory) {
   return category ? kimitoonProviders.filter((provider) => provider.categories.includes(category)) : kimitoonProviders;
