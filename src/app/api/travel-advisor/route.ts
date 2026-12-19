@@ -8,6 +8,8 @@ import {
 
 const languages = new Set(["fi", "en", "es", "de"]);
 import { searchAdvisorCatalog, type AdvisorLanguage } from "@/lib/travel-advisor-search";
+import { buildContextQuery, clarifyingCopy, detectChatLanguage, isVagueRequest, sanitizeHistory } from "@/lib/chatbot";
+import { getPublishedEvents } from "@/lib/public-events";
 
 export async function POST(request: Request) {
   const limit = rateLimit(requestKey(request,"travel-advisor"),20,60_000);
@@ -20,16 +22,31 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const question =
     typeof body.question === "string" ? body.question.slice(0, 1200).trim() : "";
-  const language = languages.has(body.language) ? body.language : "fi";
+  const pageLanguage = (languages.has(body.language) ? body.language : "fi") as AdvisorLanguage;
+  const history = sanitizeHistory(body.history);
+  const language = detectChatLanguage(question, pageLanguage);
 
   if (!question) {
     return NextResponse.json({ error: "Question is required." }, { status: 400 });
   }
 
-  const [destinations, properties, experiences] = await Promise.all([
+  if (isVagueRequest(question, history)) {
+    const clarify = clarifyingCopy[language];
+    return NextResponse.json({
+      answer: clarify.question,
+      recommendations: [],
+      quickReplies: clarify.quickReplies,
+      language,
+      verifiedOnly: true,
+      source: "clarifying-question",
+    });
+  }
+
+  const [destinations, properties, experiences, events] = await Promise.all([
     getPublishedDestinations(),
     getPublishedProperties(),
     getPublishedExperiences(),
+    getPublishedEvents(),
   ]);
 
   const catalog = {
@@ -42,6 +59,8 @@ export async function POST(request: Request) {
         description: item.description,
         tags: item.tags,
         activities: item.activities,
+        image: item.images?.[0],
+        href: `/${language}/destinations/${item.slug}`,
         verified: true,
       })),
     accommodations: properties
@@ -54,6 +73,9 @@ export async function POST(request: Request) {
         location: item.location,
         features: item.features,
         price: item.pricePerNight,
+        image: item.images?.[0],
+        href: `/${language}/accommodations/${item.slug}`,
+        externalUrl: item.bookingUrl,
         verified: true,
       })),
     experiences: experiences
@@ -66,14 +88,30 @@ export async function POST(request: Request) {
         region: item.region,
         tags: [item.category, ...(item.audienceTags ?? []), ...(item.experienceTags ?? []), ...(item.seasonTags ?? [])],
         price: item.price,
+        image: item.images?.[0],
+        href: `/${language}/experiences/${item.slug}`,
+        externalUrl: item.providerUrl,
         verified: true,
       })),
+    events: events.slice(0, 100).map((item) => ({
+      slug: item.id,
+      name: item.title,
+      description: item.description,
+      tags: ["tapahtuma", "event", "evento", "veranstaltung"],
+      location: item.location,
+      image: item.image,
+      href: `/${language}/events`,
+      externalUrl: item.url,
+      meta: [item.location, item.start?.slice(0, 10)].filter(Boolean).join(" · "),
+      verified: true,
+    })),
   };
 
   if (
     !catalog.destinations.length &&
     !catalog.accommodations.length &&
-    !catalog.experiences.length
+    !catalog.experiences.length &&
+    !catalog.events.length
   ) {
     return NextResponse.json(
       { error: "Verified catalogue is temporarily unavailable." },
@@ -83,7 +121,8 @@ export async function POST(request: Request) {
 
   const fallback = () =>
     NextResponse.json({
-      ...searchAdvisorCatalog(catalog, question, language as AdvisorLanguage),
+      ...searchAdvisorCatalog(catalog, buildContextQuery(history, question), language),
+      language,
       verifiedOnly: true,
       source: "catalogue-search",
     });
@@ -100,6 +139,7 @@ export async function POST(request: Request) {
     "Use at most 3 recommendations. Every slug must exist in the verified catalogue. If none match, return an empty recommendations array.",
     "Keep the answer concise and useful.",
     "Reply in " + languageName + ".",
+    "Conversation so far: " + JSON.stringify(history),
     "User question: " + question,
     "VERIFIED CATALOGUE: " + JSON.stringify(catalog),
   ].join("\n\n");
@@ -155,6 +195,7 @@ export async function POST(request: Request) {
     ...catalog.destinations.map((item) => "destination:" + item.slug),
     ...catalog.accommodations.map((item) => "accommodation:" + item.slug),
     ...catalog.experiences.map((item) => "experience:" + item.slug),
+    ...catalog.events.map((item) => "event:" + item.slug),
   ]);
 
   const recommendations = Array.isArray(parsed.recommendations)
@@ -172,12 +213,20 @@ export async function POST(request: Request) {
             ),
         )
         .slice(0, 3)
-        .map((item) => ({
-          type: item.type,
-          slug: item.slug,
-          reason:
-            typeof item.reason === "string" ? item.reason.slice(0, 300) : "",
-        }))
+        .map((item) => {
+          const pool = item.type === "destination" ? catalog.destinations : item.type === "accommodation" ? catalog.accommodations : item.type === "event" ? catalog.events : catalog.experiences;
+          const found = pool.find((entry) => entry.slug === item.slug);
+          return {
+            type: item.type,
+            slug: item.slug,
+            reason: typeof item.reason === "string" ? item.reason.slice(0, 300) : "",
+            name: found?.name[language] || found?.name.en || found?.name.fi || item.slug,
+            image: found?.image,
+            href: found?.href,
+            externalUrl: found && "externalUrl" in found ? found.externalUrl : undefined,
+            meta: found && "meta" in found ? found.meta : found && "location" in found ? found.location : found && "region" in found ? found.region : undefined,
+          };
+        })
     : [];
 
   const answer = typeof parsed.answer === "string" ? parsed.answer.trim() : "";
@@ -185,5 +234,5 @@ export async function POST(request: Request) {
     return fallback();
   }
 
-  return NextResponse.json({ answer, recommendations, verifiedOnly: true });
+  return NextResponse.json({ answer, recommendations, language, verifiedOnly: true, source: "ai" });
 }

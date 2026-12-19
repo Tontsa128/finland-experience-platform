@@ -1,7 +1,7 @@
 import { matchesSearchQuery, normalizeSearchText } from "./search";
 
 export type AdvisorLanguage = "fi" | "en" | "es" | "de";
-export type AdvisorItemType = "destination" | "accommodation" | "experience";
+export type AdvisorItemType = "destination" | "accommodation" | "experience" | "event";
 
 export interface AdvisorCatalogItem {
   slug: string;
@@ -12,18 +12,28 @@ export interface AdvisorCatalogItem {
   features?: string[];
   location?: string;
   region?: string;
+  image?: string;
+  href?: string;
+  externalUrl?: string;
+  meta?: string;
 }
 
 export interface AdvisorCatalog {
   destinations: AdvisorCatalogItem[];
   accommodations: AdvisorCatalogItem[];
   experiences: AdvisorCatalogItem[];
+  events?: AdvisorCatalogItem[];
 }
 
 export interface AdvisorRecommendation {
   type: AdvisorItemType;
   slug: string;
   reason: string;
+  name?: string;
+  image?: string;
+  href?: string;
+  externalUrl?: string;
+  meta?: string;
 }
 
 const copy: Record<AdvisorLanguage, { found: (n: number) => string; none: string }> = {
@@ -79,6 +89,7 @@ export function searchAdvisorCatalog(
     { type: "accommodation", items: catalog.accommodations },
     { type: "experience", items: catalog.experiences },
     { type: "destination", items: catalog.destinations },
+    { type: "event", items: catalog.events ?? [] },
   ];
   const scored: { type: AdvisorItemType; item: AdvisorCatalogItem; score: number }[] = [];
   for (const group of groups) {
@@ -98,6 +109,11 @@ export function searchAdvisorCatalog(
     type,
     slug: item.slug,
     reason: localized(item, language).slice(0, 220),
+    name: item.name[language] || item.name.en || item.name.fi || item.slug,
+    image: item.image,
+    href: item.href,
+    externalUrl: item.externalUrl,
+    meta: item.meta || item.location || item.region,
   }));
   const answer = recommendations.length ? copy[language].found(recommendations.length) : copy[language].none;
   return { answer, recommendations };
