@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { applyProviderImage } from "@/lib/provider-images";
 
 export type NaantaliProvider = {
@@ -21,7 +22,8 @@ export type NaantaliEvent = {
   description: LocalizedContent<string>;
   url: string;
   image?: string;
-  category: "autumn" | "christmas" | "culture";
+  category: "autumn" | "christmas" | "culture" | "new-year" | "food" | "sport";
+  locality?: string;
 };
 
 const imageBase = "https://visitnaantali.com/wp-content/uploads/2026/01/";
@@ -380,153 +382,4 @@ export const naantaliProviders: NaantaliProvider[] = [
 
 naantaliProviders.forEach((provider) => applyProviderImage("naantali", provider));
 
-export const naantaliEvents: NaantaliEvent[] = [
-  {
-    id: "ruf-design-auction",
-    start: "2026-10-03",
-    title: { fi: "RUF Design -huutokauppa", es: "Subasta RUF Design", en: "RUF Design Auction" },
-    location: "Naantalin Taidehuone",
-    description: {
-      fi: "Design-huutokauppa Naantalin Taidehuoneella.",
-      es: "Subasta de diseño en la galería de arte de Naantali.",
-      en: "Design auction at Naantali Art Room."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "raati-henki",
-    start: "2026-10-07",
-    end: "2026-10-25",
-    title: { fi: "Raatihuoneen henki -näyttely", es: "Exposición El espíritu del Ayuntamiento", en: "Spirit of the Town Hall exhibition" },
-    location: "Naantalin Raatihuone",
-    description: {
-      fi: "Naantalin Raatihuoneen historiaan ja tunnelmaan liittyvä näyttely.",
-      es: "Exposición sobre la historia y el ambiente del antiguo ayuntamiento de Naantali.",
-      en: "Exhibition about the history and atmosphere of Naantali Town Hall."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "saints-pilgrimages",
-    start: "2026-10-07",
-    title: { fi: "Pyhimyksiä ja pyhiinvaelluksia – historian havinaa Naantalin luostarikirkossa", es: "Santos y peregrinaciones – historia en la iglesia del convento", en: "Saints and pilgrimages – history at Naantali Abbey Church" },
-    location: "Naantalin kirkko",
-    description: {
-      fi: "Historiallinen ilta Naantalin kirkossa.",
-      es: "Una velada histórica en la iglesia de Naantali.",
-      en: "A historical evening at Naantali Church."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "heli-laaksonen",
-    start: "2026-10-15",
-    title: { fi: "Heli Laaksosen sukkela runoilta – ilonhilaaja", es: "Noche de poesía de Heli Laaksonen", en: "Heli Laaksonen poetry evening" },
-    location: "Kristoffer-sali",
-    description: {
-      fi: "Heli Laaksosen runoilta Naantalissa.",
-      es: "Una noche de poesía de Heli Laaksonen en Naantali.",
-      en: "A poetry evening by Heli Laaksonen in Naantali."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "reissubroidit",
-    start: "2026-10-15",
-    title: { fi: "Reissubroidit", es: "Reissubroidit", en: "Reissubroidit" },
-    location: "Naantalin Kylpylän Paviljonki",
-    description: {
-      fi: "Reissubroidit Naantalin Kylpylässä.",
-      es: "Reissubroidit en Naantali Spa.",
-      en: "Reissubroidit at Naantali Spa."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "lux-gratiae-naantali",
-    start: "2026-10-22",
-    end: "2026-10-25",
-    title: { fi: "Lux Gratiae 2026", es: "Lux Gratiae 2026", en: "Lux Gratiae 2026" },
-    location: "Naantali",
-    description: {
-      fi: "Naantalin syksyn valaiseva kulttuuritapahtuma, jossa on ohjelmaa eri puolilla kaupunkia.",
-      es: "Festival cultural de otoño que ilumina Naantali con actividades por toda la ciudad.",
-      en: "Naantali's autumn light and culture festival with programme across the city."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/lux-gratiae-2026/",
-    category: "culture"
-  },
-  {
-    id: "music-festival-oct",
-    start: "2026-10-24",
-    title: { fi: "Naantalin Musiikkijuhlat: Ajan toinen nimi on muutos", es: "Festival de Música de Naantali: El otro nombre del tiempo es cambio", en: "Naantali Music Festival: Another Name for Time Is Change" },
-    location: "Naantalin kirkko",
-    description: {
-      fi: "Naantalin Musiikkijuhlien konsertti Naantalin kirkossa.",
-      es: "Concierto del Festival de Música de Naantali.",
-      en: "Naantali Music Festival concert."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "neon-2",
-    start: "2026-11-20",
-    title: { fi: "Neon 2 Naantalin Kylpylässä", es: "Neon 2 en Naantali Spa", en: "Neon 2 at Naantali Spa" },
-    location: "Naantalin Kylpylä",
-    description: {
-      fi: "K-18-konsertti Naantalin Kylpylässä.",
-      es: "Concierto para mayores de 18 años en Naantali Spa.",
-      en: "18+ concert at Naantali Spa."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "culture"
-  },
-  {
-    id: "naantali-christmas",
-    start: "2026-11-26",
-    end: "2026-11-29",
-    title: { fi: "Naantalin Joulu", es: "Navidad de Naantali", en: "Naantali Christmas" },
-    location: "Naantalin keskusta ja vanhakaupunki",
-    description: {
-      fi: "Naantalin joulunavaus, markkinat, myyjäiset ja ohjelmaa eri puolilla keskustaa.",
-      es: "Apertura de la Navidad de Naantali con mercados, actividades y ambiente festivo.",
-      en: "Naantali Christmas opening with markets, activities and festive atmosphere."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/naantalin-joulu-2026/",
-    category: "christmas"
-  },
-  {
-    id: "four-roses",
-    start: "2026-11-27",
-    title: { fi: "Neljä Ruusua Naantalin Kylpylässä", es: "Neljä Ruusua en Naantali Spa", en: "Neljä Ruusua at Naantali Spa" },
-    location: "Naantalin Kylpylä",
-    description: {
-      fi: "K-18-konsertti Naantalin Kylpylässä.",
-      es: "Concierto para mayores de 18 años en Naantali Spa.",
-      en: "18+ concert at Naantali Spa."
-    },
-    url: "https://visitnaantali.com/tapahtumakalenteri/",
-    category: "christmas"
-  },
-
-  {
-    id: "naantali-spa-christmas-market",
-    start: "2026-11-28",
-    end: "2026-11-29",
-    title: { fi: "Naantalin Kylpylän joulumarkkinat", es: "Mercado navideño de Naantali Spa", en: "Naantali Spa Christmas Market" },
-    location: "Naantalin Kylpylän edusta",
-    description: {
-      fi: "Joulumarkkinat Naantalin Kylpylän edustalla lauantaina klo 11–17 ja sunnuntaina klo 11–15. Tapahtuma kuuluu Naantalin Jouluun; tarkista järjestäjän sivulta mahdolliset muutokset.",
-      es: "Mercado navideño frente a Naantali Spa: sábado de 11:00 a 17:00 y domingo de 11:00 a 15:00. Forma parte de la Navidad de Naantali; comprueba posibles cambios con el organizador.",
-      en: "Christmas market outside Naantali Spa, Saturday 11:00–17:00 and Sunday 11:00–15:00. Part of Naantali Christmas; check the organizer's page for updates."
-    },
-    url: "https://www.naantalispa.fi/muut/joulumarkkinat-myyjahaku/",
-    category: "christmas"
-  },
-];
+export const naantaliEvents: NaantaliEvent[] = varsinaissuomiEvents.filter((e) => e.locality === "Naantali");

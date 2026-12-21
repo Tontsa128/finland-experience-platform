@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ArrowRight, MapPin, Search } from "lucide-react";
 import { destinations, cabins, experiences, blogPosts } from "@/lib/data";
 import { photoLibrary } from "@/lib/photo-library";
-import { saloProviders, saloEvents } from "@/lib/salo";
+import { saloProviders } from "@/lib/salo";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { luxuryDirectory } from "@/lib/luxury-directory";
 import { kimitoonProviders, type KimitoonCategory } from "@/lib/kimitoon-providers";
 import { areaProviderIds, areaCopy, type SaloArea } from "@/lib/salo-areas";
 import { getPublishedDestinations, getPublishedProperties, getPublishedExperiences, getPublishedBlogPosts } from "@/lib/public-content";
 import { getPublishedEvents } from "@/lib/public-events";
-import { naantaliEvents, naantaliProviders } from "@/lib/naantali";
+import { naantaliProviders } from "@/lib/naantali";
 import { matchesSearchQuery, matchesServiceFilters, normalizeSearchText } from "@/lib/search";
 import { allowDemoFallback, localized as localizedCopy } from "@/lib/utils";
 import { featuredSaunaPlaces } from "@/components/sauna/FeaturedSaunas";
@@ -187,7 +188,7 @@ export default async function SearchPage({
   const allDestinations = mergeBySlug(destinations, cmsDestinations);
   const allCabins = mergeBySlug(cabins, cmsCabins);
   const allExperiences = mergeBySlug(experiences, cmsExperiences);
-  const eventCatalog = cmsEvents.length ? cmsEvents : [...saloEvents, ...naantaliEvents];
+  const eventCatalog = cmsEvents.length ? cmsEvents : varsinaissuomiEvents;
   const articleCatalog = cmsBlogPosts.length || !allowDemoFallback ? cmsBlogPosts : blogPosts;
   const selectedArea = allDestinations.find((item) => item.slug === paramsValue.area);
 

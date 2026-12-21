@@ -109,6 +109,10 @@ const venueImageRules: Array<{ match: RegExp; resolution: EventImageResolution }
   { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
   { match: /naantalin kylpylä|naantali spa/i, resolution: curatedEventImages["neon-2"] },
   { match: /naantali/i, resolution: venue(photoLibrary.naantaliOldTown, "Tatu Kosonen · CC BY-SA 4.0 — Naantali Old Town") },
+  { match: /turku|fuuga|sigyn|linnanpuisto|paavo nurmen|vanha suurtori/i, resolution: venue(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku") },
+  { match: /mathildedal|mathildan marina/i, resolution: venue(photoLibrary.mathildedalHarbour, "Kotivalo · CC BY-SA 4.0 — Mathildedal harbour") },
+  { match: /kemiönsaari|taalintehdas|kasnäs|villa lande/i, resolution: venue(photoLibrary.dalsbrukIronworks, "Teollisuusperintöreitti — Dalsbruk ironworks") },
+  { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
 ];
 
 /** Labelled generic per event category — distinct images, never one for all. */
@@ -117,6 +121,12 @@ export const genericEventImages: Record<string, string> = {
   autumn: "/images/hero/food.svg",
   christmas: "/images/hero/aurora.svg",
   "new-year": "/images/hero/marina.svg",
+  food: "/images/hero/food.svg",
+  sport: "/images/hero/cabin.svg",
+  "culture-cabin": "/images/hero/cabin.svg",
+  "culture-food": "/images/hero/food.svg",
+  "culture-marina": "/images/hero/marina.svg",
+  "culture-sauna": "/images/hero/sauna.svg",
   default: "/images/hero/archipelago.svg",
 };
 
@@ -128,8 +138,12 @@ export function resolveEventImage(event: EventLike): EventImageResolution {
     const rule = venueImageRules.find(({ match }) => match.test(event.location as string));
     if (rule) return rule.resolution;
   }
+  const generics = ["/images/hero/archipelago.svg", "/images/hero/cabin.svg", "/images/hero/food.svg", "/images/hero/marina.svg", "/images/hero/sauna.svg"];
+  const seed = Array.from(event.id ?? event.location ?? "").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   return {
-    image: genericEventImages[event.category ?? ""] ?? genericEventImages.default,
+    image: event.category === "culture" || !event.category
+      ? generics[seed % generics.length]
+      : genericEventImages[event.category] ?? genericEventImages.default,
     isGeneric: true,
   };
 }

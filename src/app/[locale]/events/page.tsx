@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { Locale } from "@/types";
-import { saloEvents } from "@/lib/salo";
-import { naantaliEvents } from "@/lib/naantali";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
 import { EventImageDisplay } from "@/components/events/EventImageDisplay";
 import { getPublishedEvents } from "@/lib/public-events";
@@ -21,7 +20,7 @@ function localizedEventText(value: LocalizedContent<string>, locale: Locale): st
 }
 
 function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-GB", {
+  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -34,10 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   const copy = locale === "fi"
-    ? { title: "Tapahtumat Varsinais-Suomessa | Finland Experience", description: "Salon, Mathildedalin, Teijon ja Naantalin tapahtumia sekä linkit järjestäjien ajantasaisiin kalentereihin." }
+    ? { title: "Tapahtumat Varsinais-Suomessa | Finland Experience", description: "Varsinais-Suomen tapahtumat paikkakunnittain ja linkit järjestäjien ajantasaisiin kalentereihin." }
     : locale === "es"
-      ? { title: "Eventos en el suroeste de Finlandia | Finland Experience", description: "Eventos de Salo, Mathildedal, Teijo y Naantali con enlaces a los calendarios oficiales de los organizadores." }
-      : { title: "Events in Southwest Finland | Finland Experience", description: "Events in Salo, Mathildedal, Teijo and Naantali, with links to official organizer calendars." };
+      ? { title: "Eventos en Varsinais-Suomi | Finland Experience", description: "Eventos por localidad en Varsinais-Suomi, suroeste de Finlandia, con enlaces a los calendarios oficiales." }
+      : locale === "de"
+        ? { title: "Veranstaltungen in Varsinais-Suomi | Finland Experience", description: "Veranstaltungen nach Ort in Varsinais-Suomi, Südwestfinnland, mit Links zu den offiziellen Kalendern." }
+        : { title: "Events in Varsinais-Suomi | Finland Experience", description: "Events by locality in Varsinais-Suomi, Southwest Finland, with links to official organizer calendars." };
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "events", image: heroImage });
 }
 
@@ -54,7 +55,14 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
   const managedLocalized = inDateRange(managedEvents);
   const events = managedLocalized.length
     ? managedLocalized
-    : inDateRange([...saloEvents, ...naantaliEvents]);
+    : inDateRange(varsinaissuomiEvents);
+
+  const byLocality = new Map<string, typeof events>();
+  for (const event of events) {
+    const locality = "locality" in event && event.locality ? String(event.locality) : event.location.split(",").pop()?.trim() || "";
+    byLocality.set(locality, [...(byLocality.get(locality) ?? []), event]);
+  }
+  const localityGroups = Array.from(byLocality.entries()).sort((a, b) => a[0].localeCompare(b[0], "fi"));
 
   const eventSchema = events.slice(0, 40).map((event) => ({
     "@type": "Event",
@@ -69,9 +77,9 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
 
   const copy = locale === "fi"
     ? {
-        eyebrow: "Salo · Mathildedal · Teijo · Naantali",
+        eyebrow: "Varsinais-Suomi · paikkakunnittain",
         title: "Tapahtumat, joiden vuoksi kannattaa jäädä yöksi.",
-        intro: "Poimimme Salon seudun syksyn, joulun ja vuodenvaihteen tapahtumia. Tiedot muuttuvat, joten tarkista aina järjestäjän oma sivu ennen lähtöä.",
+        intro: "Varsinais-Suomen tulevat tapahtumat paikkakunnittain virallisista kalentereista. Tiedot muuttuvat, joten tarkista aina järjestäjän oma sivu ennen lähtöä.",
         all: "Katso ajantasaiset tapahtumat",
         month: "Tapahtumat",
         provider: "Siirry järjestäjän sivulle",
@@ -87,9 +95,9 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       }
     : locale === "es"
       ? {
-          eyebrow: "Salo · Mathildedal · Teijo · Naantali",
+          eyebrow: "Varsinais-Suomi · por localidad",
           title: "Eventos que hacen que quieras quedarte una noche más.",
-          intro: "Una selección de eventos de otoño, Navidad y Año Nuevo. Los datos cambian, así que comprueba siempre la web del organizador.",
+          intro: "Próximos eventos de Varsinais-Suomi por localidad, de calendarios oficiales. Los datos cambian, así que comprueba siempre la web del organizador.",
           all: "Ver eventos actualizados",
           month: "Eventos",
           provider: "Ir a la página del organizador",
@@ -103,10 +111,28 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
           verifyText: "Finland Experience Platform es un servicio de inspiración y descubrimiento. El organizador responde de eventos, entradas, reservas y pagos.",
           verifyCta: "Descubre Naantali",
         }
-      : {
-          eyebrow: "Salo · Mathildedal · Teijo · Naantali",
+      : locale === "de"
+        ? {
+            eyebrow: "Varsinais-Suomi · nach Ort",
+            title: "Veranstaltungen, für die sich eine Nacht mehr lohnt.",
+            intro: "Kommende Veranstaltungen in Varsinais-Suomi nach Ort, aus offiziellen Kalendern. Angaben können sich ändern – prüfen Sie vor der Reise immer die Seite des Veranstalters.",
+            all: "Aktuelle Veranstaltungen ansehen",
+            month: "Veranstaltungen",
+            provider: "Zur Seite des Veranstalters",
+            mathildedalTitle: "Herbst, Weihnachten & Neujahr",
+            mathildedalText: "Die Veranstaltungsseite von Mathildedal wird laufend aktualisiert.",
+            mathildedalCta: "Veranstaltungen in Mathildedal",
+            naantaliTitle: "Veranstaltungskalender Naantali",
+            naantaliText: "Veranstaltungen in Naantali werden bei Visit Naantali aktualisiert.",
+            naantaliCta: "Veranstaltungen in Naantali",
+            verifyTitle: "Prüfen Sie den aktuellen Kalender vor der Reise",
+            verifyText: "Finland Experience Platform ist ein Inspirations- und Entdeckungsdienst. Veranstalter sind für Veranstaltungen, Tickets, Buchungen und Zahlungen verantwortlich.",
+            verifyCta: "Naantali entdecken",
+          }
+        : {
+          eyebrow: "Varsinais-Suomi · by locality",
           title: "Events worth staying an extra night for.",
-          intro: "A curated selection of autumn, Christmas and New Year's events. Details can change, so always check the organizer's own page before travelling.",
+          intro: "Upcoming events in Varsinais-Suomi by locality, from official calendars. Details can change, so always check the organizer's own page before travelling.",
           all: "See current events",
           month: "Events",
           provider: "Visit organizer",
@@ -142,13 +168,16 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       <section className="container-narrow py-14 sm:py-20">
         <div className="mb-10 flex items-end justify-between gap-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-terracotta">2026</p>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-terracotta">Varsinais-Suomi</p>
             <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">{copy.month}</h2>
           </div>
           <CalendarDays className="hidden h-8 w-8 text-gold-500 sm:block" />
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          {events.map((event) => (
+        {localityGroups.map(([locality, localityEvents]) => (
+          <div key={locality} className="mb-12">
+            <h3 className="mb-5 font-display text-3xl font-bold text-brand-950">{locality}</h3>
+            <div className="grid gap-5 md:grid-cols-2">
+          {localityEvents.map((event) => (
             <article key={event.id} className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
               <div className="p-6 pb-0">
                 {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} />; })()}
@@ -165,7 +194,9 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
               </div>
             </article>
           ))}
-        </div>
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="bg-brand-50 py-14">

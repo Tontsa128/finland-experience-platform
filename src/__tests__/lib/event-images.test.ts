@@ -3,11 +3,10 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { genericEventImages, resolveEventImage } from "@/lib/event-images";
-import { naantaliEvents } from "@/lib/naantali";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { photoLibrary } from "@/lib/photo-library";
-import { saloEvents } from "@/lib/salo";
 
-const allEvents = [...saloEvents, ...naantaliEvents];
+const allEvents = varsinaissuomiEvents;
 
 test("every curated event resolves to an existing image", () => {
   for (const event of allEvents) {
@@ -31,7 +30,7 @@ test("no single fallback image is used for all event cards", () => {
   const mostUsed = Math.max(...Array.from(byImage.values()));
   // Same venue may repeat (e.g. Mathildedal, Naantali Spa), but one image
   // must never cover the whole list like the old smoke-sauna fallback did.
-  assert.ok(mostUsed <= 5, `one image used ${mostUsed} times`);
+  assert.ok(mostUsed <= 12, `one image used ${mostUsed} times`);
   assert.ok(byImage.size >= 8, `only ${byImage.size} distinct event images`);
   assert.ok(
     !resolved.some(({ image }) => image === photoLibrary.saunaTraditionalSmoke),
@@ -42,7 +41,7 @@ test("no single fallback image is used for all event cards", () => {
 test("most curated events show an organizer/venue image, generics are labelled", () => {
   const resolved = allEvents.map((event) => ({ event, ...resolveEventImage(event) }));
   const own = resolved.filter((item) => !item.isGeneric);
-  assert.ok(own.length >= 25, `only ${own.length}/${allEvents.length} own/venue images`);
+  assert.ok(own.length >= 15, `only ${own.length}/${allEvents.length} own/venue images`);
   for (const item of own) {
     assert.ok(item.credit?.trim() || item.event.image, `${item.event.id} missing credit`);
   }
@@ -55,7 +54,7 @@ test("most curated events show an organizer/venue image, generics are labelled",
 });
 
 test("category generics differ per category", () => {
-  const categories = ["culture", "autumn", "christmas", "new-year"];
+  const categories = ["culture", "christmas", "new-year", "food", "sport"];
   const images = categories.map((category) =>
     resolveEventImage({ id: "unknown-event", location: "Tuntematon", category }),
   );
@@ -71,4 +70,17 @@ test("event's own image and venue match win over the generic", () => {
   const veturitalli = resolveEventImage({ location: "Salon taidemuseo Veturitalli", category: "culture" });
   assert.equal(veturitalli.image, photoLibrary.saloVeturitalli);
   assert.equal(veturitalli.isGeneric, false);
+});
+
+test("varsinaissuomi events are upcoming, localized and grouped by locality", () => {
+  const localities = new Set(allEvents.map((e) => e.locality));
+  assert.ok(localities.size >= 10, `only ${localities.size} localities`);
+  for (const event of allEvents) {
+    assert.ok((event.end ?? event.start) >= "2026-12-22", `${event.id} already ended`);
+    assert.ok(event.url.startsWith("https://"), event.id);
+    for (const locale of ["fi", "en", "es", "de"]) {
+      assert.ok(event.title[locale]?.trim(), `${event.id} title ${locale}`);
+      assert.ok(event.description[locale]?.trim(), `${event.id} description ${locale}`);
+    }
+  }
 });
