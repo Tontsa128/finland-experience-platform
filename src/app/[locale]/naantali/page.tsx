@@ -84,11 +84,11 @@ const c = {
 } as const;
 
 const providers = [
-  { name: { fi: "Herrankukkaro", es: "Herrankukkaro", en: "Herrankukkaro" }, text: { fi: "Saaristokylä, savusaunat, majoitus ja paikalliset maut Rymättylässä.", es: "Pueblo del archipiélago, saunas de humo, alojamiento y sabores locales en Rymättylä.", en: "An archipelago village with smoke saunas, accommodation and local food in Rymättylä." }, url: "https://www.herrankukkaro.fi/" },
-  { name: { fi: "Kultaranta Resort", es: "Kultaranta Resort", en: "Kultaranta Resort" }, text: { fi: "Majoitus, ravintola ja saariston palveluja Naantalissa.", es: "Alojamiento, restaurante y servicios del archipiélago en Naantali.", en: "Accommodation, restaurant and archipelago services in Naantali." }, url: "https://kultarantaresort.fi/" },
-  { name: { fi: "Naantali Camping", es: "Naantali Camping", en: "Naantali Camping" }, text: { fi: "Merenrantamajoitusta lähellä keskustaa, mökkejä ja telttapaikkoja.", es: "Camping junto al mar cerca del centro, con cabañas y parcelas.", en: "Seaside camping close to the centre with cottages and pitches." }, url: "https://www.naantalicamping.fi/" },
-  { name: { fi: "Muumimaailma", es: "Moominworld", en: "Moominworld" }, text: { fi: "Kailon saaren kesäkohde, jossa Muumien maailma muuttuu elämykseksi.", es: "Atracción familiar de verano en la isla de Kailo.", en: "A family summer attraction on Kailo Island." }, url: "https://www.moominworld.fi/" },
-  { name: { fi: "Naantali Spa", es: "Naantali Spa", en: "Naantali Spa" }, text: { fi: "Kylpylä, ravintolat ja hyvinvointipalvelut meren äärellä.", es: "Spa, restaurantes y bienestar junto al mar.", en: "Spa, restaurants and wellness by the sea." }, url: "https://www.naantalispa.fi/" },
+  { name: { fi: "Herrankukkaro", es: "Herrankukkaro", en: "Herrankukkaro" }, text: { fi: "Saaristokylä, savusaunat, majoitus ja paikalliset maut Rymättylässä.", es: "Pueblo del archipiélago, saunas de humo, alojamiento y sabores locales en Rymättylä.", en: "An archipelago village with smoke saunas, accommodation and local food in Rymättylä." }, url: "https://www.herrankukkaro.fi/", slug: "naantali-herrankukkaro" },
+  { name: { fi: "Kultaranta Resort", es: "Kultaranta Resort", en: "Kultaranta Resort" }, text: { fi: "Majoitus, ravintola ja saariston palveluja Naantalissa.", es: "Alojamiento, restaurante y servicios del archipiélago en Naantali.", en: "Accommodation, restaurant and archipelago services in Naantali." }, url: "https://kultarantaresort.fi/", slug: "naantali-kultaranta-resort" },
+  { name: { fi: "Naantali Camping", es: "Naantali Camping", en: "Naantali Camping" }, text: { fi: "Merenrantamajoitusta lähellä keskustaa, mökkejä ja telttapaikkoja.", es: "Camping junto al mar cerca del centro, con cabañas y parcelas.", en: "Seaside camping close to the centre with cottages and pitches." }, url: "https://www.naantalicamping.fi/", slug: "naantali-naantali-camping" },
+  { name: { fi: "Muumimaailma", es: "Moominworld", en: "Moominworld" }, text: { fi: "Kailon saaren kesäkohde, jossa Muumien maailma muuttuu elämykseksi.", es: "Atracción familiar de verano en la isla de Kailo.", en: "A family summer attraction on Kailo Island." }, url: "https://www.moominworld.fi/", slug: "naantali-muumimaailma" },
+  { name: { fi: "Naantali Spa", es: "Naantali Spa", en: "Naantali Spa" }, text: { fi: "Kylpylä, ravintolat ja hyvinvointipalvelut meren äärellä.", es: "Spa, restaurantes y bienestar junto al mar.", en: "Spa, restaurants and wellness by the sea." }, url: "https://www.naantalispa.fi/", slug: "naantali-naantali-spa" },
   { name: { fi: "Röölänranta", es: "Röölänranta", en: "Röölänranta" }, text: { fi: "Saaristokylän ravintola- ja vierasvenesatamamiljöö Rymättylän suunnalla.", es: "Restaurante y ambiente portuario de un pueblo del archipiélago.", en: "Village restaurant and harbour atmosphere in the archipelago." }, url: "https://ravintolaroola.fi/" },
 ];
 
@@ -170,11 +170,11 @@ export default async function NaantaliPage({ params }: { params: Promise<{ local
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {providers.map((provider) => (
-            <a key={provider.name.en} href={provider.url} target="_blank" rel="noopener noreferrer" className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+            <a key={provider.name.en} href={"slug" in provider && provider.slug ? `/${locale}/providers/${provider.slug}` : provider.url} {...("slug" in provider && provider.slug ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
               <ThemedCardImage topic={(localized(provider.name, locale) ?? provider.name.en) + " " + (localized(provider.text, locale) ?? provider.text.en)} alt={localized(provider.name, locale) ?? provider.name.en} className="mb-4 h-28" />
               <h3 className="font-display text-2xl font-bold text-brand-950">{localized(provider.name, locale) ?? provider.name.en}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">{localized(provider.text, locale) ?? provider.text.en}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit provider"}<ArrowUpRight className="h-3.5 w-3.5" /></span>
+              <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">{locale === "fi" ? "Tutustu kohteeseen" : locale === "es" ? "Descubrir el lugar" : locale === "de" ? "Ort entdecken" : "Explore this place"}<ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
           ))}
         </div>

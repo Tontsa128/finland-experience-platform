@@ -361,7 +361,7 @@ export default async function SearchPage({
       const category = naantaliCategoryMap[provider.category];
       return {
         id: `naantali-${provider.id}`,
-        href: provider.url,
+        href: `/${locale}/providers/naantali-${provider.id}`,
         name: provider.name,
         description: provider.description[locale] ?? provider.description.en,
         location: "Naantali",
@@ -371,7 +371,7 @@ export default async function SearchPage({
         imageCredit: provider.imageCredit,
         price: provider.price,
         dedupeKey: providerDedupeKey(provider.name, "Naantali"),
-        external: true,
+        external: false,
       };
     });
 

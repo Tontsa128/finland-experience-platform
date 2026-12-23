@@ -4,6 +4,7 @@ import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, MapPin, Snowflake } from "lucide-react";
 import { caravanPlaces, caravanSlug, type CaravanPlace } from "@/lib/caravan";
+import { caravanDescription } from "@/lib/caravan-descriptions";
 import { portalLocale, type PortalLocale } from "@/lib/portal-content";
 import { buildLocalizedMetadata } from "@/lib/seo";
 
@@ -121,7 +122,7 @@ export default async function CaravanPage({ params, searchParams }: {
                 <div className="p-4">
                   <h2 className="font-display text-lg font-bold text-brand-950">{place.name}</h2>
                   <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{place.municipality} · {t.types[place.type]}{place.winter === "ei-tietoa" ? ` · ${t.winterUnknown}` : ""}</p>
-                  {locale === "fi" && <p className="mt-2 text-sm leading-6 text-slate-600">{place.descriptionFi}</p>}
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{caravanDescription(place, locale)}</p>
                   {place.services.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-1.5">
                       {place.services.map((service) => <li key={service} className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-900">{t.services[service] || service}</li>)}

@@ -66,3 +66,25 @@ test("every homepage card subpage has tips and event matching", () => {
     assert.ok(matched.length > 0, season.slug + " has events in its months");
   }
 });
+
+import { caravanDescription } from "@/lib/caravan-descriptions";
+import { naantaliProviders } from "@/lib/naantali";
+
+test("caravan descriptions exist in all four languages", () => {
+  for (const place of caravanPlaces) {
+    for (const locale of locales) {
+      const text = caravanDescription(place, locale);
+      assert.ok(text.length > 40, place.name + " description " + locale);
+      if (locale !== "fi") assert.notEqual(text, place.descriptionFi, place.name + " translated " + locale);
+    }
+  }
+});
+
+test("naantali providers have detail-page data without published emails", () => {
+  assert.ok(naantaliProviders.length >= 25, "naantali providers");
+  for (const provider of naantaliProviders) {
+    assert.ok(provider.id && provider.name && provider.url.startsWith("https://"), provider.id);
+    for (const locale of ["fi", "en", "es"] as const) assert.ok(provider.description[locale]?.length > 10, provider.id + " " + locale);
+    assert.ok(!/@/.test(JSON.stringify(provider.description)), provider.id + " no email");
+  }
+});

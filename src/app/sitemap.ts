@@ -9,6 +9,7 @@ import {
 } from "@/lib/public-content";
 import { supabaseAdmin } from "@/lib/supabase";
 import { saloProviders } from "@/lib/salo";
+import { naantaliProviders } from "@/lib/naantali";
 import { luxuryDirectory } from "@/lib/luxury-directory";
 import { kimitoonProviders } from "@/lib/kimitoon-providers";
 import { areaProviderIds } from "@/lib/salo-areas";
@@ -42,6 +43,7 @@ function entry(path: string, locale: string, changeFrequency: "daily" | "weekly"
 const basePaths = [
   "",
   "destinations",
+  "places",
   "destinations/kemionsaari",
   "destinations/kemionsaari/majoitus",
   "destinations/kemionsaari/ruoka",
@@ -144,6 +146,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...luxuryDirectory.flatMap((provider) =>
       locales.map((locale) => entry("providers/directory-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
+    ),
+    ...naantaliProviders.flatMap((provider) =>
+      locales.map((locale) => entry("providers/naantali-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
     ),
     ...placeDetails.flatMap((place) => locales.map((locale) => entry("places/" + place.slug, locale, "monthly", 0.65, [place.image]))),
     ...varsinaissuomiEvents.flatMap((event) => locales.map((locale) => entry("events/" + event.id, locale, "weekly", 0.6))),
