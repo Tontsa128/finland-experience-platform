@@ -5,9 +5,9 @@
   "compatibility_date": "2025-03-25",
   "previews": {
     "vars": {
-      "SUPABASE_URL": "https://pxazouraakldvwbswwtg.supabase.co",
-      "NEXT_PUBLIC_SUPABASE_URL": "https://pxazouraakldvwbswwtg.supabase.co",
-      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_TpTU_WEWP1TF2Q5JOITx9g_I7D3qwQF"
+      "SUPABASE_URL": "https://rrouievciiqqzhknrtyj.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_URL": "https://rrouievciiqqzhknrtyj.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_erkHK_bxEAQClDZvkhewZQ_JjCNgod2"
     }
   },
   "compatibility_flags": [
@@ -15,9 +15,9 @@
     "nodejs_compat_populate_process_env"
   ],
   "vars": {
-    "SUPABASE_URL": "https://pxazouraakldvwbswwtg.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_URL": "https://pxazouraakldvwbswwtg.supabase.co",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_TpTU_WEWP1TF2Q5JOITx9g_I7D3qwQF"
+    "SUPABASE_URL": "https://rrouievciiqqzhknrtyj.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://rrouievciiqqzhknrtyj.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_erkHK_bxEAQClDZvkhewZQ_JjCNgod2"
   },
   "assets": {
     "directory": ".open-next/assets",
