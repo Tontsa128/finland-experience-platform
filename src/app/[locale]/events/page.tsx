@@ -45,7 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function EventsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
-  const today = new Date().toISOString().slice(0, 10);
+  // Event dates follow the Finnish local calendar, not UTC (which can hide or show events on the wrong day around midnight).
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" }).format(new Date());
   const managedEvents = await getPublishedEvents();
   const inDateRange = <T extends { start: string; end?: string; title: LocalizedContent<string> }>(items: T[]) =>
     items

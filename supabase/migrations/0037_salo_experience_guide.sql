@@ -30,15 +30,15 @@ VALUES ('salo-mathildedal','Southwest Finland',60.1660,22.9540,'published',now()
 ON CONFLICT (slug) DO UPDATE SET region=EXCLUDED.region,latitude=COALESCE(public.destinations.latitude,EXCLUDED.latitude),longitude=COALESCE(public.destinations.longitude,EXCLUDED.longitude),status='published',published_at=COALESCE(public.destinations.published_at,now());
 
 INSERT INTO public.destination_translations(destination_id,language_code,name,short_description,full_description)
-SELECT d.id,'fi','Salo, Mathildedal, Teijo & Särkisalo','Meri, ruukkikylät, kansallispuisto, maatilat ja saaristo.','Salon eteläisen alueen elämykset yhdistävät Teijon kansallispuiston, Mathildedalin ruukkikylän, maaseudun, saunat ja Särkisalon saariston.')
+SELECT d.id,'fi','Salo, Mathildedal, Teijo & Särkisalo','Meri, ruukkikylät, kansallispuisto, maatilat ja saaristo.','Salon eteläisen alueen elämykset yhdistävät Teijon kansallispuiston, Mathildedalin ruukkikylän, maaseudun, saunat ja Särkisalon saariston.'
 FROM public.destinations d WHERE d.slug='salo-mathildedal'
 ON CONFLICT(destination_id,language_code) DO UPDATE SET name=EXCLUDED.name,short_description=EXCLUDED.short_description,full_description=EXCLUDED.full_description;
 INSERT INTO public.destination_translations(destination_id,language_code,name,short_description,full_description)
-SELECT d.id,'es','Salo, Mathildedal, Teijo y Särkisalo','Mar, pueblos históricos, parque nacional, granjas y archipiélago.','Los paisajes del sur de Salo combinan el Parque Nacional de Teijo, Mathildedal, la vida rural, las saunas y el archipiélago de Särkisalo.')
+SELECT d.id,'es','Salo, Mathildedal, Teijo y Särkisalo','Mar, pueblos históricos, parque nacional, granjas y archipiélago.','Los paisajes del sur de Salo combinan el Parque Nacional de Teijo, Mathildedal, la vida rural, las saunas y el archipiélago de Särkisalo.'
 FROM public.destinations d WHERE d.slug='salo-mathildedal'
 ON CONFLICT(destination_id,language_code) DO UPDATE SET name=EXCLUDED.name,short_description=EXCLUDED.short_description,full_description=EXCLUDED.full_description;
 INSERT INTO public.destination_translations(destination_id,language_code,name,short_description,full_description)
-SELECT d.id,'en','Salo, Mathildedal, Teijo & Särkisalo','Sea, ironworks villages, national park, farms and archipelago.','Southern Salo brings together Teijo National Park, Mathildedal, rural Finland, sauna culture and the Särkisalo archipelago.')
+SELECT d.id,'en','Salo, Mathildedal, Teijo & Särkisalo','Sea, ironworks villages, national park, farms and archipelago.','Southern Salo brings together Teijo National Park, Mathildedal, rural Finland, sauna culture and the Särkisalo archipelago.'
 FROM public.destinations d WHERE d.slug='salo-mathildedal'
 ON CONFLICT(destination_id,language_code) DO UPDATE SET name=EXCLUDED.name,short_description=EXCLUDED.short_description,full_description=EXCLUDED.full_description;
 
