@@ -197,7 +197,7 @@ export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale;
             {upcoming.map((event) => {
               const resolved = resolveEventImage(event);
               return (
-                <a key={event.id} href={event.url} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
+                <Link key={event.id} href={`/${locale}/events/${event.id}`} className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={resolved.image} alt={event.title[locale] || event.title.en} fill sizes="(max-width:640px) 100vw,25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
@@ -208,7 +208,7 @@ export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale;
                     <h3 className="font-display text-base font-bold leading-tight text-brand-950">{event.title[locale] || event.title.en}</h3>
                     <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{event.locality} · {event.location}</p>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>

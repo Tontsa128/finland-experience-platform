@@ -9,6 +9,7 @@ import { ThemedCardImage } from "@/components/ThemedCardImage";
 import { localized } from "@/lib/utils";
 
 type PlaceCard = { name: string; url: string; description: string };
+const placeSlugs: Record<string, string> = { Kotka: "kotka", Hamina: "hamina", Loviisa: "loviisa", "Strömfors": "stromfors", Valkmusa: "valkmusa", "Itäisen Suomenlahden saaristo": "eastern-gulf-archipelago", "Archipiélago del Golfo de Finlandia": "eastern-gulf-archipelago", "Eastern Gulf of Finland archipelago": "eastern-gulf-archipelago" };
 
 const copy = {
   fi: {
@@ -16,7 +17,7 @@ const copy = {
     title: "Saaristo, Kymijoki ja historialliset pikkukaupungit",
     intro: "Itärannikko yhdistää Itäisen Suomenlahden saariston, Kymijoen, ruukkimiljööt, linnoituskaupungit ja luonnon. Se sopii matkailijalle, joka haluaa yhdistää meren, kulttuurin ja ulkoilun ilman kiireistä valmispakettia.",
     official: "Tutustu Visit Kotka-Haminaan",
-    direct: "Avaa alueen opas",
+    direct: "Avaa kohdesivu",
     note: "Tarkista aina ajantasaiset reitit, aukioloajat, hinnat ja saatavuus suoraan palveluntarjoajalta tai alueen virallisesta matkailuoppaasta.",
     food: "Rannikkokaupungeissa voi yhdistää paikallisen ruoan, kahvilat, torit ja merelliset ravintolat samaan päivään.",
     nature: "Kymijoki, saaristo, kansallispuistot, rannat ja puistot tarjoavat tekemistä jalan, pyörällä ja vesillä.",
@@ -37,7 +38,7 @@ const copy = {
     title: "Archipiélago, río Kymi y pequeñas ciudades históricas",
     intro: "La Costa Este combina el archipiélago del Golfo de Finlandia, el río Kymi, antiguas fábricas, ciudades fortificadas y naturaleza. Es ideal para quien quiere mar, cultura y actividades al aire libre sin un viaje organizado.",
     official: "Descubre Visit Kotka-Hamina",
-    direct: "Abrir la guía local",
+    direct: "Abrir la página del lugar",
     note: "Comprueba siempre rutas, horarios, precios y disponibilidad actuales directamente con el proveedor o con la oficina oficial de turismo.",
     food: "Las ciudades costeras permiten combinar comida local, cafés, mercados y restaurantes junto al mar.",
     nature: "El río Kymi, el archipiélago, los parques nacionales, las playas y los parques urbanos ofrecen actividades a pie, en bicicleta y sobre el agua.",
@@ -58,7 +59,7 @@ const copy = {
     title: "Archipelago, Kymi River and historic coastal towns",
     intro: "Finland's East Coast combines the Eastern Gulf of Finland archipelago, the Kymi River, historic ironworks, fortress towns and nature. It suits travellers looking for sea, culture and outdoor life without a packaged tour.",
     official: "Explore Visit Kotka-Hamina",
-    direct: "Open local guide",
+    direct: "Open place page",
     note: "Always check current routes, opening hours, prices and availability directly with the provider or the official tourism organisation.",
     food: "Coastal towns make it easy to combine local food, cafés, markets and seaside restaurants in one day.",
     nature: "The Kymi River, archipelago, national parks, beaches and urban parks offer ways to explore on foot, by bike and on the water.",
@@ -141,9 +142,9 @@ export default async function SoutheastFinlandPage({ params }: { params: Promise
               </div>
               <div className="p-6">
                 <p className="text-sm leading-7 text-slate-600">{place.description}</p>
-                <a href={place.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">
-                  {c.direct}<ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <Link href={"/" + locale + "/places/" + (placeSlugs[place.name] || "kotka")} className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">
+                  {c.direct}<ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </article>
           ))}

@@ -190,7 +190,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
                 <h2 className="mt-3 font-display text-2xl font-bold text-brand-950">{localizedEventText(event.title, locale)}</h2>
                 <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-500"><MapPin className="h-4 w-4" />{event.location}</p>
                 <p className="mt-4 leading-7 text-slate-600">{localizedEventText(event.description, locale)}</p>
-                <a href={event.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></a>
+                <Link href={"/" + locale + "/events/" + event.id} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></Link>
               </div>
             </article>
           ))}

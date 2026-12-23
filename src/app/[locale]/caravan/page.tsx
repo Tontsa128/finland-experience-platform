@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, MapPin, Snowflake } from "lucide-react";
-import { caravanPlaces, type CaravanPlace } from "@/lib/caravan";
+import { caravanPlaces, caravanSlug, type CaravanPlace } from "@/lib/caravan";
 import { portalLocale, type PortalLocale } from "@/lib/portal-content";
 import { buildLocalizedMetadata } from "@/lib/seo";
 
@@ -127,9 +127,9 @@ export default async function CaravanPage({ params, searchParams }: {
                       {place.services.map((service) => <li key={service} className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-900">{t.services[service] || service}</li>)}
                     </ul>
                   )}
-                  <a href={place.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
-                    {t.operator}<ArrowRight className="h-4 w-4" />
-                  </a>
+                  <Link href={`/${locale}/caravan/${caravanSlug(place.name)}`} className="mt-4 inline-flex items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
+                    {locale === "fi" ? "Katso kohdesivu" : locale === "es" ? "Ver la página del lugar" : locale === "de" ? "Zur Platzseite" : "View place page"}<ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
               </article>
             ))}
