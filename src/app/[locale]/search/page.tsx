@@ -19,7 +19,7 @@ import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/i
 import { resolveEventImage } from "@/lib/event-images";
 
 type Locale = "fi" | "es" | "en" | "de";
-type SearchParams = { q?: string; type?: string; area?: string; category?: string; kategoria?: string; palvelut?: string };
+type SearchParams = { q?: string; type?: string; area?: string; category?: string; kategoria?: string; palvelut?: string; who?: string; when?: string };
 
 type ProviderSearchResult = {
   id: string;
@@ -169,7 +169,7 @@ export default async function SearchPage({
   const locale = (["fi", "es", "en", "de"].includes(rawLocale) ? rawLocale : "fi") as Locale;
   setRequestLocale(locale);
   const t = localizedCopy(labels, locale) ?? labels.en;
-  const query = (paramsValue.q || "").trim();
+  const query = [paramsValue.q, paramsValue.who, paramsValue.when].filter(Boolean).join(" ").trim();
   const typeAliases: Record<string, string> = { majoitus: "accommodation", accommodation: "accommodation", elamykset: "experience", "elämykset": "experience", experience: "experience", kohteet: "destination", destination: "destination", tapahtumat: "event", events: "event", event: "event", blogi: "article", blog: "article", article: "article", articles: "article", kaikki: "all", all: "all" };
   const rawType = (paramsValue.type || paramsValue.kategoria || "all").toLocaleLowerCase();
   const type = typeAliases[rawType] || "all";
@@ -417,13 +417,20 @@ export default async function SearchPage({
         <h1 className="mt-2 font-display text-3xl font-bold text-brand-950 sm:text-4xl">{t.title}</h1>
         <p className="mt-2 text-sm text-slate-600">{t.results}: {total}</p>
       </div>
-      <form action={`/${locale}/search`} method="GET" className="mb-10 grid w-full min-w-0 gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_160px_180px_180px_auto]">
+      <form action={`/${locale}/search`} method="GET" className="mb-10 grid w-full min-w-0 gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_150px_160px_160px_140px_140px_auto]">
         <input name="q" type="search" aria-label={t.placeholder} defaultValue={paramsValue.q || ""} placeholder={t.placeholder} className="min-h-11 w-full min-w-0 rounded-xl border border-slate-200 px-3 text-base outline-none focus:border-brand-700 sm:text-sm" />
         <select name="type" aria-label={t.all} defaultValue={type} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-200 px-3 text-base sm:text-sm"><option value="all">{t.all}</option><option value="accommodation">{t.accommodation}</option><option value="experience">{t.experience}</option><option value="destination">{t.destination}</option><option value="event">{t.events}</option><option value="article">{t.articles}</option></select>
         <select name="palvelut" defaultValue={category} aria-label={t.category} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-200 px-3 text-sm"><option value="">{t.allCategories}</option>{(["food", "sauna", "wellbeing", "cruise", "archipelago", "shopping", "hiking", "culture"] as const).map((key) => <option key={key} value={key}>{t[key]}</option>)}</select>
         <select name="area" aria-label={locale === "fi" ? "Alue" : locale === "es" ? "Zona" : locale === "de" ? "Region" : "Area"} defaultValue={paramsValue.area || ""} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-200 px-3 text-sm"><option value="">{locale === "fi" ? "Kaikki alueet" : locale === "es" ? "Todas las zonas" : locale === "de" ? "Alle Regionen" : "All areas"}</option>{allDestinations.map((item) => <option key={item.slug} value={item.slug}>{localized(item.name, locale)}</option>)}</select>
         <button type="submit" className="inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-full bg-brand-950 px-6 text-sm font-bold text-white sm:w-auto"><Search className="h-4 w-4" />{t.search}</button>
+        <select name="who" aria-label={locale === "fi" ? "Kenelle" : locale === "es" ? "Para quién" : locale === "de" ? "Für wen" : "Who for"} defaultValue={paramsValue.who || ""} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-200 px-3 text-sm"><option value="">{locale === "fi" ? "Kaikille" : locale === "es" ? "Para todos" : locale === "de" ? "Für alle" : "For everyone"}</option>{["kahdelle", "perhe", "ryhmä", "caravaani"].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+        <select name="when" aria-label={locale === "fi" ? "Milloin" : locale === "es" ? "Cuándo" : locale === "de" ? "Wann" : "When"} defaultValue={paramsValue.when || ""} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-200 px-3 text-sm"><option value="">{locale === "fi" ? "Milloin tahansa" : locale === "es" ? "En cualquier momento" : locale === "de" ? "Jederzeit" : "Any time"}</option>{["kevät", "kesä", "syksy", "talvi"].map((value) => <option key={value} value={value}>{value}</option>)}</select>
       </form>
+      <div className="mb-8 flex gap-2">
+        <span className="rounded-full bg-brand-950 px-4 py-2 text-xs font-bold text-white">{locale === "fi" ? "Lista" : locale === "es" ? "Lista" : locale === "de" ? "Liste" : "List"}</span>
+        <a href={`/${locale}/map`} className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-950 transition hover:bg-brand-100">{locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : locale === "de" ? "Karte" : "Map"}</a>
+        <a href={`/${locale}/caravan`} className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-950 transition hover:bg-brand-100">{locale === "fi" ? "Caravaani" : locale === "es" ? "Caravana" : locale === "de" ? "Wohnmobil" : "Caravan"}</a>
+      </div>
 
       {total === 0 && <p className="rounded-2xl bg-brand-50 p-6 text-sm text-slate-700">{t.empty}</p>}
 

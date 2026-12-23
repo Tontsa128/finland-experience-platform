@@ -11,6 +11,7 @@ import { destinations, cabins, experiences } from "@/lib/data";
 import { photoLibrary } from "@/lib/photo-library";
 import { getHomepagePhotoCredit, getHomepagePhotoUsageNote } from "@/lib/homepage-destination-features";
 import { siteUrl } from "@/lib/seo";
+import { HomePortalTop, HomePortalBottom } from "@/components/portal/HomePortalSections";
 import {
   getHomepageSettings,
   getPublishedDestinations,
@@ -223,6 +224,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <VisitorCounter locale={locale} />
       <Hero settings={homepage} />
+      <HomePortalTop locale={locale} />
 
       <section aria-labelledby="travel-advisor-heading" className="relative z-20 isolate mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-4 pt-5 pb-6 sm:pt-7 sm:pb-8">
         <div className="mb-3 text-center"><h2 id="travel-advisor-heading" className="font-display text-xl font-bold tracking-tight text-brand-950 sm:text-2xl">{locale === "fi" ? "Suunnittele matkasi tekoälyn avulla" : locale === "es" ? "Planifica tu viaje con ayuda de IA" : locale === "de" ? "Planen Sie Ihre Reise mit KI" : "Plan your trip with AI"}</h2><p className="mx-auto mt-1 max-w-2xl text-sm leading-6 text-slate-600">{t.subtitle}</p></div>
@@ -380,6 +382,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+
+      <HomePortalBottom locale={locale} hasPaidAds={paidAdCampaigns.length > 0} />
 
       <section className="container-narrow pb-12 sm:pb-16">
         <h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Inspiraatiota ja ajankohtaista" : locale === "es" ? "Inspiración y actualidad" : locale === "de" ? "Inspiration und Aktuelles" : "Inspiration and what’s on"}</h2>

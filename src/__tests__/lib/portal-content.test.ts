@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { themes, seasons, routes, guides } from "@/lib/portal-content";
+import { caravanPlaces } from "@/lib/caravan";
+
+const locales = ["fi", "en", "es", "de"] as const;
+
+test("portal entries are complete in all four languages", () => {
+  for (const entry of [...themes, ...seasons, ...routes, ...guides]) {
+    assert.ok(entry.slug, "slug");
+    assert.ok(entry.image, entry.slug + " image");
+    assert.ok(entry.searchQuery, entry.slug + " searchQuery");
+    for (const locale of locales) {
+      assert.ok(entry.title[locale]?.length > 2, entry.slug + " title " + locale);
+      assert.ok(entry.intro[locale]?.length > 20, entry.slug + " intro " + locale);
+      assert.equal(entry.highlights[locale].length, 3, entry.slug + " highlights " + locale);
+      assert.ok(entry.imageAlt[locale], entry.slug + " alt " + locale);
+    }
+  }
+});
+
+test("themes, seasons, routes and guides cover the planned sections", () => {
+  assert.deepEqual(themes.map((t) => t.slug), [
+    "couples", "families", "countryside", "sauna-wellbeing", "adventure",
+    "cycling", "fishing", "unique-stays", "local-food",
+  ]);
+  assert.deepEqual(seasons.map((s) => s.slug), ["spring", "summer", "autumn", "winter"]);
+  assert.equal(routes.length, 3);
+  for (const route of routes) {
+    for (const locale of locales) assert.ok(route.stops[locale].length >= 3, route.slug + " stops " + locale);
+  }
+  assert.ok(guides.length >= 4);
+});
+
+test("caravan places are verified, typed and linked to operators", () => {
+  assert.ok(caravanPlaces.length >= 15, "at least 15 caravan places");
+  const municipalities = new Set(caravanPlaces.map((place) => place.municipality));
+  assert.ok(municipalities.size >= 10, "at least 10 municipalities");
+  for (const place of caravanPlaces) {
+    assert.ok(["leirinta", "matkaparkki", "palvelupiste"].includes(place.type), place.name + " type");
+    assert.ok(["kylla", "ei", "ei-tietoa"].includes(place.winter), place.name + " winter");
+    assert.match(place.url, /^https:\/\//, place.name + " operator url");
+    assert.ok(place.sourceNote.length > 10, place.name + " source note");
+    assert.ok(!/@/.test(place.descriptionFi), place.name + " must not publish emails");
+  }
+  assert.ok(caravanPlaces.some((place) => place.winter === "kylla"), "winter pitches exist");
+  assert.ok(caravanPlaces.some((place) => place.type === "palvelupiste"), "service points exist");
+});
