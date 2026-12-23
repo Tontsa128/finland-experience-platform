@@ -8,6 +8,7 @@ import { destinations as fallbackDestinations, cabins as fallbackCabins, experie
 import { searchAdvisorCatalog } from "@/lib/travel-advisor-search";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
+import { placeDetails } from "@/lib/place-details";
 
 export const portalUi: Record<PortalLocale, {
   explore: string; highlights: string; searchCatalogue: string; readGuide: string;
@@ -137,6 +138,19 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
           )}
         </aside>
       </section>
+      {entry.slug === "cycling" && (
+        <section className="container-narrow pb-10 sm:pb-14">
+          <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{locale === "fi" ? "Pyöräilyreitit ja ohjeet" : locale === "es" ? "Rutas ciclistas y consejos" : locale === "de" ? "Radrouten und Hinweise" : "Cycling routes and guidance"}</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {placeDetails.filter((place) => place.group === "cycling").map((place) => (
+              <Link key={place.slug} href={`/${locale}/places/${place.slug}`} className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
+                <div className="relative aspect-[16/9] overflow-hidden"><Image src={place.image} alt={place.title[locale]} fill sizes="(max-width:640px) 100vw,25vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
+                <div className="p-4"><h3 className="font-display text-base font-bold leading-tight text-brand-950">{place.title[locale]}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{place.intro[locale]}</p></div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       {picks.length > 0 && (
         <section className="container-narrow pb-10 sm:pb-14">
           <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{ui.picks}</h2>
@@ -169,7 +183,7 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
             {events.map((event) => {
               const resolved = resolveEventImage(event);
               return (
-                <a key={event.id} href={event.url} target="_blank" rel="noopener noreferrer" className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
+                <Link key={event.id} href={`/${locale}/events/${event.id}`} className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={resolved.image} alt={event.title[locale] || event.title.en} fill sizes="(max-width:640px) 100vw,25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
@@ -180,7 +194,7 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
                     <h3 className="font-display text-base font-bold leading-tight text-brand-950">{event.title[locale] || event.title.en}</h3>
                     <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{event.locality} · {event.location}</p>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>

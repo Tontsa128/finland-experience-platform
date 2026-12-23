@@ -11,6 +11,10 @@ export type CaravanPlace = {
   imageUrl: string | null; descriptionFi: string; sourceNote: string;
 };
 
+export function caravanSlug(name: string): string {
+  return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export const caravanPlaces: CaravanPlace[] = [
   {"descriptionFi": "Saaronniemessä Ruissalon kärjessä sijaitseva leirintäalue meren äärellä. Kesällä aluetta hoitaa Turun kaupunki ja talvikaudella SF-Caravan Turku ry, joten paikkoja on tarjolla myös talvella.", "imageUrl": null, "lat": null, "lng": null, "municipality": "Turku", "name": "Ruissalo Camping", "services": ["sähkö", "sauna", "kemssa", "ranta"], "sourceNote": "SF-Caravan Turku ry:n oma sivu (talvikausi, sauna, kemssa, ajokaivo) ja Visit Turku / Turku.fi (uimaranta, sähköpaikat). Kuva: yleiskuva, yrityksen omaa kuvan URL:ia ei varmistettu.", "type": "leirinta", "url": "https://sfcturku.fi/ruissalo/", "winter": "kylla"},
   {"descriptionFi": "Kuparivuoren kallioilla noin puolen kilometrin päässä Naantalin keskustasta sijaitseva caravan-alue. Sähköistettyjä paikkoja on noin 50, ja sesongin ulkopuolella tarjolla on matkaparkkipaikkoja rajoitetuin palveluin.", "imageUrl": null, "lat": 60.4622, "lng": 22.0286, "municipality": "Naantali", "name": "Naantali Camping", "services": ["sähkö", "sauna", "kemssa", "wifi", "ranta"], "sourceNote": "Alueen oma sivu naantalicamping.fi (sähköpaikat, matkaparkki maaliskuusta marraskuuhun, sauna, ranta) ja camping.fi (wifi, koordinaatit GPS-muodossa muutettu desimaaleiksi). Kuva: yleiskuva.", "type": "leirinta", "url": "https://www.naantalicamping.fi/caravan-alue/", "winter": "ei"},

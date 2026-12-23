@@ -13,6 +13,9 @@ import { luxuryDirectory } from "@/lib/luxury-directory";
 import { kimitoonProviders } from "@/lib/kimitoon-providers";
 import { areaProviderIds } from "@/lib/salo-areas";
 import { getSaloAreaCategories, saloCategorySlugs } from "@/lib/salo-categories";
+import { placeDetails } from "@/lib/place-details";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
+import { caravanPlaces, caravanSlug } from "@/lib/caravan";
 
 export const revalidate = 3600;
 
@@ -142,6 +145,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...luxuryDirectory.flatMap((provider) =>
       locales.map((locale) => entry("providers/directory-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
     ),
+    ...placeDetails.flatMap((place) => locales.map((locale) => entry("places/" + place.slug, locale, "monthly", 0.65, [place.image]))),
+    ...varsinaissuomiEvents.flatMap((event) => locales.map((locale) => entry("events/" + event.id, locale, "weekly", 0.6))),
+    ...caravanPlaces.flatMap((place) => locales.map((locale) => entry("caravan/" + caravanSlug(place.name), locale, "monthly", 0.6, place.imageUrl ? [place.imageUrl] : undefined))),
   ];
 
   try {
