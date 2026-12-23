@@ -4,7 +4,7 @@ import type { Cabin, Destination, Experience, ExperienceStatus, Locale, BlogPost
 import { getSaloExperienceFallback } from "@/lib/salo-experience-fallback";
 import { destinations as fallbackDestinations, cabins as fallbackCabins, experiences as fallbackExperiences } from "@/lib/data";
 
-const locales: Locale[] = ["fi", "es", "en"];
+const locales: Locale[] = ["fi", "es", "en", "de"];
 
 type IdRow = { id: string | number };
 type ProviderLinkRow = { provider_id: string | number; property_id?: string | number; experience_id?: string | number };
