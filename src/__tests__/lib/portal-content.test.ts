@@ -46,3 +46,23 @@ test("caravan places are verified, typed and linked to operators", () => {
   assert.ok(caravanPlaces.some((place) => place.winter === "kylla"), "winter pitches exist");
   assert.ok(caravanPlaces.some((place) => place.type === "palvelupiste"), "service points exist");
 });
+
+import { portalSubpages } from "@/lib/portal-subpages";
+import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
+
+test("every homepage card subpage has tips and event matching", () => {
+  for (const entry of [...themes, ...seasons, ...routes, ...guides]) {
+    const extra = portalSubpages[entry.slug];
+    assert.ok(extra, entry.slug + " subpage extra");
+    for (const locale of locales) {
+      assert.ok(extra.tips[locale].length >= 2, entry.slug + " tips " + locale);
+      for (const tip of extra.tips[locale]) assert.ok(tip.length > 15, entry.slug + " tip text");
+    }
+  }
+  for (const season of seasons) {
+    const months = portalSubpages[season.slug].eventMonths ?? [];
+    assert.equal(months.length, 3, season.slug + " months");
+    const matched = varsinaissuomiEvents.filter((e) => months.includes(Number(e.start.slice(5, 7))));
+    assert.ok(matched.length > 0, season.slug + " has events in its months");
+  }
+});

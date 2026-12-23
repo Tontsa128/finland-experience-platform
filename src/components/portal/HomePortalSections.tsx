@@ -9,7 +9,7 @@ import { resolveEventImage } from "@/lib/event-images";
 const copy: Record<PortalLocale, {
   headline: string; where: string; whereHint: string; category: string; when: string; who: string; search: string;
   quick: [string, string][]; trust: string[]; mapTitle: string; mapText: string; openMap: string;
-  themesTitle: string; allThemes: string; seasonsTitle: string; eventsTitle: string; allEvents: string;
+  themesTitle: string; allThemes: string; seasonsTitle: string; allSeasons: string; allGuides: string; eventsTitle: string; allEvents: string;
   routesTitle: string; allRoutes: string; caravanTitle: string; caravanText: string; caravanCta: string;
   practicalTitle: string; adLabel: string; adTitle: string; adText: string; adCta: string;
   newsletterTitle: string; newsletterText: string; newsletterCta: string; businessTitle: string; businessText: string; businessCta: string;
@@ -20,7 +20,7 @@ const copy: Record<PortalLocale, {
     quick: [["Kahdelle", "themes/couples"], ["Perheille", "themes/families"], ["Maaseutu", "themes/countryside"], ["Seikkailu", "themes/adventure"], ["Caravaani", "caravan"]],
     trust: ["Varaa suoraan palveluntarjoajalta", "Paikalliset yritykset ja aidot kuvat", "Neljä kieltä: FI · EN · ES · DE", "Tapahtumat varmistetuista lähteistä"],
     mapTitle: "Tutki Suomea alueittain", mapText: "Aloitamme Varsinais-Suomesta ja laajennamme maakunta kerrallaan. Kartalta näet, missä kohteet sijaitsevat.", openMap: "Avaa kartta",
-    themesTitle: "Mikä tekee matkastasi sinun näköisesi?", allThemes: "Kaikki teemat", seasonsTitle: "Suomi neljänä vuodenaikana",
+    themesTitle: "Mikä tekee matkastasi sinun näköisesi?", allThemes: "Kaikki teemat", allSeasons: "Kaikki vuodenajat", allGuides: "Kaikki oppaat", seasonsTitle: "Suomi neljänä vuodenaikana",
     eventsTitle: "Tulevat tapahtumat Varsinais-Suomessa", allEvents: "Kaikki tapahtumat",
     routesTitle: "Valmiit reitit – inspiroidu ja lähde", allRoutes: "Kaikki reitit",
     caravanTitle: "Caravaani ja automatkailu", caravanText: "Leirintäalueet, matkaparkit, palvelupisteet ja talvipaikat varmistetuista lähteistä.", caravanCta: "Tutustu caravaani-osioon",
@@ -37,7 +37,7 @@ const copy: Record<PortalLocale, {
     quick: [["For two", "themes/couples"], ["Families", "themes/families"], ["Countryside", "themes/countryside"], ["Adventure", "themes/adventure"], ["Caravan", "caravan"]],
     trust: ["Book directly with providers", "Local businesses and real photos", "Four languages: FI · EN · ES · DE", "Events from verified sources"],
     mapTitle: "Explore Finland by region", mapText: "We start in Southwest Finland and expand region by region. The map shows where destinations are.", openMap: "Open the map",
-    themesTitle: "What makes your trip yours?", allThemes: "All themes", seasonsTitle: "Finland in four seasons",
+    themesTitle: "What makes your trip yours?", allThemes: "All themes", allSeasons: "All seasons", allGuides: "All guides", seasonsTitle: "Finland in four seasons",
     eventsTitle: "Upcoming events in Southwest Finland", allEvents: "All events",
     routesTitle: "Ready-made routes – get inspired and go", allRoutes: "All routes",
     caravanTitle: "Caravan and road travel", caravanText: "Campsites, motorhome parks, service points and winter pitches from verified sources.", caravanCta: "Explore the caravan section",
@@ -54,7 +54,7 @@ const copy: Record<PortalLocale, {
     quick: [["Para dos", "themes/couples"], ["Familias", "themes/families"], ["Campo", "themes/countryside"], ["Aventura", "themes/adventure"], ["Caravana", "caravan"]],
     trust: ["Reserva directamente con los proveedores", "Empresas locales y fotos reales", "Cuatro idiomas: FI · EN · ES · DE", "Eventos de fuentes verificadas"],
     mapTitle: "Explora Finlandia por regiones", mapText: "Empezamos en el suroeste de Finlandia y crecemos región a región. El mapa muestra dónde están los destinos.", openMap: "Abrir el mapa",
-    themesTitle: "¿Qué hace tu viaje único?", allThemes: "Todos los temas", seasonsTitle: "Finlandia en cuatro estaciones",
+    themesTitle: "¿Qué hace tu viaje único?", allThemes: "Todos los temas", allSeasons: "Todas las estaciones", allGuides: "Todas las guías", seasonsTitle: "Finlandia en cuatro estaciones",
     eventsTitle: "Próximos eventos en el suroeste de Finlandia", allEvents: "Todos los eventos",
     routesTitle: "Rutas preparadas: inspírate y sal", allRoutes: "Todas las rutas",
     caravanTitle: "Caravana y viajes por carretera", caravanText: "Campings, áreas de autocaravanas, puntos de servicio y plazas de invierno de fuentes verificadas.", caravanCta: "Explorar la sección caravana",
@@ -71,7 +71,7 @@ const copy: Record<PortalLocale, {
     quick: [["Für zwei", "themes/couples"], ["Familien", "themes/families"], ["Land", "themes/countryside"], ["Abenteuer", "themes/adventure"], ["Wohnmobil", "caravan"]],
     trust: ["Direkt beim Anbieter buchen", "Lokale Unternehmen und echte Fotos", "Vier Sprachen: FI · EN · ES · DE", "Veranstaltungen aus geprüften Quellen"],
     mapTitle: "Finnland nach Regionen entdecken", mapText: "Wir beginnen in Südwestfinnland und wachsen Region für Region. Die Karte zeigt, wo die Ziele liegen.", openMap: "Karte öffnen",
-    themesTitle: "Was macht Ihre Reise zu Ihrer?", allThemes: "Alle Themen", seasonsTitle: "Finnland in vier Jahreszeiten",
+    themesTitle: "Was macht Ihre Reise zu Ihrer?", allThemes: "Alle Themen", allSeasons: "Alle Jahreszeiten", allGuides: "Alle Führer", seasonsTitle: "Finnland in vier Jahreszeiten",
     eventsTitle: "Kommende Veranstaltungen in Südwestfinnland", allEvents: "Alle Veranstaltungen",
     routesTitle: "Fertige Routen – inspirieren lassen und los", allRoutes: "Alle Routen",
     caravanTitle: "Wohnmobil und Autoreisen", caravanText: "Campingplätze, Stellplätze, Servicestationen und Winterplätze aus geprüften Quellen.", caravanCta: "Wohnmobil-Bereich entdecken",
@@ -162,7 +162,7 @@ export function HomePortalTop({ locale }: { locale: PortalLocale }) {
       <section className="container-narrow pb-8 sm:pb-10">
         <SectionHeading title={t.themesTitle} href={`/${locale}/themes`} linkLabel={t.allThemes} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {themes.slice(0, 6).map((theme) => (
+          {themes.map((theme) => (
             <PortalCard key={theme.slug} entry={theme} locale={locale} href={`/${locale}/themes/${theme.slug}`} />
           ))}
         </div>
@@ -182,7 +182,7 @@ export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale;
   return (
     <>
       <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.seasonsTitle} href={`/${locale}/seasons`} linkLabel={t.allThemes} />
+        <SectionHeading title={t.seasonsTitle} href={`/${locale}/seasons`} linkLabel={t.allSeasons} />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {seasons.map((season) => (
             <PortalCard key={season.slug} entry={season} locale={locale} href={`/${locale}/seasons/${season.slug}`} />
@@ -241,7 +241,7 @@ export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale;
       </section>
 
       <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.practicalTitle} href={`/${locale}/guides`} linkLabel={t.allThemes} />
+        <SectionHeading title={t.practicalTitle} href={`/${locale}/guides`} linkLabel={t.allGuides} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {guides.map((guide) => (
             <PortalCard key={guide.slug} entry={guide} locale={locale} href={`/${locale}/guides/${guide.slug}`} />
