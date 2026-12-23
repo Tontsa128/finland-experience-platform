@@ -8,6 +8,7 @@ import { locales, localized } from "@/lib/utils";
 import { breadcrumbSchema, buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { saloProviders } from "@/lib/salo";
 import { luxuryDirectory } from "@/lib/luxury-directory";
+import { naantaliProviders } from "@/lib/naantali";
 import { photoLibrary } from "@/lib/photo-library";
 import { getKimitoonProvider, getKimitoonProviders, type KimitoonCategory } from "@/lib/kimitoon-providers";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -70,11 +71,11 @@ function resolveProvider(slug: string, locale: Locale) {
     const item = saloProviders.find((provider) => provider.id === slug.slice(5));
     if (!item) return null;
     const category = {
-      tourism: { fi: "Matkailuinfo", en: "Tourism information", es: "Información turística" },
-      stay: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento" },
-      experience: { fi: "Elämys", en: "Experience", es: "Experiencia" },
-      nature: { fi: "Luonto", en: "Nature", es: "Naturaleza" },
-      food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía" },
+      tourism: { fi: "Matkailuinfo", en: "Tourism information", es: "Información turística", de: "Tourismusinformation" },
+      stay: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento", de: "Unterkunft" },
+      experience: { fi: "Elämys", en: "Experience", es: "Experiencia", de: "Erlebnis" },
+      nature: { fi: "Luonto", en: "Nature", es: "Naturaleza", de: "Natur" },
+      food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía", de: "Essen und Trinken" },
     }[item.category];
     const categoryLabel = localized(category, locale) ?? category.en;
     return {
@@ -96,11 +97,11 @@ function resolveProvider(slug: string, locale: Locale) {
     const item = luxuryDirectory.find((provider) => provider.id === slug.slice(10));
     if (!item) return null;
     const category = {
-      stay: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento" },
-      sauna: { fi: "Sauna ja hyvinvointi", en: "Sauna and wellbeing", es: "Sauna y bienestar" },
-      food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía" },
-      nature: { fi: "Luonto", en: "Nature", es: "Naturaleza" },
-      experience: { fi: "Elämys", en: "Experience", es: "Experiencia" },
+      stay: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento", de: "Unterkunft" },
+      sauna: { fi: "Sauna ja hyvinvointi", en: "Sauna and wellbeing", es: "Sauna y bienestar", de: "Sauna und Wohlbefinden" },
+      food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía", de: "Essen und Trinken" },
+      nature: { fi: "Luonto", en: "Nature", es: "Naturaleza", de: "Natur" },
+      experience: { fi: "Elämys", en: "Experience", es: "Experiencia", de: "Erlebnis" },
     }[item.category];
     const categoryLabel = localized(category, locale) ?? category.en;
     return {
@@ -122,19 +123,19 @@ function resolveProvider(slug: string, locale: Locale) {
     if (!item) return null;
     const categoryKey: KimitoonCategory = item.categories[0];
     const category = {
-      majoitus: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento" },
-      ruoka: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía" },
-      aktiviteetit: { fi: "Aktiviteetit ja elämykset", en: "Activities and experiences", es: "Actividades y experiencias" },
-      saaristo: { fi: "Saaristo ja satamat", en: "Archipelago and harbours", es: "Archipiélago y puertos" },
-      luonto: { fi: "Luonto ja ulkoilu", en: "Nature and outdoors", es: "Naturaleza y aire libre" },
-      kulttuuri: { fi: "Kulttuuri ja nähtävyydet", en: "Culture and sights", es: "Cultura y lugares de interés" },
-      hyvinvointi: { fi: "Hyvinvointi", en: "Wellbeing", es: "Bienestar" },
-      kuljetukset: { fi: "Kuljetukset", en: "Transport", es: "Transporte" },
-      ostokset: { fi: "Ostokset", en: "Shopping", es: "Compras" },
-      talviaktiviteetit: { fi: "Talviaktiviteetit", en: "Winter activities", es: "Actividades de invierno" },
-      tapahtumapaikat: { fi: "Tapahtumapaikat", en: "Event venues", es: "Espacios para eventos" },
-      "muut-palvelut": { fi: "Matkailupalvelut", en: "Visitor services", es: "Servicios para visitantes" },
-      tapahtumat: { fi: "Tapahtumat", en: "Events", es: "Eventos" },
+      majoitus: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento", de: "Unterkunft" },
+      ruoka: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía", de: "Essen und Trinken" },
+      aktiviteetit: { fi: "Aktiviteetit ja elämykset", en: "Activities and experiences", es: "Actividades y experiencias", de: "Aktivitäten und Erlebnisse" },
+      saaristo: { fi: "Saaristo ja satamat", en: "Archipelago and harbours", es: "Archipiélago y puertos", de: "Schären und Häfen" },
+      luonto: { fi: "Luonto ja ulkoilu", en: "Nature and outdoors", es: "Naturaleza y aire libre", de: "Natur und Outdoor" },
+      kulttuuri: { fi: "Kulttuuri ja nähtävyydet", en: "Culture and sights", es: "Cultura y lugares de interés", de: "Kultur und Sehenswürdigkeiten" },
+      hyvinvointi: { fi: "Hyvinvointi", en: "Wellbeing", es: "Bienestar", de: "Wohlbefinden" },
+      kuljetukset: { fi: "Kuljetukset", en: "Transport", es: "Transporte", de: "Transport" },
+      ostokset: { fi: "Ostokset", en: "Shopping", es: "Compras", de: "Einkaufen" },
+      talviaktiviteetit: { fi: "Talviaktiviteetit", en: "Winter activities", es: "Actividades de invierno", de: "Winteraktivitäten" },
+      tapahtumapaikat: { fi: "Tapahtumapaikat", en: "Event venues", es: "Espacios para eventos", de: "Veranstaltungsorte" },
+      "muut-palvelut": { fi: "Matkailupalvelut", en: "Visitor services", es: "Servicios para visitantes", de: "Besucherservice" },
+      tapahtumat: { fi: "Tapahtumat", en: "Events", es: "Eventos", de: "Veranstaltungen" },
     }[categoryKey];
     const categoryLabel = localized(category, locale) ?? category.en;
     return {
@@ -161,6 +162,31 @@ function resolveProvider(slug: string, locale: Locale) {
           ? (locale === "fi" ? "Avaa virallinen kohdekortti" : locale === "es" ? "Abrir ficha oficial del destino" : "Open official destination listing")
           : (locale === "fi" ? "Siirry palveluntarjoajalle" : locale === "es" ? "Ir al proveedor" : "Visit the provider"),
       tags: item.tags,
+    };
+  }
+  if (slug.startsWith("naantali-")) {
+    const item = naantaliProviders.find((provider) => provider.id === slug.slice(9));
+    if (!item) return null;
+    const category = {
+      tourism: { fi: "Matkailuinfo", en: "Tourism information", es: "Información turística", de: "Tourismusinformation" },
+      sight: { fi: "Nähtävyys", en: "Sight", es: "Lugar de interés", de: "Sehenswürdigkeit" },
+      stay: { fi: "Majoitus", en: "Accommodation", es: "Alojamiento", de: "Unterkunft" },
+      experience: { fi: "Elämys", en: "Experience", es: "Experiencia", de: "Erlebnis" },
+      nature: { fi: "Luonto", en: "Nature", es: "Naturaleza", de: "Natur" },
+      food: { fi: "Ruoka ja juoma", en: "Food and drink", es: "Gastronomía", de: "Essen und Trinken" },
+    }[item.category];
+    return {
+      kind: "provider" as const,
+      name: item.name,
+      description: item.description[locale] ?? item.description.en,
+      category: localized(category, locale) ?? category.en,
+      categoryKey: item.category as string,
+      image: item.image,
+      imageCredit: item.imageCredit,
+      location: locale === "fi" ? "Naantali" : locale === "es" ? "Naantali" : locale === "de" ? "Naantali" : "Naantali",
+      website: item.url,
+      price: item.price,
+      tags: [] as string[],
     };
   }
   return null;
@@ -452,6 +478,13 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
   const relatedKimitoonProviders = kimitoonProvider
     ? getKimitoonProviders(returnCategory).filter((place) => place.id !== kimitoonProvider.id).slice(0, 4)
     : [];
+  const genericRelated = slug.startsWith("salo-")
+    ? saloProviders.filter((place) => "salo-" + place.id !== slug).slice(0, 4).map((place) => ({ slug: "salo-" + place.id, name: { fi: place.name, en: place.name, es: place.name } }))
+    : slug.startsWith("naantali-")
+      ? naantaliProviders.filter((place) => "naantali-" + place.id !== slug).slice(0, 4).map((place) => ({ slug: "naantali-" + place.id, name: { fi: place.name, en: place.name, es: place.name } }))
+      : slug.startsWith("directory-")
+        ? luxuryDirectory.filter((place) => "directory-" + place.id !== slug).slice(0, 4).map((place) => ({ slug: "directory-" + place.id, name: { fi: place.name, en: place.name, es: place.name } }))
+        : [];
   const c = localized(copy, locale) ?? copy.en;
 
   return (
@@ -520,10 +553,17 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
               highlights: provider.tags,
               planningTitle: locale === "fi" ? "Tarkista ennen vierailua tai varausta" : locale === "es" ? "Antes de visitar o reservar" : "Before visiting or booking",
               planning: locale === "fi" ? "Aukioloajat, kausittainen saatavuus, hinnat, palvelusisältö ja varausehdot voivat muuttua. Tarkista tiedot suoraan palveluntarjoajan omasta kanavasta ennen matkaa." : locale === "es" ? "Los horarios, la disponibilidad por temporada, los precios, los servicios y las condiciones pueden cambiar. Confirma los datos directamente con el proveedor antes de viajar." : "Opening hours, seasonal availability, prices, service details and booking terms can change. Confirm them directly with the provider before travelling.",
-              nearbyTitle: locale === "fi" ? "Tutustu muihin Kemiönsaaren kohteisiin" : locale === "es" ? "Descubre otros lugares de Kimitoön" : "Explore more places on Kimitoön",
-            } : null));
+              nearbyTitle: locale === "fi" ? "Tutustu muihin Kemiönsaaren kohteisiin" : locale === "es" ? "Descubre otros lugares de Kimitoön" : locale === "de" ? "Weitere Orte auf Kimitoön entdecken" : "Explore more places on Kimitoön",
+            } : {
+              intro: provider.description,
+              highlightsTitle: locale === "fi" ? "Kohteen palvelut" : locale === "es" ? "Servicios del lugar" : locale === "de" ? "Leistungen des Anbieters" : "What the provider offers",
+              highlights: provider.tags,
+              planningTitle: locale === "fi" ? "Hyvä tietää ennen vierailua" : locale === "es" ? "Antes de la visita" : locale === "de" ? "Gut zu wissen vor dem Besuch" : "Before your visit",
+              planning: locale === "fi" ? "Palvelusisältö, aukioloajat, hinnat ja saatavuus voivat muuttua. Varmista ajantasaiset tiedot ja tee varaus suoraan palveluntarjoajalta ennen vierailua." : locale === "es" ? "Los servicios, horarios, precios y disponibilidad pueden cambiar. Confirma la información actual y reserva directamente con el proveedor antes de la visita." : locale === "de" ? "Leistungen, Öffnungszeiten, Preise und Verfügbarkeit können sich ändern. Prüfen Sie die aktuellen Angaben und buchen Sie vor dem Besuch direkt beim Anbieter." : "Services, opening times, prices and availability may change. Confirm current details and book directly with the provider before visiting.",
+              nearbyTitle: locale === "fi" ? "Muita kohteita lähistöllä" : locale === "es" ? "Otros lugares cercanos" : locale === "de" ? "Weitere Orte in der Nähe" : "More places nearby",
+            }));
             if (!guide) return null;
-            const showRelated = Boolean(mathildedalGuides[slug] || teijoGuides[slug] || slug.startsWith("kimitoon-"));
+            const showRelated = true;
             const galleryPhotos: LocalPhoto[] = [...(provider.image ? [{ src: provider.image, alt: { fi: provider.name, en: provider.name, es: provider.name }, credit: provider.imageCredit || provider.name, source: ("imageSource" in provider && provider.imageSource) ? provider.imageSource : provider.website }] : []), ...(providerPhotoGalleries[slug] || []), ...(slug === "salo-teijon-masuuni" ? teijoMasuuniPhotos : []), ...(slug === "salo-visit-mathildedal" ? mathildedalAreaPhotos : [])];
             return (
               <div className="mt-10 space-y-8">
@@ -566,7 +606,7 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {slug.startsWith("kimitoon-")
                       ? relatedKimitoonProviders.map((place) => <Link key={place.id} href={`/${locale}/providers/kimitoon-${place.id}?from=${returnCategory || place.categories[0]}`} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 px-4 py-4 font-semibold text-brand-950 transition hover:border-brand-400 hover:bg-brand-50"><span>{localized(place.name, locale) ?? place.name.en}</span><ArrowUpRight className="h-4 w-4 shrink-0" /></Link>)
-                      : (teijoGuides[slug] ? teijoRelated : mathildedalRelated).filter((place) => place.slug !== slug).map((place) => {
+                      : (teijoGuides[slug] ? teijoRelated : mathildedalGuides[slug] ? mathildedalRelated : genericRelated).filter((place) => place.slug !== slug).map((place) => {
                         const relatedId = place.slug.startsWith("salo-") ? place.slug.slice("salo-".length) : "";
                         const relatedProvider = saloProviders.find((candidate) => candidate.id === relatedId);
                         return (
@@ -623,7 +663,6 @@ export default async function ProviderDetailPage({ params, searchParams }: { par
             <div className="mb-5 rounded-2xl border border-brand-100 bg-white p-4">
               <h2 className="text-xs font-bold uppercase tracking-wider text-brand-700">{locale === "fi" ? "Yhteystiedot" : locale === "es" ? "Contacto" : locale === "de" ? "Kontakt" : "Contact"}</h2>
               {provider.contact.phone ? <p className="mt-3 text-sm"><span className="font-semibold">{locale === "fi" ? "Puhelin" : locale === "es" ? "Teléfono" : locale === "de" ? "Telefon" : "Phone"}:</span> <a href={`tel:${provider.contact.phone.replace(/[^+0-9]/g, "")}`} className="underline underline-offset-2">{provider.contact.phone}</a></p> : null}
-              {"email" in provider.contact && provider.contact.email ? <p className="mt-2 break-all text-sm"><span className="font-semibold">{locale === "fi" ? "Sähköposti" : locale === "es" ? "Correo electrónico" : locale === "de" ? "E-Mail" : "Email"}:</span> <a href={`mailto:${provider.contact.email}`} className="underline underline-offset-2">{provider.contact.email}</a></p> : null}
               {provider.contact.address ? <p className="mt-2 text-sm leading-6"><span className="font-semibold">{locale === "fi" ? "Osoite" : locale === "es" ? "Dirección" : locale === "de" ? "Adresse" : "Address"}:</span> {provider.contact.address}</p> : null}
             </div>
           ) : null}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, MapPin, Snowflake } from "lucide-react";
 import { caravanPlaces, caravanSlug } from "@/lib/caravan";
+import { caravanDescription } from "@/lib/caravan-descriptions";
 import { portalLocale, type PortalLocale } from "@/lib/portal-content";
 import { buildLocalizedMetadata } from "@/lib/seo";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = portalLocale(raw);
   const place = caravanPlaces.find((p) => caravanSlug(p.name) === slug);
   if (!place) return {};
-  return buildLocalizedMetadata({ locale, title: `${place.name} | Finland Experience`, description: place.descriptionFi, path: `caravan/${slug}`, image: place.imageUrl || undefined });
+  return buildLocalizedMetadata({ locale, title: `${place.name} | Finland Experience`, description: caravanDescription(place, locale), path: `caravan/${slug}`, image: place.imageUrl || undefined });
 }
 
 export default async function CaravanPlacePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -49,7 +50,7 @@ export default async function CaravanPlacePage({ params }: { params: Promise<{ l
       </section>
       <section className="container-narrow grid gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_360px]">
         <div>
-          <p className="text-base leading-7 text-slate-700">{place.descriptionFi}</p>
+          <p className="text-base leading-7 text-slate-700">{caravanDescription(place, locale)}</p>
           <h2 className="mt-8 font-display text-2xl font-bold text-brand-950">{t.services}</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {place.services.map((service) => (
@@ -57,7 +58,7 @@ export default async function CaravanPlacePage({ params }: { params: Promise<{ l
             ))}
             <li className="flex gap-3 rounded-2xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-950"><Snowflake className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />{place.winter === "kylla" ? t.winter : place.winter === "ei" ? t.winterNo : t.winterUnknown}</li>
           </ul>
-          <p className="mt-6 text-xs leading-5 text-slate-500">{t.source}: {place.sourceNote}</p>
+          <p className="mt-6 text-xs leading-5 text-slate-500">{t.source}: {locale === "fi" ? place.sourceNote : place.url}</p>
         </div>
         <aside className="h-fit rounded-3xl bg-brand-950 p-6 text-white">
           <h2 className="font-display text-xl font-bold">{t.book}</h2>

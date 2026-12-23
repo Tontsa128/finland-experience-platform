@@ -53,9 +53,11 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       .sort((a, b) => a.start.localeCompare(b.start));
 
   const managedLocalized = inDateRange(managedEvents);
-  const events = managedLocalized.length
-    ? managedLocalized
-    : inDateRange(varsinaissuomiEvents);
+  const curated = inDateRange(varsinaissuomiEvents);
+  const curatedIds = new Set(curated.map((event) => event.id));
+  // CMS events without a curated detail page link to the organizer instead of a 404.
+  const events = [...curated, ...managedLocalized.filter((event) => !curatedIds.has(event.id))]
+    .sort((a, b) => a.start.localeCompare(b.start));
 
   const byLocality = new Map<string, typeof events>();
   for (const event of events) {
@@ -190,7 +192,9 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
                 <h2 className="mt-3 font-display text-2xl font-bold text-brand-950">{localizedEventText(event.title, locale)}</h2>
                 <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-500"><MapPin className="h-4 w-4" />{event.location}</p>
                 <p className="mt-4 leading-7 text-slate-600">{localizedEventText(event.description, locale)}</p>
-                <Link href={"/" + locale + "/events/" + event.id} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></Link>
+                {curatedIds.has(event.id)
+                  ? <Link href={"/" + locale + "/events/" + event.id} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{locale === "fi" ? "Tutustu tapahtumaan" : locale === "es" ? "Descubrir el evento" : locale === "de" ? "Veranstaltung entdecken" : "Explore the event"}<ArrowRight className="h-4 w-4" /></Link>
+                  : <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></a>}
               </div>
             </article>
           ))}
