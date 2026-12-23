@@ -36,6 +36,12 @@ export function Footer() {
               <Link key={key} href={`/${locale}/${path}`} className="block hover:text-white">{n(key)}</Link>
             ))}
             <Link href={`/${locale}/plan`} className="block hover:text-white">{n("plan")}</Link>
+            <Link href={`/${locale}/themes`} className="block hover:text-white">{locale === "fi" ? "Teemat" : locale === "es" ? "Temas" : locale === "de" ? "Themen" : "Themes"}</Link>
+            <Link href={`/${locale}/routes`} className="block hover:text-white">{locale === "fi" ? "Reitit" : locale === "es" ? "Rutas" : locale === "de" ? "Routen" : "Routes"}</Link>
+            <Link href={`/${locale}/caravan`} className="block hover:text-white">{locale === "fi" ? "Caravaani" : locale === "es" ? "Caravana" : locale === "de" ? "Wohnmobil" : "Caravan"}</Link>
+            <Link href={`/${locale}/seasons`} className="block hover:text-white">{locale === "fi" ? "Vuodenajat" : locale === "es" ? "Estaciones" : locale === "de" ? "Jahreszeiten" : "Seasons"}</Link>
+            <Link href={`/${locale}/guides`} className="block hover:text-white">{locale === "fi" ? "Oppaat" : locale === "es" ? "Guías" : locale === "de" ? "Führer" : "Guides"}</Link>
+            <Link href={`/${locale}/for-businesses`} className="block hover:text-white">{locale === "fi" ? "Yrityksille" : locale === "es" ? "Para empresas" : locale === "de" ? "Für Unternehmen" : "For businesses"}</Link>
           </nav>
         </div>
 

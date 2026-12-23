@@ -32,14 +32,17 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   const fallbackItems = [
     ["home", ""], ["destinations", "destinations"], ["experiences", "experiences"],
     ["events", "events"], ["coastalFinland", "coastal-finland"], ["accommodations", "accommodations"],
-    ["plan", "plan"], ["sauna", "sauna"], ["blog", "blog"], ["contact", "contact"],
+    ["plan", "plan"], ["sauna", "sauna"], ["themes", "themes"], ["routes", "routes"], ["caravan", "caravan"],
+    ["seasons", "seasons"], ["guides", "guides"], ["forBusinesses", "for-businesses"], ["blog", "blog"], ["contact", "contact"],
   ] as const;
   // Kemiönsaari stays reachable through destination content, not the main menu.
   const baseItems = (navigation.length ? navigation.map((item) => [item.id, item.href] as const) : fallbackItems)
     .filter(([key, target]) => key !== "kemionsaari" && key !== "kimitoon" && !/(^|\/)kimitoon(\/|$)/.test(target));
   const withMap = baseItems.some(([key]) => key === "map") ? baseItems : [...baseItems.slice(0, 2), ["map", "map"] as const, ...baseItems.slice(2)];
-  const items = withMap.some(([key]) => key === "home") ? withMap : [["home", ""] as const, ...withMap];
-  const desktopOrder = ["home", "destinations", "map", "experiences", "events", "coastalFinland"];
+  const portalItems = [["themes", "themes"], ["routes", "routes"], ["caravan", "caravan"], ["seasons", "seasons"], ["guides", "guides"], ["forBusinesses", "for-businesses"]] as const;
+  const withPortal = [...withMap, ...portalItems.filter(([key]) => !withMap.some(([existing]) => existing === key))];
+  const items = withPortal.some(([key]) => key === "home") ? withPortal : [["home", ""] as const, ...withPortal];
+  const desktopOrder = ["home", "destinations", "map", "themes", "routes", "caravan", "events"];
   const desktopItems = desktopOrder.flatMap((key) => {
     const item = items.find(([id]) => id === key);
     return item ? [item] : [];
@@ -64,6 +67,15 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   };
   const labelFor = (key: string) => {
     if (key === "map") return locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : locale === "de" ? "Karte" : "Map";
+    const portalLabels: Record<string, Record<string, string>> = {
+      themes: { fi: "Teemat", es: "Temas", en: "Themes", de: "Themen" },
+      routes: { fi: "Reitit", es: "Rutas", en: "Routes", de: "Routen" },
+      caravan: { fi: "Caravaani", es: "Caravana", en: "Caravan", de: "Wohnmobil" },
+      seasons: { fi: "Vuodenajat", es: "Estaciones", en: "Seasons", de: "Jahreszeiten" },
+      guides: { fi: "Oppaat", es: "Guías", en: "Guides", de: "Führer" },
+      forBusinesses: { fi: "Yrityksille", es: "Para empresas", en: "For businesses", de: "Für Unternehmen" },
+    };
+    if (portalLabels[key]) return portalLabels[key][locale] || portalLabels[key].en;
     const translatedKeys = new Set(["home", "destinations", "accommodations", "experiences", "sauna", "plan", "coastalFinland", "blog", "contact", "events"]);
     return translatedKeys.has(key) ? t(key) : labels.get(key) || key;
   };
