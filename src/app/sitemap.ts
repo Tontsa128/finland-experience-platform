@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
-import { canonicalDestinationSlug, locales } from "@/lib/utils";
+import { destinationPath, locales } from "@/lib/utils";
 import {
   getPublishedDestinations,
   getPublishedExperiences,
@@ -18,6 +18,7 @@ import { placeDetails } from "@/lib/place-details";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { helsinkiToday, isEventPast } from "@/lib/event-dates";
 import { caravanPlaces, caravanSlug } from "@/lib/caravan";
+import { blogPosts as fallbackBlogPosts } from "@/lib/data";
 
 export const revalidate = 3600;
 
@@ -125,7 +126,7 @@ const basePaths = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The Mathildedal area alias redirects to the canonical destination page.
-  const saloAreas = Object.keys(areaProviderIds).filter((area) => area !== "mathildedal");
+  const saloAreas = Object.keys(areaProviderIds);
   const saloAreaPaths = saloAreas.map((area) => `salo/${area}`);
   const saloCategoryPaths = saloAreas.flatMap((area) =>
     getSaloAreaCategories(area as keyof typeof areaProviderIds).map(
@@ -156,6 +157,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((event) => !isEventPast(event, helsinkiToday()))
       .flatMap((event) => locales.map((locale) => ({ ...entry("events/" + event.id, locale, "weekly", 0.6), lastModified: new Date(event.start) }))),
     ...caravanPlaces.flatMap((place) => locales.map((locale) => entry("caravan/" + caravanSlug(place.name), locale, "monthly", 0.6, place.imageUrl ? [place.imageUrl] : undefined))),
+    // Curated fallback articles render publicly, so they belong in the
+    // sitemap even when the CMS has no copy of them (dedupe below).
+    ...fallbackBlogPosts.flatMap((post) => locales.map((locale) => entry("blog/" + post.slug, locale, "monthly", 0.6))),
   ];
 
   try {
@@ -174,7 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const dynamicEntries: MetadataRoute.Sitemap = [
       ...destinations.flatMap((item) =>
-        locales.map((locale) => entry("destinations/" + canonicalDestinationSlug(item.slug), locale, "weekly", 0.7)),
+        locales.map((locale) => entry(destinationPath(item.slug), locale, "weekly", 0.7)),
       ),
       ...properties.flatMap((item) =>
         locales.map((locale) => entry("accommodations/" + item.slug, locale, "weekly", 0.7)),

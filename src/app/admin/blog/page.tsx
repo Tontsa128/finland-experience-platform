@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import MediaPicker from "@/components/admin/MediaPicker";
 import { translateFinnishText } from "@/components/admin/AITranslationPanel";
 
-type Locale = "fi" | "es" | "en";
+type Locale = "fi" | "es" | "en" | "de";
 type Translation = { title: string; excerpt: string; content: string; seoTitle: string; seoDescription: string };
 type Post = {
   id: string;
@@ -23,7 +23,7 @@ type Form = {
   authorName: string;
   publishedAt: string;
   coverMediaId: string;
-  translations: LocalizedContent<Translation>;
+  translations: Record<Locale, Translation>;
 };
 
 const emptyTranslation = (): Translation => ({ title: "", excerpt: "", content: "", seoTitle: "", seoDescription: "" });
@@ -33,7 +33,7 @@ const emptyForm = (): Form => ({
   authorName: "Finland Experience",
   publishedAt: "",
   coverMediaId: "",
-  translations: { fi: emptyTranslation(), es: emptyTranslation(), en: emptyTranslation() },
+  translations: { fi: emptyTranslation(), es: emptyTranslation(), en: emptyTranslation(), de: emptyTranslation() },
 });
 
 export default function AdminBlogPage() {
@@ -73,6 +73,7 @@ export default function AdminBlogPage() {
       fi: emptyTranslation(),
       es: emptyTranslation(),
       en: emptyTranslation(),
+      de: emptyTranslation(),
     };
     for (const row of post.blog_post_translations || []) {
       translations[row.locale] = {
@@ -157,8 +158,8 @@ export default function AdminBlogPage() {
     setError("");
     try {
       if (!form.slug.trim()) throw new Error("Slug puuttuu.");
-      for (const locale of ["fi", "es", "en"] as Locale[]) {
-        if (!form.translations[locale].title.trim()) throw new Error("Kaikilla kolmella kielellä pitää olla otsikko.");
+      for (const locale of ["fi", "es", "en", "de"] as Locale[]) {
+        if (!form.translations[locale].title.trim()) throw new Error("Kaikilla neljällä kielellä pitää olla otsikko.");
       }
 
       const response = await fetch("/api/admin/blog", {
@@ -255,6 +256,7 @@ export default function AdminBlogPage() {
               ["fi", "Suomi"],
               ["es", "Español"],
               ["en", "English"],
+              ["de", "Deutsch"],
             ] as const).map(([locale, label]) => (
               <section key={locale} className="rounded-2xl border border-slate-200 p-5">
                 <h2 className="text-lg font-bold text-slate-950">{label}</h2>

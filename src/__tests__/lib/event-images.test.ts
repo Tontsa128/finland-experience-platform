@@ -27,10 +27,13 @@ test("no single fallback image is used for all event cards", () => {
   const resolved = allEvents.map((event) => resolveEventImage(event));
   const byImage = new Map<string, number>();
   for (const { image } of resolved) byImage.set(image, (byImage.get(image) ?? 0) + 1);
-  const mostUsed = Math.max(...Array.from(byImage.values()));
-  // Same venue may repeat (e.g. Mathildedal, Naantali Spa), but one image
-  // must never cover the whole list like the old smoke-sauna fallback did.
-  assert.ok(mostUsed <= 12, `one image used ${mostUsed} times`);
+  // A labelled category generic may repeat; an unlabelled venue/place
+  // photo must not cover the list like the old smoke-sauna fallback did.
+  const unlabelled = resolved.filter((item) => !item.isGeneric);
+  const unlabelledByImage = new Map<string, number>();
+  for (const { image } of unlabelled) unlabelledByImage.set(image, (unlabelledByImage.get(image) ?? 0) + 1);
+  const mostUsed = Math.max(...Array.from(unlabelledByImage.values()));
+  assert.ok(mostUsed <= 12, `one unlabelled image used ${mostUsed} times`);
   assert.ok(byImage.size >= 8, `only ${byImage.size} distinct event images`);
   assert.ok(
     !resolved.some(({ image }) => image === photoLibrary.saunaTraditionalSmoke),
@@ -53,19 +56,19 @@ test("most curated events show an organizer/venue image, generics are labelled",
   }
 });
 
-test("category generics differ per category", () => {
+test("category generics are labelled and category-true", () => {
   const categories = ["culture", "christmas", "new-year", "food", "sport"];
   const images = categories.map((category) =>
     resolveEventImage({ id: "unknown-event", location: "Tuntematon", category }),
   );
   assert.ok(images.every((item) => item.isGeneric));
-  assert.equal(new Set(images.map((item) => item.image)).size, categories.length);
+  assert.ok(new Set(images.map((item) => item.image)).size >= 3);
 });
 
 test("event's own image and venue match win over the generic", () => {
   assert.deepEqual(
     resolveEventImage({ id: "x", image: "https://example.com/own.jpg", category: "culture" }),
-    { image: "https://example.com/own.jpg", isGeneric: false, isOrganizerImage: true },
+    { image: "https://example.com/own.jpg", kind: "organizer", isGeneric: false, isOrganizerImage: true },
   );
   const veturitalli = resolveEventImage({ location: "Salon taidemuseo Veturitalli", category: "culture" });
   assert.equal(veturitalli.image, photoLibrary.saloVeturitalli);
@@ -83,4 +86,21 @@ test("varsinaissuomi events are upcoming, localized and grouped by locality", ()
       assert.ok(event.description[locale]?.trim(), `${event.id} description ${locale}`);
     }
   }
+});
+
+test("locality name alone never makes a venue photo", () => {
+  // Emma Teatteri is not Naantali Old Town; the old-town photo may only
+  // appear labelled as a place photo.
+  const emma = resolveEventImage({ id: "naantali-vares", location: "Emma Teatteri, Kailon saari, Naantali", category: "culture" });
+  assert.equal(emma.kind, "place");
+  const kubu = resolveEventImage({ id: "kemionsaari-kubu", location: "Kulturhus Björkboda, Smedskullavägen 3, Kemiönsaari", category: "culture" });
+  assert.equal(kubu.kind, "generic");
+  const disco = resolveEventImage({ id: "mynamaki-perhedisco", location: "Kunnanviraston liikuntatila, Vehmaantie 111, Mynämäki", category: "new-year" });
+  assert.equal(disco.kind, "generic");
+});
+
+test("generic illustration matches the event category", () => {
+  assert.equal(resolveEventImage({ id: "a", location: "Tuntematon", category: "culture" }).image, "/images/hero/archipelago.svg");
+  assert.equal(resolveEventImage({ id: "b", location: "Tuntematon", category: "food" }).image, "/images/hero/food.svg");
+  assert.equal(resolveEventImage({ id: "c", location: "Tuntematon", category: "new-year" }).image, "/images/hero/aurora.svg");
 });

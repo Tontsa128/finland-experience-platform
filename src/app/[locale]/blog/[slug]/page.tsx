@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getPublishedBlogPosts } from "@/lib/public-content";
 import { blogPosts as fallbackPosts, getLocalized } from "@/lib/data";
-import { localizedUrl } from "@/lib/seo";
+import { buildLocalizedMetadata, localizedUrl } from "@/lib/seo";
 import type { Locale } from "@/types";
 
 async function getPost(slug: string) {
@@ -20,18 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = rawLocale as Locale;
   const post = await getPost(slug);
   if (!post) return {};
-  return {
+  const base = buildLocalizedMetadata({
+    locale,
     title: getLocalized(post.title, locale),
     description: getLocalized(post.excerpt, locale),
-    alternates: { canonical: localizedUrl(locale, "blog/" + post.slug) },
-    openGraph: {
-      title: getLocalized(post.title, locale),
-      description: getLocalized(post.excerpt, locale),
-      type: "article",
-      url: localizedUrl(locale, "blog/" + post.slug),
-      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: getLocalized(post.title, locale) }] : undefined,
-    },
-  };
+    path: "blog/" + post.slug,
+    image: post.image || undefined,
+  });
+  return { ...base, openGraph: { ...base.openGraph, type: "article" } };
 }
 
 export default async function BlogDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -64,10 +60,10 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
           <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/40 to-transparent" />
           <div className="container-narrow relative flex min-h-[60vh] items-end py-16 sm:py-24">
             <div className="max-w-4xl">
-              <Link href={"/" + locale + "/blog"} className="inline-flex items-center gap-2 text-sm font-semibold text-white/75 hover:text-white"><ArrowLeft className="h-4 w-4" /> {locale === "fi" ? "Takaisin blogiin" : locale === "es" ? "Volver al blog" : "Back to the blog"}</Link>
+              <Link href={"/" + locale + "/blog"} className="inline-flex items-center gap-2 text-sm font-semibold text-white/75 hover:text-white"><ArrowLeft className="h-4 w-4" /> {locale === "fi" ? "Takaisin blogiin" : locale === "es" ? "Volver al blog" : locale === "de" ? "Zurück zum Blog" : "Back to the blog"}</Link>
               <h1 className="mt-6 font-display text-5xl font-bold leading-[.98] sm:text-7xl">{title}</h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80 sm:text-xl">{excerpt}</p>
-              {post.publishedAt ? <p className="mt-5 text-sm font-semibold text-gold-300">{new Date(post.publishedAt).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-GB")}</p> : null}
+              {post.publishedAt ? <p className="mt-5 text-sm font-semibold text-gold-300">{new Date(post.publishedAt).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-GB")}</p> : null}
             </div>
           </div>
         </section>
@@ -75,8 +71,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
         <section className="container-narrow py-16 sm:py-24">
           <div className="mx-auto max-w-3xl whitespace-pre-wrap text-lg leading-8 text-slate-700">{content}</div>
           <div className="mx-auto mt-12 max-w-3xl rounded-[1.75rem] bg-brand-50 p-7">
-            <p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-600">{locale === "fi" ? "Jatka tutkimista" : locale === "es" ? "Sigue explorando" : "Keep exploring"}</p>
-            <Link href={"/" + locale + "/destinations"} className="mt-3 inline-flex items-center gap-2 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Löydä oma Suomesi" : locale === "es" ? "Descubre tu Finlandia" : "Find Your Finland"} <ArrowRight className="h-5 w-5" /></Link>
+            <p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-600">{locale === "fi" ? "Jatka tutkimista" : locale === "es" ? "Sigue explorando" : locale === "de" ? "Weiter entdecken" : "Keep exploring"}</p>
+            <Link href={"/" + locale + "/destinations"} className="mt-3 inline-flex items-center gap-2 font-display text-2xl font-bold text-brand-950">{locale === "fi" ? "Löydä oma Suomesi" : locale === "es" ? "Descubre tu Finlandia" : locale === "de" ? "Finde dein Finnland" : "Find Your Finland"} <ArrowRight className="h-5 w-5" /></Link>
           </div>
         </section>
       </article>

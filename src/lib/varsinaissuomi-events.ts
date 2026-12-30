@@ -9,7 +9,17 @@ export type VarsinaisSuomiEvent = {
   locationByLocale?: Partial<Record<"fi" | "en" | "es" | "de", string>>;
   description: LocalizedContent<string>; url: string; image?: string;
   category: "culture" | "christmas" | "new-year" | "food" | "sport";
+  /** Organizer's official source page; same as url for curated events. */
+  sourceUrl?: string;
+  /** Day the date/place/source were last verified (YYYY-MM-DD). */
+  verifiedAt?: string;
+  /** Publication state; cancelled events are never listed. */
+  status?: "draft" | "verified" | "published" | "cancelled" | "ended";
 };
+
+/** All curated events below were verified against official calendars /
+ *  organizers on this day; weekly/monthly maintenance updates it. */
+export const varsinaissuomiEventsVerifiedAt = "2026-12-28";
 
 export const varsinaissuomiEvents: VarsinaisSuomiEvent[] = [
   {"id": "visit-valo", "start": "2026-10-03", "end": "2027-01-03", "locality": "Salo", "title": {"fi": "Visit valo – valotaiteen näyttely", "en": "Visit valo – light art exhibition", "es": "Visit valo – exposición de arte de la luz", "de": "Visit valo – Lichtkunstausstellung"}, "location": "Salon taidemuseo Veturitalli, Salo", "locationByLocale": {"fi": "Salon taidemuseo Veturitalli, Salo", "en": "Salo Art Museum Veturitalli, Salo", "es": "Museo de arte de Salo Veturitalli, Salo", "de": "Kunstmuseum Salo Veturitalli, Salo"}, "description": {"fi": "Valotaiteen näyttely Salon taidemuseo Veturitallissa 3.1.2027 asti.", "en": "Verified event in Salo, Southwest Finland. Check the organizer's page for programme, tickets and any changes before travelling.", "es": "Evento verificado en Salo, suroeste de Finlandia. Comprueba el programa, las entradas y posibles cambios en la página del organizador.", "de": "Geprüfte Veranstaltung in Salo, Südwestfinnland. Programm, Tickets und Änderungen bitte auf der Seite des Veranstalters prüfen."}, "url": "https://tapahtumat.salo.fi/salon-taidemuseo-veturitalli-visit-valo/", "category": "culture"},

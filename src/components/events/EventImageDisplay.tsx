@@ -16,6 +16,8 @@ type Props = {
   credit?: string;
   /** True only for the organizer's own image. */
   isOrganizerImage?: boolean;
+  /** Locality photo, labelled as such instead of as the venue. */
+  isPlaceImage?: boolean;
 };
 
 const copy = {
@@ -37,7 +39,7 @@ const copy = {
   },
 };
 
-export function EventImageDisplay({ imageUrl, alt, locale, isGeneric, credit, isOrganizerImage }: Props) {
+export function EventImageDisplay({ imageUrl, alt, locale, isGeneric, credit, isOrganizerImage, isPlaceImage }: Props) {
   const [failed, setFailed] = useState(false);
   const text = localized(copy, locale) ?? copy.en;
 
@@ -68,7 +70,7 @@ export function EventImageDisplay({ imageUrl, alt, locale, isGeneric, credit, is
         {isGeneric
           ? genericImageLabel[locale] ?? genericImageLabel.en
           : credit
-            ? `${locale === "fi" ? "Kuva" : locale === "es" ? "Foto" : "Photo"}: ${credit}`
+            ? `${isPlaceImage ? (locale === "fi" ? "Paikkakuntakuva" : locale === "es" ? "Foto del lugar" : locale === "de" ? "Ortsfoto" : "Place photo") : locale === "fi" ? "Kuva" : locale === "es" ? "Foto" : "Photo"}: ${credit}`
             : isOrganizerImage
               ? text.credit
               : genericImageLabel[locale] ?? genericImageLabel.en}

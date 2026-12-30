@@ -24,7 +24,7 @@ const AI_CRAWLERS = [
   "meta-externalagent",
 ];
 
-const DISALLOW = ["/admin/", "/api/admin/", "/api/account/", "/api/checkout/", "/api/leads/"];
+const DISALLOW = ["/admin/", "/partner/", "/api/admin/", "/api/account/", "/api/checkout/", "/api/leads/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

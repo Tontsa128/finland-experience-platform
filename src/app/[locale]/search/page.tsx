@@ -171,7 +171,7 @@ const searchMeta = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = (["fi", "en", "es", "de"].includes(raw) ? raw : "en") as keyof typeof searchMeta;
-  return buildLocalizedMetadata({ locale, title: searchMeta[locale].title, description: searchMeta[locale].description, path: "search" });
+  return buildLocalizedMetadata({ locale, title: searchMeta[locale].title, description: searchMeta[locale].description, path: "search", noindex: true });
 }
 
 export default async function SearchPage({
