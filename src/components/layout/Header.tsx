@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, UserRound, X, Waves, Heart } from "lucide-react";
+import { Menu, UserRound, X, Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type NavigationItem = { id: string; label: string; href: string; sortOrder: number };
 
 const languageOptions = [
-  { locale: "fi", label: "FI", full: "Suomi", flag: "🇫🇮" },
   { locale: "es", label: "ES", full: "Español", flag: "🇪🇸" },
+  { locale: "fi", label: "FI", full: "Suomi", flag: "🇫🇮" },
   { locale: "en", label: "EN", full: "English", flag: "🇬🇧" },
   { locale: "de", label: "DE", full: "Deutsch", flag: "🇩🇪" },
 ] as const;
@@ -46,10 +46,10 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   // Everything else (themes, sauna, caravan, seasons, guides, blog,
   // contact, for businesses, …) stays reachable from the footer.
   // "Plan" and "My account" are action buttons, not nav items.
-  const desktopOrder = ["destinations", "accommodations", "experiences", "events", "routes", "map"];
+  const desktopOrder = ["home", "destinations", "accommodations", "experiences", "routes", "about"];
   // These six must reach the main menu even if the CMS navigation
   // does not list them.
-  const ensuredItems = [["destinations", "destinations"], ["accommodations", "accommodations"], ["experiences", "experiences"], ["events", "events"], ["routes", "routes"], ["map", "map"]] as const;
+  const ensuredItems = [["home", ""], ["destinations", "destinations"], ["accommodations", "accommodations"], ["experiences", "experiences"], ["routes", "routes"], ["about", "about"]] as const;
   const desktopSource = [...items, ...ensuredItems.filter(([key]) => !items.some(([id]) => id === key))];
   const desktopItems = desktopOrder.flatMap((key) => {
     const item = desktopSource.find(([id]) => id === key);
@@ -57,12 +57,12 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   });
   const labels = new Map(navigation.map((item) => [item.id, item.label]));
   const ui = locale === "fi"
-    ? { account: "Oma tili", login: "Kirjaudu", close: "Sulje valikko", open: "Avaa valikko", plan: "Suunnittele", languages: "Valitse kieli" }
+    ? { account: "Oma tili", login: "Kirjaudu", close: "Sulje valikko", open: "Avaa valikko", plan: "Suunnittele matkasi", languages: "Valitse kieli" }
     : locale === "es"
-      ? { account: "Mi cuenta", login: "Iniciar sesión", close: "Cerrar menú", open: "Abrir menú", plan: "Planificar", languages: "Seleccionar idioma" }
+      ? { account: "Mi cuenta", login: "Iniciar sesión", close: "Cerrar menú", open: "Abrir menú", plan: "Diseña tu viaje", languages: "Seleccionar idioma" }
       : locale === "de"
-        ? { account: "Mein Konto", login: "Anmelden", close: "Menü schließen", open: "Menü öffnen", plan: "Planen", languages: "Sprache wählen" }
-        : { account: "My account", login: "Log in", close: "Close menu", open: "Open menu", plan: "Plan", languages: "Choose language" };
+        ? { account: "Mein Konto", login: "Anmelden", close: "Menü schließen", open: "Menü öffnen", plan: "Reise planen", languages: "Sprache wählen" }
+        : { account: "My account", login: "Log in", close: "Close menu", open: "Open menu", plan: "Plan your trip", languages: "Choose language" };
 
   const href = (value: string) => {
     if (/^https?:\/\//i.test(value)) return value;
@@ -75,6 +75,8 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   };
   const labelFor = (key: string) => {
     if (key === "map") return locale === "fi" ? "Kartta" : locale === "es" ? "Mapa" : locale === "de" ? "Karte" : "Map";
+    if (key === "about") return locale === "fi" ? "Tietoa" : locale === "es" ? "Información" : locale === "de" ? "Über uns" : "About";
+    if (key === "accommodations" && locale === "fi") return "Majoitus";
     const portalLabels: Record<string, Record<string, string>> = {
       themes: { fi: "Teemat", es: "Temas", en: "Themes", de: "Themen" },
       routes: { fi: "Reitit", es: "Rutas", en: "Routes", de: "Routen" },
@@ -92,7 +94,10 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
     <header className="sticky top-0 z-50 w-full max-w-full border-b border-[#e9eee9] bg-white/95 backdrop-blur-xl">
       <div className="container-narrow flex min-h-[64px] w-full min-w-0 items-center justify-between gap-2 sm:min-h-[68px] sm:gap-3">
         <Link href={href("")} aria-label="Finland Experience – home" className="flex min-w-0 shrink items-center gap-2 text-brand-950 sm:gap-2.5">
-          <Waves className="h-7 w-7 shrink-0 text-brand-800 sm:h-9 sm:w-9" strokeWidth={1.8} aria-hidden="true" />
+          <span aria-hidden="true" className="relative block h-7 w-10 shrink-0 overflow-hidden rounded-[4px] border border-slate-200 bg-white shadow-sm sm:h-8 sm:w-12">
+            <span className="absolute inset-y-0 left-[30%] w-[18%] bg-navy" />
+            <span className="absolute inset-x-0 top-[40%] h-[20%] bg-navy" />
+          </span>
           <span className="flex min-w-0 flex-col whitespace-nowrap font-display text-[10px] font-extrabold leading-[1.05] tracking-[.08em] sm:text-sm sm:tracking-[.12em]">
             <span>FINLAND</span><span>EXPERIENCE</span>
           </span>
@@ -132,7 +137,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
               );
             })}
           </nav>
-          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden min-h-10 items-center justify-center gap-1.5 rounded-full border border-brand-950/25 bg-gold-400 px-3.5 text-xs font-bold text-brand-950 transition hover:bg-gold-300 sm:inline-flex"><Heart className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" /><span className="xl:hidden 2xl:inline">{ui.plan}</span></Link>
+          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden min-h-10 items-center justify-center gap-1.5 rounded-full border border-brand-950/25 bg-sun px-3.5 text-xs font-bold text-ink transition hover:brightness-105 sm:inline-flex"><Heart className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" /><span className="xl:hidden 2xl:inline">{ui.plan}</span></Link>
           <Link href={`/${locale}/account/login`} className="hidden min-h-10 items-center gap-2 rounded-full bg-brand-950 px-4 text-xs font-bold text-white transition hover:bg-brand-800 sm:inline-flex"><UserRound className="h-4 w-4" />{ui.account}</Link>
           <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-950 shadow-sm sm:h-10 sm:w-10 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? ui.close : ui.open} aria-expanded={open} aria-controls="mobile-menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -142,7 +147,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
 
       {open && <nav id="mobile-menu" aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : locale === "de" ? "Mobiles Menü" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
         {desktopItems.map(([key, target]) => <Link key={key} href={href(target)} onClick={() => setOpen(false)} aria-current={path === href(target) ? "page" : undefined} className="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-950">{labelFor(key)}</Link>)}
-        <Link href={`/${locale}/plan`} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-xl bg-gold-400 px-3 py-3 text-sm font-bold text-brand-950"><Heart className="h-4 w-4 shrink-0" aria-hidden="true" />{ui.plan}</Link>
+        <Link href={`/${locale}/plan`} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-xl bg-sun px-3 py-3 text-sm font-bold text-ink"><Heart className="h-4 w-4 shrink-0" aria-hidden="true" />{ui.plan}</Link>
         <Link href={`/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-xl bg-brand-950 px-3 py-3 text-sm font-bold text-white"><UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />{ui.account} · {ui.login}</Link>
       </div></nav>}
     </header>

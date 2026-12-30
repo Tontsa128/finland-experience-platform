@@ -11,7 +11,9 @@ import { cabinPriceLabel, hasSourcedPrice, sourcedPrice } from "@/lib/price-disp
 import { siteUrl } from "@/lib/seo";
 import {
   AreasSection,
+  ExperiencesSection,
   NewsletterBusiness,
+  SaloSection,
   RoutesSection,
   SeasonalHero,
   SectionHeading,
@@ -51,49 +53,49 @@ type Locale = "fi" | "es" | "en" | "de";
 const copy = {
   fi: {
     subtitle: "Tapahtumat, majoitukset ja reitit Varsinais-Suomessa ja rannikolla. Varaa suoraan paikalliselta.",
-    staysTitle: "Majoitukset",
+    staysTitle: "Löydä täydellinen majoitus",
     staysIntro: "Paikalliset yritykset, varaus suoraan tarjoajalta.",
     allStays: "Kaikki majoitukset",
     priceChecked: "Hinta tarkistettu tarjoajan sivulta",
     priceSource: "lähde",
-    advisorTitle: "Tekoälyavustaja",
-    advisorIntro: "Kuvaile omin sanoin, mitä etsit — avustaja ehdottaa kohteita sivustolta.",
+    advisorTitle: "Suunnitellaan sinulle unohtumaton Suomen matka",
+    advisorIntro: "Kerro, millaisesta lomasta haaveilet. Tekoälyavustajamme auttaa löytämään sopivat kohteet, majoitukset, elämykset ja matkareitit.",
     advisorQuick: ["Mökki kahdelle", "Lähimmät ravintolat", "Perheaktiviteetit", "Saunaelämys"],
     adsLabel: "Esittelyssä olevat kumppanit",
   },
   en: {
     subtitle: "Events, stays and routes in Varsinais-Suomi and on the coast. Book directly with local providers.",
-    staysTitle: "Accommodation",
+    staysTitle: "Find your perfect place to stay",
     staysIntro: "Local businesses, booking directly with the provider.",
     allStays: "All accommodation",
     priceChecked: "Price checked on the provider's site",
     priceSource: "source",
-    advisorTitle: "AI assistant",
-    advisorIntro: "Describe what you are looking for — the assistant suggests places from this site.",
+    advisorTitle: "Let us plan your unforgettable trip to Finland",
+    advisorIntro: "Tell us what kind of holiday you dream of. Our AI assistant helps you find suitable destinations, places to stay, experiences and routes.",
     advisorQuick: ["Cottage for two", "Nearby restaurants", "Family activities", "Sauna experience"],
     adsLabel: "Featured partners",
   },
   es: {
     subtitle: "Eventos, alojamientos y rutas en Varsinais-Suomi y en la costa. Reserva directamente con proveedores locales.",
-    staysTitle: "Alojamientos",
+    staysTitle: "Encuentra tu alojamiento ideal",
     staysIntro: "Empresas locales, reserva directamente con el proveedor.",
     allStays: "Todos los alojamientos",
     priceChecked: "Precio comprobado en la web del proveedor",
     priceSource: "fuente",
-    advisorTitle: "Asistente de IA",
-    advisorIntro: "Describe lo que buscas: el asistente sugiere lugares de este sitio.",
+    advisorTitle: "Diseñemos tu viaje inolvidable a Finlandia",
+    advisorIntro: "Cuéntanos qué vacaciones sueñas. Nuestro asistente de IA te ayuda a encontrar destinos, alojamientos, experiencias y rutas.",
     advisorQuick: ["Cabaña para dos", "Restaurantes cercanos", "Planes en familia", "Experiencia de sauna"],
     adsLabel: "Socios destacados",
   },
   de: {
     subtitle: "Veranstaltungen, Unterkünfte und Routen in Varsinais-Suomi und an der Küste. Buchen Sie direkt bei lokalen Anbietern.",
-    staysTitle: "Unterkünfte",
+    staysTitle: "Finden Sie Ihre perfekte Unterkunft",
     staysIntro: "Lokale Unternehmen, Buchung direkt beim Anbieter.",
     allStays: "Alle Unterkünfte",
     priceChecked: "Preis auf der Anbieterseite geprüft",
     priceSource: "Quelle",
-    advisorTitle: "KI-Assistent",
-    advisorIntro: "Beschreiben Sie, was Sie suchen — der Assistent schlägt Orte von dieser Seite vor.",
+    advisorTitle: "Planen wir Ihre unvergessliche Finnlandreise",
+    advisorIntro: "Erzählen Sie, von welchem Urlaub Sie träumen. Unser KI-Assistent hilft Ihnen, passende Ziele, Unterkünfte, Erlebnisse und Routen zu finden.",
     advisorQuick: ["Ferienhaus für zwei", "Restaurants in der Nähe", "Aktivitäten für Familien", "Saunaerlebnis"],
     adsLabel: "Ausgewählte Partner",
   },
@@ -199,7 +201,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Trust strip: direct booking, sourced prices, four languages */}
       <TrustStrip locale={locale} />
 
-      {/* 2. This week's events, max 6 */}
+      {/* Salon seutu main area: Mathildedal, Teijo, Särkisalo, archipelago */}
+      <SaloSection locale={locale} />
+
+      {/* This week's events, max 6 (kept for topicality) */}
       <ThisWeekEvents locale={locale} />
 
       {/* 3. Stays */}
@@ -242,7 +247,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
-      {/* 4. Themes, 5. Areas + map, 6. Routes */}
+      {/* Experiences categories, themes, areas + map, routes */}
+      <ExperiencesSection locale={locale} />
       <ThemesSection locale={locale} />
       <AreasSection locale={locale} destinations={catalogDestinations} />
       <RoutesSection locale={locale} />

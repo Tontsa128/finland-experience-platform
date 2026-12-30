@@ -62,11 +62,14 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-brand-900 text-white">
+    <footer className="bg-navy text-white">
       <div className="container-narrow grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href={`/${locale}`} className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white font-bold text-brand-900">F</span>
+            <span aria-hidden="true" className="relative block h-8 w-12 shrink-0 overflow-hidden rounded-[4px] bg-white">
+              <span className="absolute inset-y-0 left-[30%] w-[18%] bg-navy" />
+              <span className="absolute inset-x-0 top-[40%] h-[20%] bg-navy" />
+            </span>
             <span className="font-display text-xl font-bold">{c("siteName")}</span>
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-brand-100">{t("aboutText")}</p>
@@ -113,6 +116,13 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 text-center text-xs text-brand-100">
+        <nav aria-label={L("Kielivalinta", "Language", "Idioma", "Sprache")} className="mb-3 flex items-center justify-center gap-2 font-bold">
+          {(["es", "fi", "en", "de"] as const).map((code) => (
+            <Link key={code} href={`/${code}`} aria-current={code === locale ? "page" : undefined} className={code === locale ? "rounded-full bg-sun px-3 py-1.5 text-ink" : "rounded-full border border-white/30 px-3 py-1.5 hover:bg-white/10"}>
+              {code.toUpperCase()}
+            </Link>
+          ))}
+        </nav>
         © {new Date().getFullYear()} {c("siteName")} · Salo, Finland · {t("rights")}
       </div>
     </footer>

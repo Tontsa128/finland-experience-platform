@@ -83,16 +83,18 @@ const homepageHasAllCoastalDestinations = [
 ].every((slug) => homepageDestinationFeaturesSource.includes(slug));
 const homePortalSectionsSource = await readFile(path.resolve("src/components/portal/HomePortalSections.tsx"), "utf8");
 const seasonSource = await readFile(path.resolve("src/lib/season.ts"), "utf8");
-// Phase 4: one seasonal hero image with a visible credit, sections in the
-// specified order, one search form, no carousel/category-card duplicates.
+// Homepage redesign: one licensed summer hero image with a visible
+// credit, sections in the specified order, one search form.
 const homepageUsesPhotoAttribution = seasonSource.includes("credit:")
   && seasonSource.includes("creditUrl:")
-  && homePortalSectionsSource.includes("hero.credit")
-  && homePortalSectionsSource.includes("hero.creditUrl");
+  && homePortalSectionsSource.includes("summer.credit")
+  && homePortalSectionsSource.includes("summer.creditUrl");
 const homepageSectionOrder = [
   "<SeasonalHero",
+  "<SaloSection",
   "<ThisWeekEvents",
   'id="stays-heading"',
+  "<ExperiencesSection",
   "<ThemesSection",
   "<AreasSection",
   "<RoutesSection",

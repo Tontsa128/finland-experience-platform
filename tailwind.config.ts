@@ -9,19 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Finland Experience brand palette (homepage redesign 2026-12-30):
+        // navy #123361, light blue #EAF2FA, sun yellow via gold, ink #17263C.
         brand: {
-          50: "#f3f7f2",
-          100: "#e4eee3",
-          200: "#c8ddc6",
-          300: "#a5c2a1",
-          400: "#7fa77a",
-          500: "#5f8d5a",
-          600: "#4b7448",
-          700: "#3d5e3b",
-          800: "#344d32",
-          900: "#29402a",
-          950: "#17261a",
+          50: "#EAF2FA",
+          100: "#D6E6F5",
+          200: "#B3CFEA",
+          300: "#84AEDB",
+          400: "#5588C4",
+          500: "#3366A6",
+          600: "#1F4E8C",
+          700: "#173F73",
+          800: "#123361",
+          900: "#0E2A52",
+          950: "#17263C",
         },
+        navy: "#123361",
+        skysoft: "#EAF2FA",
+        sun: "#FFBF35",
+        ink: "#17263C",
         ice: {
           50: "#f2f8f7",
           100: "#e0efec",
@@ -32,7 +38,7 @@ const config: Config = {
         },
         gold: {
           300: "#f9d66b",
-          400: "#f4c95d",
+          400: "#FFBF35",
           500: "#e8b84a",
           600: "#c9972f",
           700: "#a97b21",
@@ -51,13 +57,13 @@ const config: Config = {
       },
       backgroundImage: {
         "hero-gradient":
-          "linear-gradient(135deg,#17261a 0%,#29402a 52%,#4f9186 100%)",
+          "linear-gradient(135deg,#17263C 0%,#123361 52%,#3366A6 100%)",
         "card-gradient":
-          "linear-gradient(180deg,transparent 0%,rgba(23,38,26,.86) 100%)",
+          "linear-gradient(180deg,transparent 0%,rgba(23,38,60,.86) 100%)",
       },
       boxShadow: {
-        soft: "0 4px 20px -2px rgba(23,38,26,.08)",
-        card: "0 10px 40px -10px rgba(23,38,26,.16)",
+        soft: "0 4px 20px -2px rgba(18,51,97,.08)",
+        card: "0 10px 40px -10px rgba(18,51,97,.16)",
         glow: "0 0 40px rgba(232,184,74,.22)",
       },
     },
