@@ -6,7 +6,8 @@ import { ArrowRight, ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
 import { portalLocale, type PortalLocale } from "@/lib/portal-content";
-import { buildLocalizedMetadata } from "@/lib/seo";
+import { buildLocalizedMetadata, localizedUrl } from "@/lib/seo";
+import { withUtm } from "@/lib/outbound";
 
 const ui: Record<PortalLocale, { back: string; when: string; where: string; book: string; bookText: string; more: string; generic: string }> = {
   fi: { back: "Kaikki tapahtumat", when: "Ajankohta", where: "Paikka", book: "Liput ja ohjelma järjestäjän sivulla", bookText: "Ohjelma, liput, hinnat ja mahdolliset muutokset tarkistetaan järjestäjän omalta sivulta. Varaus tehdään suoraan järjestäjältä.", more: "Muita tapahtumia lähistöllä", generic: "Yleiskuva" },
@@ -38,8 +39,24 @@ export default async function EventPage({ params }: { params: Promise<{ locale: 
   const more = varsinaissuomiEvents.filter((e) => e.id !== event.id && (e.end || e.start) >= today && e.locality === event.locality)
     .concat(varsinaissuomiEvents.filter((e) => e.id !== event.id && (e.end || e.start) >= today && e.locality !== event.locality))
     .sort((a, b) => a.start.localeCompare(b.start)).slice(0, 4);
+
+  const eventSchema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title[locale] || event.title.en,
+    description: event.description[locale] || event.description.en,
+    startDate: event.start,
+    ...(event.end ? { endDate: event.end } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: event.location, address: { "@type": "PostalAddress", addressLocality: event.locality, addressCountry: "FI" } },
+    image: [resolved.image.startsWith("http") ? resolved.image : localizedUrl(locale).replace(/\/(fi|en|es|de)$/, "") + resolved.image],
+    url: localizedUrl(locale, `events/${event.id}`),
+    inLanguage: locale,
+  };
   return (
     <div className="bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema).replace(/</g, "\\u003c") }} />
       <section className="relative isolate overflow-hidden bg-brand-950 text-white">
         <Image src={resolved.image} alt={event.title[locale] || event.title.en} fill priority sizes="100vw" className="absolute inset-0 -z-20 object-cover" />
         <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
@@ -64,7 +81,7 @@ export default async function EventPage({ params }: { params: Promise<{ locale: 
         <aside className="h-fit rounded-3xl bg-brand-950 p-6 text-white">
           <h2 className="font-display text-xl font-bold">{t.book}</h2>
           <p className="mt-2 text-sm leading-6 text-white/85">{t.bookText}</p>
-          <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950">{t.book}<ArrowUpRight className="h-4 w-4" /></a>
+          <a href={withUtm(event.url, "event-" + event.id)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950">{t.book}<ArrowUpRight className="h-4 w-4" /></a>
         </aside>
       </section>
       {more.length > 0 && (

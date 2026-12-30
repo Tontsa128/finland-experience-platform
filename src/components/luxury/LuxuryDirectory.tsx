@@ -46,13 +46,14 @@ const labels = {
     visit: "Visit provider",
     direct: "Book and pay directly with the provider.", details: "View provider page",
   },
+  de: { eyebrow: "Luxury & Authentic Finland", title: "Sauna, Schären, regionale Küche und besondere Übernachtungen.", intro: "Ein kuratiertes Verzeichnis für Reisende, die Finnland entdecken und jeden Ort direkt beim Anbieter buchen möchten.", stay: "Übernachten", sauna: "Sauna & Wellness", food: "Essen & Trinken", nature: "Natur", experience: "Erlebnis", price: "Preisbeispiel", visit: "Zum Anbieter", direct: "Direkt beim Anbieter buchen und bezahlen.", details: "Anbieterseite ansehen" },
 } as const;
 
 const categoryKeys = ["stay", "sauna", "food", "nature", "experience"] as const;
 
 export function LuxuryDirectory({ locale }: { locale: Locale }) {
   const l = localized(labels, locale) ?? labels.en;
-  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
+  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : locale === "de" ? "Foto:" : "Photo:";
 
   return (
     <section className="bg-brand-50 py-16 sm:py-24">

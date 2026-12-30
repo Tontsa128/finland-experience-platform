@@ -6,7 +6,9 @@ export default async function NotFound() {
   const locale = headerStore.get("x-next-intl-locale") || "fi";
   const copy = locale === "es"
     ? { text: "La página no existe o ha sido trasladada.", home: "Volver a la página de inicio" }
-    : locale === "en"
+    : locale === "de"
+      ? { text: "Die Seite wurde nicht gefunden oder wurde verschoben.", home: "Zurück zur Startseite" }
+      : locale === "en"
       ? { text: "The page could not be found or has been moved.", home: "Back to the homepage" }
       : { text: "Sivua ei löytynyt tai se on siirretty.", home: "Takaisin etusivulle" };
 

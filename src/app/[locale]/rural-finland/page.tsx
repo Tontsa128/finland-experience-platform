@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           title: "Rural Finland, Cottages & Archipelago | Finland Experience",
           description: "Discover private cottages, traditional smoke saunas, the Turku Archipelago, Teijo National Park, Mathildedal and local food in Southern Finland.",
         }
-      : {
+      : locale === "de" ? { title: "Ländliches Finnland, Ferienhäuser & Schären | Finland Experience", description: "Entdecken Sie private Ferienhäuser, traditionelle Rauchsaunen, die Turkuer Schären, den Nationalpark Teijo, Mathildedal und regionale Küche in Südfinnland." } : {
           title: "Maaseutumatkailu, mökit ja saaristo | Finland Experience",
           description: "Löydä mökit, savusaunat, saaristo, Teijo, Mathildedal, lähiruoka ja aidot paikalliset elämykset Etelä-Suomessa.",
         };
@@ -63,7 +63,7 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
           eventsText: "Pumpkin Weeks in Salo run from 9–18 October 2026. In Mathildedal, Kummituksia & Kurpitsoita runs 9–18 October, and Christmas Markets are scheduled for 21 and 28 November.",
           ctaEvents: "See events",
         }
-      : {
+      : locale === "de" ? { eyebrow: "Ländliches Finnland, Ferienhäuser & authentische Erlebnisse", title: "Das Finnland, das man langsam erlebt", intro: "Private Ferienhäuser, Rauchsaunen, Inseln, Wälder, historische Dörfer und regionale Küche – für Reisende, die Privatsphäre, Natur und echtes finnisches Leben suchen.", reserve: "Lokale Anbieter entdecken", how: "So funktioniert es", steps: ["Inspiration sammeln und Region wählen", "Die eigene Website des Anbieters besuchen", "Direkt beim Anbieter buchen und bezahlen"], events: "Herbst & Weihnachten 2026", eventsText: "Die Kürbiswochen in Salo finden vom 9.–18. Oktober 2026 statt. In Mathildedal läuft Kummituksia & Kurpitsoita vom 9.–18. Oktober, und die Weihnachtsmärkte sind für den 21. und 28. November angekündigt.", ctaEvents: "Veranstaltungen ansehen" } : {
           eyebrow: "Maaseutumatkailu, mökit ja aidot elämykset",
           title: "Suomi, jonka kokee hitaasti",
           intro: "Oma mökki veden äärellä, savusauna, saaristo, metsät, historialliset ruukkikylät ja lähiruoka – matkalle, jossa yksityisyys ja paikallinen elämä ovat osa ylellisyyttä.",
@@ -80,32 +80,32 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
     "@type": "TouristDestination",
     name: t.title,
     description: t.intro,
-    touristType: isEs ? "Spanish travellers" : "International slow travellers",
+    touristType: isEs ? "Spanish travellers" : locale === "de" ? "Deutschsprachige Reisende" : "International slow travellers",
   };
 
   const providers = [
-    { name: "Herrankukkaro", place: "Rymättylä · Naantali", image: photoLibrary.herrankukkaroSauna, href: "https://www.herrankukkaro.fi/", text: isEs ? "Sauna de humo, alojamiento y mar." : isEn ? "Smoke sauna, accommodation and sea." : "Savusauna, majoitus ja meri." },
-    { name: "Storfinnhova Gård", place: "Kemiönsaari", image: photoLibrary.storfinnhova, href: "https://www.storfinnhova.com/", text: isEs ? "Sauna subterránea de granito y glamping." : isEn ? "Underground granite smoke sauna and glamping." : "Maanalainen graniittisavusauna ja glamping." },
-    { name: "Björkholm", place: "Parainen", image: photoLibrary.bjorkholm, href: "https://bjorkholm.johku.com/", text: isEs ? "Cabañas con sauna, barcos y kayak." : isEn ? "Sauna cottages, boats and kayaking." : "Saunamökit, veneet ja melonta." },
-    { name: "Natura Viva", place: "Teijo · Mathildedal", image: photoLibrary.naturaVivaTeijo, href: "https://naturaviva.fi/en_US/forest-hut-matildanjarvi/teijo-rental-shop", text: isEs ? "Kayak, canoa, SUP y bicicleta." : isEn ? "Kayak, canoe, SUP and cycling." : "Kajakki, kanootti, SUP ja pyöräily." },
-    { name: "TuuSeikkailee", place: "Oripää · Auranmaa", href: "https://tuuseikkailee.fi/", text: isEs ? "Fatbike eléctrico, canoas y aventuras en la naturaleza de Oripää." : isEn ? "E-fatbikes, canoes and outdoor adventures around Oripää." : "Sähköfatbiket, kanootit ja luontoelämykset Oripään maisemissa." },
+    { name: "Herrankukkaro", place: "Rymättylä · Naantali", image: photoLibrary.herrankukkaroSauna, href: "https://www.herrankukkaro.fi/", text: isEs ? "Sauna de humo, alojamiento y mar." : isEn ? "Smoke sauna, accommodation and sea." : locale === "de" ? "Rauchsauna, Unterkunft und Meer." : "Savusauna, majoitus ja meri." },
+    { name: "Storfinnhova Gård", place: "Kemiönsaari", image: photoLibrary.storfinnhova, href: "https://www.storfinnhova.com/", text: isEs ? "Sauna subterránea de granito y glamping." : isEn ? "Underground granite smoke sauna and glamping." : locale === "de" ? "Unterirdische Rauchsauna aus Granit und Glamping." : "Maanalainen graniittisavusauna ja glamping." },
+    { name: "Björkholm", place: "Parainen", image: photoLibrary.bjorkholm, href: "https://bjorkholm.johku.com/", text: isEs ? "Cabañas con sauna, barcos y kayak." : isEn ? "Sauna cottages, boats and kayaking." : locale === "de" ? "Sauna-Ferienhäuser, Boote und Kajakfahren." : "Saunamökit, veneet ja melonta." },
+    { name: "Natura Viva", place: "Teijo · Mathildedal", image: photoLibrary.naturaVivaTeijo, href: "https://naturaviva.fi/en_US/forest-hut-matildanjarvi/teijo-rental-shop", text: isEs ? "Kayak, canoa, SUP y bicicleta." : isEn ? "Kayak, canoe, SUP and cycling." : locale === "de" ? "Kajak, Kanu, SUP und Radfahren." : "Kajakki, kanootti, SUP ja pyöräily." },
+    { name: "TuuSeikkailee", place: "Oripää · Auranmaa", href: "https://tuuseikkailee.fi/", text: isEs ? "Fatbike eléctrico, canoas y aventuras en la naturaleza de Oripää." : isEn ? "E-fatbikes, canoes and outdoor adventures around Oripää." : locale === "de" ? "E-Fatbikes, Kanus und Outdoor-Erlebnisse rund um Oripää." : "Sähköfatbiket, kanootit ja luontoelämykset Oripään maisemissa." },
   ];
 
   const pillars = [
     {
       Icon: Sparkles,
-      title: isEs ? "Sauna tradicional y bienestar" : isEn ? "Traditional sauna & wellbeing" : "Savusauna ja hyvinvointi",
-      text: isEs ? "Saunas de humo, agua y descanso." : isEn ? "Smoke sauna, water and a slower rhythm." : "Savusauna, vesi ja rauhallinen suomalainen rytmi.",
+      title: isEs ? "Sauna tradicional y bienestar" : isEn ? "Traditional sauna & wellbeing" : locale === "de" ? "Traditionelle Sauna & Wohlbefinden" : "Savusauna ja hyvinvointi",
+      text: isEs ? "Saunas de humo, agua y descanso." : isEn ? "Smoke sauna, water and a slower rhythm." : locale === "de" ? "Rauchsauna, Wasser und ein langsamerer Rhythmus." : "Savusauna, vesi ja rauhallinen suomalainen rytmi.",
     },
     {
       Icon: Compass,
-      title: isEs ? "Naturaleza, kayak y bicicleta" : isEn ? "Nature, kayaking & cycling" : "Luonto, melonta ja pyöräily",
-      text: isEs ? "Teijo, islas, senderos, kayak y bicicleta." : isEn ? "Teijo, islands, trails, kayaking and cycling." : "Teijo, saaret, reitit, melonta ja pyöräily.",
+      title: isEs ? "Naturaleza, kayak y bicicleta" : isEn ? "Nature, kayaking & cycling" : locale === "de" ? "Natur, Kajakfahren & Radfahren" : "Luonto, melonta ja pyöräily",
+      text: isEs ? "Teijo, islas, senderos, kayak y bicicleta." : isEn ? "Teijo, islands, trails, kayaking and cycling." : locale === "de" ? "Teijo, Inseln, Wege, Kajakfahren und Radfahren." : "Teijo, saaret, reitit, melonta ja pyöräily.",
     },
     {
       Icon: Utensils,
-      title: isEs ? "Gastronomía local y temporada" : isEn ? "Local food & seasonal life" : "Lähiruoka ja vuodenaika",
-      text: isEs ? "Pescado, pan de archipiélago, bayas y pequeños productores." : isEn ? "Fish, archipelago bread, berries and small local producers." : "Kala, saaristolaisleipä, marjat ja pienet paikalliset tuottajat.",
+      title: isEs ? "Gastronomía local y temporada" : isEn ? "Local food & seasonal life" : locale === "de" ? "Regionale Küche & Leben im Jahreslauf" : "Lähiruoka ja vuodenaika",
+      text: isEs ? "Pescado, pan de archipiélago, bayas y pequeños productores." : isEn ? "Fish, archipelago bread, berries and small local producers." : locale === "de" ? "Fisch, Schärenbrot, Beeren und kleine lokale Erzeuger." : "Kala, saaristolaisleipä, marjat ja pienet paikalliset tuottajat.",
     },
   ];
 
@@ -145,15 +145,15 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
               {t.steps.map((step) => <div key={step} className="flex gap-3 rounded-2xl bg-white p-4 shadow-soft"><Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" /><span className="text-sm font-semibold text-slate-700">{step}</span></div>)}
             </div>
           </div>
-          <div className="relative min-h-[380px] overflow-hidden rounded-[2rem]"><Image src={photoLibrary.turkuArchipelagoHouse} alt="" fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-7 text-white"><p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">Turun saaristo</p><p className="mt-2 max-w-xl font-display text-3xl font-bold">{isEs ? "El archipiélago forma parte de la experiencia." : isEn ? "The archipelago is part of the experience." : "Saaristo on osa kokemusta."}</p></div></div>
+          <div className="relative min-h-[380px] overflow-hidden rounded-[2rem]"><Image src={photoLibrary.turkuArchipelagoHouse} alt="" fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-7 text-white"><p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">{isEs ? "Archipiélago de Turku" : isEn ? "Turku Archipelago" : locale === "de" ? "Turkuer Schären" : "Turun saaristo"}</p><p className="mt-2 max-w-xl font-display text-3xl font-bold">{isEs ? "El archipiélago forma parte de la experiencia." : isEn ? "The archipelago is part of the experience." : locale === "de" ? "Die Schären gehören zum Erlebnis dazu." : "Saaristo on osa kokemusta."}</p></div></div>
         </div>
       </section>
 
       <section className="container-narrow py-16 sm:py-24">
-        <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-600">{isEs ? "Proveedores locales" : isEn ? "Local providers" : "Paikalliset palveluntarjoajat"}</p>
-        <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">{isEs ? "De la inspiración al proveedor local" : isEn ? "From inspiration to the local provider" : "Inspiraatiosta suoraan palveluntarjoajalle"}</h2>
+        <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-600">{isEs ? "Proveedores locales" : isEn ? "Local providers" : locale === "de" ? "Lokale Anbieter" : "Paikalliset palveluntarjoajat"}</p>
+        <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">{isEs ? "De la inspiración al proveedor local" : isEn ? "From inspiration to the local provider" : locale === "de" ? "Von der Inspiration zum lokalen Anbieter" : "Inspiraatiosta suoraan palveluntarjoajalle"}</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-          {providers.map((provider) => <article key={provider.name} className="overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-soft">{provider.image ? <div className="relative aspect-[4/3]"><Image src={provider.image} alt={provider.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /></div> : <div className="flex aspect-[4/3] items-center justify-center bg-brand-950 p-6 text-center text-white"><Compass className="h-10 w-10 text-gold-300" /></div>}<div className="p-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-terracotta">{provider.place}</p><h3 className="mt-2 font-display text-xl font-bold text-brand-950">{provider.name}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{provider.text}</p><a href={provider.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{isEs ? "Ir al proveedor" : isEn ? "Visit provider" : "Siirry palveluntarjoajalle"} <ArrowUpRight className="h-4 w-4" /></a></div></article>)}
+          {providers.map((provider) => <article key={provider.name} className="overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-soft">{provider.image ? <div className="relative aspect-[4/3]"><Image src={provider.image} alt={provider.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /></div> : <div className="flex aspect-[4/3] items-center justify-center bg-brand-950 p-6 text-center text-white"><Compass className="h-10 w-10 text-gold-300" /></div>}<div className="p-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-terracotta">{provider.place}</p><h3 className="mt-2 font-display text-xl font-bold text-brand-950">{provider.name}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{provider.text}</p><a href={provider.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{isEs ? "Ir al proveedor" : isEn ? "Visit provider" : locale === "de" ? "Zum Anbieter" : "Siirry palveluntarjoajalle"} <ArrowUpRight className="h-4 w-4" /></a></div></article>)}
         </div>
       </section>
 
@@ -165,7 +165,7 @@ export default async function RuralFinlandPage({ params }: { params: Promise<{ l
       </section>
 
       <section className="container-narrow py-14 text-sm leading-7 text-slate-600 sm:py-20">
-        <p>{isEs ? "cabañas exclusivas con sauna en Finlandia · alquiler de cabañas junto al lago · casas tradicionales del archipiélago finlandés · sauna de humo tradicional · retiro de bienestar y naturaleza · kayak en el Parque Nacional de Teijo · ciclismo por el archipiélago · gastronomía local · eventos de otoño y Navidad" : isEn ? "Private cottages with sauna · lakeside accommodation · traditional archipelago cabins · smoke sauna · nature retreats · Teijo kayaking · archipelago cycling · local food · seasonal events" : "Saunamökit · järvi- ja merenrantamajoitus · saariston mökit · savusaunat · luontoretket · Teijon melonta · saaristopyöräily · lähiruoka · syksyn ja joulun tapahtumat"}</p>
+        <p>{isEs ? "cabañas exclusivas con sauna en Finlandia · alquiler de cabañas junto al lago · casas tradicionales del archipiélago finlandés · sauna de humo tradicional · retiro de bienestar y naturaleza · kayak en el Parque Nacional de Teijo · ciclismo por el archipiélago · gastronomía local · eventos de otoño y Navidad" : isEn ? "Private cottages with sauna · lakeside accommodation · traditional archipelago cabins · smoke sauna · nature retreats · Teijo kayaking · archipelago cycling · local food · seasonal events" : locale === "de" ? "Private Ferienhäuser mit Sauna · Unterkünfte am See · traditionelle Schärenhütten · Rauchsauna · Natur-Retreats · Kajakfahren in Teijo · Radfahren in den Schären · regionale Küche · Veranstaltungen im Jahreslauf" : "Saunamökit · järvi- ja merenrantamajoitus · saariston mökit · savusaunat · luontoretket · Teijon melonta · saaristopyöräily · lähiruoka · syksyn ja joulun tapahtumat"}</p>
       </section>
     </div>
   );

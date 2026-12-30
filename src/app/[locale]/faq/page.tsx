@@ -97,6 +97,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         ))}
       </div>
       <Link href={`/${locale}/destinations`} className="mt-8 inline-flex rounded-full bg-brand-950 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">{c.cta}</Link>
+      <Link href={`/${locale}/photo-credits`} className="ml-3 mt-8 inline-flex rounded-full border border-brand-200 bg-white px-5 py-3 text-sm font-bold text-brand-900 hover:border-brand-400">{locale === "fi" ? "Kuvien lähteet" : locale === "es" ? "Fuentes de imágenes" : locale === "de" ? "Bildquellen" : "Image sources"}</Link>
     </div>
   );
 }

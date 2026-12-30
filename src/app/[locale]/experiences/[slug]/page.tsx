@@ -8,6 +8,7 @@ import { getPublishedExperiences } from "@/lib/public-content";
 import type { Locale } from "@/types";
 import { formatPrice, locales } from "@/lib/utils";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
+import { withUtm } from "@/lib/outbound";
 import ExperienceMap from "@/components/experiences/ExperienceMap";
 
 export const revalidate = 60;
@@ -107,7 +108,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ l
             <div className="mt-6 rounded-2xl bg-brand-50 p-4 text-sm leading-relaxed text-brand-900">{copy.note}</div>
 
             {providerUrl ? (
-              <a href={providerUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-800">
+              <a href={withUtm(providerUrl, "experience-" + experience.slug)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-800">
                 {copy.provider}
               </a>
             ) : (

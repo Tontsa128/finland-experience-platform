@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ? { title: "Elämykset Salossa | Mathildedal, Teijo & Särkisalo", description: "Löydä Salon alueen luonto-, sauna-, saaristo-, maatila-, ruoka-, kulttuuri- ja aktiivielämykset kartalta." }
     : locale === "es"
       ? { title: "Experiencias en Salo | Mathildedal, Teijo y Särkisalo", description: "Descubre naturaleza, sauna, archipiélago, granjas, gastronomía, cultura y actividades en el sur de Salo." }
-      : { title: "Experiences in Salo | Mathildedal, Teijo & Särkisalo", description: "Discover nature, sauna, archipelago, farm, food, culture and active experiences around Salo." };
+      : locale === "de" ? { title: "Erlebnisse in Salo | Mathildedal, Teijo & Särkisalo", description: "Entdecken Sie Natur-, Sauna-, Schären-, Hof-, Kulinarik-, Kultur- und Aktiv-Erlebnisse rund um Salo." } : { title: "Experiences in Salo | Mathildedal, Teijo & Särkisalo", description: "Discover nature, sauna, archipelago, farm, food, culture and active experiences around Salo." };
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "experiences" });
 }
 
@@ -30,7 +30,7 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: locale === "fi" ? "Salon alueen elämykset" : locale === "es" ? "Experiencias en Salo" : "Experiences in Salo",
+    name: locale === "fi" ? "Salon alueen elämykset" : locale === "es" ? "Experiencias en Salo" : locale === "de" ? "Erlebnisse in Salo" : "Experiences in Salo",
     itemListElement: experiences.map((experience, index) => ({
       "@type": "ListItem",
       position: index + 1,

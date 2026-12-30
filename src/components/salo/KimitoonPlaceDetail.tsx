@@ -151,7 +151,8 @@ const content = {
       source: "Información oficial para visitantes",
       sourceText: "Visit Kimitoön",
     }
-  }
+  },
+  de: { back: "Zurück zum Kimitoön-Reiseführer", region: "Kimitoön · Schären", rosala: { title: "Rosala – Inselleben im eigenen Tempo", intro: "Entdecken Sie die Schären von Hiittinen, Rosalas Wikingererbe und Meeresausflüge. Planen Sie Verbindungen im Voraus und bestätigen Sie saisonale Öffnungszeiten direkt beim jeweiligen Anbieter.", imageAlt: "Wikingerzentrum Rosala und Schärenziel", aboutTitle: "Ein Inseldorf mit Wikingererbe", about: "Rosala ist bekannt für sein Wikingerzentrum und die Verbindungen zum Leuchtturm Bengtskär. Es eignet sich für Reisende, die Insellandschaft, lokale Geschichte und einen Tag auf dem Meer verbinden möchten.", highlightsTitle: "Was man in Rosala erleben kann", highlights: [["Wikingerzentrum Rosala", "Entdecken Sie die Wikingerzeit und prüfen Sie Besuchszeiten und Angebote auf der eigenen Website des Zentrums.", "https://rosala.fi/"], ["Meeresausflüge und Bengtskär", "Saisonale Fahrten können Rosala und den Leuchtturm Bengtskär verbinden. Ausflüge hängen von Saison und Wetter ab.", "https://rosala.net/fi/tidtabeller/"], ["Schärenlandschaft", "Nehmen Sie sich Zeit für entspanntes Entdecken und bestätigen Sie, welche Angebote während Ihres Besuchs geöffnet sind.", "https://www.visitkimitoon.fi/fi/"]], travelTitle: "Anreise", travel: "Die Autofähre M/S Aurora verbindet Kasnäs und Långnäs Richtung Rosala ganzjährig. Die Überfahrt dauert etwa 30 Minuten, ist kostenlos und erfordert in der Regel keine Vorbuchung. Das Wikingerzentrum Rosala liegt etwa fünf Kilometer von Långnäs entfernt. Prüfen Sie vor der Reise immer den aktuellen Fahrplan des Betreibers.", ferry: "M/S Aurora – offizielle Fährinformationen", schedule: "Aktuelle Fahrpläne prüfen", booking: "Ausflüge und Besuche", practicalTitle: "Vor der Abreise", practical: ["Prüfen Sie den Fährfahrplan und Hinweise zum Reisetag.", "Bestätigen Sie saisonale Öffnung und Verfügbarkeit für Kreuzfahrten, Wikingerzentrum und andere Angebote.", "Planen Sie Flexibilität für das Wetter ein, besonders bei Meeresausflügen."], source: "Offizielle Besucherinformationen", sourceText: "Visit Kimitoön" }, bengtskar: { title: "Bengtskär – ein Leuchtturm auf offener See", intro: "Der Leuchtturm Bengtskär ist ein bemerkenswertes maritimes Ziel in den äußeren Schären. Die Anreise erfordert einen Bootstransfer, prüfen Sie daher Fahrpläne, Wetter und saisonale Verfügbarkeit vor der Reise.", imageAlt: "Leuchtturm Bengtskär und das offene Meer", aboutTitle: "Leuchtturm, Geschichte und offenes Meer", about: "Bengtskär ist bekannt für seinen hohen Leuchtturm, Ausstellungen und die exponierte Meereslage. Besucherangebote sind saisonal, und Seebedingungen können den Transport beeinflussen.", highlightsTitle: "Was man erleben kann", highlights: [["Der Leuchtturm und seine Geschichte", "Entdecken Sie die Geschichte des Leuchtturms und die Ausstellungen, die bei geöffnetem Standort verfügbar sind.", "https://bengtskar.fi/"], ["Die Bootsfahrt", "Bestätigen Sie Abfahrtsort, Dauer, Verfügbarkeit und Wetterbedingungen beim Ausflugsanbieter.", "https://rosala.net/fi/tidtabeller/"], ["Rosala und Hiittinen", "Verbinden Sie die Fahrt mit dem Wikingerzentrum Rosala oder entdecken Sie Hiittinen, wenn Zeitplan und Verbindungen es erlauben.", "https://rosala.fi/"]], travelTitle: "Planen Sie Ihre Bootsverbindung", travel: "Bengtskär ist nicht mit dem Auto erreichbar; Besucher brauchen einen organisierten Bootstransfer. Abfahrtsorte, Betriebstage und Fahrpläne variieren je nach Saison. Verlassen Sie sich nicht auf alte Fahrplanbilder – prüfen Sie die aktuellen Informationen des Betreibers.", ferry: "Rosala und Bengtskär – Informationen des Betreibers", schedule: "Aktuelle Fahrten und Fahrpläne prüfen", booking: "Direkt beim Betreiber buchen", practicalTitle: "Vor der Abreise", practical: ["Bestätigen Sie Fahrt, Abfahrtsort und Betriebsstatus beim Betreiber.", "Kleiden Sie sich für Wind und wechselhaftes Wetter auf See.", "Prüfen Sie Zugänglichkeit und Einrichtungen auf der offiziellen Website des Ziels."], source: "Offizielle Besucherinformationen", sourceText: "Visit Kimitoön" } }
 } as const;
 
 const ferryUrl = "https://rosala.fi/fi/bilfarjan-ms-aurora/";
@@ -163,19 +164,19 @@ export function KimitoonPlaceDetail({ locale, place }: { locale: Locale; place: 
   const heroImage = place === "rosala" ? photoLibrary.rosalaVikingCentre : "https://www.bengtskar.fi/wp-content/uploads/2024/05/SisselOchFyren-2-1024x512.jpg";
   const galleryPhotos = place === "rosala"
     ? [
-        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-2.jpg", alt: { fi: "Rosalan viikinkikylän historiallinen pihapiiri", en: "The historic setting of Rosala Viking Village", es: "El entorno histórico de la aldea vikinga de Rosala" } },
-        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-8.jpg", alt: { fi: "Rosalan viikinkikylän rakennuksia", en: "Buildings in Rosala Viking Village", es: "Edificios de la aldea vikinga de Rosala" } },
-        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-4.jpg", alt: { fi: "Viikinkikylän miljöö Rosalassa", en: "The Viking village atmosphere in Rosala", es: "El ambiente de la aldea vikinga en Rosala" } },
-        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-5.jpg", alt: { fi: "Rosalan viikinkikeskuksen ulkoalue", en: "Outdoor area at Rosala Viking Centre", es: "Zona exterior del Centro Vikingo de Rosala" } },
+        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-2.jpg", alt: { fi: "Rosalan viikinkikylän historiallinen pihapiiri", en: "The historic setting of Rosala Viking Village", es: "El entorno histórico de la aldea vikinga de Rosala", de: "Das historische Umfeld des Wikingerdorfs Rosala" } },
+        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-8.jpg", alt: { fi: "Rosalan viikinkikylän rakennuksia", en: "Buildings in Rosala Viking Village", es: "Edificios de la aldea vikinga de Rosala", de: "Gebäude im Wikingerdorf Rosala" } },
+        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-4.jpg", alt: { fi: "Viikinkikylän miljöö Rosalassa", en: "The Viking village atmosphere in Rosala", es: "El ambiente de la aldea vikinga en Rosala", de: "Die Atmosphäre des Wikingerdorfs in Rosala" } },
+        { src: "https://rosala.fi/wp-content/uploads/2016/04/rosala-farmansgarden-5.jpg", alt: { fi: "Rosalan viikinkikeskuksen ulkoalue", en: "Outdoor area at Rosala Viking Centre", es: "Zona exterior del Centro Vikingo de Rosala", de: "Außenbereich des Wikingerzentrums Rosala" } },
       ]
     : [
-        { src: "https://www.bengtskar.fi/wp-content/uploads/2024/05/SisselOchFyren-2-1024x512.jpg", alt: { fi: "Bengtskärin majakka ja avomeri", en: "Bengtskär Lighthouse and the open sea", es: "El faro de Bengtskär y el mar abierto" } },
-        { src: "https://www.bengtskar.fi/wp-content/uploads/2018/04/kahvi-ja-pulla.jpg", alt: { fi: "Kahvihetki Bengtskärin majakalla", en: "Coffee break at Bengtskär Lighthouse", es: "Una pausa para tomar café en el faro de Bengtskär" } },
-        { src: "https://www.bengtskar.fi/wp-content/uploads/2018/07/n%C3%A4e-ja-koe.jpg", alt: { fi: "Bengtskärin majakkasaaren nähtävyydet", en: "Sights and experiences on Bengtskär Lighthouse Island", es: "Lugares y experiencias en la isla del faro de Bengtskär" } },
+        { src: "https://www.bengtskar.fi/wp-content/uploads/2024/05/SisselOchFyren-2-1024x512.jpg", alt: { fi: "Bengtskärin majakka ja avomeri", en: "Bengtskär Lighthouse and the open sea", es: "El faro de Bengtskär y el mar abierto", de: "Leuchtturm Bengtskär und das offene Meer" } },
+        { src: "https://www.bengtskar.fi/wp-content/uploads/2018/04/kahvi-ja-pulla.jpg", alt: { fi: "Kahvihetki Bengtskärin majakalla", en: "Coffee break at Bengtskär Lighthouse", es: "Una pausa para tomar café en el faro de Bengtskär", de: "Kaffeepause am Leuchtturm Bengtskär" } },
+        { src: "https://www.bengtskar.fi/wp-content/uploads/2018/07/n%C3%A4e-ja-koe.jpg", alt: { fi: "Bengtskärin majakkasaaren nähtävyydet", en: "Sights and experiences on Bengtskär Lighthouse Island", es: "Lugares y experiencias en la isla del faro de Bengtskär", de: "Sehenswürdigkeiten und Erlebnisse auf der Leuchtturminsel Bengtskär" } },
       ];
   const galleryTitle = place === "rosala"
-    ? (locale === "fi" ? "Kuvia Rosalan viikinkikeskuksesta" : locale === "es" ? "Imágenes del Centro Vikingo de Rosala" : "Rosala Viking Centre gallery")
-    : (locale === "fi" ? "Kuvia Bengtskärin majakalta" : locale === "es" ? "Imágenes del faro de Bengtskär" : "Bengtskär Lighthouse gallery");
+    ? (locale === "fi" ? "Kuvia Rosalan viikinkikeskuksesta" : locale === "es" ? "Imágenes del Centro Vikingo de Rosala" : locale === "de" ? "Galerie des Wikingerzentrums Rosala" : "Rosala Viking Centre gallery")
+    : (locale === "fi" ? "Kuvia Bengtskärin majakalta" : locale === "es" ? "Imágenes del faro de Bengtskär" : locale === "de" ? "Galerie des Leuchtturms Bengtskär" : "Bengtskär Lighthouse gallery");
 
   return (
     <main className="bg-white text-brand-950">
@@ -232,7 +233,7 @@ export function KimitoonPlaceDetail({ locale, place }: { locale: Locale; place: 
             <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">{galleryTitle}</h2>
           </div>
           <a href={place === "rosala" ? "https://rosala.fi/en/galleri/" : "https://www.bengtskar.fi/en/photo-gallery/"} target="_blank" rel="noreferrer" className="font-semibold text-brand-800 underline underline-offset-4">
-            {locale === "fi" ? "Katso palveluntarjoajan kuvagalleria" : locale === "es" ? "Ver la galería oficial" : "View the provider's photo gallery"} ↗
+            {locale === "fi" ? "Katso palveluntarjoajan kuvagalleria" : locale === "es" ? "Ver la galería oficial" : locale === "de" ? "Fotogalerie des Anbieters ansehen" : "View the provider's photo gallery"} ↗
           </a>
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -253,8 +254,8 @@ export function KimitoonPlaceDetail({ locale, place }: { locale: Locale; place: 
             <p className="text-sm font-semibold text-brand-700">{t.source}</p>
             <p className="mt-1 text-slate-700">
               {place === "rosala"
-                ? locale === "fi" ? "Pääkuva: Rosala & Bengtskär Booking Office / Rosalan Viikinkikeskus" : locale === "es" ? "Imagen principal: Rosala & Bengtskär Booking Office / Centro Vikingo de Rosala" : "Hero photo: Rosala & Bengtskär Booking Office / Rosala Viking Centre"
-                : locale === "fi" ? "Pääkuva: Bengtskärin majakka" : locale === "es" ? "Imagen principal: Faro de Bengtskär" : "Hero photo: Bengtskär Lighthouse"}
+                ? locale === "fi" ? "Pääkuva: Rosala & Bengtskär Booking Office / Rosalan Viikinkikeskus" : locale === "es" ? "Imagen principal: Rosala & Bengtskär Booking Office / Centro Vikingo de Rosala" : locale === "de" ? "Hauptfoto: Rosala & Bengtskär Booking Office / Wikingerzentrum Rosala" : "Hero photo: Rosala & Bengtskär Booking Office / Rosala Viking Centre"
+                : locale === "fi" ? "Pääkuva: Bengtskärin majakka" : locale === "es" ? "Imagen principal: Faro de Bengtskär" : locale === "de" ? "Hauptfoto: Leuchtturm Bengtskär" : "Hero photo: Bengtskär Lighthouse"}
             </p>
           </div>
           <div className="flex flex-wrap gap-4">

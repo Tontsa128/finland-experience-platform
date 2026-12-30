@@ -25,7 +25,7 @@ export function buildLocalizedMetadata(input: {
   const canonical = localizedUrl(locale, path);
   // Every indexable page gets a social preview image, even when the page
   // does not supply its own. The hero archipelago slide ships with the site.
-  const image = input.image || siteUrl + "/images/hero/archipelago.svg";
+  const image = input.image || siteUrl + "/opengraph-image";
 
   return {
     title,

@@ -151,7 +151,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       locales.map((locale) => entry("providers/naantali-" + provider.id, locale, "monthly", 0.6, provider.image ? [provider.image] : undefined)),
     ),
     ...placeDetails.flatMap((place) => locales.map((locale) => entry("places/" + place.slug, locale, "monthly", 0.65, [place.image]))),
-    ...varsinaissuomiEvents.flatMap((event) => locales.map((locale) => entry("events/" + event.id, locale, "weekly", 0.6))),
+    ...varsinaissuomiEvents
+      .filter((event) => (event.end ?? event.start) >= new Date().toISOString().slice(0, 10))
+      .flatMap((event) => locales.map((locale) => ({ ...entry("events/" + event.id, locale, "weekly", 0.6), lastModified: new Date(event.start) }))),
     ...caravanPlaces.flatMap((place) => locales.map((locale) => entry("caravan/" + caravanSlug(place.name), locale, "monthly", 0.6, place.imageUrl ? [place.imageUrl] : undefined))),
   ];
 

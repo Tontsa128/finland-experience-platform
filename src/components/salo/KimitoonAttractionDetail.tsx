@@ -351,6 +351,113 @@ const content: LocalizedContent<Record<KimitoonAttraction, AttractionCopy>> = {
       sourceTitle: "Foto y fuente de contenido: Visit Kimitoön",
       sourceUrl: "https://www.visitkimitoon.fi/en/destinations/oro-fortress-island/"
     }
+  },
+  de: {
+    taalintehdas: {
+      title: "Dalsbruk – ein Hüttendorf am Meer",
+      intro: "Dalsbruk verbindet ein historisches Hüttenumfeld, einen Gästehafen und Schärenangebote. Entdecken Sie Uferpromenade und Dorf in aller Ruhe, zu Fuß, mit dem Rad oder mit dem Boot.",
+      image: "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2024/07/dalsbruk-gasthamn1-1-760x507.jpg",
+      imageAlt: "Gästehafen Dalsbruk und historisches Uferdorf",
+      aboutTitle: "Industrieerbe und Hafenleben",
+      about: "Dalsbruk ist ein historisches Hüttendorf im Süden von Kimitoön. Sein maritimes Zentrum, Industrieerbe und Gästehafen bilden ein gut erreichbares Ziel, an dem lokale Geschichte auf heutiges Inselleben trifft.",
+      highlightsTitle: "Dalsbruk entdecken",
+      highlights: [
+        { title: "Das historische Dorf", description: "Entdecken Sie das ehemalige Hüttengelände, historische Gebäude und das Ufer auf eigene Faust oder mit einem lokalen Guide.", url: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/", linkLabel: "Visit Kimitoön – Sehenswürdigkeiten" },
+        { title: "Gästehafen Dalsbruk", description: "Zu den Hafenangeboten gehören Strom, Wasser, Abfallentsorgung sowie Duschen, Sauna und Wäscherei. Bestätigen Sie die saisonale Verfügbarkeit vor der Ankunft.", url: "https://www.visitkimitoon.fi/", linkLabel: "Hafeninformationen" },
+        { title: "Stall’s Bar & Food", description: "Restaurant und Veranstaltungsort in einem historischen Lagerhaus am Hafen. Prüfen Sie Menüs, Öffnungszeiten und Veranstaltungen beim Betreiber.", url: "https://www.visitkimitoon.fi/fi/kohteet/stalls-bar-food-2/", linkLabel: "Restaurantinformationen" }
+      ],
+      practicalTitle: "Vor Ihrem Besuch",
+      practical: ["Hafenangebote und Besucherinformationen sind saisonal.", "Prüfen Sie aktuelle Restaurant-Öffnungszeiten und Veranstaltungsdetails vor der Reise.", "Dalsbruk ist ein bequemer Stopp auf einer größeren Kimitoön-Tour."],
+      officialTitle: "Offizieller regionaler Reiseführer",
+      officialUrl: "https://www.visitkimitoon.fi/en/",
+      officialLabel: "Visit Kimitoön entdecken",
+      sourceTitle: "Foto- und Inhaltsquelle: Visit Kimitoön",
+      sourceUrl: "https://www.visitkimitoon.fi/"
+    },
+    kasnas: {
+      title: "Kasnäs – Tor zu den äußeren Schären",
+      intro: "Kasnäs ist eine maritime Basis an der Südspitze von Kimitoön. Hafen, Unterkünfte, Spa und Bootsverbindungen machen es zum natürlichen Ausgangspunkt für Fahrten nach Örö und zu den äußeren Inseln.",
+      image: "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2024/07/Kasnas-gasthamn-760x507.jpg",
+      imageAlt: "Gästehafen Kasnäs und Schärenlandschaft",
+      aboutTitle: "Angebote und Verbindungen am Meer",
+      about: "Das familiengeführte Spa Hotel Kasnäs bietet Hotel, Spa, Restaurant, Lebensmittelgeschäft, Wohnmobilbereich und Gästehafen. Kasnäs ist außerdem ein wichtiger Abfahrtsort für Linien- und Charterboote in die äußeren Schären.",
+      highlightsTitle: "Angebote und Erlebnisse in Kasnäs",
+      highlights: [
+        { title: "Spa Hotel Kasnäs", description: "Hotel und Spa mit Innen- und Außenpools. Das Restaurant serviert Mittagessen im Schärenstil und À-la-carte-Gerichte; bestätigen Sie aktuelle Angebote und Reservierungen direkt beim Hotel.", url: "https://kasnas.com/", linkLabel: "Website von Hotel und Spa" },
+        { title: "Gästehafen", description: "Der Hafen dient Gastbooten und ist ein wichtiger Abfahrtsort in die Schären. Prüfen Sie aktuelle Einrichtungen und Ankunftsinformationen vor der Reise.", url: "https://www.visitkimitoon.fi/", linkLabel: "Informationen zum Gästehafen" },
+        { title: "Verbindungen nach Örö", description: "Boote zur Festungsinsel Örö fahren ab Kasnäs. Die Überfahrt dauert je nach Schiff und Verbindung etwa 30–60 Minuten.", url: "https://www.visitoro.fi/en/visit/arrival/", linkLabel: "So erreichen Sie Örö" }
+      ],
+      practicalTitle: "Planen Sie Ihren Besuch",
+      practical: ["Kasnäs ist ein wichtiger Umsteigepunkt für Bootsverbindungen in die äußeren Schären.", "Angebote, Fahrpläne und Buchungsregeln auf Örö variieren je nach Saison.", "Prüfen Sie Spa-, Restaurant- und Unterkunftsverfügbarkeit direkt beim jeweiligen Anbieter."],
+      officialTitle: "Website des Anbieters",
+      officialUrl: "https://kasnas.com/",
+      officialLabel: "Spa Hotel Kasnäs entdecken",
+      sourceTitle: "Foto- und Inhaltsquelle: Visit Kimitoön",
+      sourceUrl: "https://www.visitkimitoon.fi/en/destinations/hotel-kasnas/"
+    },
+    soderlangvik: {
+      title: "Gut Söderlångvik – Kunst, Apfelgärten und Schärennatur",
+      intro: "Söderlångvik ist ein Gutshof, auf dem die persönliche Geschichte von Amos Anderson, Kunst, Apfelgärten und maritime Natur zu einem abwechslungsreichen Besuchserlebnis zusammenkommen.",
+      image: "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2023/03/sloderlangvik-museum2-760x507.jpg",
+      imageAlt: "Historisches Interieur des Guts Söderlångvik",
+      aboutTitle: "Von Amos Andersons Sommersitz zum Kulturziel",
+      about: "Amos Anderson kaufte das Gut 1927 als Sommersitz. Seit 1965 ist das Hauptgebäude als Kunst- und personenhistorisches Museum öffentlich zugänglich. Zum Gut gehören außerdem Apfelgärten, Naturwege, Restaurant- und Hofladenangebote sowie Veranstaltungen.",
+      highlightsTitle: "Erlebnisse auf dem Gut",
+      highlights: [
+        { title: "Museum und Kunstausstellungen", description: "Entdecken Sie Amos Andersons Leben und die jährlich erneuerte Kunstausstellung. Prüfen Sie Besuchstermine und Ausstellungsdetails auf der eigenen Website des Guts.", url: "https://soderlangvik.fi/", linkLabel: "Museums- und Besucherinformationen" },
+        { title: "Amos Krog", description: "Das Gutrestaurant serviert Mittagessen und Gebäck aus regionalen und gutseigenen Zutaten. Öffnungszeiten und Saisonangebote variieren.", url: "https://soderlangvik.fi/", linkLabel: "Aktuelle Restaurantinformationen" },
+        { title: "Apfelgärten und Naturwege", description: "Entdecken Sie die Gärten und mehrere Naturwege rund um das Gut. Folgen Sie den örtlichen Schildern und achten Sie auf Routenänderungen.", url: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/soderlangvik/", linkLabel: "Ziel- und Routeninformationen" }
+      ],
+      practicalTitle: "Vor Ihrem Besuch",
+      practical: ["Öffnungszeiten von Museum, Restaurant und Hofladen variieren je nach Saison.", "Der Apfeltag findet in der Erntezeit statt; Termine werden jährlich bestätigt.", "Das Gut ist auch übers Meer erreichbar, Bootsverbindungen erfordern jedoch separate Planung."],
+      officialTitle: "Offizielle Website des Guts",
+      officialUrl: "https://soderlangvik.fi/",
+      officialLabel: "Söderlångvik entdecken",
+      sourceTitle: "Foto- und Inhaltsquelle: Visit Kimitoön",
+      sourceUrl: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/soderlangvik/"
+    },
+    sagalund: {
+      title: "Sagalund – lebendiges Geschichtsmuseum und Garten in Kimito",
+      intro: "In Sagalund wird lokale Geschichte in historischen Gebäuden, Gärten und Kulturangeboten für Kinder lebendig. Ein lohnender Stopp für Familien und Geschichtsinteressierte.",
+      image: "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2023/05/sagalund30-760x507.jpg",
+      imageAlt: "Historisches Gebäude und Garten des Museums Sagalund",
+      aboutTitle: "Finnlands erstes Freilichtmuseum",
+      about: "Sagalund wurde 1910 von Nils Oskar Jansson gegründet. Mehr als zwanzig historische Gebäude wurden aus verschiedenen Teilen Kimitoöns auf das Museumsgelände versetzt. Der Ort verbindet Heimatmuseum, Kinderkulturzentrum und Garten. Das Hauptgebäude Sagalundgården dient auch über die Sommermuseumssaison hinaus.",
+      highlightsTitle: "Was man in Sagalund erleben kann",
+      highlights: [
+        { title: "Historische Gebäude", description: "Entdecken Sie Gebäude aus verschiedenen Epochen und lernen Sie die lokale Inselgeschichte kennen. Das Freilichtmuseum hat saisonale Öffnungszeiten.", url: "https://sagalund.fi/", linkLabel: "Offizielle Museumswebsite" },
+        { title: "Garten und Kinderkultur", description: "Der Garten bewahrt historische Pflanzen und Rosen. Kinderprogramme machen Kulturerbe und Umwelt lebendig.", url: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/museums-and-historical-sites/sagalund/", linkLabel: "Besucherführer Sagalund" },
+        { title: "Café Adèle und Museumsshop", description: "Besucher können im Café Adèle Mittagessen und Gebäck genießen und im Museumsshop stöbern. Bestätigen Sie Öffnungszeiten direkt bei Sagalund.", url: "https://sagalund.fi/", linkLabel: "Café- und Shopinformationen" }
+      ],
+      practicalTitle: "Planen Sie Ihren Besuch",
+      practical: ["Das Museumsgelände öffnet im Sommer; Angebote im Hauptgebäude gehen über die Sommersaison hinaus.", "Bestätigen Sie Öffnungszeiten, Führungen und Gruppenbesuche im Voraus.", "Das Museum liegt nahe dem Zentrum von Kimito."],
+      officialTitle: "Offizielle Museumswebsite",
+      officialUrl: "https://sagalund.fi/",
+      officialLabel: "Sagalund entdecken",
+      sourceTitle: "Foto- und Inhaltsquelle: Visit Kimitoön",
+      sourceUrl: "https://www.visitkimitoon.fi/en/see-and-experience/attractions/museums-and-historical-sites/sagalund/"
+    },
+    oro: {
+      title: "Festungsinsel Örö – Militärgeschichte und seltene Schärennatur",
+      intro: "Örö verbindet die Natur des Nationalparks Schärenmeer mit der Geschichte der Küstenverteidigung. Diese ehemalige Militärinsel bietet Wanderwege, historische Befestigungen, Unterkünfte und Hafenangebote.",
+      image: "https://www.visitkimitoon.fi/wp-content/uploads/sites/2/2024/07/oro-flygbilder6-760x427.jpg",
+      imageAlt: "Luftaufnahme der Festungsinsel Örö",
+      aboutTitle: "Von der geschlossenen Militärinsel zum Besucherziel",
+      about: "Örö liegt im Nationalpark Schärenmeer. Seine Geschichte zeigt sich in Kasernen, Küstenartillerie und Befestigungen. Die Insel ist außerdem ein wichtiges Naturziel mit seltenen Arten und Lebensräumen. Zu den Besucherangeboten gehören Gästehafen, Restaurants, Saunen und verschiedene Unterkunftsarten.",
+      highlightsTitle: "Höhepunkte von Örö",
+      highlights: [
+        { title: "Festungsgeschichte und Führungen", description: "Entdecken Sie Kasernen, Artillerie und Verteidigungsstellungen. Prüfen Sie Führungstermine und Verfügbarkeit bei Visit ÖRÖ.", url: "https://www.visitkimitoon.fi/en/destinations/oro-fortress-island/", linkLabel: "Reiseführer Örö" },
+        { title: "Naturwege und Meereslandschaften", description: "Örös Landschaften umfassen Ufer, Wiesen und Wälder. Bleiben Sie auf markierten Wegen und folgen Sie den Schutzhinweisen des Nationalparks.", url: "https://www.visitoro.fi/en/", linkLabel: "Visit ÖRÖ – Besucherinformationen" },
+        { title: "Unterkunft und Gästehafen", description: "Die Insel bietet Hotelzimmer, weitere Unterkünfte und einen Gästehafen mit rund 80 Liegeplätzen. Prüfen Sie Verfügbarkeit und Hafenangebote direkt beim Betreiber.", url: "https://www.visitoro.fi/satama/", linkLabel: "Hafeninformationen" }
+      ],
+      practicalTitle: "Anreise",
+      practical: ["Örö erreicht man übers Meer; Privatautos können nicht auf die Insel.", "Passagier- und Charterverbindungen fahren ab Kasnäs; die Überfahrt dauert etwa 30–60 Minuten.", "Prüfen Sie Fahrpläne, Wetterregeln, Unterkünfte und Saisonangebote vor der Reise."],
+      officialTitle: "Offizielle Insel-Website",
+      officialUrl: "https://www.visitoro.fi/en/",
+      officialLabel: "Besuch auf Örö planen",
+      sourceTitle: "Foto- und Inhaltsquelle: Visit Kimitoön",
+      sourceUrl: "https://www.visitkimitoon.fi/en/destinations/oro-fortress-island/"
+    }
   }
 };
 
@@ -367,7 +474,8 @@ export function KimitoonAttractionDetail({ locale, place }: { locale: Locale; pl
   const labelCopy = {
     fi: { region: "Kemiö ja Kemiönsaari · Saaristo", back: "Takaisin Kemiönsaaren oppaaseen", direct: "Siirry palveluntarjoajalle", read: "Lue lisää", source: "Lähde ja kuvatiedot", location: "Sijainti ja kartta", map: "Avaa sijainti kartalla" },
     en: { region: "Kimito and Kimitoön · Archipelago", back: "Back to the Kimitoön guide", direct: "Visit the provider", read: "Read more", source: "Source and image credits", location: "Location and map", map: "Open location in map" },
-    es: { region: "Kimito y Kimitoön · Archipiélago", back: "Volver a la guía de Kimitoön", direct: "Visitar al proveedor", read: "Más información", source: "Fuente y créditos de imagen", location: "Ubicación y mapa", map: "Abrir ubicación en el mapa" }
+    es: { region: "Kimito y Kimitoön · Archipiélago", back: "Volver a la guía de Kimitoön", direct: "Visitar al proveedor", read: "Más información", source: "Fuente y créditos de imagen", location: "Ubicación y mapa", map: "Abrir ubicación en el mapa" },
+    de: { region: "Kimito und Kimitoön · Schären", back: "Zurück zum Kimitoön-Reiseführer", direct: "Zum Anbieter", read: "Mehr erfahren", source: "Quelle und Bildnachweise", location: "Lage und Karte", map: "Lage auf der Karte öffnen" }
   };
   const labels = localized(labelCopy, locale) ?? labelCopy.en;
 

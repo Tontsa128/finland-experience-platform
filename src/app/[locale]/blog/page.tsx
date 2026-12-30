@@ -6,7 +6,6 @@ import { getPublishedBlogPosts } from "@/lib/public-content";
 import type { Locale } from "@/types";
 import type { Metadata } from "next";
 import { buildLocalizedMetadata } from "@/lib/seo";
-import { allowDemoFallback } from "@/lib/utils";
 import { photoLibrary } from "@/lib/photo-library";
 
 const editorialImages = [
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ? { title: "Matkainspiraatio Suomeen | Finland Experience", description: "Matkatarinoita mökeistä, saunasta, saaristosta, luonnosta, ruoasta ja suomalaisesta elämästä." }
     : locale === "es"
       ? { title: "Inspiración para viajar a Finlandia | Finland Experience", description: "Historias sobre cabañas, saunas, archipiélago, naturaleza, gastronomía y vida local finlandesa." }
-      : { title: "Finland Travel Inspiration | Finland Experience", description: "Stories about cottages, sauna, archipelago, nature, food and authentic Finnish life." };
+      : locale === "de" ? { title: "Reiseinspiration für Finnland | Finland Experience", description: "Geschichten über Ferienhäuser, Sauna, Schären, Natur, Küche und authentisches finnisches Leben." } : { title: "Finland Travel Inspiration | Finland Experience", description: "Stories about cottages, sauna, archipelago, nature, food and authentic Finnish life." };
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "blog" });
 }
 
@@ -30,7 +29,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   const cmsPosts = await getPublishedBlogPosts();
-  const posts = cmsPosts.length || !allowDemoFallback ? cmsPosts : fallbackPosts;
+  const posts = [...cmsPosts, ...fallbackPosts.filter((f) => !cmsPosts.some((c) => c.slug === f.slug))];
 
   const copy =
     locale === "fi"
@@ -57,7 +56,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             dreamCta: "Empieza tu verano",
             read: "Leer historia",
           }
-        : {
+        : locale === "de" ? { eyebrow: "Der finnische Sommer beginnt hier", title: "Geschichten, bei denen Sie am liebsten gleich die Tasche packen.", intro: "Ferienhaustage, Saunaabende, Schärenstraßen und Nächte, in denen die Sonne fast vergisst unterzugehen. Finden Sie Ihren eigenen Weg, Finnland zu erleben.", latest: "Inspiration für Ihre nächste Reise", latestIntro: "Planen Sie nicht jede Stunde. Finden Sie zuerst das Gefühl, das Sie mit nach Hause nehmen möchten.", dream: "Was wäre, wenn Sie diesen Sommer nicht nur nach Finnland reisen – sondern ein paar Tage wie ein Finne leben würden?", dreamText: "Ein Morgen am See. Kaffee auf dem Steg. Sauna vor dem Schwimmen. Und ein Licht, das scheinbar nie endet.", dreamCta: "Sommerreise beginnen", read: "Geschichte lesen" } : {
             eyebrow: "Finnish summer starts here",
             title: "Stories that make you want to pack your bag.",
             intro: "Cottages, sauna evenings, archipelago roads and nights when the sun almost forgets to set. Find your way to experience Finland.",
@@ -121,7 +120,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                 </div>
                 <div className="p-7 sm:p-8">
                   <p className={index === 0 ? "text-xs font-semibold uppercase tracking-[0.16em] text-gold-300" : "text-xs font-semibold uppercase tracking-[0.16em] text-brand-600"}>
-                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-IE") : ""}
+                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-IE") : ""}
                   </p>
                   <h2 className={index === 0 ? "mt-3 font-display text-3xl font-bold sm:text-4xl" : "mt-3 font-display text-2xl font-bold text-brand-950"}>
                     {getLocalized(post.title, locale)}
@@ -141,13 +140,13 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           <div className="rounded-[2rem] border border-dashed border-slate-300 bg-brand-50 p-10 text-center">
             <Compass className="mx-auto h-8 w-8 text-brand-700" />
             <h2 className="mt-4 font-display text-2xl font-bold text-brand-950">
-              {locale === "fi" ? "Uusia tarinoita on tulossa." : locale === "es" ? "Pronto habrá nuevas historias." : "New stories are coming soon."}
+              {locale === "fi" ? "Uusia tarinoita on tulossa." : locale === "es" ? "Pronto habrá nuevas historias." : locale === "de" ? "Neue Geschichten sind bald da." : "New stories are coming soon."}
             </h2>
             <p className="mx-auto mt-3 max-w-xl leading-7 text-slate-600">
-              {locale === "fi" ? "Tutustu sillä välin kohteisiin ja löydä oma tapasi kokea Suomi." : locale === "es" ? "Mientras tanto, descubre los destinos y encuentra tu propia manera de vivir Finlandia." : "In the meantime, explore the destinations and find your own way to experience Finland."}
+              {locale === "fi" ? "Tutustu sillä välin kohteisiin ja löydä oma tapasi kokea Suomi." : locale === "es" ? "Mientras tanto, descubre los destinos y encuentra tu propia manera de vivir Finlandia." : locale === "de" ? "Entdecken Sie in der Zwischenzeit die Reiseziele und finden Sie Ihren eigenen Weg, Finnland zu erleben." : "In the meantime, explore the destinations and find your own way to experience Finland."}
             </p>
             <Link href={`/${locale}/destinations`} className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-950 px-6 py-3.5 text-sm font-bold text-white">
-              {locale === "fi" ? "Löydä kohteet" : locale === "es" ? "Descubrir destinos" : "Explore destinations"}<ArrowRight className="h-4 w-4" />
+              {locale === "fi" ? "Löydä kohteet" : locale === "es" ? "Descubrir destinos" : locale === "de" ? "Reiseziele entdecken" : "Explore destinations"}<ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         )}

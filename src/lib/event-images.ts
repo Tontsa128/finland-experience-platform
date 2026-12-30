@@ -50,7 +50,6 @@ export const curatedEventImages: Record<string, EventImageResolution> = {
   // Venue / place images already credited in photo-library.ts
   "ghost-museum": venue(photoLibrary.mathildedalVillage, "Kotivalo · CC BY-SA 3.0 — Mathildedal"),
   "ghost-museum-november": venue(photoLibrary.mathildedalVillage, "Kotivalo · CC BY-SA 3.0 — Mathildedal"),
-  "mathildedal-reflection": venue(photoLibrary.mathildedalHarbour, "Kotivalo · CC BY-SA 4.0 — Mathildedal harbour"),
   "new-year": venue(photoLibrary.mathildedalHarbour, "Kotivalo · CC BY-SA 4.0 — Mathildedal harbour"),
   "mathildedal-christmas-1": venue(photoLibrary.mathildedalChristmas, "Visit Mathildedal — Mathildedal ironworks"),
   "mathildedal-christmas-2": venue(photoLibrary.mathildedalChristmas, "Visit Mathildedal — Mathildedal ironworks"),
@@ -109,7 +108,7 @@ const venueImageRules: Array<{ match: RegExp; resolution: EventImageResolution }
   { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
   { match: /naantalin kylpylä|naantali spa/i, resolution: curatedEventImages["neon-2"] },
   { match: /naantali/i, resolution: venue(photoLibrary.naantaliOldTown, "Tatu Kosonen · CC BY-SA 4.0 — Naantali Old Town") },
-  { match: /turku|fuuga|sigyn|linnanpuisto|paavo nurmen|vanha suurtori/i, resolution: venue(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku") },
+  { match: /fuuga|sigyn|paavo nurmen|vanha suurtori|aurajoen|aura river/i, resolution: venue(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku") },
   { match: /mathildedal|mathildan marina/i, resolution: venue(photoLibrary.mathildedalHarbour, "Kotivalo · CC BY-SA 4.0 — Mathildedal harbour") },
   { match: /kemiönsaari|taalintehdas|kasnäs|villa lande/i, resolution: venue(photoLibrary.dalsbrukIronworks, "Teollisuusperintöreitti — Dalsbruk ironworks") },
   { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
@@ -140,10 +139,17 @@ export function resolveEventImage(event: EventLike): EventImageResolution {
   }
   const generics = ["/images/hero/archipelago.svg", "/images/hero/cabin.svg", "/images/hero/food.svg", "/images/hero/marina.svg", "/images/hero/sauna.svg"];
   const seed = Array.from(event.id ?? event.location ?? "").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  const categoryGenerics: Record<string, string[]> = {
+    christmas: ["/images/hero/aurora.svg", "/images/hero/sauna.svg"],
+    "new-year": ["/images/hero/aurora.svg", "/images/hero/marina.svg"],
+    food: ["/images/hero/marina.svg", "/images/hero/food.svg"],
+    sport: ["/images/hero/cabin.svg", "/images/hero/sauna.svg"],
+  };
+  const pool = event.category ? categoryGenerics[event.category] : undefined;
   return {
-    image: event.category === "culture" || !event.category
-      ? generics[seed % generics.length]
-      : genericEventImages[event.category] ?? genericEventImages.default,
+    image: pool
+      ? pool[(seed + (event.category?.length ?? 0)) % pool.length]
+      : generics[seed % generics.length],
     isGeneric: true,
   };
 }

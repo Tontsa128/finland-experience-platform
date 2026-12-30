@@ -9,21 +9,22 @@ const labels = {
   fi: { tourism: "Matkailuinfo", sight: "Nähtävyys", stay: "Majoitus", experience: "Elämys", nature: "Saaristo & luonto", food: "Ruoka", price: "Hinta", visit: "Siirry palveluntarjoajalle", guide: "Avaa virallinen opas" },
   es: { tourism: "Turismo", sight: "Lugar de interés", stay: "Alojamiento", experience: "Experiencia", nature: "Archipiélago y naturaleza", food: "Gastronomía", price: "Precio", visit: "Ir al proveedor", guide: "Abrir guía oficial" },
   en: { tourism: "Tourism", sight: "Sight", stay: "Accommodation", experience: "Experience", nature: "Archipelago & nature", food: "Food", price: "Price", visit: "Visit provider", guide: "Open official guide" },
+  de: { tourism: "Tourismus", sight: "Sehenswürdigkeit", stay: "Unterkunft", experience: "Erlebnis", nature: "Schären & Natur", food: "Küche", price: "Preis", visit: "Zum Anbieter", guide: "Offiziellen Reiseführer öffnen" },
 } as const;
 
 export function NaantaliDirectory({ locale }: { locale: Locale }) {
   const l = localized(labels, locale) ?? labels.en;
-  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
+  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : locale === "de" ? "Foto:" : "Photo:";
   return (
     <section className="bg-brand-50 py-16 sm:py-24">
       <div className="container-narrow">
         <div className="mb-10 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-terracotta">Naantali · saaristo</p>
           <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">
-            {locale === "fi" ? "Löydä Naantalin paikat ja palvelut" : locale === "es" ? "Descubre Naantali y sus proveedores" : "Discover Naantali and its providers"}
+            {locale === "fi" ? "Löydä Naantalin paikat ja palvelut" : locale === "es" ? "Descubre Naantali y sus proveedores" : locale === "de" ? "Naantali und seine Anbieter entdecken" : "Discover Naantali and its providers"}
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            {locale === "fi" ? "Inspiraatio ensin. Kun löydät kiinnostavan paikan, siirryt suoraan palveluntarjoajan tai Visit Naantalin omalle sivulle. Emme ota varausta tai maksua täällä." : locale === "es" ? "Primero la inspiración. Cuando encuentres un lugar que te interese, continúa directamente al proveedor o a Visit Naantali. No gestionamos reservas ni pagos aquí." : "Inspiration first. When you find a place you like, continue directly to the provider or Visit Naantali. We do not take bookings or payments here."}
+            {locale === "fi" ? "Inspiraatio ensin. Kun löydät kiinnostavan paikan, siirryt suoraan palveluntarjoajan tai Visit Naantalin omalle sivulle. Emme ota varausta tai maksua täällä." : locale === "es" ? "Primero la inspiración. Cuando encuentres un lugar que te interese, continúa directamente al proveedor o a Visit Naantali. No gestionamos reservas ni pagos aquí." : locale === "de" ? "Zuerst die Inspiration. Wenn Sie einen Ort finden, der Ihnen gefällt, gehen Sie direkt weiter zum Anbieter oder zu Visit Naantali. Wir nehmen hier keine Buchungen oder Zahlungen entgegen." : "Inspiration first. When you find a place you like, continue directly to the provider or Visit Naantali. We do not take bookings or payments here."}
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

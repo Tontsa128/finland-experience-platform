@@ -27,3 +27,13 @@ test("isSafeUrlOrPath accepts internal paths and HTTP(S) URLs only", () => {
   assert.equal(isSafeUrlOrPath("javascript:alert(1)"), false);
   assert.equal(isSafeUrlOrPath("//evil.example"), false);
 });
+
+import { withUtm } from "@/lib/outbound";
+
+test("withUtm adds referral parameters and preserves existing ones", () => {
+  const url = withUtm("https://provider.example.invalid/book?x=1", "event-test");
+  assert.match(url, /utm_source=finland-experience/);
+  assert.match(url, /utm_campaign=event-test/);
+  assert.match(url, /x=1/);
+  assert.equal(withUtm("not a url", "x"), "not a url");
+});

@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!locales.includes(rawLocale as Locale)) return {};
   const locale = rawLocale as Locale;
   const t = copy[locale] ?? copy.en;
-  return buildLocalizedMetadata({ locale, title: t.title, description: t.lead, path: "destinations/teijon-ruukkikyla", image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Teijon_kirkko_ja_kartano_vanha.jpg" });
+  return buildLocalizedMetadata({ locale, title: t.title, description: t.lead, path: "destinations/teijon-ruukkikyla", image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Teijon_kirkko_ja_kartano_vanha.jpg?width=1280" });
 }
 
 export default async function TeijoIronworksVillagePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -58,7 +58,7 @@ export default async function TeijoIronworksVillagePage({ params }: { params: Pr
   return (
     <div className="bg-white">
       <section className="relative isolate overflow-hidden bg-stone-900">
-        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Teijon_kirkko_ja_kartano_vanha.jpg" alt={t.title} className="absolute inset-0 h-full w-full object-cover opacity-70" />
+        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Teijon_kirkko_ja_kartano_vanha.jpg?width=1280" alt={t.title} className="absolute inset-0 h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
         <div className="container-narrow relative flex min-h-[60vh] items-end py-16 text-white sm:min-h-[68vh] sm:py-20">
           <div className="max-w-4xl">

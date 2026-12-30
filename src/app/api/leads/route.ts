@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, requestKey } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase";
 import { firstValidHttpUrl } from "@/lib/utils";
+import { notifyOwner } from "@/lib/notify";
 
-const locales = new Set(["fi","es","en"]);
+const locales = new Set(["fi","es","en","de"]);
 const leadTypes = new Set(["inquiry","booking_redirect","planner","concierge"]);
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
         .eq("id", propertyId)
         .eq("status", "published")
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
       if (!property) return NextResponse.json({ error: "Property not found." }, { status: 404 });
     }
     if (experienceId !== null) {
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
         .eq("id", experienceId)
         .eq("status", "published")
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
       if (!experience) return NextResponse.json({ error: "Experience not found." }, { status: 404 });
     }
 
@@ -83,7 +84,7 @@ export async function POST(request: NextRequest) {
         .eq("provider_id", providerId)
         .eq("property_id", propertyId)
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
       if (!link) return NextResponse.json({ error: "Provider is not linked to this property." }, { status: 400 });
     }
 
@@ -94,7 +95,7 @@ export async function POST(request: NextRequest) {
         .eq("provider_id", providerId)
         .eq("experience_id", experienceId)
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
       if (!link) return NextResponse.json({ error: "Provider is not linked to this experience." }, { status: 400 });
     }
 
@@ -107,7 +108,7 @@ export async function POST(request: NextRequest) {
         .eq("active", true)
         .eq("verified", true)
         .maybeSingle();
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
       if (!provider) return NextResponse.json({ error: "Provider not found." }, { status: 404 });
       if (!firstValidHttpUrl(provider.booking_url, provider.website_url)) {
         return NextResponse.json({ error: "Provider is not currently publishable." }, { status: 400 });
@@ -170,7 +171,23 @@ export async function POST(request: NextRequest) {
       recommended_items: recommendedItems,
     }).select("id,status,created_at").single();
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) return NextResponse.json({ error: "Request failed. Please try again later." }, { status: 500 });
+    // Notify owner so leads never sit unseen in the database (audit K7).
+    await notifyOwner(
+      `New ${leadType} lead – Finland Experience`,
+      [
+        `Name: ${firstName}${body.lastName ? " " + String(body.lastName).slice(0, 100) : ""}`,
+        `Email: ${email}`,
+        body.phone ? `Phone: ${String(body.phone).slice(0, 40)}` : null,
+        `Locale: ${locale}`,
+        arrivalDate ? `Arrival: ${arrivalDate}` : null,
+        departureDate ? `Departure: ${departureDate}` : null,
+        guests ? `Guests: ${guests}` : null,
+        body.message ? `Message: ${String(body.message).slice(0, 2000)}` : null,
+        body.sourcePath ? `Source: ${String(body.sourcePath).slice(0, 500)}` : null,
+      ].filter(Boolean).join("\n"),
+      email,
+    );
     return NextResponse.json({ inquiry: data }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });

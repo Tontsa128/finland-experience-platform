@@ -6,6 +6,13 @@ import { destinations as fallbackDestinations, cabins as fallbackCabins, experie
 
 const locales: Locale[] = ["fi", "es", "en", "de"];
 
+/** Curated catalogue is the single source of truth; CMS rows override by slug.
+ *  Listing and detail pages must never disagree about what exists (audit K1). */
+function mergeBySlug<T extends { slug: string }>(curated: T[], cms: T[]): T[] {
+  const cmsSlugs = new Set(cms.map((item) => item.slug));
+  return [...cms, ...curated.filter((item) => !cmsSlugs.has(item.slug))];
+}
+
 type IdRow = { id: string | number };
 type ProviderLinkRow = { provider_id: string | number; property_id?: string | number; experience_id?: string | number };
 
@@ -228,11 +235,11 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
       .order("featured", { ascending: false })
       .order("created_at", { ascending: false });
 
-    if (error || !data?.length) return [];
+    if (error || !data?.length) return fallbackCabins;
     const verifiedPropertyProviders = await getVerifiedPropertyProviders();
 
     const properties = data as unknown as PropertyRow[];
-    return properties.map((property) => {
+    const cmsProperties = properties.map((property) => {
       const fallback = fallbackCabins.find((item) => item.slug === property.slug);
       const translations = property.property_translations ?? [];
       const first = translations.find((t) => t.locale === "fi") ?? translations[0];
@@ -257,11 +264,13 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
           fi: translatedValue("fi", names, fallback?.name.fi || names.en || property.slug),
           es: translatedValue("es", names, fallback?.name.es || translatedValue("en", names) || property.slug),
           en: translatedValue("en", names, fallback?.name.en || property.slug),
+          de: translatedValue("de", names, fallback?.name.de || translatedValue("en", names) || property.slug),
         },
         description: {
           fi: translatedValue("fi", descriptions, fallback?.description.fi || names.fi || ""),
           es: translatedValue("es", descriptions, fallback?.description.es || translatedValue("en", descriptions)),
           en: translatedValue("en", descriptions, fallback?.description.en || ""),
+          de: translatedValue("de", descriptions, fallback?.description.de || translatedValue("en", descriptions)),
         },
         location: locations.fi || locations.en || property.region || "",
         locationByLocale: {
@@ -289,11 +298,13 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
           fi: property.base_price_eur ? `Alkaen ${property.base_price_eur} €/yö. Tarkista ajantasainen hinta.` : "Tarkista ajantasainen hinta.",
           es: property.base_price_eur ? `Desde ${property.base_price_eur} € por noche. Consulta el precio actual.` : "Consulta el precio actual.",
           en: property.base_price_eur ? `From €${property.base_price_eur} per night. Check the current price.` : "Check the current price.",
+          de: property.base_price_eur ? `Ab ${property.base_price_eur} € pro Nacht. Aktuellen Preis prüfen.` : "Aktuellen Preis prüfen.",
         },
       } satisfies Cabin;
     }).filter((cabin) => cabin.images.length > 0 && cabin.verified === true);
+    return mergeBySlug(fallbackCabins, cmsProperties);
   } catch {
-    return [];
+    return fallbackCabins;
   }
 }
 
@@ -307,10 +318,10 @@ export async function getPublishedDestinations(): Promise<Destination[]> {
       .or(`publish_at.is.null,publish_at.lte.${new Date().toISOString()}`)
       .order("created_at", { ascending: false });
 
-    if (error || !data?.length) return [];
+    if (error || !data?.length) return fallbackDestinations;
 
     const destinations = data as unknown as DestinationRow[];
-    return destinations.map((destination) => {
+    const cmsDestinations = destinations.map((destination) => {
       const fallback = fallbackDestinations.find((item) => item.slug === destination.slug);
       const translations = destination.destination_translations ?? [];
       const names = localized(translations, "name");
@@ -332,16 +343,19 @@ export async function getPublishedDestinations(): Promise<Destination[]> {
           fi: translatedValue("fi", names, fallback?.name.fi || names.en || destination.slug),
           es: translatedValue("es", names, fallback?.name.es || translatedValue("en", names) || destination.slug),
           en: translatedValue("en", names, fallback?.name.en || destination.slug),
+          de: translatedValue("de", names, fallback?.name.de || translatedValue("en", names) || destination.slug),
         },
         shortDescription: {
           fi: translatedValue("fi", shortDescriptions, fallback?.shortDescription.fi || shortDescriptions.en || ""),
           es: translatedValue("es", shortDescriptions, fallback?.shortDescription.es || translatedValue("en", shortDescriptions)),
           en: translatedValue("en", shortDescriptions, fallback?.shortDescription.en || ""),
+          de: translatedValue("de", shortDescriptions, fallback?.shortDescription.de || translatedValue("en", shortDescriptions)),
         },
         description: {
           fi: translatedValue("fi", descriptions, fallback?.description.fi || descriptions.en || firstDescription),
           es: translatedValue("es", descriptions, fallback?.description.es || translatedValue("en", descriptions)),
           en: translatedValue("en", descriptions, fallback?.description.en || ""),
+          de: translatedValue("de", descriptions, fallback?.description.de || translatedValue("en", descriptions)),
         },
         region: destination.region || "",
         images: Array.from(new Set([image, ...gallery].filter((url): url is string => typeof url === "string" && url.length > 0))),
@@ -365,8 +379,9 @@ export async function getPublishedDestinations(): Promise<Destination[]> {
         travel_info_en: translations.find((t) => t.language_code === "en")?.travel_information ?? "",
       } satisfies Destination;
     });
+    return mergeBySlug(fallbackDestinations, cmsDestinations);
   } catch {
-    return [];
+    return fallbackDestinations;
   }
 }
 
@@ -401,16 +416,19 @@ export async function getPublishedExperiences(): Promise<Experience[]> {
           fi: translatedValue("fi", names, fallback?.name.fi || names.en || experience.slug),
           es: translatedValue("es", names, fallback?.name.es || translatedValue("en", names) || experience.slug),
           en: translatedValue("en", names, fallback?.name.en || experience.slug),
+          de: translatedValue("de", names, fallback?.name.de || translatedValue("en", names) || experience.slug),
         },
         description: {
           fi: translatedValue("fi", descriptions, fallback?.description.fi || shorts.fi || ""),
           es: translatedValue("es", descriptions, fallback?.description.es || translatedValue("en", descriptions) || translatedValue("es", shorts)),
           en: translatedValue("en", descriptions, fallback?.description.en || translatedValue("en", shorts)),
+          de: translatedValue("de", descriptions, fallback?.description.de || translatedValue("en", descriptions)),
         },
         shortDescription: {
           fi: translatedValue("fi", shorts, fallback?.shortDescription.fi || ""),
           es: translatedValue("es", shorts, fallback?.shortDescription.es || translatedValue("en", shorts)),
           en: translatedValue("en", shorts, fallback?.shortDescription.en || ""),
+          de: translatedValue("de", shorts, fallback?.shortDescription.de || translatedValue("en", shorts)),
         },
         price: Number(pricing?.adult_price_eur ?? pricing?.base_price_eur ?? 0),
         duration: experience.duration_minutes ? `${experience.duration_minutes} min` : "",
@@ -443,7 +461,7 @@ export async function getPublishedExperiences(): Promise<Experience[]> {
           : undefined,
       } satisfies Experience;
     }).filter((experience) => experience.images.length > 0 && experience.verified === true);
-    return published.length ? published : getSaloExperienceFallback();
+    return mergeBySlug([...fallbackExperiences, ...getSaloExperienceFallback()], published);
   } catch {
     return getSaloExperienceFallback();
   }

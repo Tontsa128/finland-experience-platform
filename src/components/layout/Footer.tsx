@@ -52,7 +52,7 @@ export function Footer() {
               <MapPin className="h-4 w-4" aria-hidden="true" />
               {locale === "fi" ? "Avaa yhteydenottolomake" : locale === "es" ? "Abrir formulario de contacto" : locale === "de" ? "Kontaktformular öffnen" : "Open contact form"}
             </Link>
-            <p className="text-xs leading-5 text-brand-200">Finland</p>
+            <p className="text-xs leading-5 text-brand-200">Finland Experience · tmi Tonin autopalvelu<br />Salo, Finland</p>
           </div>
         </div>
 
@@ -63,6 +63,9 @@ export function Footer() {
             <Link href={`/${locale}/faq`} className="block hover:text-white">{locale === "fi" ? "Usein kysytyt kysymykset" : locale === "es" ? "Preguntas frecuentes" : locale === "de" ? "Häufige Fragen" : "FAQ"}</Link>
             <Link href={`/${locale}/privacy`} className="block hover:text-white">{t("privacy")}</Link>
             <Link href={`/${locale}/terms`} className="block hover:text-white">{t("terms")}</Link>
+            <Link href={`/${locale}/accessibility`} className="block hover:text-white">{locale === "fi" ? "Saavutettavuusseloste" : locale === "es" ? "Declaración de accesibilidad" : locale === "de" ? "Erklärung zur Barrierefreiheit" : "Accessibility statement"}</Link>
+            <Link href={`/${locale}/photo-credits`} className="block hover:text-white">{locale === "fi" ? "Kuvien lähteet" : locale === "es" ? "Créditos de fotos" : locale === "de" ? "Bildnachweise" : "Photo credits"}</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-settings"))} className="block text-left hover:text-white">{locale === "fi" ? "Evästeasetukset" : locale === "es" ? "Preferencias de cookies" : locale === "de" ? "Cookie-Einstellungen" : "Cookie settings"}</button>
           </nav>
         </div>
       </div>

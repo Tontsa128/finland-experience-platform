@@ -11,29 +11,29 @@ import { localized as localizedCopy } from "@/lib/utils";
 type Props = { experiences: Experience[]; locale: Locale };
 
 const categoryLabels: Record<string, LocalizedContent<string>> = {
-  nature: { fi: "Luonto", es: "Naturaleza", en: "Nature" },
-  water: { fi: "Vesi & saaristo", es: "Agua y archipiélago", en: "Water & archipelago" },
-  "sauna-wellness": { fi: "Sauna & hyvinvointi", es: "Sauna y bienestar", en: "Sauna & wellness" },
-  "cycling-action": { fi: "Pyöräily & aktiivinen", es: "Ciclismo y actividad", en: "Cycling & action" },
-  "food-farm": { fi: "Ruoka & maatilat", es: "Gastronomía y granjas", en: "Food & farms" },
-  "culture-history": { fi: "Kulttuuri & historia", es: "Cultura e historia", en: "Culture & history" },
-  golf: { fi: "Golf", es: "Golf", en: "Golf" },
-  fishing: { fi: "Kalastus", es: "Pesca", en: "Fishing" },
+  nature: { fi: "Luonto", es: "Naturaleza", en: "Nature", de: "Natur" },
+  water: { fi: "Vesi & saaristo", es: "Agua y archipiélago", en: "Water & archipelago", de: "Wasser & Schären" },
+  "sauna-wellness": { fi: "Sauna & hyvinvointi", es: "Sauna y bienestar", en: "Sauna & wellness", de: "Sauna & Wellness" },
+  "cycling-action": { fi: "Pyöräily & aktiivinen", es: "Ciclismo y actividad", en: "Cycling & action", de: "Radfahren & Action" },
+  "food-farm": { fi: "Ruoka & maatilat", es: "Gastronomía y granjas", en: "Food & farms", de: "Küche & Höfe" },
+  "culture-history": { fi: "Kulttuuri & historia", es: "Cultura e historia", en: "Culture & history", de: "Kultur & Geschichte" },
+  golf: { fi: "Golf", es: "Golf", en: "Golf", de: "Golf" },
+  fishing: { fi: "Kalastus", es: "Pesca", en: "Fishing", de: "Angeln" },
 };
 
 const audienceLabels: Record<string, LocalizedContent<string>> = {
-  families: { fi: "Perheille", es: "Familias", en: "Families" },
-  couples: { fi: "Pariskunnille", es: "Parejas", en: "Couples" },
-  friends: { fi: "Ystäville", es: "Amigos", en: "Friends" },
-  groups: { fi: "Ryhmille", es: "Grupos", en: "Groups" },
-  adults: { fi: "Aikuisille", es: "Adultos", en: "Adults" },
+  families: { fi: "Perheille", es: "Familias", en: "Families", de: "Familien" },
+  couples: { fi: "Pariskunnille", es: "Parejas", en: "Couples", de: "Paare" },
+  friends: { fi: "Ystäville", es: "Amigos", en: "Friends", de: "Freunde" },
+  groups: { fi: "Ryhmille", es: "Grupos", en: "Groups", de: "Gruppen" },
+  adults: { fi: "Aikuisille", es: "Adultos", en: "Adults", de: "Erwachsene" },
 };
 
 const seasonLabels: Record<string, LocalizedContent<string>> = {
-  spring: { fi: "Kevät", es: "Primavera", en: "Spring" },
-  summer: { fi: "Kesä", es: "Verano", en: "Summer" },
-  autumn: { fi: "Syksy", es: "Otoño", en: "Autumn" },
-  winter: { fi: "Talvi", es: "Invierno", en: "Winter" },
+  spring: { fi: "Kevät", es: "Primavera", en: "Spring", de: "Frühling" },
+  summer: { fi: "Kesä", es: "Verano", en: "Summer", de: "Sommer" },
+  autumn: { fi: "Syksy", es: "Otoño", en: "Autumn", de: "Herbst" },
+  winter: { fi: "Talvi", es: "Invierno", en: "Winter", de: "Winter" },
 };
 
 const copy = {
@@ -91,6 +91,7 @@ const copy = {
     audience: "Great for",
     season: "Season",
   },
+  de: { eyebrow: "Salo · Mathildedal · Teijo · Särkisalo", title: "Finden Sie ein Erlebnis, das sich wie Finnland anfühlt.", intro: "Ein Waldweg, eine warme Sauna, die Stille der Schären, ein Morgen auf dem Hof oder ein Tag auf dem Rad. Finland Experience bündelt lokale Erlebnisse und führt Sie direkt zum Anbieter.", mapEyebrow: "KARTE · ERLEBNISSE IN SALO", mapTitle: "Erlebnisse auf der Karte entdecken", mapText: "Wählen Sie eine Nummer auf der Karte oder durchsuchen Sie die Liste. Die Navigation öffnet sich im Kartendienst Ihres Geräts.", search: "Ort oder Erlebnis suchen…", all: "Alle", navigate: "Navigieren", provider: "Zum Anbieter", source: "Details ansehen", checked: "Informationen geprüft", noResults: "Keine Erlebnisse für Ihre Suche gefunden.", direct: "Buchung und Vertrag erfolgen direkt beim Anbieter.", audience: "Ideal für", season: "Saison" },
 } as const;
 
 function text(value: LocalizedContent<string>, locale: Locale) {
@@ -154,7 +155,7 @@ export default function ExperienceDirectory({ experiences, locale }: Props) {
             </label>
             <div className="grid gap-3 lg:grid-cols-3">
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-500">{locale==="fi"?"Teema":locale==="es"?"Tema":"Theme"}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-slate-500">{locale==="fi"?"Teema":locale==="es"?"Tema":locale==="de"?"Thema":"Theme"}</p>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   <button onClick={() => setCategory("all")} className={`whitespace-nowrap rounded-full px-4 py-2.5 min-h-11 text-sm font-semibold ${category === "all" ? "bg-brand-900 text-white" : "bg-slate-100 text-slate-700"}`}>{t.all}</button>
                   {categories.map((value) => (

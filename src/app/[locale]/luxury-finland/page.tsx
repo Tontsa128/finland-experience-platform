@@ -29,6 +29,12 @@ const copy = {
     note: "Finland Experience Platform is an inspiration and discovery service. You book and pay directly with each provider.",
     back: "Back to destinations",
   },
+  de: {
+    title: "Luxury & Authentic Finland",
+    intro: "Sauna, Schären, regionale Küche und besondere Unterkünfte in Südfinnland.",
+    note: "Finland Experience Platform ist ein Inspirations- und Entdeckungsdienst. Gebucht und bezahlt wird direkt beim jeweiligen Anbieter.",
+    back: "Zurück zu den Reisezielen",
+  },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -38,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     title: (localized(copy, locale) ?? copy.en).title,
     description: (localized(copy, locale) ?? copy.en).intro,
+    path: "luxury-finland",
   });
 }
 

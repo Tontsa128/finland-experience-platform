@@ -23,11 +23,12 @@ const labels = {
     price: "Price", visit: "Visit provider", guide: "Open official guide", details: "View provider page",
     photoSource: "Photo source", eyebrow: "Local services",
   },
+  de: { tourism: "Tourismus", stay: "Unterkunft", experience: "Erlebnisse", nature: "Natur", food: "Regionale Küche & Dorfleben", price: "Preis", visit: "Zum Anbieter", guide: "Offiziellen Reiseführer öffnen", details: "Anbieterseite ansehen", photoSource: "Fotoquelle", eyebrow: "Lokale Angebote" },
 } as const;
 
 export function SaloDirectory({ locale, category, area }: { locale: Locale; category?: SaloProvider["category"]; area?: SaloArea }) {
   const l = localized(labels, locale) ?? labels.en;
-  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
+  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : locale === "de" ? "Foto:" : "Photo:";
   const providersForArea = area ? saloProviders.filter((provider) => areaProviderIds[area].includes(provider.id)) : saloProviders;
   const providers = category ? providersForArea.filter((provider) => provider.category === category) : providersForArea;
   const heading = area ? areaCopy[area][locale] ?? areaCopy[area].en : null;
@@ -38,14 +39,14 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
         <div className="mb-9 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-700">{heading?.eyebrow || `Salo · ${l.eyebrow}`}</p>
           <h2 className="mt-3 font-display text-3xl font-bold text-brand-950 sm:text-4xl">
-            {locale === "fi" ? "Palveluntarjoajat ja kohteet" : locale === "es" ? "Proveedores y lugares" : "Providers and places"}
+            {locale === "fi" ? "Palveluntarjoajat ja kohteet" : locale === "es" ? "Proveedores y lugares" : locale === "de" ? "Anbieter und Orte" : "Providers and places"}
           </h2>
           <p className="mt-3 text-base leading-7 text-slate-600">
             {heading?.intro || (locale === "fi"
               ? "Tutustu majoitukseen, elämyksiin, ruokaan ja luontopalveluihin. Varaukset ja sopimukset tehdään suoraan palveluntarjoajan kanssa."
               : locale === "es"
                 ? "Descubre alojamiento, experiencias, gastronomía y naturaleza. Las reservas y los acuerdos se realizan directamente con cada proveedor."
-                : "Explore accommodation, experiences, food and nature services. Bookings and agreements are handled directly with each provider.")}
+                : locale === "de" ? "Entdecken Sie Unterkünfte, Erlebnisse, Küche und Naturangebote. Buchungen und Vereinbarungen erfolgen direkt mit dem jeweiligen Anbieter." : "Explore accommodation, experiences, food and nature services. Bookings and agreements are handled directly with each provider.")}
           </p>
         </div>
 
@@ -125,14 +126,14 @@ export function SaloDirectory({ locale, category, area }: { locale: Locale; cate
         ) : (
           <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-7 sm:p-9">
             <h3 className="font-display text-2xl font-bold text-brand-950">
-              {locale === "fi" ? "Palveluja täydennetään" : locale === "es" ? "Estamos completando los servicios" : "Listings are being completed"}
+              {locale === "fi" ? "Palveluja täydennetään" : locale === "es" ? "Estamos completando los servicios" : locale === "de" ? "Einträge werden vervollständigt" : "Listings are being completed"}
             </h3>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
               {locale === "fi"
                 ? "Tähän näkymään lisätään vain tarkistettuja paikallisia palveluja. Emme julkaise arvattuja yrityksiä, kuvia tai palvelulupauksia."
                 : locale === "es"
                   ? "Aquí solo publicamos servicios locales verificados. No inventamos empresas, imágenes ni servicios."
-                  : "Only verified local services are published here. We do not invent businesses, images or service claims."}
+                  : locale === "de" ? "Hier werden nur geprüfte lokale Angebote veröffentlicht. Wir erfinden keine Betriebe, Bilder oder Leistungsversprechen." : "Only verified local services are published here. We do not invent businesses, images or service claims."}
             </p>
           </div>
         )}
