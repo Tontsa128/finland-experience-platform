@@ -64,6 +64,14 @@ export function canonicalDestinationSlug(slug: string): string {
   return slug === "mathildedal" ? "salo-mathildedal" : slug;
 }
 
+/** Locale-relative path of a destination; Mathildedal's canonical page is
+ *  the Salo area guide, destinations/salo-mathildedal only redirects. */
+export function destinationPath(slug: string): string {
+  return slug === "mathildedal" || slug === "salo-mathildedal"
+    ? "salo/mathildedal"
+    : "destinations/" + slug;
+}
+
 const KNOWN_SLUG_NAMES: Record<string, string> = {
   "meri-teijo-bike-park": "Meri-Teijo Bike Park",
   "meri-teijo-golf": "Meri-Teijo Golf",

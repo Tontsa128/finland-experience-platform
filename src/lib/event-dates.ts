@@ -45,6 +45,18 @@ export function isEventPast(event: DatedEvent, today: string = helsinkiToday()):
   return eventDay(event.end || event.start) < today;
 }
 
+export type EventStatus = "draft" | "verified" | "published" | "cancelled" | "ended";
+
+/** Effective status: an explicit cancelled/draft wins, otherwise the
+ *  Helsinki calendar decides published vs ended. */
+export function eventStatus(
+  event: DatedEvent & { status?: EventStatus },
+  today: string = helsinkiToday(),
+): EventStatus {
+  if (event.status === "cancelled" || event.status === "draft") return event.status;
+  return isEventPast(event, today) ? "ended" : "published";
+}
+
 export function isEventOngoing(event: DatedEvent, today: string = helsinkiToday()): boolean {
   return eventDay(event.start) < today && !isEventPast(event, today);
 }

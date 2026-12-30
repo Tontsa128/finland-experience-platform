@@ -6,6 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Experience, Locale } from "@/types";
 import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/image-alt";
 import { formatPrice } from "@/lib/utils";
+import { durationLabel } from "@/lib/duration-label";
+import { checkPriceLabel } from "@/lib/price-display";
 
 export function ExperienceCard({ experience, index = 0 }: { experience: Experience; index?: number }) {
   const locale = useLocale() as Locale;
@@ -34,8 +36,8 @@ export function ExperienceCard({ experience, index = 0 }: { experience: Experien
         <h3 className="font-display text-xl font-semibold text-brand-900">{experience.name[locale as keyof typeof experience.name] || experience.name.en}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{experience.shortDescription[locale as keyof typeof experience.shortDescription] || experience.shortDescription.en}</p>
         <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="font-semibold text-brand-900">{experience.price > 0 ? formatPrice(experience.price, locale as Locale) : locale === "fi" ? "Tarkista hinta" : locale === "es" ? "Consultar precio" : "Check price"}</span>
-          <span className="text-slate-500">{experience.duration} · {t("perPerson")}</span>
+          <span className="font-semibold text-brand-900">{experience.price > 0 ? formatPrice(experience.price, locale as Locale) : checkPriceLabel[locale]}</span>
+          <span className="text-slate-500">{durationLabel(experience.duration, locale)} · {t("perPerson")}</span>
         </div>
       </div>
     </Link>

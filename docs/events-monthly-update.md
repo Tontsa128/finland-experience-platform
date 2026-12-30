@@ -11,7 +11,10 @@ Joka kuun lopussa:
 3. Lisää vain tapahtumat, joilla on vahvistettu päivämäärä, paikka ja
    järjestäjän linkki. Älä keksi tapahtumia tai päivämääriä.
 4. Täytä otsikko ja kuvaus kaikilla neljällä kielellä (FI/EN/ES/DE).
-5. Kuva: tapahtuman oma tai järjestäjän/paikan kuva; muuten merkitty
-   kategorian yleiskuva (event-images.ts).
-6. Aja lint, typecheck, testit ja build, tee PR, mergeä ja varmista
-   tuotanto Vercelissä ja Netlifyssä kaikilla kielillä.
+5. Kuva: tapahtuman oma, paikan kuva, merkitty paikkakuntakuva tai
+   merkitty kategorian yleiskuva (event-images.ts). Paikkakunnan nimi
+   yksin ei tee kuvasta tapahtumapaikan kuvaa.
+6. Päivitä `varsinaissuomiEventsVerifiedAt` tarkistuspäivään. Viikoittainen
+   tarkistus: docs/weekly-content-manager.md.
+7. Aja lint, typecheck, testit ja build, tee PR, mergeä ja varmista
+   tuotanto Vercelissä kaikilla kielillä (Vercel on ainoa tuotanto).

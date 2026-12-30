@@ -27,9 +27,14 @@ function normalizeTranslations(input: unknown) {
   }
   const source = input as Record<string, Translation>;
   const result: Record<string, Record<string, string>> = {};
-  for (const locale of ["fi", "es", "en"] as const) {
+  for (const locale of ["fi", "es", "en", "de"] as const) {
     const row = source[locale];
-    if (!row || typeof row !== "object") return null;
+    // de is optional so pre-existing posts stay editable; new posts should
+    // fill it (admin form has the field) or de falls back to English.
+    if (!row || typeof row !== "object") {
+      if (locale === "de") continue;
+      return null;
+    }
     result[locale] = {
       title: clean(row.title, 200),
       excerpt: clean(row.excerpt, 500),

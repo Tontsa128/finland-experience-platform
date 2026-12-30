@@ -8,7 +8,7 @@ import { useLocale } from "next-intl";
 import type { Destination, Locale } from "@/types";
 import { providerImageAlt } from "@/lib/image-alt";
 import { photoLibrary } from "@/lib/photo-library";
-import { canonicalDestinationSlug } from "@/lib/utils";
+import { destinationPath } from "@/lib/utils";
 
 function destinationFallback(slug: string): string {
   const normalized = slug.toLowerCase();
@@ -34,7 +34,7 @@ export function DestinationCard({ destination, index = 0 }: { destination: Desti
 
   return (
     <Link
-      href={`/${locale}/destinations/${canonicalDestinationSlug(destination.slug)}`}
+      href={`/${locale}/${destinationPath(destination.slug)}`}
       className="group relative block min-h-[390px] overflow-hidden rounded-[1.8rem] bg-[#e5eade] shadow-[0_14px_40px_rgba(38,58,42,0.10)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_22px_55px_rgba(38,58,42,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-4 sm:min-h-[440px]"
     >
       <Image
@@ -61,7 +61,7 @@ export function DestinationCard({ destination, index = 0 }: { destination: Desti
         <h3 className="max-w-[18ch] font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{name}</h3>
         <p className="mt-3 max-w-[42ch] text-sm leading-6 text-white/90">{description}</p>
         <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#fff0ce]">
-          {locale === "fi" ? "Tutustu kohteeseen" : locale === "es" ? "Descubrir destino" : "Explore destination"}
+          {locale === "fi" ? "Tutustu kohteeseen" : locale === "es" ? "Descubrir destino" : locale === "de" ? "Ziel entdecken" : "Explore destination"}
           <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
         </span>
       </div>

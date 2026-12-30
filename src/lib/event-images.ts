@@ -13,8 +13,12 @@ import { photoLibrary } from "@/lib/photo-library";
  *      organizer's own photo, and different per category.
  */
 
+export type EventImageKind = "organizer" | "venue" | "place" | "generic";
+
 export type EventImageResolution = {
   image: string;
+  /** What the image actually shows; the card label must match this. */
+  kind: EventImageKind;
   /** True when the image is a labelled generic, not the event/venue itself. */
   isGeneric: boolean;
   /** Actual photographer/source credit for curated/venue images. */
@@ -33,6 +37,15 @@ type EventLike = {
 
 const venue = (image: string, credit: string): EventImageResolution => ({
   image,
+  kind: "venue",
+  isGeneric: false,
+  credit,
+});
+
+/** Locality photo: honest place illustration, not the event or its venue. */
+const place = (image: string, credit: string): EventImageResolution => ({
+  image,
+  kind: "place",
   isGeneric: false,
   credit,
 });
@@ -103,19 +116,33 @@ export const curatedEventImages: Record<string, EventImageResolution> = {
   ),
 };
 
-/** Venue match for CMS/managed events that carry a location but no image. */
+/** Venue match for CMS/managed events that carry a location but no image.
+ *  Rules must name the actual venue; a locality name alone never makes a
+ *  venue photo (that mislabelled e.g. Naantali Old Town as the venue of
+ *  events at Kristoffer-sali, Emma Teatteri and Muumimaailma). */
 const venueImageRules: Array<{ match: RegExp; resolution: EventImageResolution }> = [
   { match: /veturitalli/i, resolution: venue(photoLibrary.saloVeturitalli, "Motopark / Wikimedia Commons — Veturitalli, Salo (public domain)") },
   { match: /mathildan marina/i, resolution: venue(photoLibrary.mathildanMarinaDining, "Visit Finland DataHub / Mathildan Marina") },
-  { match: /mathildedal/i, resolution: venue(photoLibrary.mathildedalVillage, "Kotivalo · CC BY-SA 3.0 — Mathildedal") },
+  { match: /mathildedal/i, resolution: place(photoLibrary.mathildedalVillage, "Kotivalo · CC BY-SA 3.0 — Mathildedal") },
   { match: /teijon masuuni/i, resolution: venue("https://www.teijonmasuuni.fi/wp-content/uploads/2020/01/kahvila_masuuni-1-839x1024.jpg", "Teijon Masuuni — official website") },
   { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
   { match: /naantalin kylpylä|naantali spa/i, resolution: curatedEventImages["neon-2"] },
-  { match: /naantali/i, resolution: venue(photoLibrary.naantaliOldTown, "Tatu Kosonen · CC BY-SA 4.0 — Naantali Old Town") },
-  { match: /fuuga|sigyn|paavo nurmen|vanha suurtori|aurajoen|aura river/i, resolution: venue(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku") },
-  { match: /mathildedal|mathildan marina/i, resolution: venue(photoLibrary.mathildedalHarbour, "Kotivalo · CC BY-SA 4.0 — Mathildedal harbour") },
-  { match: /kemiönsaari|taalintehdas|kasnäs|villa lande/i, resolution: venue(photoLibrary.dalsbrukIronworks, "Teollisuusperintöreitti — Dalsbruk ironworks") },
-  { match: /wiurila/i, resolution: curatedEventImages["wiurila-christmas"] },
+  { match: /itsenäisyydenpuisto|naantalin kirkko|vanhakaupunki, naantali/i, resolution: place(photoLibrary.naantaliOldTown, "Tatu Kosonen · CC BY-SA 4.0 — Naantali Old Town") },
+  { match: /fuuga|sigyn|vanha suurtori|aurajoen|aura river/i, resolution: place(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku") },
+  { match: /taalintehdas|dalsbruk/i, resolution: place(photoLibrary.dalsbrukIronworks, "Teollisuusperintöreitti — Dalsbruk ironworks") },
+];
+
+/** Locality photo fallback, labelled as a place photo with its credit.
+ *  Only localities with a verified, credited photo are listed. */
+const placeImageRules: Array<{ match: RegExp; resolutions: EventImageResolution[] }> = [
+  { match: /, naantali$/i, resolutions: [
+    place(photoLibrary.naantaliOldTown, "Tatu Kosonen · CC BY-SA 4.0 — Naantali Old Town"),
+    place(photoLibrary.naantaliHarbour, "Pöllö · CC BY-SA 3.0 — Naantali harbour and church"),
+  ] },
+  { match: /, turku$/i, resolutions: [
+    place(photoLibrary.turkuAura, "Anssi Koskinen · CC BY 2.0 — Aura river, Turku"),
+    place(photoLibrary.turkuCastle, "Markus Koljonen · CC BY-SA 3.0 — Turku Castle"),
+  ] },
 ];
 
 /** Labelled generic per event category — distinct images, never one for all. */
@@ -134,26 +161,30 @@ export const genericEventImages: Record<string, string> = {
 };
 
 export function resolveEventImage(event: EventLike): EventImageResolution {
-  if (event.image) return { image: event.image, isGeneric: false, isOrganizerImage: true };
+  if (event.image) return { image: event.image, kind: "organizer", isGeneric: false, isOrganizerImage: true };
   const curated = event.id ? curatedEventImages[event.id] : undefined;
   if (curated) return curated;
   if (event.location) {
     const rule = venueImageRules.find(({ match }) => match.test(event.location as string));
     if (rule) return rule.resolution;
+    const placeRule = placeImageRules.find(({ match }) => match.test(event.location as string));
+    if (placeRule) {
+      const seed = Array.from(event.id ?? event.location).reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+      return placeRule.resolutions[seed % placeRule.resolutions.length];
+    }
   }
-  const generics = ["/images/hero/archipelago.svg", "/images/hero/cabin.svg", "/images/hero/food.svg", "/images/hero/marina.svg", "/images/hero/sauna.svg"];
-  const seed = Array.from(event.id ?? event.location ?? "").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
-  const categoryGenerics: Record<string, string[]> = {
-    christmas: ["/images/hero/aurora.svg", "/images/hero/sauna.svg"],
-    "new-year": ["/images/hero/aurora.svg", "/images/hero/marina.svg"],
-    food: ["/images/hero/marina.svg", "/images/hero/food.svg"],
-    sport: ["/images/hero/cabin.svg", "/images/hero/sauna.svg"],
+  // Category-true labelled generic only: a culture event must not get a
+  // sauna or food illustration just to vary the cards.
+  const categoryGenerics: Record<string, string> = {
+    christmas: "/images/hero/aurora.svg",
+    "new-year": "/images/hero/aurora.svg",
+    food: "/images/hero/food.svg",
+    sport: "/images/hero/archipelago.svg",
+    culture: "/images/hero/archipelago.svg",
   };
-  const pool = event.category ? categoryGenerics[event.category] : undefined;
   return {
-    image: pool
-      ? pool[(seed + (event.category?.length ?? 0)) % pool.length]
-      : generics[seed % generics.length],
+    image: (event.category && categoryGenerics[event.category]) || "/images/hero/archipelago.svg",
+    kind: "generic",
     isGeneric: true,
   };
 }

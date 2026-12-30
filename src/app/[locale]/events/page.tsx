@@ -214,7 +214,7 @@ export default async function EventsPage({ params, searchParams }: { params: Pro
             {events.map((event) => (
               <article key={event.id} className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
                 <div className="p-6 pb-0">
-                  {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} credit={resolved.credit} isOrganizerImage={resolved.isOrganizerImage} />; })()}
+                  {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} credit={resolved.credit} isOrganizerImage={resolved.isOrganizerImage} isPlaceImage={resolved.kind === "place"} />; })()}
                 </div>
                 <div className="p-6 pt-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-brand-600">

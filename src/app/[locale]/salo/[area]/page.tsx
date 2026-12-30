@@ -67,7 +67,7 @@ export async function generateMetadata({
     return {};
   }
   if (rawArea === "mathildedal") {
-    return buildLocalizedMetadata({ locale: rawLocale as Locale, title: "Mathildedal", description: "Mathildedal destination guide", path: "destinations/salo-mathildedal" });
+    return buildLocalizedMetadata({ locale: rawLocale as Locale, title: "Mathildedal", description: "Mathildedal destination guide", path: "salo/mathildedal" });
   }
 
   const locale = rawLocale as Locale;

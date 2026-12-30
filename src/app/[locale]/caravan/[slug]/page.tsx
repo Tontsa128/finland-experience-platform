@@ -64,9 +64,7 @@ export default async function CaravanPlacePage({ params }: { params: Promise<{ l
           <h2 className="font-display text-xl font-bold">{t.book}</h2>
           <p className="mt-2 text-sm leading-6 text-white/85">{t.bookText}</p>
           <a href={place.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950">{t.book}<ArrowUpRight className="h-4 w-4" /></a>
-          {place.lat && place.lng && (
-            <a href={`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white"><MapPin className="h-4 w-4" />{place.lat}, {place.lng}</a>
-          )}
+          <a href={`https://www.google.com/maps/search/?api=1&query=${place.lat && place.lng ? `${place.lat},${place.lng}` : encodeURIComponent(`${place.name}, ${place.municipality}`)}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white"><MapPin className="h-4 w-4" />{place.lat && place.lng ? `${place.lat}, ${place.lng}` : place.municipality}</a>
         </aside>
       </section>
       <section className="container-narrow pb-12 sm:pb-16">
