@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import type { Cabin, Locale } from "@/types";
 import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/image-alt";
-import { formatPrice } from "@/lib/utils";
+import { cabinPriceLabel } from "@/lib/price-display";
 
 export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }) {
   const locale = useLocale() as Locale;
@@ -18,9 +18,7 @@ export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }
   const alt = isGeneric
     ? cabin.imageAlts?.[0]?.[locale] || genericCategoryAlt("stay", locale)
     : cabin.imageAlts?.[0]?.[locale] || providerImageAlt(name, locale);
-  const price = cabin.pricePerNight > 0
-    ? formatPrice(cabin.pricePerNight, locale as Locale) + " / " + (locale === "fi" ? "yö" : locale === "es" ? "noche" : "night")
-    : (locale === "fi" ? "Tarkista hinta" : locale === "es" ? "Consultar precio" : "Check price");
+  const price = cabinPriceLabel(cabin, locale as Locale);
 
   return (
     <Link href={`/${locale}/accommodations/${cabin.slug}`} className="group relative block overflow-hidden rounded-2xl bg-white shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
@@ -33,7 +31,7 @@ export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }
         <h3 className="font-display text-xl font-semibold text-brand-900">{cabin.name[locale as keyof typeof cabin.name] || cabin.name.en}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{cabin.description[locale as keyof typeof cabin.description] || cabin.description.en}</p>
         <div className="mt-4 text-sm font-semibold text-brand-900">{price}</div>
-        <div className="mt-2 text-xs text-slate-500">{locale === "fi" ? "Varaus palveluntarjoajalta" : locale === "es" ? "Reserva con el proveedor" : "Booking with provider"}</div>
+        <div className="mt-2 text-xs text-slate-500">{locale === "fi" ? "Varaus palveluntarjoajalta" : locale === "es" ? "Reserva con el proveedor" : locale === "de" ? "Buchung beim Anbieter" : "Booking with provider"}</div>
       </div>
     </Link>
   );

@@ -3,7 +3,24 @@ import { photoLibrary } from "@/lib/photo-library";
 // Topic-matched imagery for white content cards. Every image comes from the
 // credited photo library (see /photo-credits); generic themes use the
 // credited homepage hero photos.
+//
+// Place names are matched BEFORE generic themes: "Naantali harbour event"
+// must show Naantali's own harbour, not Mathildedal's (the generic harbour
+// rule), and "Helsinki harbour" must not fall through to Mathildedal either.
 const rules: [RegExp, string][] = [
+  // Places first.
+  [/moomin|muumi/i, photoLibrary.naantaliOldTown],
+  [/naantali/i, photoLibrary.naantaliHarbour],
+  [/mathildedal/i, photoLibrary.mathildedalHarbour],
+  [/porvoo/i, photoLibrary.porvoo],
+  [/turku|aura/i, photoLibrary.turkuAura],
+  [/hanko/i, photoLibrary.hankoRegattaBeach],
+  [/åland|aland|ahvenanmaa/i, photoLibrary.aland],
+  [/helsinki/i, photoLibrary.helsinkiHarbour],
+  [/tampere/i, photoLibrary.tampereTammerkoski],
+  [/loviisa/i, photoLibrary.loviisaWoodenHouses],
+  [/hamina/i, photoLibrary.hamina],
+  // Generic themes.
   [/sauna|löyly|bastu/i, photoLibrary.saunaTraditionalSmoke],
   [/beach|rant|playa|strand|swim|uinti|baño|baden/i, photoLibrary.hankoRegattaBeach],
   [/cycl|pyörä|bicic|radfahr|bike/i, photoLibrary.archipelagoCycling],
@@ -18,16 +35,6 @@ const rules: [RegExp, string][] = [
   [/theatre|teatteri|teatro|theater|event|tapahtuma|evento|veranstaltung|christmas|joulu|navidad|weihnacht/i, photoLibrary.mathildedalChristmas],
   [/fish|kalast|pesca|angeln/i, photoLibrary.sarkisaloFishing],
   [/ironworks|ruukki|herrería|hütte|industrial/i, photoLibrary.dalsbrukIronworks],
-  [/moomin|muumi/i, photoLibrary.naantaliOldTown],
-  [/porvoo/i, photoLibrary.porvoo],
-  [/turku|aura/i, photoLibrary.turkuAura],
-  [/naantali/i, photoLibrary.naantaliHarbour],
-  [/hanko/i, photoLibrary.hankoRegattaBeach],
-  [/åland|aland|ahvenanmaa/i, photoLibrary.aland],
-  [/helsinki/i, photoLibrary.helsinkiHarbour],
-  [/tampere/i, photoLibrary.tampereTammerkoski],
-  [/loviisa/i, photoLibrary.loviisaWoodenHouses],
-  [/hamina/i, photoLibrary.hamina],
   [/nature|luonto|naturaleza|natur|forest|metsä|bosque|wald|trail|polku|sendero|weg|hiking|vaellus|park|puisto|parque/i, photoLibrary.teijoNationalPark],
   [/archipelago|saaristo|archipiélago|schären|island|saari|isla|insel|sea|meri|mar\b|meer|coast|rannikko|costa|küste/i, "/images/hero/archipelago.svg"],
 ];

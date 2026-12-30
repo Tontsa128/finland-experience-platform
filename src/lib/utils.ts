@@ -63,3 +63,19 @@ export const allowDemoFallback = process.env.NEXT_PUBLIC_ALLOW_DEMO_FALLBACK ===
 export function canonicalDestinationSlug(slug: string): string {
   return slug === "mathildedal" ? "salo-mathildedal" : slug;
 }
+
+const KNOWN_SLUG_NAMES: Record<string, string> = {
+  "meri-teijo-bike-park": "Meri-Teijo Bike Park",
+  "meri-teijo-golf": "Meri-Teijo Golf",
+  "rosala-viking-centre": "Rosala Viking Centre",
+};
+
+/** Human-readable fallback name from a slug — never show the raw slug. */
+export function displayNameFromSlug(slug: string): string {
+  if (KNOWN_SLUG_NAMES[slug]) return KNOWN_SLUG_NAMES[slug];
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}

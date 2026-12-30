@@ -81,6 +81,12 @@ export interface Cabin {
   bookingUrl?: string;
   provider?: string;
   priceNote?: LocalizedContent<string>;
+  /** Provider page where pricePerNight was verified. Numeric price is shown only with priceCheckedAt. */
+  priceSourceUrl?: string;
+  /** ISO date (YYYY-MM-DD) the price was checked on the provider's own page. */
+  priceCheckedAt?: string;
+  /** What pricePerNight is charged per. Defaults to "night"; Storfinnhova is per person. */
+  priceUnit?: "night" | "person";
   verified?: boolean;
 }
 
@@ -124,6 +130,8 @@ export interface Experience {
   providerName?: string;
   providerUrl?: string;
   sourceUrl?: string;
+  priceSourceUrl?: string;
+  priceCheckedAt?: string;
   address?: string;
   coordinates?: { lat: number; lng: number };
   audienceTags?: string[];

@@ -75,10 +75,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Mathildedalin ruukkikylä", "Mathildedal ironworks village", "Pueblo herrero de Mathildedal", "Hüttendorf Mathildedal"),
     title: { fi: "Maaseutu ja ruukkikylät", en: "Countryside and ironworks villages", es: "Campo y pueblos herreros", de: "Land und Hüttendörfer" },
     intro: {
-      fi: "Maatilat, tilapuodit, ruukkikylät ja isäntäväen oma tarina. Mathildedal, Teijo ja Särkisalo näyttävät, miltä aito maaseutu-Suomi tuntuu.",
-      en: "Farms, farm shops, ironworks villages and the hosts' own story. Mathildedal, Teijo and Särkisalo show what real rural Finland feels like.",
-      es: "Granjas, tiendas de granja, pueblos herreros y la historia de los anfitriones. Mathildedal, Teijo y Särkisalo muestran la Finlandia rural auténtica.",
-      de: "Bauernhöfe, Hofläden, Hüttendörfer und die Geschichte der Gastgeber. Mathildedal, Teijo und Särkisalo zeigen das echte ländliche Finnland.",
+      fi: "Maatilat, tilapuodit, ruukkikylät ja isäntäväen oma tarina. Mathildedal, Teijo ja Särkisalo ovat maaseudun ja ruukkikylien kohteita.",
+      en: "Farms, farm shops, ironworks villages and the hosts' own story. Mathildedal, Teijo and Särkisalo are countryside and ironworks-village destinations.",
+      es: "Granjas, tiendas de granja, pueblos herreros y la historia de los anfitriones. Mathildedal, Teijo y Särkisalo son destinos de campo y pueblos herreros.",
+      de: "Bauernhöfe, Hofläden, Hüttendörfer und die Geschichte der Gastgeber. Mathildedal, Teijo und Särkisalo sind Ziele auf dem Land und in Hüttendörfern.",
     },
     highlights: {
       fi: ["Maatilamajoitus ja tilapuodit", "Mathildedalin ja Teijon ruukkikylät", "Paikalliset tuotteet suoraan tekijältä"],

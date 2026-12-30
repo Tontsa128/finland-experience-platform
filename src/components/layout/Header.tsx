@@ -42,9 +42,14 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   const portalItems = [["themes", "themes"], ["routes", "routes"], ["caravan", "caravan"], ["seasons", "seasons"], ["guides", "guides"], ["forBusinesses", "for-businesses"]] as const;
   const withPortal = [...withMap, ...portalItems.filter(([key]) => !withMap.some(([existing]) => existing === key))];
   const items = withPortal.some(([key]) => key === "home") ? withPortal : [["home", ""] as const, ...withPortal];
-  const desktopOrder = ["home", "destinations", "map", "themes", "routes", "caravan", "events"];
+  // Desktop: destinations, stays and experiences included; home is the logo,
+  // caravan/seasons/guides stay in the full (mobile) menu.
+  const desktopOrder = ["destinations", "accommodations", "experiences", "map", "themes", "routes", "events"];
+  // Stays/experiences must reach the desktop menu even if the CMS
+  // navigation does not list them.
+  const desktopSource = [...items, ...([["accommodations", "accommodations"], ["experiences", "experiences"]] as const).filter(([key]) => !items.some(([id]) => id === key))];
   const desktopItems = desktopOrder.flatMap((key) => {
-    const item = items.find(([id]) => id === key);
+    const item = desktopSource.find(([id]) => id === key);
     return item ? [item] : [];
   });
   const labels = new Map(navigation.map((item) => [item.id, item.label]));
@@ -84,13 +89,13 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
     <header className="sticky top-0 z-50 w-full max-w-full border-b border-[#e9eee9] bg-white/95 backdrop-blur-xl">
       <div className="container-narrow flex min-h-[64px] w-full min-w-0 items-center justify-between gap-2 sm:min-h-[68px] sm:gap-3">
         <Link href={href("")} aria-label="Finland Experience – home" className="flex min-w-0 shrink items-center gap-2 text-brand-950 sm:gap-2.5">
-          <Waves className="h-8 w-8 shrink-0 text-brand-800 sm:h-9 sm:w-9" strokeWidth={1.8} aria-hidden="true" />
-          <span className="flex min-w-0 flex-col whitespace-nowrap font-display text-[11px] font-extrabold leading-[1.05] tracking-[.1em] sm:text-sm sm:tracking-[.12em]">
+          <Waves className="h-7 w-7 shrink-0 text-brand-800 sm:h-9 sm:w-9" strokeWidth={1.8} aria-hidden="true" />
+          <span className="flex min-w-0 flex-col whitespace-nowrap font-display text-[10px] font-extrabold leading-[1.05] tracking-[.08em] sm:text-sm sm:tracking-[.12em]">
             <span>FINLAND</span><span>EXPERIENCE</span>
           </span>
         </Link>
 
-        <nav aria-label={locale === "fi" ? "Päänavigaatio" : locale === "es" ? "Navegación principal" : locale === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex">
+        <nav aria-label={locale === "fi" ? "Päänavigaatio" : locale === "es" ? "Navegación principal" : locale === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden min-w-0 flex-1 items-center justify-center gap-3 2xl:gap-5 xl:flex">
           {desktopItems.map(([key, target]) => (
             <Link key={key} href={href(target)} aria-current={path === href(target) ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-0.5 py-2 text-[13px] font-semibold transition ${path === href(target) ? "border-brand-800 text-brand-950" : "border-transparent text-slate-700 hover:border-brand-300 hover:text-brand-900"}`}>
               {labelFor(key)}
@@ -116,16 +121,15 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
                   title={full}
                   lang={targetLocale}
                   translate="no"
-                  className={`notranslate inline-flex min-h-10 min-w-10 items-center justify-center gap-1 rounded-full px-2 text-[11px] font-extrabold tracking-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 sm:min-h-10 sm:min-w-10 sm:px-2.5 ${active ? "bg-brand-950 text-white shadow-sm" : "text-slate-600 hover:bg-white hover:text-brand-950"}`}
+                  className={`notranslate inline-flex min-h-10 min-w-8 items-center justify-center gap-1 rounded-full px-1.5 text-[11px] font-extrabold tracking-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 sm:min-w-10 sm:px-2 ${active ? "bg-brand-950 text-white shadow-sm" : "text-slate-600 hover:bg-white hover:text-brand-950"}`}
                 >
-                  <span aria-hidden="true">{flag}</span>
-                  <span className="sm:hidden">{label}</span>
-                  <span className="hidden sm:inline" lang={targetLocale}>{full}</span>
+                  <span aria-hidden="true" className="hidden min-[420px]:inline">{flag}</span>
+                  <span>{label}</span>
                 </Link>
               );
             })}
           </nav>
-          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden h-10 w-10 items-center justify-center rounded-full text-brand-950 transition hover:bg-brand-50 sm:flex"><Heart className="h-5 w-5" strokeWidth={1.8} /></Link>
+          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-bold text-brand-950 transition hover:bg-brand-50 sm:inline-flex"><Heart className="h-5 w-5 shrink-0" strokeWidth={1.8} aria-hidden="true" /><span className="xl:hidden 2xl:inline">{ui.plan}</span></Link>
           <Link href={`/${locale}/account/login`} className="hidden min-h-10 items-center gap-2 rounded-full bg-brand-950 px-4 text-xs font-bold text-white transition hover:bg-brand-800 sm:inline-flex"><UserRound className="h-4 w-4" />{ui.account}</Link>
           <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-950 shadow-sm sm:h-10 sm:w-10 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? ui.close : ui.open} aria-expanded={open} aria-controls="mobile-menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

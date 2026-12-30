@@ -16,6 +16,7 @@ import { areaProviderIds } from "@/lib/salo-areas";
 import { getSaloAreaCategories, saloCategorySlugs } from "@/lib/salo-categories";
 import { placeDetails } from "@/lib/place-details";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
+import { helsinkiToday, isEventPast } from "@/lib/event-dates";
 import { caravanPlaces, caravanSlug } from "@/lib/caravan";
 
 export const revalidate = 3600;
@@ -152,7 +153,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...placeDetails.flatMap((place) => locales.map((locale) => entry("places/" + place.slug, locale, "monthly", 0.65, [place.image]))),
     ...varsinaissuomiEvents
-      .filter((event) => (event.end ?? event.start) >= new Date().toISOString().slice(0, 10))
+      .filter((event) => !isEventPast(event, helsinkiToday()))
       .flatMap((event) => locales.map((locale) => ({ ...entry("events/" + event.id, locale, "weekly", 0.6), lastModified: new Date(event.start) }))),
     ...caravanPlaces.flatMap((place) => locales.map((locale) => entry("caravan/" + caravanSlug(place.name), locale, "monthly", 0.6, place.imageUrl ? [place.imageUrl] : undefined))),
   ];

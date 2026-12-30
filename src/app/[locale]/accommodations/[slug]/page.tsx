@@ -6,7 +6,8 @@ import { ArrowRight, ArrowUpRight, BedDouble, MapPin, Sparkles, Users } from "lu
 import { getPublishedProperties } from "@/lib/public-content";
 import { getLocalized } from "@/lib/data";
 import type { Locale } from "@/types";
-import { formatPrice, locales } from "@/lib/utils";
+import { locales } from "@/lib/utils";
+import { cabinPriceLabel, hasSourcedPrice, checkPriceLabel } from "@/lib/price-display";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { withUtm } from "@/lib/outbound";
 
@@ -94,9 +95,10 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
 
           <aside className="h-fit rounded-[2rem] border bg-white p-7 shadow-card lg:sticky lg:top-28">
             <Sparkles className="h-7 w-7 text-amber-500" />
-            <p className="mt-5 text-sm text-slate-500">{locale === "fi" ? "Hintaesimerkki" : locale === "es" ? "Precio orientativo" : "Indicative price"}</p>
-            <div className="mt-1 text-3xl font-bold text-brand-950">{c.pricePerNight > 0 ? formatPrice(c.pricePerNight, locale) : "—"}</div>
-            <p className="text-sm text-slate-500">{c.priceNote?.[locale] || (locale === "fi" ? "Tarkista ajantasainen hinta palveluntarjoajalta." : locale === "es" ? "Consulta el precio actual con el proveedor." : "Check the current price with the provider.")}</p>
+            <p className="mt-5 text-sm text-slate-500">{hasSourcedPrice(c) ? (locale === "fi" ? "Hinta alkaen" : locale === "es" ? "Precio desde" : locale === "de" ? "Preis ab" : "Price from") : checkPriceLabel[locale]}</p>
+            <div className="mt-1 text-3xl font-bold text-brand-950">{cabinPriceLabel(c, locale)}</div>
+            <p className="text-sm text-slate-500">{c.priceNote?.[locale] || (locale === "fi" ? "Tarkista ajantasainen hinta palveluntarjoajalta." : locale === "es" ? "Consulta el precio actual con el proveedor." : locale === "de" ? "Aktuellen Preis beim Anbieter prüfen." : "Check the current price with the provider.")}</p>
+            {hasSourcedPrice(c) ? <p className="mt-1 text-xs text-slate-400">{locale === "fi" ? "Hinta tarkistettu palveluntarjoajan sivulta" : locale === "es" ? "Precio comprobado en la web del proveedor" : locale === "de" ? "Preis auf der Anbieterseite geprüft" : "Price checked on the provider's site"} {c.priceCheckedAt} · <a href={c.priceSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{locale === "fi" ? "lähde" : locale === "es" ? "fuente" : locale === "de" ? "Quelle" : "source"}</a></p> : null}
             <div className="mt-6 rounded-2xl bg-brand-50 p-4 text-sm leading-relaxed text-brand-900">{copy.note}</div>
             {c.bookingUrl ? <a href={withUtm(c.bookingUrl, "accommodation-" + c.slug)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-800">{copy.provider}<ArrowUpRight className="h-4 w-4" /></a> : <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs text-amber-800">{locale === "fi" ? "Vuokraajan linkki lisätään tähän kohteeseen." : locale === "es" ? "El enlace del proveedor se añadirá aquí." : "The provider link will be added here."}</p>}
             

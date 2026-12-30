@@ -81,23 +81,31 @@ const homepageHasAllCoastalDestinations = [
   "hanko:",
   "aland:",
 ].every((slug) => homepageDestinationFeaturesSource.includes(slug));
-const homepageUsesPhotoAttribution = homepageSource.includes("getHomepagePhotoCredit")
-  && homepageSource.includes("getHomepagePhotoUsageNote")
-  && homepageSource.includes("photo.sourcePage")
-  && homepageSource.includes("imageSourceLabel")
-  && homepageDestinationFeaturesSource.includes("photo.license");
-const homepageAssistantIsBeforePopularDestinations = homepageSource.indexOf("<TravelAdvisor")
-  < homepageSource.indexOf('<section className="container-narrow pb-8 sm:pb-10">');
-const homepageCategoriesUseUnifiedSearch = [
-  'search?type=accommodation',
-  'search?type=experience&category=food',
-  'search?type=experience',
-  'search?palvelut=hiking',
-  'search?palvelut=sauna',
-  'search?palvelut=culture',
-  'search?palvelut=shopping',
-  'search?type=event',
-].every((route) => homepageSource.includes(route));
+const homePortalSectionsSource = await readFile(path.resolve("src/components/portal/HomePortalSections.tsx"), "utf8");
+const seasonSource = await readFile(path.resolve("src/lib/season.ts"), "utf8");
+// Phase 4: one seasonal hero image with a visible credit, sections in the
+// specified order, one search form, no carousel/category-card duplicates.
+const homepageUsesPhotoAttribution = seasonSource.includes("credit:")
+  && seasonSource.includes("creditUrl:")
+  && homePortalSectionsSource.includes("hero.credit")
+  && homePortalSectionsSource.includes("hero.creditUrl");
+const homepageSectionOrder = [
+  "<SeasonalHero",
+  "<ThisWeekEvents",
+  'id="stays-heading"',
+  "<ThemesSection",
+  "<AreasSection",
+  "<RoutesSection",
+  "<TravelAdvisor",
+  "<NewsletterBusiness",
+].map((marker) => homepageSource.indexOf(marker));
+const homepageAssistantIsBeforePopularDestinations = homepageSectionOrder.every(
+  (index, i) => index >= 0 && (i === 0 || index > homepageSectionOrder[i - 1]),
+);
+const homepageCategoriesUseUnifiedSearch = !homepageSource.includes("categoryCards")
+  && (homePortalSectionsSource.match(/action=\{`\/\$\{locale\}\/search`\}/g) ?? []).length === 1
+  && !homepageSource.includes("HomePortalTop")
+  && !homepageSource.includes("HomePortalBottom");
 const homepageCityCopyIsLocalized = ["fi:", "en:", "es:"].every((localeKey) => {
   return homepageDestinationFeaturesSource.includes(localeKey);
 });
@@ -122,7 +130,7 @@ const unifiedSearchIncludesVerifiedLocalProviders = unifiedSearchSource.includes
   && unifiedSearchSource.includes("areaProviderIds")
   && unifiedSearchSource.includes("matchesAreaText")
   && unifiedSearchSource.includes("areaAliases")
-  && unifiedSearchSource.includes("providerDedupeKey")
+  && unifiedSearchSource.includes("searchDedupeKey")
   && unifiedSearchSource.includes('href: `/${locale}/providers/salo-${provider.id}`')
   && unifiedSearchSource.includes('href: `/${locale}/providers/directory-${provider.id}`')
   && unifiedSearchSource.includes('href: `/${locale}/providers/kimitoon-${provider.id}`');

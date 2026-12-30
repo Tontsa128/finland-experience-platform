@@ -1,284 +1,350 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
-import { ArrowRight, CalendarDays, Caravan, Map as MapIcon, MapPin, Search, ShieldCheck } from "lucide-react";
-import { themes, seasons, routes, guides, type PortalLocale } from "@/lib/portal-content";
+import { ArrowRight, CalendarDays, Map as MapIcon, MapPin, Search } from "lucide-react";
+import { themes, routes, type PortalLocale } from "@/lib/portal-content";
 import { PortalCard } from "@/components/portal/PortalEntryPage";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
+import { eventLocation, formatEventRange, helsinkiToday, selectThisWeek } from "@/lib/event-dates";
+import { seasonForDay, seasonalHero } from "@/lib/season";
+import type { Destination } from "@/types";
+
+/**
+ * Homepage sections in the Phase 4 order (2026-12-30):
+ * 1 seasonal hero + search, 2 this week's events, 3 stays (page.tsx),
+ * 4 themes, 5 areas + map, 6 routes, 7 AI assistant (page.tsx),
+ * 8 newsletter + one business call. No duplicate sections.
+ */
 
 const copy: Record<PortalLocale, {
-  headline: string; where: string; whereHint: string; category: string; when: string; who: string; search: string;
-  quick: [string, string][]; trust: string[]; mapTitle: string; mapText: string; openMap: string;
-  themesTitle: string; allThemes: string; seasonsTitle: string; allSeasons: string; allGuides: string; eventsTitle: string; allEvents: string;
-  routesTitle: string; allRoutes: string; caravanTitle: string; caravanText: string; caravanCta: string;
-  practicalTitle: string; adLabel: string; adTitle: string; adText: string; adCta: string;
-  newsletterTitle: string; newsletterText: string; newsletterCta: string; businessTitle: string; businessText: string; businessCta: string;
+  where: string; whereHint: string; category: string; when: string; who: string; search: string;
   categories: [string, string][]; whens: [string, string][]; whos: [string, string][];
+  photoCredit: string; cmsImageAlt: string;
+  eventsTitle: string; eventsIntro: string; allEvents: string; noEvents: string;
+  themesTitle: string; themesIntro: string; allThemes: string;
+  areasTitle: string; areasIntro: string; openMap: string; allAreas: string; mapAlt: string;
+  routesTitle: string; routesIntro: string; allRoutes: string;
+  newsletterTitle: string; newsletterText: string;
+  businessTitle: string; businessText: string; businessCta: string;
 }> = {
   fi: {
-    headline: "Löydä aito Suomi", where: "Minne?", whereHint: "Alue, kaupunki tai kohde", category: "Kategoria", when: "Milloin?", who: "Kenelle?", search: "Hae",
-    quick: [["Kahdelle", "themes/couples"], ["Perheille", "themes/families"], ["Maaseutu", "themes/countryside"], ["Seikkailu", "themes/adventure"], ["Caravaani", "caravan"]],
-    trust: ["Varaa suoraan palveluntarjoajalta", "Paikalliset yritykset ja aidot kuvat", "Neljä kieltä: FI · EN · ES · DE", "Tapahtumat varmistetuista lähteistä"],
-    mapTitle: "Tutki Suomea alueittain", mapText: "Aloitamme Varsinais-Suomesta ja laajennamme maakunta kerrallaan. Kartalta näet, missä kohteet sijaitsevat.", openMap: "Avaa kartta",
-    themesTitle: "Mikä tekee matkastasi sinun näköisesi?", allThemes: "Kaikki teemat", allSeasons: "Kaikki vuodenajat", allGuides: "Kaikki oppaat", seasonsTitle: "Suomi neljänä vuodenaikana",
-    eventsTitle: "Tulevat tapahtumat Varsinais-Suomessa", allEvents: "Kaikki tapahtumat",
-    routesTitle: "Valmiit reitit – inspiroidu ja lähde", allRoutes: "Kaikki reitit",
-    caravanTitle: "Caravaani ja automatkailu", caravanText: "Leirintäalueet, matkaparkit, palvelupisteet ja talvipaikat varmistetuista lähteistä.", caravanCta: "Tutustu caravaani-osioon",
-    practicalTitle: "Käytännön Suomi",
-    adLabel: "Mainos", adTitle: "Näy eurooppalaisille matkailijoille neljällä kielellä", adText: "Mainospaikat merkitään aina selkeästi. Yritys: tavoita Espanjan, Saksan ja Englannin matkailijat paikallisella sisällöllä.", adCta: "Yrityksille",
-    newsletterTitle: "Tilaa vinkit aitoon Suomeen", newsletterText: "Sesongin kohteet, tapahtumat ja reitit suoraan sähköpostiisi.", newsletterCta: "Tilaa uutiskirje",
-    businessTitle: "Oletko matkailuyrittäjä?", businessText: "Tuo yrityksesi eurooppalaisten matkailijoiden löydettäväksi neljällä kielellä.", businessCta: "Liity mukaan",
+    where: "Minne?", whereHint: "Alue, kaupunki tai kohde", category: "Kategoria", when: "Milloin?", who: "Kenelle?", search: "Hae",
     categories: [["", "Kaikki kategoriat"], ["accommodation", "Majoitus"], ["experience", "Elämykset"], ["event", "Tapahtumat"], ["destination", "Kohteet"]],
     whens: [["", "Milloin tahansa"], ["kevät", "Kevät"], ["kesä", "Kesä"], ["syksy", "Syksy"], ["talvi", "Talvi"]],
     whos: [["", "Kaikille"], ["kahdelle", "Kahdelle"], ["perhe", "Perheelle"], ["ryhmä", "Ryhmälle"], ["caravaani", "Caravaanari"]],
+    photoCredit: "Kuva:", cmsImageAlt: "Suomen rannikko ja saaristo",
+    eventsTitle: "Tapahtumat Varsinais-Suomessa",
+    eventsIntro: "Tällä viikolla alkavat ja jo käynnissä olevat tapahtumat. Tarkista tiedot järjestäjältä.",
+    allEvents: "Kaikki tapahtumat",
+    noEvents: "Tällä viikolla ei ole tapahtumia listalla. Katso kaikki tulevat tapahtumat.",
+    themesTitle: "Matkateemat",
+    themesIntro: "Valitse teema: kahdelle, perheille, maaseutu, sauna, luonto tai pyöräily.",
+    allThemes: "Kaikki teemat",
+    areasTitle: "Alueet ja kartta",
+    areasIntro: "Kattavimmin Varsinais-Suomesta. Lisäksi valikoituja kohteita muualta rannikolta.",
+    openMap: "Avaa kartta", allAreas: "Kaikki alueet",
+    mapAlt: "Kuvituskuva: saaristoranta karttaosion taustana",
+    routesTitle: "Reitit",
+    routesIntro: "Valmiit reitit viikonlopusta kahteen viikkoon.",
+    allRoutes: "Kaikki reitit",
+    newsletterTitle: "Tilaa sesongin vinkit",
+    newsletterText: "Sesongin kohteet, tapahtumat ja reitit suoraan sähköpostiisi.",
+    businessTitle: "Oletko matkailuyrittäjä?",
+    businessText: "Tuo yrityksesi eurooppalaisten matkailijoiden löydettäväksi neljällä kielellä.",
+    businessCta: "Liity mukaan",
   },
   en: {
-    headline: "Discover the real Finland", where: "Where?", whereHint: "Region, town or destination", category: "Category", when: "When?", who: "Who for?", search: "Search",
-    quick: [["For two", "themes/couples"], ["Families", "themes/families"], ["Countryside", "themes/countryside"], ["Adventure", "themes/adventure"], ["Caravan", "caravan"]],
-    trust: ["Book directly with providers", "Local businesses and real photos", "Four languages: FI · EN · ES · DE", "Events from verified sources"],
-    mapTitle: "Explore Finland by region", mapText: "We start in Southwest Finland and expand region by region. The map shows where destinations are.", openMap: "Open the map",
-    themesTitle: "What makes your trip yours?", allThemes: "All themes", allSeasons: "All seasons", allGuides: "All guides", seasonsTitle: "Finland in four seasons",
-    eventsTitle: "Upcoming events in Southwest Finland", allEvents: "All events",
-    routesTitle: "Ready-made routes – get inspired and go", allRoutes: "All routes",
-    caravanTitle: "Caravan and road travel", caravanText: "Campsites, motorhome parks, service points and winter pitches from verified sources.", caravanCta: "Explore the caravan section",
-    practicalTitle: "Practical Finland",
-    adLabel: "Advertisement", adTitle: "Be seen by European travellers in four languages", adText: "Ad spaces are always clearly labelled. Businesses: reach travellers from Spain, Germany and the UK with local content.", adCta: "For businesses",
-    newsletterTitle: "Get tips for the real Finland", newsletterText: "Seasonal destinations, events and routes straight to your inbox.", newsletterCta: "Subscribe",
-    businessTitle: "Are you a travel business?", businessText: "Bring your business within reach of European travellers in four languages.", businessCta: "Join us",
+    where: "Where?", whereHint: "Region, town or destination", category: "Category", when: "When?", who: "Who for?", search: "Search",
     categories: [["", "All categories"], ["accommodation", "Accommodation"], ["experience", "Experiences"], ["event", "Events"], ["destination", "Destinations"]],
     whens: [["", "Any time"], ["spring", "Spring"], ["summer", "Summer"], ["autumn", "Autumn"], ["winter", "Winter"]],
     whos: [["", "For everyone"], ["for two", "For two"], ["family", "Family"], ["group", "Group"], ["caravan", "Caravan traveller"]],
+    photoCredit: "Photo:", cmsImageAlt: "Finland's coast and archipelago",
+    eventsTitle: "Events in Varsinais-Suomi",
+    eventsIntro: "Events starting this week and already under way. Check the details with the organiser.",
+    allEvents: "All events",
+    noEvents: "No events are listed for this week. See all upcoming events.",
+    themesTitle: "Travel themes",
+    themesIntro: "Choose a theme: for two, families, countryside, sauna, nature or cycling.",
+    allThemes: "All themes",
+    areasTitle: "Areas and map",
+    areasIntro: "Most complete in Varsinais-Suomi (Southwest Finland). Plus selected destinations elsewhere on the coast.",
+    openMap: "Open the map", allAreas: "All areas",
+    mapAlt: "Illustration: an archipelago shore behind the map section",
+    routesTitle: "Routes",
+    routesIntro: "Ready-made routes from a weekend to two weeks.",
+    allRoutes: "All routes",
+    newsletterTitle: "Get seasonal tips",
+    newsletterText: "Seasonal destinations, events and routes straight to your inbox.",
+    businessTitle: "Are you a travel business?",
+    businessText: "Bring your business within reach of European travellers in four languages.",
+    businessCta: "Join us",
   },
   es: {
-    headline: "Descubre la Finlandia auténtica", where: "¿Dónde?", whereHint: "Región, ciudad o destino", category: "Categoría", when: "¿Cuándo?", who: "¿Para quién?", search: "Buscar",
-    quick: [["Para dos", "themes/couples"], ["Familias", "themes/families"], ["Campo", "themes/countryside"], ["Aventura", "themes/adventure"], ["Caravana", "caravan"]],
-    trust: ["Reserva directamente con los proveedores", "Empresas locales y fotos reales", "Cuatro idiomas: FI · EN · ES · DE", "Eventos de fuentes verificadas"],
-    mapTitle: "Explora Finlandia por regiones", mapText: "Empezamos en el suroeste de Finlandia y crecemos región a región. El mapa muestra dónde están los destinos.", openMap: "Abrir el mapa",
-    themesTitle: "¿Qué hace tu viaje único?", allThemes: "Todos los temas", allSeasons: "Todas las estaciones", allGuides: "Todas las guías", seasonsTitle: "Finlandia en cuatro estaciones",
-    eventsTitle: "Próximos eventos en el suroeste de Finlandia", allEvents: "Todos los eventos",
-    routesTitle: "Rutas preparadas: inspírate y sal", allRoutes: "Todas las rutas",
-    caravanTitle: "Caravana y viajes por carretera", caravanText: "Campings, áreas de autocaravanas, puntos de servicio y plazas de invierno de fuentes verificadas.", caravanCta: "Explorar la sección caravana",
-    practicalTitle: "Finlandia práctica",
-    adLabel: "Publicidad", adTitle: "Este espacio está reservado para socios", adText: "Los espacios publicitarios siempre se etiquetan claramente. Empresas: visibilidad ante viajeros europeos en cuatro idiomas.", adCta: "Para empresas",
-    newsletterTitle: "Recibe consejos de la Finlandia auténtica", newsletterText: "Destinos de temporada, eventos y rutas directamente en tu correo.", newsletterCta: "Suscribirse",
-    businessTitle: "¿Tienes una empresa turística?", businessText: "Haz que los viajeros europeos te encuentren en cuatro idiomas.", businessCta: "Únete",
+    where: "¿Dónde?", whereHint: "Región, ciudad o destino", category: "Categoría", when: "¿Cuándo?", who: "¿Para quién?", search: "Buscar",
     categories: [["", "Todas las categorías"], ["accommodation", "Alojamiento"], ["experience", "Experiencias"], ["event", "Eventos"], ["destination", "Destinos"]],
     whens: [["", "En cualquier momento"], ["primavera", "Primavera"], ["verano", "Verano"], ["otoño", "Otoño"], ["invierno", "Invierno"]],
     whos: [["", "Para todos"], ["para dos", "Para dos"], ["familia", "Familia"], ["grupo", "Grupo"], ["caravana", "Caravanista"]],
+    photoCredit: "Foto:", cmsImageAlt: "La costa y el archipiélago de Finlandia",
+    eventsTitle: "Eventos en Varsinais-Suomi",
+    eventsIntro: "Eventos que empiezan esta semana y ya en curso. Comprueba los datos con el organizador.",
+    allEvents: "Todos los eventos",
+    noEvents: "No hay eventos en la lista para esta semana. Ver todos los próximos eventos.",
+    themesTitle: "Temas de viaje",
+    themesIntro: "Elige un tema: para dos, familias, campo, sauna, naturaleza o ciclismo.",
+    allThemes: "Todos los temas",
+    areasTitle: "Zonas y mapa",
+    areasIntro: "Cobertura más completa en Varsinais-Suomi (suroeste de Finlandia). Además, destinos seleccionados de otros puntos de la costa.",
+    openMap: "Abrir el mapa", allAreas: "Todas las zonas",
+    mapAlt: "Ilustración: una costa del archipiélago tras la sección del mapa",
+    routesTitle: "Rutas",
+    routesIntro: "Rutas preparadas, de un fin de semana a dos semanas.",
+    allRoutes: "Todas las rutas",
+    newsletterTitle: "Recibe consejos de temporada",
+    newsletterText: "Destinos de temporada, eventos y rutas directamente en tu correo.",
+    businessTitle: "¿Tienes una empresa turística?",
+    businessText: "Haz que los viajeros europeos te encuentren en cuatro idiomas.",
+    businessCta: "Únete",
   },
   de: {
-    headline: "Entdecken Sie das echte Finnland", where: "Wohin?", whereHint: "Region, Ort oder Reiseziel", category: "Kategorie", when: "Wann?", who: "Für wen?", search: "Suchen",
-    quick: [["Für zwei", "themes/couples"], ["Familien", "themes/families"], ["Land", "themes/countryside"], ["Abenteuer", "themes/adventure"], ["Wohnmobil", "caravan"]],
-    trust: ["Direkt beim Anbieter buchen", "Lokale Unternehmen und echte Fotos", "Vier Sprachen: FI · EN · ES · DE", "Veranstaltungen aus geprüften Quellen"],
-    mapTitle: "Finnland nach Regionen entdecken", mapText: "Wir beginnen in Südwestfinnland und wachsen Region für Region. Die Karte zeigt, wo die Ziele liegen.", openMap: "Karte öffnen",
-    themesTitle: "Was macht Ihre Reise zu Ihrer?", allThemes: "Alle Themen", allSeasons: "Alle Jahreszeiten", allGuides: "Alle Führer", seasonsTitle: "Finnland in vier Jahreszeiten",
-    eventsTitle: "Kommende Veranstaltungen in Südwestfinnland", allEvents: "Alle Veranstaltungen",
-    routesTitle: "Fertige Routen – inspirieren lassen und los", allRoutes: "Alle Routen",
-    caravanTitle: "Wohnmobil und Autoreisen", caravanText: "Campingplätze, Stellplätze, Servicestationen und Winterplätze aus geprüften Quellen.", caravanCta: "Wohnmobil-Bereich entdecken",
-    practicalTitle: "Praktisches Finnland",
-    adLabel: "Werbung", adTitle: "Dieser Platz ist für Partner reserviert", adText: "Werbeplätze werden immer klar gekennzeichnet. Unternehmen: sichtbar für europäische Reisende in vier Sprachen.", adCta: "Für Unternehmen",
-    newsletterTitle: "Tipps für das echte Finnland", newsletterText: "Saisonziele, Veranstaltungen und Routen direkt in Ihr Postfach.", newsletterCta: "Abonnieren",
-    businessTitle: "Sind Sie ein Reiseunternehmen?", businessText: "Bringen Sie Ihr Unternehmen in vier Sprachen zu europäischen Reisenden.", businessCta: "Mitmachen",
+    where: "Wohin?", whereHint: "Region, Ort oder Reiseziel", category: "Kategorie", when: "Wann?", who: "Für wen?", search: "Suchen",
     categories: [["", "Alle Kategorien"], ["accommodation", "Unterkünfte"], ["experience", "Erlebnisse"], ["event", "Veranstaltungen"], ["destination", "Reiseziele"]],
     whens: [["", "Jederzeit"], ["Frühling", "Frühling"], ["Sommer", "Sommer"], ["Herbst", "Herbst"], ["Winter", "Winter"]],
     whos: [["", "Für alle"], ["für zwei", "Für zwei"], ["Familie", "Familie"], ["Gruppe", "Gruppe"], ["Wohnmobil", "Wohnmobilreisende"]],
+    photoCredit: "Foto:", cmsImageAlt: "Finnlands Küste und Schären",
+    eventsTitle: "Veranstaltungen in Varsinais-Suomi",
+    eventsIntro: "Veranstaltungen, die diese Woche beginnen oder schon laufen. Prüfen Sie die Angaben beim Veranstalter.",
+    allEvents: "Alle Veranstaltungen",
+    noEvents: "Für diese Woche sind keine Veranstaltungen gelistet. Alle kommenden Veranstaltungen ansehen.",
+    themesTitle: "Reisethemen",
+    themesIntro: "Wählen Sie ein Thema: für zwei, Familien, Land, Sauna, Natur oder Radfahren.",
+    allThemes: "Alle Themen",
+    areasTitle: "Regionen und Karte",
+    areasIntro: "Am vollständigsten in Varsinais-Suomi (Südwestfinnland). Dazu ausgewählte Ziele anderswo an der Küste.",
+    openMap: "Karte öffnen", allAreas: "Alle Regionen",
+    mapAlt: "Illustration: eine Schärenküste hinter dem Kartenbereich",
+    routesTitle: "Routen",
+    routesIntro: "Fertige Routen vom Wochenende bis zu zwei Wochen.",
+    allRoutes: "Alle Routen",
+    newsletterTitle: "Saisontipps abonnieren",
+    newsletterText: "Saisonziele, Veranstaltungen und Routen direkt in Ihr Postfach.",
+    businessTitle: "Sind Sie ein Reiseunternehmen?",
+    businessText: "Bringen Sie Ihr Unternehmen in vier Sprachen zu europäischen Reisenden.",
+    businessCta: "Mitmachen",
   },
 };
 
-function SectionHeading({ title, href, linkLabel }: { title: string; href?: string; linkLabel?: string }) {
+export function SectionHeading({ title, intro, href, linkLabel, id }: { title: string; intro?: string; href?: string; linkLabel?: string; id?: string }) {
   return (
-    <div className="mb-4 flex items-end justify-between gap-3">
-      <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{title}</h2>
-      {href && linkLabel && <Link href={href} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-900 hover:text-brand-600">{linkLabel}<ArrowRight className="h-4 w-4" /></Link>}
+    <div className="mb-4 flex min-w-0 items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h2 id={id} className="min-w-0 break-words font-display text-2xl font-bold text-brand-950 sm:text-3xl">{title}</h2>
+        {intro && <p className="mt-1 max-w-2xl break-words text-sm leading-6 text-slate-600">{intro}</p>}
+      </div>
+      {href && linkLabel && (
+        <Link href={href} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-900 hover:text-brand-600">
+          <span className="break-words">{linkLabel}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
+      )}
     </div>
   );
 }
 
-export function HomePortalTop({ locale }: { locale: PortalLocale }) {
+/**
+ * 1. One seasonal image, heading and search. A CMS heroImageUrl overrides
+ * the image only (see src/lib/season.ts); it never restores a carousel.
+ */
+export function SeasonalHero({ locale, cmsImageUrl }: { locale: PortalLocale; cmsImageUrl?: string }) {
   const t = copy[locale];
+  const hero = seasonalHero[seasonForDay(helsinkiToday())][locale];
+  const cmsImage = cmsImageUrl?.trim();
+  const image = cmsImage || hero.image;
   return (
-    <>
-      <section className="container-narrow pt-6 sm:pt-8" aria-label={t.headline}>
-        <h2 className="text-center font-display text-2xl font-bold text-brand-950 sm:text-3xl">{t.headline}</h2>
-        <form action={`/${locale}/search`} method="GET" className="mx-auto mt-4 grid max-w-5xl gap-2 rounded-3xl border border-slate-200 bg-white p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
-          <label className="block">
+    <section className="relative isolate overflow-hidden bg-brand-950 text-white">
+      <Image
+        src={image}
+        alt={cmsImage ? t.cmsImageAlt : hero.imageAlt}
+        fill
+        priority
+        sizes="100vw"
+        quality={82}
+        unoptimized={image.endsWith(".svg")}
+        className="absolute inset-0 -z-20 object-cover"
+      />
+      <span className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#17261a]/85 via-[#17261a]/45 to-[#17261a]/15" />
+      <div className="container-narrow min-w-0 pb-6 pt-12 sm:pb-8 sm:pt-16">
+        <h1 className="max-w-3xl break-words font-display text-[clamp(1.9rem,6vw,3.6rem)] font-bold leading-[1.05] tracking-[-.02em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">{hero.title}</h1>
+        <p className="mt-3 max-w-2xl break-words text-base leading-7 text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] sm:text-lg">{hero.intro}</p>
+        <Link href={`/${locale}/events?when=week`} className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 transition hover:bg-gold-300">
+          <span className="min-w-0 break-words">{hero.cta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
+
+        <form action={`/${locale}/search`} method="GET" className="mt-6 grid min-w-0 max-w-5xl gap-2 rounded-3xl bg-white p-3 text-slate-900 shadow-soft sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
+          <label className="block min-w-0">
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{t.where}</span>
-            <input name="q" type="search" placeholder={t.whereHint} className="min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-700" />
+            <input name="q" type="search" placeholder={t.whereHint} className="min-h-11 w-full min-w-0 rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-brand-700" />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{t.category}</span>
-            <select name="type" className="min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <select name="type" className="min-h-11 w-full min-w-0 rounded-xl border border-slate-200 px-3 text-sm">
               {t.categories.map(([value, label]) => <option key={value} value={value || "all"}>{label}</option>)}
             </select>
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{t.when}</span>
-            <select name="when" className="min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <select name="when" className="min-h-11 w-full min-w-0 rounded-xl border border-slate-200 px-3 text-sm">
               {t.whens.map(([value, label]) => <option key={label} value={value}>{label}</option>)}
             </select>
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{t.who}</span>
-            <select name="who" className="min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm">
+            <select name="who" className="min-h-11 w-full min-w-0 rounded-xl border border-slate-200 px-3 text-sm">
               {t.whos.map(([value, label]) => <option key={label} value={value}>{label}</option>)}
             </select>
           </label>
           <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 self-end rounded-xl bg-brand-950 px-5 text-sm font-bold text-white transition hover:bg-brand-800">
-            <Search className="h-4 w-4" />{t.search}
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />{t.search}
           </button>
         </form>
-        <div className="mt-3 flex flex-wrap justify-center gap-2">
-          {t.quick.map(([label, path]) => (
-            <Link key={path} href={`/${locale}/${path}`} className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-950 transition hover:bg-brand-100">{label}</Link>
-          ))}
-        </div>
-        <ul className="mx-auto mt-6 grid max-w-5xl gap-2 text-center text-xs font-semibold text-brand-950 sm:grid-cols-4">
-          {t.trust.map((item) => (
-            <li key={item} className="flex items-center justify-center gap-2 rounded-2xl bg-brand-50 px-3 py-3">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-brand-700" />{item}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="container-narrow py-8 sm:py-10">
-        <SectionHeading title={t.mapTitle} href={`/${locale}/map`} linkLabel={t.openMap} />
-        <p className="mb-4 max-w-2xl text-sm leading-6 text-slate-600">{t.mapText}</p>
-        <Link href={`/${locale}/map`} className="group relative isolate flex min-h-52 overflow-hidden rounded-3xl bg-brand-950 text-white shadow-soft">
-          <Image src="/images/hero/archipelago.svg" alt={t.mapTitle} fill sizes="100vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
-          <span className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 to-black/15" />
-          <span className="m-auto w-full p-6 sm:p-10">
-            <MapIcon className="mb-3 h-8 w-8" />
-            <strong className="block font-display text-2xl font-bold sm:text-3xl">{t.openMap}</strong>
-            <span className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
-              {["Turku", "Naantali", "Salo", "Mathildedal", "Kemiönsaari", "Hanko"].map((place) => (
-                <span key={place} className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5"><MapPin className="h-3 w-3" />{place}</span>
-              ))}
-            </span>
-          </span>
-        </Link>
-      </section>
-
-      <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.themesTitle} href={`/${locale}/themes`} linkLabel={t.allThemes} />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {themes.map((theme) => (
-            <PortalCard key={theme.slug} entry={theme} locale={locale} href={`/${locale}/themes/${theme.slug}`} />
-          ))}
-        </div>
-      </section>
-    </>
+        {!cmsImage && (
+          <p className="mt-3 text-right text-[10px] leading-4 text-white/85">
+            <a href={hero.creditUrl} target="_blank" rel="noreferrer" className="underline decoration-white/50 underline-offset-2 hover:text-white">{t.photoCredit} {hero.credit}</a>
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
 
-export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale; hasPaidAds: boolean }) {
+/** 2. This week: at most 6 events (Phase 3 selectThisWeek). */
+export function ThisWeekEvents({ locale }: { locale: PortalLocale }) {
   const t = copy[locale];
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = varsinaissuomiEvents
-    .filter((event) => (event.end || event.start) >= today)
-    .sort((a, b) => a.start.localeCompare(b.start))
-    .slice(0, 4);
-
+  const upcoming = selectThisWeek(varsinaissuomiEvents, helsinkiToday(), 6);
   return (
-    <>
-      <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.seasonsTitle} href={`/${locale}/seasons`} linkLabel={t.allSeasons} />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {seasons.map((season) => (
-            <PortalCard key={season.slug} entry={season} locale={locale} href={`/${locale}/seasons/${season.slug}`} />
-          ))}
+    <section className="container-narrow min-w-0 py-8 sm:py-10" aria-labelledby="this-week-heading">
+      <SectionHeading id="this-week-heading" title={t.eventsTitle} intro={t.eventsIntro} href={`/${locale}/events`} linkLabel={t.allEvents} />
+      {upcoming.length > 0 ? (
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {upcoming.map((event) => {
+            const resolved = resolveEventImage(event);
+            const title = event.title[locale] || event.title.en;
+            return (
+              <Link key={event.id} href={`/${locale}/events/${event.id}`} className="group min-w-0 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Image src={resolved.image} alt={title} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
+                    <CalendarDays className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{formatEventRange(event.start, event.end, locale)}</span>
+                  </span>
+                </div>
+                <div className="min-w-0 p-4">
+                  <h3 className="break-words font-display text-base font-bold leading-tight text-brand-950">{title}</h3>
+                  <p className="mt-1 flex min-w-0 items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{event.locality} · {eventLocation(event, locale)}</span></p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
-      </section>
-
-      {upcoming.length > 0 && (
-        <section className="container-narrow pb-8 sm:pb-10">
-          <SectionHeading title={t.eventsTitle} href={`/${locale}/events`} linkLabel={t.allEvents} />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {upcoming.map((event) => {
-              const resolved = resolveEventImage(event);
-              return (
-                <Link key={event.id} href={`/${locale}/events/${event.id}`} className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <Image src={resolved.image} alt={event.title[locale] || event.title.en} fill sizes="(max-width:640px) 100vw,25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
-                      <CalendarDays className="h-3 w-3" />{event.start}{event.end && event.end !== event.start ? ` – ${event.end}` : ""}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <h3 className="font-display text-base font-bold leading-tight text-brand-950">{event.title[locale] || event.title.en}</h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{event.locality} · {event.location}</p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+      ) : (
+        <p className="break-words text-sm leading-6 text-slate-600">{t.noEvents}</p>
       )}
+    </section>
+  );
+}
 
-      <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.routesTitle} href={`/${locale}/routes`} linkLabel={t.allRoutes} />
-        <div className="grid gap-3 sm:grid-cols-3">
-          {routes.map((route) => (
-            <PortalCard key={route.slug} entry={route} locale={locale} href={`/${locale}/routes/${route.slug}`} />
-          ))}
-        </div>
-      </section>
+/** 4. Themes: 6 cards + link to all themes. */
+export function ThemesSection({ locale }: { locale: PortalLocale }) {
+  const t = copy[locale];
+  return (
+    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="themes-heading">
+      <SectionHeading id="themes-heading" title={t.themesTitle} intro={t.themesIntro} href={`/${locale}/themes`} linkLabel={t.allThemes} />
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {themes.slice(0, 6).map((theme) => (
+          <PortalCard key={theme.slug} entry={theme} locale={locale} href={`/${locale}/themes/${theme.slug}`} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
-      <section className="container-narrow pb-8 sm:pb-10">
-        <div className="grid overflow-hidden rounded-3xl bg-brand-950 text-white shadow-card sm:grid-cols-2">
-          <div className="relative min-h-52">
-            <Image src="/images/hero/marina.svg" alt={t.caravanTitle} fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" />
-          </div>
-          <div className="flex flex-col justify-center p-6 sm:p-10">
-            <Caravan className="mb-3 h-8 w-8" />
-            <h2 className="font-display text-3xl font-bold">{t.caravanTitle}</h2>
-            <p className="mt-3 text-sm leading-6 text-white/85">{t.caravanText}</p>
-            <Link href={`/${locale}/caravan`} className="mt-5 inline-flex w-fit items-center gap-1 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950 transition hover:bg-brand-100">
-              {t.caravanCta}<ArrowRight className="h-4 w-4" />
+const AREA_PRIORITY = ["salo-mathildedal", "turku", "naantali", "kemionsaari", "hanko", "aland"];
+
+/** 5. Areas: one section, map + area cards (Kemiönsaari as an area card). */
+export function AreasSection({ locale, destinations }: { locale: PortalLocale; destinations: Destination[] }) {
+  const t = copy[locale];
+  const withImages = destinations.filter((destination) => destination.images?.length);
+  const prioritised = [
+    ...AREA_PRIORITY.flatMap((slug) => withImages.filter((destination) => destination.slug === slug)),
+    ...withImages.filter((destination) => !AREA_PRIORITY.includes(destination.slug)),
+  ].slice(0, 6);
+  return (
+    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="areas-heading">
+      <SectionHeading id="areas-heading" title={t.areasTitle} intro={t.areasIntro} href={`/${locale}/destinations`} linkLabel={t.allAreas} />
+      <Link href={`/${locale}/map`} className="group relative isolate mb-3 flex min-h-44 min-w-0 overflow-hidden rounded-3xl bg-brand-950 text-white shadow-soft sm:min-h-52">
+        <Image src="/images/hero/archipelago.svg" alt={t.mapAlt} fill sizes="100vw" unoptimized className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+        <span className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 to-black/15" />
+        <span className="m-auto w-full min-w-0 p-6 sm:p-10">
+          <MapIcon className="mb-3 h-8 w-8" aria-hidden="true" />
+          <strong className="block break-words font-display text-2xl font-bold sm:text-3xl">{t.openMap}</strong>
+          <span className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
+            {["Turku", "Naantali", "Salo", "Mathildedal", locale === "fi" ? "Kemiönsaari" : "Kimitoön", "Hanko"].map((place) => (
+              <span key={place} className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5"><MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />{place}</span>
+            ))}
+          </span>
+        </span>
+      </Link>
+      <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {prioritised.map((destination) => {
+          const name = destination.name[locale] || destination.name.en;
+          const alt = destination.imageAlts?.[0]?.[locale] || destination.imageAlts?.[0]?.en || name;
+          return (
+            <Link key={destination.slug} href={`/${locale}/destinations/${destination.slug}`} className="group relative isolate flex min-h-36 min-w-0 overflow-hidden rounded-xl bg-brand-950 text-white shadow-soft sm:min-h-44">
+              <Image src={destination.images[0]} alt={alt} fill sizes="(max-width:640px) 50vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <span className="mt-auto w-full min-w-0 p-3 sm:p-4">
+                <strong className="block break-words font-display text-lg leading-tight">{name}</strong>
+              </span>
             </Link>
-          </div>
-        </div>
-      </section>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
-      <section className="container-narrow pb-8 sm:pb-10">
-        <SectionHeading title={t.practicalTitle} href={`/${locale}/guides`} linkLabel={t.allGuides} />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {guides.map((guide) => (
-            <PortalCard key={guide.slug} entry={guide} locale={locale} href={`/${locale}/guides/${guide.slug}`} />
-          ))}
-        </div>
-      </section>
+/** 6. Routes: 3 cards. */
+export function RoutesSection({ locale }: { locale: PortalLocale }) {
+  const t = copy[locale];
+  return (
+    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="routes-heading">
+      <SectionHeading id="routes-heading" title={t.routesTitle} intro={t.routesIntro} href={`/${locale}/routes`} linkLabel={t.allRoutes} />
+      <div className="grid min-w-0 gap-3 sm:grid-cols-3">
+        {routes.slice(0, 3).map((route) => (
+          <PortalCard key={route.slug} entry={route} locale={locale} href={`/${locale}/routes/${route.slug}`} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
-      {!hasPaidAds && (
-        <section className="container-narrow pb-8 sm:pb-10" aria-label={t.adLabel}>
-          <div className="rounded-3xl border-2 border-dashed border-brand-200 bg-brand-50 p-6 text-center sm:p-8">
-            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">{t.adLabel}</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-brand-950">{t.adTitle}</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">{t.adText}</p>
-            <Link href={`/${locale}/for-businesses`} className="mt-4 inline-flex items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
-              {t.adCta}<ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section className="container-narrow pb-12 sm:pb-16">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-3xl bg-brand-950 p-6 text-white sm:p-8">
-            <h2 className="font-display text-2xl font-bold">{t.newsletterTitle}</h2>
-            <p className="mt-2 text-sm leading-6 text-white/85">{t.newsletterText}</p>
-<NewsletterForm locale={locale} />
-          </div>
-          <div className="rounded-3xl bg-brand-50 p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-bold text-brand-950">{t.businessTitle}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{t.businessText}</p>
-            <Link href={`/${locale}/for-businesses`} className="mt-4 inline-flex items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
-              {t.businessCta}<ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+/** 8. Newsletter + one call for businesses. */
+export function NewsletterBusiness({ locale }: { locale: PortalLocale }) {
+  const t = copy[locale];
+  return (
+    <section className="container-narrow min-w-0 pb-12 sm:pb-16">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+        <div className="min-w-0 rounded-3xl bg-brand-950 p-6 text-white sm:p-8">
+          <h2 className="break-words font-display text-2xl font-bold">{t.newsletterTitle}</h2>
+          <p className="mt-2 break-words text-sm leading-6 text-white/85">{t.newsletterText}</p>
+          <NewsletterForm locale={locale} />
         </div>
-      </section>
-    </>
+        <div className="min-w-0 rounded-3xl bg-brand-50 p-6 sm:p-8">
+          <h2 className="break-words font-display text-2xl font-bold text-brand-950">{t.businessTitle}</h2>
+          <p className="mt-2 break-words text-sm leading-6 text-slate-600">{t.businessText}</p>
+          <Link href={`/${locale}/for-businesses`} className="mt-4 inline-flex min-h-11 max-w-full items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
+            <span className="min-w-0 break-words">{t.businessCta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -22,6 +22,18 @@ const nextConfig = {
         destination: "/:locale/accommodations/matildanjarvi-cabins",
         permanent: true,
       },
+      // Invented stays removed from publication 2026-12-30 (Phase 1).
+      ...["aland-seaside-cottage", "hanko-villa", "southeast-cottage"].map((slug) => ({
+        source: `/:locale/accommodations/${slug}`,
+        destination: "/:locale/accommodations",
+        permanent: true,
+      })),
+      {
+        // Rosala Viking Centre was published under a misleading Naantali slug.
+        source: "/:locale/experiences/viking-island-naantali",
+        destination: "/:locale/experiences/rosala-viking-centre",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { X, Sparkles, ArrowUpRight, Send } from 'lucide-react';
+import { displayNameFromSlug } from '@/lib/utils';
 
 type Language = 'fi' | 'es' | 'en' | 'de';
 type Recommendation = {
@@ -56,7 +57,7 @@ export default function TravelAdvisor({ language: initialLanguage, catalog, embe
       : catalog.experiences.find((x) => x.slug === r.slug);
     return {
       ...r,
-      name: r.name || source?.name[language] || source?.name.en || r.slug,
+      name: r.name || source?.name[language] || source?.name.en || displayNameFromSlug(r.slug),
       href: r.href || `/${language}/${r.type === 'accommodation' ? 'accommodations' : r.type === 'destination' ? 'destinations' : r.type === 'event' ? 'events' : 'experiences'}/${r.slug}`,
     };
   }

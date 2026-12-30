@@ -17,7 +17,11 @@ export type EventImageResolution = {
   image: string;
   /** True when the image is a labelled generic, not the event/venue itself. */
   isGeneric: boolean;
+  /** Actual photographer/source credit for curated/venue images. */
   credit?: string;
+  /** True only when the image is genuinely the organizer's own (event.image).
+   *  Venue/curated photos must show their credit, never "Organizer image". */
+  isOrganizerImage?: boolean;
 };
 
 type EventLike = {
@@ -130,7 +134,7 @@ export const genericEventImages: Record<string, string> = {
 };
 
 export function resolveEventImage(event: EventLike): EventImageResolution {
-  if (event.image) return { image: event.image, isGeneric: false };
+  if (event.image) return { image: event.image, isGeneric: false, isOrganizerImage: true };
   const curated = event.id ? curatedEventImages[event.id] : undefined;
   if (curated) return curated;
   if (event.location) {

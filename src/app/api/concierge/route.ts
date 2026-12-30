@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sourcedPrice } from "@/lib/price-display";
 import { rateLimit, requestKey } from "@/lib/rate-limit";
 import {
   getPublishedDestinations,
@@ -94,7 +95,7 @@ export async function POST(request: Request) {
         description: item.description,
         location: item.location,
         features: item.features,
-        price: item.pricePerNight,
+        price: sourcedPrice(item) ?? 0,
         image: item.images?.[0],
         href: `/${language}/accommodations/${item.slug}`,
         externalUrl: item.bookingUrl,

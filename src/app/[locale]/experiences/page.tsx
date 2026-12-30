@@ -4,6 +4,7 @@ import { buildLocalizedMetadata } from "@/lib/seo";
 import { getPublishedExperiences, getActiveAdCampaigns } from "@/lib/public-content";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
 import ExperienceDirectory from "@/components/experiences/ExperienceDirectory";
+import { displayNameFromSlug } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -34,7 +35,7 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
     itemListElement: experiences.map((experience, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: experience.name[locale] || experience.name.en || experience.slug,
+      name: experience.name[locale] || experience.name.en || displayNameFromSlug(experience.slug),
       url: `/${locale}/experiences/${experience.slug}`,
     })),
   };

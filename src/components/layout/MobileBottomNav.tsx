@@ -27,7 +27,7 @@ export function MobileBottomNav() {
   const items = [
     { href: homeHref, label: t.home, icon: Home, active: pathname === homeHref },
     { href: searchHref, label: t.search, icon: Search, active: pathname === searchHref },
-    { href: mapHref, label: t.map, icon: MapPinned, active: pathname === `/${locale}/experiences` },
+    { href: mapHref, label: t.map, icon: MapPinned, active: pathname === mapHref || pathname.startsWith(`${mapHref}/`) },
     { href: planHref, label: t.plan, icon: Route, active: pathname === planHref },
     { href: accountHref, label: t.account, icon: UserRound, active: pathname.startsWith(`/${locale}/account`) },
   ];

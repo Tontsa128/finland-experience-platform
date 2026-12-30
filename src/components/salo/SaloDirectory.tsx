@@ -26,11 +26,15 @@ const labels = {
   de: { tourism: "Tourismus", stay: "Unterkunft", experience: "Erlebnisse", nature: "Natur", food: "Regionale Küche & Dorfleben", price: "Preis", visit: "Zum Anbieter", guide: "Offiziellen Reiseführer öffnen", details: "Anbieterseite ansehen", photoSource: "Fotoquelle", eyebrow: "Lokale Angebote" },
 } as const;
 
-export function SaloDirectory({ locale, category, area }: { locale: Locale; category?: SaloProvider["category"]; area?: SaloArea }) {
+export function SaloDirectory({ locale, category, area, excludeIds = [], excludeNames = [] }: { locale: Locale; category?: SaloProvider["category"]; area?: SaloArea; excludeIds?: string[]; excludeNames?: string[] }) {
   const l = localized(labels, locale) ?? labels.en;
   const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : locale === "de" ? "Foto:" : "Photo:";
   const providersForArea = area ? saloProviders.filter((provider) => areaProviderIds[area].includes(provider.id)) : saloProviders;
-  const providers = category ? providersForArea.filter((provider) => provider.category === category) : providersForArea;
+  const normalize = (value: string) => value.toLocaleLowerCase("fi").replace(/[^a-zåäö0-9]+/g, " ").trim();
+  const excludedIds = new Set(excludeIds);
+  const excludedNames = new Set(excludeNames.map(normalize));
+  const providers = (category ? providersForArea.filter((provider) => provider.category === category) : providersForArea)
+    .filter((provider) => !excludedIds.has(provider.id) && !excludedNames.has(normalize(provider.name)));
   const heading = area ? areaCopy[area][locale] ?? areaCopy[area].en : null;
 
   return (

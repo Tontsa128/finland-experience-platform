@@ -30,3 +30,9 @@ test("main menu does not include Kemiönsaari", () => {
   assert.ok(!header.includes('["kemionsaari", "kimitoon"]'));
   assert.ok(header.includes('key !== "kemionsaari"'));
 });
+
+test("place names win over generic harbour/event rules", () => {
+  assert.equal(cardImageFor("Naantali harbour event"), photoLibrary.naantaliHarbour);
+  assert.equal(cardImageFor("Mathildedal harbour event"), photoLibrary.mathildedalHarbour);
+  assert.equal(cardImageFor("Helsinki harbour"), photoLibrary.helsinkiHarbour);
+});
