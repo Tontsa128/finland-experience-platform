@@ -8,6 +8,7 @@ import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/i
 import { formatPrice } from "@/lib/utils";
 import { durationLabel } from "@/lib/duration-label";
 import { checkPriceLabel } from "@/lib/price-display";
+import { localizeRegion } from "@/lib/region-labels";
 
 export function ExperienceCard({ experience, index = 0 }: { experience: Experience; index?: number }) {
   const locale = useLocale() as Locale;
@@ -32,7 +33,7 @@ export function ExperienceCard({ experience, index = 0 }: { experience: Experien
         {isGeneric ? <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">{genericImageLabel[locale]}</span> : null}
       </div>
       <div className="p-5">
-        <div className="mb-1 text-xs uppercase tracking-wider text-brand-600">{experience.region}</div>
+        <div className="mb-1 text-xs uppercase tracking-wider text-brand-600">{localizeRegion(experience.region, locale)}</div>
         <h3 className="font-display text-xl font-semibold text-brand-900">{experience.name[locale as keyof typeof experience.name] || experience.name.en}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{experience.shortDescription[locale as keyof typeof experience.shortDescription] || experience.shortDescription.en}</p>
         <div className="mt-4 flex items-center justify-between text-sm">

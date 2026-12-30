@@ -72,10 +72,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           title: "Escapadas urbanas en Finlandia | Helsinki, Tampere y Turku",
           description: "Combina cultura urbana, gastronomía, sauna, mar y naturaleza en una escapada finlandesa.",
         }
-      : {
-          title: "City Breaks in Finland | Helsinki, Tampere & Turku",
-          description: "Combine Finnish city culture, food, sauna, sea and nature in a memorable city break.",
-        };
+      : locale === "de"
+        ? {
+            title: "Städtereisen in Finnland | Helsinki, Tampere und Turku",
+            description: "Verbinden Sie finnische Stadtkultur, Essen, Sauna, Meer und Natur zu einem Wochenendausflug.",
+          }
+        : {
+            title: "City Breaks in Finland | Helsinki, Tampere & Turku",
+            description: "Combine Finnish city culture, food, sauna, sea and nature in a memorable city break.",
+          };
 
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "city-breaks" });
 }

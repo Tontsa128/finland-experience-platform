@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getPageOverride } from "@/components/cms/PageOverride";
-import { localizedUrl } from "@/lib/seo";
+import { buildLocalizedMetadata, localizedUrl } from "@/lib/seo";
 import { locales } from "@/lib/utils";
 import type { Locale } from "@/types";
 
@@ -14,14 +14,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  const { locale: rawLocale, slug } = await params;
  const locale = rawLocale as Locale;
  if (!locales.includes(locale)) return {};
- const {data}=await supabaseAdmin.from("site_pages").select("title,seo_title,seo_description,canonical_url,noindex").eq("locale",locale).eq("slug",slug).eq("published",true).or(`publish_at.is.null,publish_at.lte.${new Date().toISOString()}`).maybeSingle();
+ const {data:rows}=await supabaseAdmin.from("site_pages").select("locale,title,seo_title,seo_description,canonical_url,noindex").eq("slug",slug).eq("published",true).or(`publish_at.is.null,publish_at.lte.${new Date().toISOString()}`);
+ const data=rows?.find((row)=>row.locale===locale);
  if(!data)return {};
  const canonical = data.canonical_url || localizedUrl(locale, "pages/" + slug);
- return {
+ // hreflang only for locales where this slug is actually published;
+ // x-default only when an English version exists.
+ const existingLocales = locales.filter((candidate)=>rows?.some((row)=>row.locale===candidate));
+ const base = buildLocalizedMetadata({
+   locale,
    title:data.seo_title||data.title,
+   description:data.seo_description||data.title,
+   path:"pages/" + slug,
+   noindex:Boolean(data.noindex),
+ });
+ return {
+   ...base,
    description:data.seo_description||undefined,
-   alternates:{canonical},
-   robots:data.noindex?"noindex, nofollow":"index, follow"
+   alternates:{
+     canonical,
+     languages:{
+       ...Object.fromEntries(existingLocales.map((candidate)=>[candidate,localizedUrl(candidate,"pages/" + slug)])),
+       ...(existingLocales.includes("en")?{"x-default":localizedUrl("en","pages/" + slug)}:{}),
+     },
+   },
  };
 }
 

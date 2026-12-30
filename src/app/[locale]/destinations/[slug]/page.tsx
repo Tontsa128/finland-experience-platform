@@ -15,12 +15,13 @@ import { SaloDirectory } from "@/components/salo/SaloDirectory";
 import { NaantaliDirectory } from "@/components/naantali/NaantaliDirectory";
 import { RuukkikylaGuide } from "@/components/salo/RuukkikylaGuide";
 import { KimitoonGuide } from "@/components/salo/KimitoonGuide";
+import { localizeRegion } from "@/lib/region-labels";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   if (!locales.includes(locale)) return {};
-  if (slug === "kemionsaari") return buildLocalizedMetadata({ locale, title: locale === "fi" ? "Kemiönsaari – saaristo, majoitus ja paikalliset maut" : locale === "es" ? "Kimitoön – archipiélago, alojamiento y gastronomía local" : "Kimitoön – archipelago, stays and local flavours", description: locale === "fi" ? "Löydä Kemiönsaaren saaristokohteet, majoitus, ravintolat ja paikalliset elämykset. Varaa suoraan palveluntarjoajalta." : locale === "es" ? "Descubre el archipiélago de Kimitoön, alojamientos, restaurantes y experiencias locales. Reserva directamente." : "Discover Kimitoön’s archipelago, places to stay, restaurants and local experiences. Book directly with providers.", path: "destinations/kemionsaari", image: photoLibrary.rosalaVikingCentre });
+  if (slug === "kemionsaari") return buildLocalizedMetadata({ locale, title: locale === "fi" ? "Kemiönsaari – saaristo, majoitus ja paikalliset maut" : locale === "es" ? "Kimitoön – archipiélago, alojamiento y gastronomía local" : locale === "de" ? "Kimitoön – Schären, Unterkünfte und lokale Küche" : "Kimitoön – archipelago, stays and local flavours", description: locale === "fi" ? "Löydä Kemiönsaaren saaristokohteet, majoitus, ravintolat ja paikalliset elämykset. Varaa suoraan palveluntarjoajalta." : locale === "es" ? "Descubre el archipiélago de Kimitoön, alojamientos, restaurantes y experiencias locales. Reserva directamente." : locale === "de" ? "Entdecken Sie die Schären von Kimitoön, Unterkünfte, Restaurants und lokale Erlebnisse. Buchen Sie direkt bei den Anbietern." : "Discover Kimitoön’s archipelago, places to stay, restaurants and local experiences. Book directly with providers.", path: "destinations/kemionsaari", image: photoLibrary.rosalaVikingCentre });
   const cmsDestinations = await getPublishedDestinations();
   const canonicalSlug = slug === "mathildedal" ? "salo-mathildedal" : slug;
   const source = cmsDestinations;
@@ -213,7 +214,7 @@ export default async function DestinationDetail({ params }: { params: Promise<{ 
             <ThemedCardImage topic={getLocalized(d.name, locale)} />
             <MapPin className="h-6 w-6 text-brand-700" />
             <h3 className="mt-4 font-display text-xl font-bold text-brand-950">{locale === "fi" ? "Sijainti" : locale === "es" ? "Ubicación" : "Location"}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{d.region}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{localizeRegion(d.region, locale)}</p>
             {d.coordinates ? <a href={"https://www.google.com/maps/search/?api=1&query=" + d.coordinates.lat + "," + d.coordinates.lng} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{locale === "fi" ? "Avaa kartalla" : locale === "es" ? "Abrir en el mapa" : "Open map"} <ArrowUpRight className="h-4 w-4" /></a> : null}
           </article>
           <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">

@@ -53,7 +53,7 @@ export default async function EventPage({ params }: { params: Promise<{ locale: 
     description: event.description[locale] || event.description.en,
     startDate: event.start,
     ...(event.end ? { endDate: event.end } : {}),
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: event.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "Place", name: eventLocation(event, locale), address: { "@type": "PostalAddress", addressLocality: event.locality, addressCountry: "FI" } },
     image: [resolved.image.startsWith("http") ? resolved.image : localizedUrl(locale).replace(/\/(fi|en|es|de)$/, "") + resolved.image],

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Compass, Sparkles, Utensils } from "lucide-react";
 import { photoLibrary } from "@/lib/photo-library";
-import { localizedUrl } from "@/lib/seo";
+import { buildLocalizedMetadata } from "@/lib/seo";
 import type { Locale } from "@/types";
 import { getPageOverride, PageOverride } from "@/components/cms/PageOverride";
 
@@ -24,11 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           description: "Löydä mökit, savusaunat, saaristo, Teijo, Mathildedal, lähiruoka ja aidot paikalliset elämykset Etelä-Suomessa.",
         };
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
     title: copy.title,
     description: copy.description,
-    alternates: { canonical: localizedUrl(locale, "rural-finland") },
-  };
+    path: "rural-finland",
+    image: photoLibrary.mathildedalHarbour,
+  });
 }
 
 export default async function RuralFinlandPage({ params }: { params: Promise<{ locale: string }> }) {

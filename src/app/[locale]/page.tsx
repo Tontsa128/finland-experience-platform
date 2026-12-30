@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Sparkles } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { VisitorCounter } from "@/components/home/VisitorCounter";
 import TravelAdvisor from "@/components/TravelAdvisor";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
@@ -17,6 +17,7 @@ import {
   SectionHeading,
   ThemesSection,
   ThisWeekEvents,
+  TrustStrip,
 } from "@/components/portal/HomePortalSections";
 import {
   getHomepageSettings,
@@ -53,11 +54,10 @@ const copy = {
     staysTitle: "Majoitukset",
     staysIntro: "Paikalliset yritykset, varaus suoraan tarjoajalta.",
     allStays: "Kaikki majoitukset",
-    viewStay: "Katso majoitus",
     priceChecked: "Hinta tarkistettu tarjoajan sivulta",
     priceSource: "lähde",
     advisorTitle: "Tekoälyavustaja",
-    advisorIntro: "Kuvaile omin sanoin, millaista paikkaa, majoitusta tai elämystä etsit. Avustaja ehdottaa vaihtoehtoja sivuston kohteista.",
+    advisorIntro: "Kuvaile omin sanoin, mitä etsit — avustaja ehdottaa kohteita sivustolta.",
     advisorQuick: ["Mökki kahdelle", "Lähimmät ravintolat", "Perheaktiviteetit", "Saunaelämys"],
     adsLabel: "Esittelyssä olevat kumppanit",
   },
@@ -66,11 +66,10 @@ const copy = {
     staysTitle: "Accommodation",
     staysIntro: "Local businesses, booking directly with the provider.",
     allStays: "All accommodation",
-    viewStay: "View stay",
     priceChecked: "Price checked on the provider's site",
     priceSource: "source",
     advisorTitle: "AI assistant",
-    advisorIntro: "Describe the place, accommodation or experience you are looking for. The assistant suggests options from this site's catalogue.",
+    advisorIntro: "Describe what you are looking for — the assistant suggests places from this site.",
     advisorQuick: ["Cottage for two", "Nearby restaurants", "Family activities", "Sauna experience"],
     adsLabel: "Featured partners",
   },
@@ -79,11 +78,10 @@ const copy = {
     staysTitle: "Alojamientos",
     staysIntro: "Empresas locales, reserva directamente con el proveedor.",
     allStays: "Todos los alojamientos",
-    viewStay: "Ver alojamiento",
     priceChecked: "Precio comprobado en la web del proveedor",
     priceSource: "fuente",
     advisorTitle: "Asistente de IA",
-    advisorIntro: "Describe el lugar, alojamiento o experiencia que buscas. El asistente sugiere opciones del catálogo de este sitio.",
+    advisorIntro: "Describe lo que buscas: el asistente sugiere lugares de este sitio.",
     advisorQuick: ["Cabaña para dos", "Restaurantes cercanos", "Planes en familia", "Experiencia de sauna"],
     adsLabel: "Socios destacados",
   },
@@ -92,11 +90,10 @@ const copy = {
     staysTitle: "Unterkünfte",
     staysIntro: "Lokale Unternehmen, Buchung direkt beim Anbieter.",
     allStays: "Alle Unterkünfte",
-    viewStay: "Unterkunft ansehen",
     priceChecked: "Preis auf der Anbieterseite geprüft",
     priceSource: "Quelle",
     advisorTitle: "KI-Assistent",
-    advisorIntro: "Beschreiben Sie in eigenen Worten, welchen Ort, welche Unterkunft oder welches Erlebnis Sie suchen. Der Assistent schlägt Optionen aus dem Katalog dieser Seite vor.",
+    advisorIntro: "Beschreiben Sie, was Sie suchen — der Assistent schlägt Orte von dieser Seite vor.",
     advisorQuick: ["Ferienhaus für zwei", "Restaurants in der Nähe", "Aktivitäten für Familien", "Saunaerlebnis"],
     adsLabel: "Ausgewählte Partner",
   },
@@ -127,7 +124,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const catalogExperiences = cmsExperiences.length ? cmsExperiences : experiences;
   const t = copy[locale];
 
-  // 3. Stays: 3–6 real catalogue stays, spread across localities when
+  // 3. Stays: 4 curated catalogue stays, spread across localities when
   // possible. CMS-featured stays come first; the rest of the catalogue
   // fills in for locality diversity. Prices follow the Phase 1 rule.
   const featuredIds = homepage?.featuredPropertyIds ?? [];
@@ -140,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const homeStays: typeof pool = [];
   const usedLocalities = new Set<string>();
   for (const stay of pool) {
-    if (homeStays.length >= 6) break;
+    if (homeStays.length >= 4) break;
     const key = localityKey(stay.location);
     if (!usedLocalities.has(key)) {
       homeStays.push(stay);
@@ -148,7 +145,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     }
   }
   for (const stay of pool) {
-    if (homeStays.length >= 6) break;
+    if (homeStays.length >= 4) break;
     if (!homeStays.some((item) => item.slug === stay.slug)) homeStays.push(stay);
   }
 
@@ -199,14 +196,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* 1. Seasonal hero + search (CMS heroImageUrl may override image) */}
       <SeasonalHero locale={locale} cmsImageUrl={homepage?.heroImageUrl} />
 
+      {/* Trust strip: direct booking, sourced prices, four languages */}
+      <TrustStrip locale={locale} />
+
       {/* 2. This week's events, max 6 */}
       <ThisWeekEvents locale={locale} />
 
       {/* 3. Stays */}
       {homeStays.length > 0 && (
-        <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="stays-heading">
+        <section className="border-y border-slate-100 bg-white" aria-labelledby="stays-heading">
+          <div className="container-narrow min-w-0 py-8 sm:py-10">
           <SectionHeading id="stays-heading" title={t.staysTitle} intro={t.staysIntro} href={`/${locale}/accommodations`} linkLabel={t.allStays} />
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {homeStays.map((stay) => {
               const name = localized(stay.name, locale);
               const alt = stay.imageAlts?.[0]?.[locale] || stay.imageAlts?.[0]?.en || name;
@@ -216,23 +217,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <div className="relative aspect-[16/9] overflow-hidden">
                       <Image src={stay.images[0]} alt={alt} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     </div>
-                    <div className="min-w-0 p-4 pb-0">
-                      <h3 className="break-words font-display text-lg font-bold leading-tight text-brand-950">{name}</h3>
-                      <p className="mt-1 flex min-w-0 items-center gap-1 text-xs text-slate-500">
+                    <div className="min-w-0 p-3.5 pb-0">
+                      <p className="flex min-w-0 items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-brand-700">
                         <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
                         <span className="min-w-0 break-words">{stay.locationByLocale?.[locale] || stay.location}</span>
                       </p>
+                      <h3 className="mt-1 break-words font-display text-[15px] font-bold leading-tight text-brand-950">{name}</h3>
                     </div>
                   </Link>
-                  <div className="min-w-0 p-4 pt-3">
-                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                      <span className="min-w-0 break-words text-sm font-bold text-brand-900">{cabinPriceLabel(stay, locale)}</span>
-                      <Link href={`/${locale}/accommodations/${stay.slug}`} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-950 px-3 py-2 text-[11px] font-bold text-white">
-                        {t.viewStay}<ArrowRight className="h-3 w-3" aria-hidden="true" />
-                      </Link>
-                    </div>
+                  <div className="min-w-0 p-3.5 pt-2">
+                    <span className="min-w-0 break-words text-sm font-bold text-brand-900">{cabinPriceLabel(stay, locale)}</span>
                     {hasSourcedPrice(stay) && (
-                      <p className="mt-2 break-words text-[11px] leading-4 text-slate-500">
+                      <p className="mt-1 break-words text-[11px] leading-4 text-slate-500">
                         {t.priceChecked} {stay.priceCheckedAt} ·{" "}
                         <a href={stay.priceSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t.priceSource}</a>
                       </p>
@@ -241,6 +237,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </article>
               );
             })}
+          </div>
           </div>
         </section>
       )}
@@ -251,14 +248,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <RoutesSection locale={locale} />
 
       {/* 7. AI assistant */}
-      <section aria-labelledby="travel-advisor-heading" className="container-narrow min-w-0 overflow-x-clip pb-8 sm:pb-10">
-        <SectionHeading id="travel-advisor-heading" title={t.advisorTitle} intro={t.advisorIntro} />
-        <div className="min-w-0 rounded-2xl border border-brand-100 bg-[#f4f7f3] p-3 shadow-[0_8px_28px_rgba(20,45,35,.07)] sm:p-4">
-          <div className="mb-3 flex min-w-0 items-center gap-2">
-            <Sparkles className="h-5 w-5 shrink-0 text-brand-700" aria-hidden="true" />
-            <span className="min-w-0 break-words font-display text-base font-bold text-brand-950 sm:text-lg">{t.advisorTitle}</span>
+      <section aria-labelledby="travel-advisor-heading" className="border-y border-slate-100 bg-white">
+        <div className="container-narrow min-w-0 overflow-x-clip py-8 sm:py-10">
+          <SectionHeading id="travel-advisor-heading" title={t.advisorTitle} intro={t.advisorIntro} />
+          <div className="min-w-0 rounded-2xl border border-brand-100 bg-[#f4f7f3] p-3 shadow-[0_8px_28px_rgba(20,45,35,.07)] sm:p-4">
+            <TravelAdvisor language={locale} catalog={advisorCatalog} embedded suggestions={[...t.advisorQuick]} />
           </div>
-          <TravelAdvisor language={locale} catalog={advisorCatalog} embedded suggestions={[...t.advisorQuick]} />
         </div>
       </section>
 
