@@ -7,6 +7,8 @@ import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
 import { EventImageDisplay } from "@/components/events/EventImageDisplay";
 import { getPublishedEvents } from "@/lib/public-events";
+import { eventDay, eventLocation, formatEventRange, helsinkiToday, isEventPast, isThisWeek, mergeEvents, sortEventsForListing } from "@/lib/event-dates";
+import { photoCredits, photoLibrary } from "@/lib/photo-library";
 import { buildLocalizedMetadata } from "@/lib/seo";
 import { ThemedCardImage } from "@/components/ThemedCardImage";
 
@@ -19,53 +21,52 @@ function localizedEventText(value: LocalizedContent<string>, locale: Locale): st
   return value.en?.trim() || "";
 }
 
-function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(/^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + "T12:00:00") : new Date(value));
-}
-
+// Fresh on every request (well within the hourly freshness requirement):
+// ended events drop out and "this week" rolls over on the Helsinki day.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   const copy = locale === "fi"
-    ? { title: "Tapahtumat Varsinais-Suomessa | Finland Experience", description: "Varsinais-Suomen tapahtumat paikkakunnittain ja linkit järjestäjien ajantasaisiin kalentereihin." }
+    ? { title: "Tapahtumat Varsinais-Suomessa | Finland Experience", description: "Varsinais-Suomen tulevat tapahtumat aikajärjestyksessä ja linkit järjestäjien ajantasaisiin kalentereihin." }
     : locale === "es"
-      ? { title: "Eventos en Varsinais-Suomi | Finland Experience", description: "Eventos por localidad en Varsinais-Suomi, suroeste de Finlandia, con enlaces a los calendarios oficiales." }
+      ? { title: "Eventos en Varsinais-Suomi | Finland Experience", description: "Próximos eventos en Varsinais-Suomi, suroeste de Finlandia, por fecha y con enlaces a los calendarios oficiales." }
       : locale === "de"
-        ? { title: "Veranstaltungen in Varsinais-Suomi | Finland Experience", description: "Veranstaltungen nach Ort in Varsinais-Suomi, Südwestfinnland, mit Links zu den offiziellen Kalendern." }
-        : { title: "Events in Varsinais-Suomi | Finland Experience", description: "Events by locality in Varsinais-Suomi, Southwest Finland, with links to official organizer calendars." };
+        ? { title: "Veranstaltungen in Varsinais-Suomi | Finland Experience", description: "Kommende Veranstaltungen in Varsinais-Suomi, Südwestfinnland, nach Datum und mit Links zu den offiziellen Kalendern." }
+        : { title: "Events in Varsinais-Suomi | Finland Experience", description: "Upcoming events in Varsinais-Suomi, Southwest Finland, in date order with links to official organizer calendars." };
   return buildLocalizedMetadata({ locale, title: copy.title, description: copy.description, path: "events", image: heroImage });
 }
 
-export default async function EventsPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale: rawLocale } = await params;
+export default async function EventsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ when?: string; locality?: string }> }) {
+  const [{ locale: rawLocale }, query] = await Promise.all([params, searchParams]);
   const locale = rawLocale as Locale;
-  // Event dates follow the Finnish local calendar, not UTC (which can hide or show events on the wrong day around midnight).
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Helsinki" }).format(new Date());
+  const today = helsinkiToday();
   const managedEvents = await getPublishedEvents();
-  const inDateRange = <T extends { start: string; end?: string; title: LocalizedContent<string> }>(items: T[]) =>
-    items
-      .filter((event) => (event.end || event.start) >= today && Boolean(localizedEventText(event.title, locale)))
-      .sort((a, b) => a.start.localeCompare(b.start));
-
-  const managedLocalized = inDateRange(managedEvents);
-  const curated = inDateRange(varsinaissuomiEvents);
+  const hasTitle = <T extends { title: LocalizedContent<string> }>(event: T) => Boolean(localizedEventText(event.title, locale));
+  const curated = varsinaissuomiEvents.filter((event) => !isEventPast(event, today) && hasTitle(event));
   const curatedIds = new Set(curated.map((event) => event.id));
-  // CMS events without a curated detail page link to the organizer instead of a 404.
-  const events = [...curated, ...managedLocalized.filter((event) => !curatedIds.has(event.id))]
-    .sort((a, b) => a.start.localeCompare(b.start));
+  // CMS + curated merged, deduped by id (curated wins: it has the detail
+  // page). Default order is time: starting soon first, then ongoing events
+  // soonest-ending first (sortEventsForListing) — locality is a filter.
+  const allEvents = sortEventsForListing(
+    mergeEvents(curated, managedEvents.filter((event) => !isEventPast(event, today) && hasTitle(event))),
+    today,
+  );
+  const localityOf = (event: (typeof allEvents)[number]) =>
+    "locality" in event && event.locality ? String(event.locality) : event.location.split(",").pop()?.trim() || "";
+  const localities = Array.from(new Set(allEvents.map(localityOf).filter(Boolean))).sort((a, b) => a.localeCompare(b, "fi"));
 
-  const byLocality = new Map<string, typeof events>();
-  for (const event of events) {
-    const locality = "locality" in event && event.locality ? String(event.locality) : event.location.split(",").pop()?.trim() || "";
-    byLocality.set(locality, [...(byLocality.get(locality) ?? []), event]);
-  }
-  const localityGroups = Array.from(byLocality.entries()).sort((a, b) => a[0].localeCompare(b[0], "fi"));
+  const when = ["today", "week", "month"].includes(query.when ?? "") ? query.when : "all";
+  const locality = query.locality && localities.includes(query.locality) ? query.locality : "";
+  const monthEnd = `${today.slice(0, 8)}${String(new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0)).getUTCDate()).padStart(2, "0")}`;
+  const events = allEvents.filter((event) => {
+    if (locality && localityOf(event) !== locality) return false;
+    if (when === "today") return eventDay(event.start) <= today;
+    if (when === "week") return isThisWeek(event, today);
+    if (when === "month") return eventDay(event.start) <= monthEnd;
+    return true;
+  });
 
   const eventSchema = events.slice(0, 40).map((event) => ({
     "@type": "Event",
@@ -73,16 +74,18 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
     startDate: event.start,
     endDate: event.end || event.start,
     eventStatus: "https://schema.org/EventScheduled",
-    location: { "@type": "Place", name: event.location, address: { "@type": "PostalAddress", addressCountry: "FI" } },
+    location: { "@type": "Place", name: eventLocation(event, locale), address: { "@type": "PostalAddress", addressCountry: "FI" } },
     url: event.url,
     ...(event.image ? { image: event.image } : {}),
   }));
 
   const copy = locale === "fi"
     ? {
-        eyebrow: "Varsinais-Suomi · paikkakunnittain",
+        eyebrow: "Varsinais-Suomi",
         title: "Tapahtumat, joiden vuoksi kannattaa jäädä yöksi.",
-        intro: "Varsinais-Suomen tulevat tapahtumat paikkakunnittain virallisista kalentereista. Tiedot muuttuvat, joten tarkista aina järjestäjän oma sivu ennen lähtöä.",
+        intro: "Varsinais-Suomen tulevat tapahtumat virallisista kalentereista, lähimmät ensin.",
+        verifyNote: "Tiedot muuttuvat, joten tarkista ohjelma, liput ja muutokset aina järjestäjän omalta sivulta ennen lähtöä.",
+        whenLabel: "Ajankohta", localityLabel: "Paikkakunta", allLocalities: "Kaikki paikkakunnat", filterToday: "Tänään", filterWeek: "Tällä viikolla", filterMonth: "Tässä kuussa", filterAll: "Kaikki tulevat", applyFilters: "Suodata", clearFilters: "Tyhjennä suodattimet", results: "{n} tapahtumaa", empty: "Ei tapahtumia näillä suodattimilla. Kokeile toista ajankohtaa tai paikkakuntaa.", photo: "Kuva", mathildedalAlt: "Mathildedalin satama auringonlaskussa", naantaliAlt: "Naantalin satama ja kirkko",
         all: "Katso ajantasaiset tapahtumat",
         month: "Tapahtumat",
         provider: "Siirry järjestäjän sivulle",
@@ -98,9 +101,11 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       }
     : locale === "es"
       ? {
-          eyebrow: "Varsinais-Suomi · por localidad",
+          eyebrow: "Varsinais-Suomi",
           title: "Eventos que hacen que quieras quedarte una noche más.",
-          intro: "Próximos eventos de Varsinais-Suomi por localidad, de calendarios oficiales. Los datos cambian, así que comprueba siempre la web del organizador.",
+          intro: "Próximos eventos de Varsinais-Suomi de calendarios oficiales, los más cercanos primero.",
+          verifyNote: "Los datos cambian, así que comprueba el programa, las entradas y posibles cambios en la web del organizador antes de viajar.",
+          whenLabel: "Cuándo", localityLabel: "Localidad", allLocalities: "Todas las localidades", filterToday: "Hoy", filterWeek: "Esta semana", filterMonth: "Este mes", filterAll: "Todos los próximos", applyFilters: "Filtrar", clearFilters: "Borrar filtros", results: "{n} eventos", empty: "No hay eventos con estos filtros. Prueba otra fecha u otra localidad.", photo: "Foto", mathildedalAlt: "Puerto de Mathildedal al atardecer", naantaliAlt: "Puerto e iglesia de Naantali",
           all: "Ver eventos actualizados",
           month: "Eventos",
           provider: "Ir a la página del organizador",
@@ -116,9 +121,11 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
         }
       : locale === "de"
         ? {
-            eyebrow: "Varsinais-Suomi · nach Ort",
+            eyebrow: "Varsinais-Suomi",
             title: "Veranstaltungen, für die sich eine Nacht mehr lohnt.",
-            intro: "Kommende Veranstaltungen in Varsinais-Suomi nach Ort, aus offiziellen Kalendern. Angaben können sich ändern – prüfen Sie vor der Reise immer die Seite des Veranstalters.",
+            intro: "Kommende Veranstaltungen in Varsinais-Suomi aus offiziellen Kalendern, die nächsten zuerst.",
+            verifyNote: "Angaben können sich ändern – Programm, Tickets und Änderungen bitte vor der Reise auf der Seite des Veranstalters prüfen.",
+            whenLabel: "Zeitraum", localityLabel: "Ort", allLocalities: "Alle Orte", filterToday: "Heute", filterWeek: "Diese Woche", filterMonth: "Dieser Monat", filterAll: "Alle kommenden", applyFilters: "Filtern", clearFilters: "Filter zurücksetzen", results: "{n} Veranstaltungen", empty: "Keine Veranstaltungen mit diesen Filtern. Bitte anderen Zeitraum oder Ort wählen.", photo: "Foto", mathildedalAlt: "Hafen von Mathildedal bei Sonnenuntergang", naantaliAlt: "Hafen und Kirche von Naantali",
             all: "Aktuelle Veranstaltungen ansehen",
             month: "Veranstaltungen",
             provider: "Zur Seite des Veranstalters",
@@ -133,9 +140,11 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
             verifyCta: "Naantali entdecken",
           }
         : {
-          eyebrow: "Varsinais-Suomi · by locality",
+          eyebrow: "Varsinais-Suomi",
           title: "Events worth staying an extra night for.",
-          intro: "Upcoming events in Varsinais-Suomi by locality, from official calendars. Details can change, so always check the organizer's own page before travelling.",
+          intro: "Upcoming events in Varsinais-Suomi from official calendars, soonest first.",
+          verifyNote: "Details can change, so always check the programme, tickets and any changes on the organizer's own page before travelling.",
+          whenLabel: "When", localityLabel: "Locality", allLocalities: "All localities", filterToday: "Today", filterWeek: "This week", filterMonth: "This month", filterAll: "All upcoming", applyFilters: "Filter", clearFilters: "Clear filters", results: "{n} events", empty: "No events match these filters. Try another time period or locality.", photo: "Photo", mathildedalAlt: "Mathildedal harbour at sunset", naantaliAlt: "Naantali harbour and church",
           all: "See current events",
           month: "Events",
           provider: "Visit organizer",
@@ -169,52 +178,75 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
       </section>
 
       <section className="container-narrow py-14 sm:py-20">
-        <div className="mb-10 flex items-end justify-between gap-5">
+        <div className="mb-6 flex items-end justify-between gap-5">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-terracotta">Varsinais-Suomi</p>
             <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">{copy.month}</h2>
           </div>
           <CalendarDays className="hidden h-8 w-8 text-gold-500 sm:block" />
         </div>
-        {localityGroups.map(([locality, localityEvents]) => (
-          <div key={locality} className="mb-12">
-            <h3 className="mb-5 font-display text-3xl font-bold text-brand-950">{locality}</h3>
-            <div className="grid gap-5 md:grid-cols-2">
-          {localityEvents.map((event) => (
-            <article key={event.id} className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-              <div className="p-6 pb-0">
-                {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} />; })()}
-              </div>
-              <div className="p-6 pt-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-brand-600">
-                  <span>{formatDate(event.start, locale)}</span>
-                  {event.end ? <><span>→</span><span>{formatDate(event.end, locale)}</span></> : null}
+        <p className="mb-6 max-w-3xl text-sm leading-6 text-slate-600">{copy.verifyNote}</p>
+        <form action={`/${locale}/events`} method="GET" className="mb-4 flex flex-wrap items-end gap-3">
+          <label className="block">
+            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{copy.whenLabel}</span>
+            <select name="when" defaultValue={when} className="min-h-11 rounded-xl border border-slate-200 px-3 text-sm">
+              <option value="all">{copy.filterAll}</option>
+              <option value="today">{copy.filterToday}</option>
+              <option value="week">{copy.filterWeek}</option>
+              <option value="month">{copy.filterMonth}</option>
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{copy.localityLabel}</span>
+            <select name="locality" defaultValue={locality} className="min-h-11 rounded-xl border border-slate-200 px-3 text-sm">
+              <option value="">{copy.allLocalities}</option>
+              {localities.map((name) => <option key={name} value={name}>{name}</option>)}
+            </select>
+          </label>
+          <button type="submit" className="inline-flex min-h-11 items-center rounded-xl bg-brand-950 px-5 text-sm font-bold text-white transition hover:bg-brand-800">{copy.applyFilters}</button>
+          {(when !== "all" || locality) && <Link href={`/${locale}/events`} className="inline-flex min-h-11 items-center text-sm font-bold text-brand-800 underline underline-offset-4">{copy.clearFilters}</Link>}
+        </form>
+        <p className="mb-8 text-sm font-semibold text-slate-500" aria-live="polite">{copy.results.replace("{n}", String(events.length))}</p>
+        {events.length === 0 ? (
+          <p className="rounded-3xl bg-brand-50 px-6 py-10 text-center text-base font-semibold text-brand-950">{copy.empty}</p>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2">
+            {events.map((event) => (
+              <article key={event.id} className="overflow-hidden rounded-[1.75rem] border border-slate-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
+                <div className="p-6 pb-0">
+                  {(() => { const resolved = resolveEventImage(event); return <EventImageDisplay imageUrl={resolved.image} alt={localizedEventText(event.title, locale)} locale={locale} isGeneric={resolved.isGeneric} credit={resolved.credit} isOrganizerImage={resolved.isOrganizerImage} />; })()}
                 </div>
-                <h2 className="mt-3 font-display text-2xl font-bold text-brand-950">{localizedEventText(event.title, locale)}</h2>
-                <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-500"><MapPin className="h-4 w-4" />{event.location}</p>
-                <p className="mt-4 leading-7 text-slate-600">{localizedEventText(event.description, locale)}</p>
-                {curatedIds.has(event.id)
-                  ? <Link href={"/" + locale + "/events/" + event.id} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{locale === "fi" ? "Tutustu tapahtumaan" : locale === "es" ? "Descubrir el evento" : locale === "de" ? "Veranstaltung entdecken" : "Explore the event"}<ArrowRight className="h-4 w-4" /></Link>
-                  : <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></a>}
-              </div>
-            </article>
-          ))}
-            </div>
+                <div className="p-6 pt-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-brand-600">
+                    <span>{formatEventRange(event.start, event.end, locale)}</span>
+                    {localityOf(event) ? <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-800">{localityOf(event)}</span> : null}
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-brand-950">{localizedEventText(event.title, locale)}</h3>
+                  <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-500"><MapPin className="h-4 w-4" />{eventLocation(event, locale)}</p>
+                  <p className="mt-4 leading-7 text-slate-600">{localizedEventText(event.description, locale)}</p>
+                  {curatedIds.has(event.id)
+                    ? <Link href={"/" + locale + "/events/" + event.id} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{locale === "fi" ? "Tutustu tapahtumaan" : locale === "es" ? "Descubrir el evento" : locale === "de" ? "Veranstaltung entdecken" : "Explore the event"}<ArrowRight className="h-4 w-4" /></Link>
+                    : <a href={event.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.provider}<ArrowRight className="h-4 w-4" /></a>}
+                </div>
+              </article>
+            ))}
           </div>
-        ))}
+        )}
       </section>
 
       <section className="bg-brand-50 py-14">
         <div className="container-narrow grid gap-8 md:grid-cols-2">
           <div className="rounded-[2rem] bg-white p-8 shadow-soft">
-            <ThemedCardImage topic="Mathildedal harbour event" />
+            <ThemedCardImage topic="Mathildedal harbour event" alt={copy.mathildedalAlt} />
+            {(() => { const c = photoCredits.find((item) => item.url === photoLibrary.mathildedalHarbour); return c ? <p className="-mt-3 mb-4 text-[11px] text-slate-500">{copy.photo}: {c.credit} · {c.license}</p> : null; })()}
             <p className="text-xs font-bold uppercase tracking-[.18em] text-terracotta">Mathildedal</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-brand-950">{copy.mathildedalTitle}</h2>
             <p className="mt-4 leading-7 text-slate-600">{copy.mathildedalText}</p>
             <a href="https://visitmathildedal.fi/fi/tapahtumat" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-800">{copy.mathildedalCta}<ArrowRight className="h-4 w-4" /></a>
           </div>
           <div className="rounded-[2rem] bg-white p-8 shadow-soft">
-            <ThemedCardImage topic="Naantali harbour event" />
+            <ThemedCardImage topic="Naantali harbour event" alt={copy.naantaliAlt} />
+            {(() => { const c = photoCredits.find((item) => item.url === photoLibrary.naantaliHarbour); return c ? <p className="-mt-3 mb-4 text-[11px] text-slate-500">{copy.photo}: {c.credit} · {c.license}</p> : null; })()}
             <p className="text-xs font-bold uppercase tracking-[.18em] text-terracotta">Naantali</p>
             <h2 className="mt-3 font-display text-3xl font-bold text-brand-950">{copy.naantaliTitle}</h2>
             <p className="mt-4 leading-7 text-slate-600">{copy.naantaliText}</p>

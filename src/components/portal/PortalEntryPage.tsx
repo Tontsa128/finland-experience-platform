@@ -8,6 +8,7 @@ import { destinations as fallbackDestinations, cabins as fallbackCabins, experie
 import { searchAdvisorCatalog } from "@/lib/travel-advisor-search";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
+import { eventLocation, formatEventRange, helsinkiToday, isEventPast, sortEventsForListing } from "@/lib/event-dates";
 import { placeDetails } from "@/lib/place-details";
 
 export const portalUi: Record<PortalLocale, {
@@ -23,12 +24,12 @@ export const portalUi: Record<PortalLocale, {
 
 export function PortalCard({ entry, locale, href }: { entry: PortalEntry; locale: PortalLocale; href: string }) {
   return (
-    <Link href={href} className="group relative isolate flex min-h-44 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft">
+    <Link href={href} className="group relative isolate flex min-h-44 min-w-0 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft">
       <Image src={entry.image} alt={entry.imageAlt[locale]} fill sizes="(max-width:640px) 100vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-      <span className="mt-auto p-4 sm:p-5">
-        <strong className="block font-display text-lg font-bold leading-tight sm:text-xl">{entry.title[locale]}</strong>
-        <span className="mt-1 line-clamp-2 block text-xs leading-snug text-white/85">{entry.intro[locale]}</span>
+      <span className="mt-auto w-full min-w-0 p-4 sm:p-5">
+        <strong className="block break-words font-display text-lg font-bold leading-tight sm:text-xl">{entry.title[locale]}</strong>
+        <span className="mt-1 line-clamp-2 block break-words text-xs leading-snug text-white/85">{entry.intro[locale]}</span>
       </span>
     </Link>
   );
@@ -57,10 +58,10 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
   };
   const picks = searchAdvisorCatalog(catalog, entry.searchQuery, locale, 6).recommendations;
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = helsinkiToday();
   const monthOf = (iso: string) => Number(iso.slice(5, 7));
   const events = varsinaissuomiEvents
-    .filter((event) => (event.end || event.start) >= today)
+    .filter((event) => !isEventPast(event, today))
     .filter((event) => {
       if (extra?.eventMonths) {
         // Event belongs to the season if it starts or ends in its months,
@@ -74,9 +75,8 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
       }
       if (extra?.eventCategories) return extra.eventCategories.includes(event.category);
       return true;
-    })
-    .sort((a, b) => a.start.localeCompare(b.start))
-    .slice(0, 4);
+    });
+  const themedEvents = sortEventsForListing(events, today).slice(0, 4);
 
   return (
     <div className="bg-white">
@@ -173,26 +173,26 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
           </div>
         </section>
       )}
-      {events.length > 0 && (
+      {themedEvents.length > 0 && (
         <section className="container-narrow pb-12 sm:pb-16">
           <div className="mb-4 flex items-end justify-between gap-3">
             <h2 className="font-display text-2xl font-bold text-brand-950 sm:text-3xl">{ui.events}</h2>
             <Link href={`/${locale}/events`} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-900 hover:text-brand-600">{ui.allEvents}<ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {events.map((event) => {
+            {themedEvents.map((event) => {
               const resolved = resolveEventImage(event);
               return (
                 <Link key={event.id} href={`/${locale}/events/${event.id}`} className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={resolved.image} alt={event.title[locale] || event.title.en} fill sizes="(max-width:640px) 100vw,25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
-                      <CalendarDays className="h-3 w-3" />{event.start}{event.end && event.end !== event.start ? ` – ${event.end}` : ""}
+                      <CalendarDays className="h-3 w-3" />{formatEventRange(event.start, event.end, locale)}
                     </span>
                   </div>
                   <div className="p-4">
                     <h3 className="font-display text-base font-bold leading-tight text-brand-950">{event.title[locale] || event.title.en}</h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{event.locality} · {event.location}</p>
+                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3" />{event.locality} · {eventLocation(event, locale)}</p>
                   </div>
                 </Link>
               );

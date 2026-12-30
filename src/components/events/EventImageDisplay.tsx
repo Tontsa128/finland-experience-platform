@@ -12,6 +12,10 @@ type Props = {
   locale: Locale;
   /** Labelled category generic, not the organizer's own photo. */
   isGeneric?: boolean;
+  /** Actual credit for curated/venue photos; shown instead of "Organizer image". */
+  credit?: string;
+  /** True only for the organizer's own image. */
+  isOrganizerImage?: boolean;
 };
 
 const copy = {
@@ -33,7 +37,7 @@ const copy = {
   },
 };
 
-export function EventImageDisplay({ imageUrl, alt, locale, isGeneric }: Props) {
+export function EventImageDisplay({ imageUrl, alt, locale, isGeneric, credit, isOrganizerImage }: Props) {
   const [failed, setFailed] = useState(false);
   const text = localized(copy, locale) ?? copy.en;
 
@@ -60,8 +64,14 @@ export function EventImageDisplay({ imageUrl, alt, locale, isGeneric }: Props) {
         unoptimized
         onError={() => setFailed(true)}
       />
-      <div className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-white backdrop-blur-sm">
-        {isGeneric ? genericImageLabel[locale] ?? genericImageLabel.en : text.credit}
+      <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-full bg-black/60 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+        {isGeneric
+          ? genericImageLabel[locale] ?? genericImageLabel.en
+          : credit
+            ? `${locale === "fi" ? "Kuva" : locale === "es" ? "Foto" : "Photo"}: ${credit}`
+            : isOrganizerImage
+              ? text.credit
+              : genericImageLabel[locale] ?? genericImageLabel.en}
       </div>
     </div>
   );

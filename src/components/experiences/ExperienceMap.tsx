@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Experience, Locale } from "@/types";
+import { displayNameFromSlug } from "@/lib/utils";
 
 type MapItem = Pick<Experience, "id" | "slug" | "name" | "category" | "coordinates" | "address" | "images">;
 
@@ -14,9 +15,9 @@ type Props = {
 };
 
 function label(item: MapItem, locale: Props["locale"]) {
-  // Keep map labels in the selected language; use English or the slug as a
-  // fallback instead of leaking a Finnish name onto an English/Spanish map.
-  return item.name?.[locale] || item.name?.en || item.slug;
+  // Keep map labels in the selected language; use English or a cleaned-up
+  // slug name as a fallback — never the raw slug (e.g. meri-teijo-bike-park).
+  return item.name?.[locale] || item.name?.en || displayNameFromSlug(item.slug);
 }
 
 export default function ExperienceMap({ items, locale, selectedSlug, onSelect, className = "" }: Props) {

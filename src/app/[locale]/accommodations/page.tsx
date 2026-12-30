@@ -8,6 +8,7 @@ import type { Locale } from "@/types";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { photoLibrary } from "@/lib/photo-library";
 import { SaloDirectory } from "@/components/salo/SaloDirectory";
+import { saloProviders } from "@/lib/salo";
 import PaidAdSlideshow from "@/components/ads/PaidAdSlideshow";
 import { localized } from "@/lib/utils";
 import { ThemedCardImage } from "@/components/ThemedCardImage";
@@ -16,7 +17,7 @@ const copy = {
   fi: {
     title: "Majoitukset Suomessa | Mökit, saaristo ja sauna",
     description: "Löydä tarkistetut majoitukset Suomessa ja siirry varaamaan suoraan palveluntarjoajalta.",
-    eyebrow: "Stay in Finland",
+    eyebrow: "Majoitukset",
     heading: "Löydä paikka, jossa Suomi tuntuu oikealta",
     intro: "Mökkejä, saaristokoteja ja muita majoituksia rauhallisiin suomalaisiin päiviin.",
     cta: "Katso majoitukset",
@@ -71,6 +72,19 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
     getActiveAdCampaigns("category", "southwest_finland"),
   ]);
   const cabins = cmsCabins;
+  // SaloDirectory "stay" entries that duplicate a published cabin (same slug
+  // or name, e.g. Matilda Villas / Matri House / Mathildan Marina) are hidden
+  // there; the count is computed from the data actually shown.
+  const normalizeName = (value: string) => value.toLocaleLowerCase("fi").replace(/[^a-zåäö0-9]+/g, " ").trim();
+  const cabinSlugs = cabins.map((cabin) => cabin.slug);
+  const cabinNames = cabins.flatMap((cabin) => Object.values(cabin.name).filter((v): v is string => Boolean(v)));
+  const saloStayCount = saloProviders.filter(
+    (provider) =>
+      provider.category === "stay" &&
+      !cabinSlugs.includes(provider.id) &&
+      !cabinNames.map(normalizeName).includes(normalizeName(provider.name)),
+  ).length;
+  const totalStays = cabins.length + saloStayCount;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -117,7 +131,7 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-600">
-              {cabins.length} {locale === "fi" ? "julkaistua vaihtoehtoa" : locale === "es" ? "opciones publicadas" : locale === "de" ? "veröffentlichte Optionen" : "published options"}
+              {totalStays} {locale === "fi" ? "julkaistua vaihtoehtoa" : locale === "es" ? "opciones publicadas" : locale === "de" ? "veröffentlichte Optionen" : "published options"}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-brand-950 sm:text-4xl">{c.idea}</h2>
           </div>
@@ -137,7 +151,7 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
 
       <PaidAdSlideshow campaigns={paidAdCampaigns} locale={locale} />
 
-      <SaloDirectory locale={locale} category="stay" />
+      <SaloDirectory locale={locale} category="stay" excludeIds={cabinSlugs} excludeNames={cabinNames} />
 
       <section className="bg-slate-50">
         <div className="container-narrow py-14 sm:py-20">

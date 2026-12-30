@@ -65,7 +65,7 @@ test("category generics differ per category", () => {
 test("event's own image and venue match win over the generic", () => {
   assert.deepEqual(
     resolveEventImage({ id: "x", image: "https://example.com/own.jpg", category: "culture" }),
-    { image: "https://example.com/own.jpg", isGeneric: false },
+    { image: "https://example.com/own.jpg", isGeneric: false, isOrganizerImage: true },
   );
   const veturitalli = resolveEventImage({ location: "Salon taidemuseo Veturitalli", category: "culture" });
   assert.equal(veturitalli.image, photoLibrary.saloVeturitalli);

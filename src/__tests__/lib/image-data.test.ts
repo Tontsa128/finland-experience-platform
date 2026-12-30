@@ -68,9 +68,13 @@ test("known audit regressions stay fixed", () => {
     const images = bySlug.get(slug)?.images ?? [];
     assert.ok(images.length >= 2 && new Set(images).size === images.length, slug);
   }
-  // Generic cabin cards are explicitly labelled generic.
-  for (const id of ["c10", "c13", "c14"]) {
-    assert.equal(cabins.find((c) => c.id === id)?.imageIsGeneric, true, id);
+  // Invented stays were removed from publication (Phase 1, 2026-12-30);
+  // any remaining generic cabin card must be explicitly labelled generic.
+  for (const slug of ["aland-seaside-cottage", "hanko-villa", "southeast-cottage"]) {
+    assert.equal(cabins.some((c) => c.slug === slug), false, slug);
+  }
+  for (const cabin of cabins) {
+    if (cabin.imageIsGeneric) assert.ok(cabin.imageAlts?.[0]?.fi, cabin.id);
   }
 });
 

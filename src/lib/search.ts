@@ -73,7 +73,12 @@ export function matchesSearchQuery(query: string, searchableValues: readonly unk
   const haystackTokens = valuesToTokens(searchableValues);
   return queryTokens.every((token) => tokenMatches(token, haystackTokens));
 }
-/** A service filter may match either the formal category or the item's actual searchable features. */
+/**
+ * Legacy loose matcher kept for free-text style checks only. Search category
+ * filters must NOT use this (it matches description text, which put golf
+ * courses and grocery shops into food search) — use the strict derived
+ * service tags in src/lib/search-classification.ts instead.
+ */
 export function matchesServiceFilter(service: string, category: string | readonly string[], searchableValues: readonly unknown[]): boolean {
   const categoryTokens = valuesToTokens(Array.isArray(category) ? category : [category]);
   const searchableTokens = valuesToTokens(searchableValues);

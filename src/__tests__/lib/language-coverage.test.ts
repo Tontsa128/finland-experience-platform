@@ -17,7 +17,8 @@ function collectLocalized(value: unknown, trail: string, out: Array<[string, Rec
 test("core content data has non-empty fi/en/es/de for every localized field", () => {
   const found: Array<[string, Record<string, unknown>]> = [];
   collectLocalized({ destinations, cabins, experiences, blogPosts, homepageDestinationFeatures }, "root", found);
-  assert.ok(found.length >= 150, `expected at least 150 localized fields, got ${found.length}`);
+  // 144 after removing 3 invented stays (Phase 1, 2026-12-30).
+  assert.ok(found.length >= 140, `expected at least 140 localized fields, got ${found.length}`);
   const missing: string[] = [];
   for (const [trail, record] of found) {
     for (const locale of LOCALES) {

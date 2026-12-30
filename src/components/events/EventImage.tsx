@@ -70,6 +70,15 @@ async function getOrganizerImage(sourceUrl: string) {
 }
 
 export async function EventImage({ sourceUrl, imageUrl: suppliedImageUrl, alt, locale }: Props) {
-  const imageUrl = suppliedImageUrl || await getOrganizerImage(sourceUrl);
-  return <EventImageDisplay imageUrl={imageUrl} alt={alt} locale={locale} />;
+  const organizerImage = suppliedImageUrl ? null : await getOrganizerImage(sourceUrl);
+  const imageUrl = suppliedImageUrl || organizerImage;
+  return (
+    <EventImageDisplay
+      imageUrl={imageUrl}
+      alt={alt}
+      locale={locale}
+      isOrganizerImage={Boolean(organizerImage)}
+      isGeneric={Boolean(suppliedImageUrl)}
+    />
+  );
 }

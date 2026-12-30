@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase";
+import { helsinkiToday, isEventPast } from "@/lib/event-dates";
 import type { Locale } from "@/types";
 
 export type PublicEvent = {
@@ -8,17 +9,18 @@ export type PublicEvent = {
   start: string;
   end?: string;
   location: string;
+  locationByLocale?: Partial<Record<"fi" | "en" | "es" | "de", string>>;
   url: string;
   image?: string;
 };
 
 export async function getPublishedEvents(): Promise<PublicEvent[]> {
   try {
-    const now = new Date().toISOString();
+    const since = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
     const { data, error } = await supabaseAdmin.from("events")
       .select("id,title_fi,description_fi,title_en,description_en,title_es,description_es,starts_at,ends_at,external_url,image_url,image_rights_verified,event_locations(city,village,venue,address)")
       .eq("status", "published")
-      .or(`ends_at.gte.${now},and(ends_at.is.null,starts_at.gte.${now})`)
+      .or(`ends_at.gte.${since},and(ends_at.is.null,starts_at.gte.${since})`)
       .order("starts_at", { ascending: true }).limit(200);
     if (error || !data?.length) return [];
     return data.map((row: any) => {
@@ -39,7 +41,7 @@ export async function getPublishedEvents(): Promise<PublicEvent[]> {
         url: String(row.external_url),
         image: row.image_rights_verified && row.image_url ? String(row.image_url) : undefined,
       } satisfies PublicEvent;
-    }).filter((event: PublicEvent) => event.title.fi && event.url.startsWith("https://"));
+    }).filter((event: PublicEvent) => event.title.fi && event.url.startsWith("https://") && !isEventPast(event, helsinkiToday()));
   } catch {
     // Keep the current curated calendar available until the migration is deployed.
     return [];

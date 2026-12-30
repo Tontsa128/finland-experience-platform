@@ -1,10 +1,18 @@
 import { getSupabasePublicAsync, supabaseAdmin } from "@/lib/supabase";
-import { firstValidHttpUrl, isSafeUrlOrPath } from "@/lib/utils";
+import { displayNameFromSlug, firstValidHttpUrl, isSafeUrlOrPath } from "@/lib/utils";
 import type { Cabin, Destination, Experience, ExperienceStatus, Locale, BlogPost } from "@/types";
 import { getSaloExperienceFallback } from "@/lib/salo-experience-fallback";
 import { destinations as fallbackDestinations, cabins as fallbackCabins, experiences as fallbackExperiences } from "@/lib/data";
 
 const locales: Locale[] = ["fi", "es", "en", "de"];
+
+/** Invented stays removed from publication 2026-12-30 (Phase 1). CMS rows
+ *  with these slugs must never resurrect them in listings/search/sitemap/AI. */
+export const REMOVED_PROPERTY_SLUGS = new Set([
+  "aland-seaside-cottage",
+  "hanko-villa",
+  "southeast-cottage",
+]);
 
 /** Curated catalogue is the single source of truth; CMS rows override by slug.
  *  Listing and detail pages must never disagree about what exists (audit K1). */
@@ -235,7 +243,7 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
       .order("featured", { ascending: false })
       .order("created_at", { ascending: false });
 
-    if (error || !data?.length) return fallbackCabins;
+    if (error || !data?.length) return fallbackCabins.filter((c) => !REMOVED_PROPERTY_SLUGS.has(c.slug));
     const verifiedPropertyProviders = await getVerifiedPropertyProviders();
 
     const properties = data as unknown as PropertyRow[];
@@ -291,20 +299,31 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
         type: ["cabin", "igloo", "hotel", "villa", "glamping"].includes(property.property_type || "")
           ? property.property_type as Cabin["type"]
           : "cabin",
-        bookingUrl: verifiedPropertyProviders.get(String(property.id))?.url,
-        provider: verifiedPropertyProviders.get(String(property.id))?.name,
+        bookingUrl: verifiedPropertyProviders.get(String(property.id))?.url || fallback?.bookingUrl,
+        provider: verifiedPropertyProviders.get(String(property.id))?.name || fallback?.provider,
+        // CMS base_price has no recorded source/check date, so it is not
+        // shown numerically unless it matches the curated sourced price.
+        priceSourceUrl:
+          fallback && Number(property.base_price_eur || 0) === fallback.pricePerNight
+            ? fallback.priceSourceUrl
+            : undefined,
+        priceCheckedAt:
+          fallback && Number(property.base_price_eur || 0) === fallback.pricePerNight
+            ? fallback.priceCheckedAt
+            : undefined,
+        priceUnit: fallback?.priceUnit,
         verified: verifiedPropertyProviders.has(String(property.id)),
-        priceNote: {
-          fi: property.base_price_eur ? `Alkaen ${property.base_price_eur} €/yö. Tarkista ajantasainen hinta.` : "Tarkista ajantasainen hinta.",
-          es: property.base_price_eur ? `Desde ${property.base_price_eur} € por noche. Consulta el precio actual.` : "Consulta el precio actual.",
-          en: property.base_price_eur ? `From €${property.base_price_eur} per night. Check the current price.` : "Check the current price.",
-          de: property.base_price_eur ? `Ab ${property.base_price_eur} € pro Nacht. Aktuellen Preis prüfen.` : "Aktuellen Preis prüfen.",
+        priceNote: fallback?.priceNote ?? {
+          fi: "Tarkista hinta palveluntarjoajalta.",
+          es: "Consulta el precio con el proveedor.",
+          en: "Check the price with the provider.",
+          de: "Preis beim Anbieter prüfen.",
         },
       } satisfies Cabin;
     }).filter((cabin) => cabin.images.length > 0 && cabin.verified === true);
-    return mergeBySlug(fallbackCabins, cmsProperties);
+    return mergeBySlug(fallbackCabins, cmsProperties).filter((c) => !REMOVED_PROPERTY_SLUGS.has(c.slug));
   } catch {
-    return fallbackCabins;
+    return fallbackCabins.filter((c) => !REMOVED_PROPERTY_SLUGS.has(c.slug));
   }
 }
 
@@ -393,7 +412,7 @@ export async function getPublishedExperiences(): Promise<Experience[]> {
       .eq("status", "published")
       .order("created_at", { ascending: false });
 
-    if (error || !data?.length) return getSaloExperienceFallback();
+    if (error || !data?.length) return mergeBySlug([...fallbackExperiences, ...getSaloExperienceFallback()], []).filter((e) => e.slug !== "viking-island-naantali");
     const verifiedExperienceIds = await getVerifiedExperienceIds();
     const verifiedExperienceProviders = await getVerifiedExperienceProviders();
 
@@ -413,10 +432,10 @@ export async function getPublishedExperiences(): Promise<Experience[]> {
         id: experience.id,
         slug: experience.slug,
         name: {
-          fi: translatedValue("fi", names, fallback?.name.fi || names.en || experience.slug),
-          es: translatedValue("es", names, fallback?.name.es || translatedValue("en", names) || experience.slug),
-          en: translatedValue("en", names, fallback?.name.en || experience.slug),
-          de: translatedValue("de", names, fallback?.name.de || translatedValue("en", names) || experience.slug),
+          fi: translatedValue("fi", names, fallback?.name.fi || names.en || displayNameFromSlug(experience.slug)),
+          es: translatedValue("es", names, fallback?.name.es || translatedValue("en", names) || displayNameFromSlug(experience.slug)),
+          en: translatedValue("en", names, fallback?.name.en || displayNameFromSlug(experience.slug)),
+          de: translatedValue("de", names, fallback?.name.de || translatedValue("en", names) || displayNameFromSlug(experience.slug)),
         },
         description: {
           fi: translatedValue("fi", descriptions, fallback?.description.fi || shorts.fi || ""),
@@ -461,9 +480,9 @@ export async function getPublishedExperiences(): Promise<Experience[]> {
           : undefined,
       } satisfies Experience;
     }).filter((experience) => experience.images.length > 0 && experience.verified === true);
-    return mergeBySlug([...fallbackExperiences, ...getSaloExperienceFallback()], published);
+    return mergeBySlug([...fallbackExperiences, ...getSaloExperienceFallback()], published).filter((e) => e.slug !== "viking-island-naantali");
   } catch {
-    return getSaloExperienceFallback();
+    return mergeBySlug([...fallbackExperiences, ...getSaloExperienceFallback()], []).filter((e) => e.slug !== "viking-island-naantali");
   }
 }
 
