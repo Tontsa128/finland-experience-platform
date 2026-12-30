@@ -252,6 +252,7 @@ export const cabins: Cabin[] = [
       de: "18 hochwertige Villen am Meer in Mathildedal, mit eigener Sauna, Kamin, Küche, Terrasse und Strandzugang. Preis beim Anbieter prüfen."
     },
     location: "Mathildedal, Salo",
+    locationByLocale: { fi: "Mathildedal, Salo", en: "Mathildedal, Salo", es: "Mathildedal, Salo", de: "Mathildedal, Salo" },
     region: "Southwest Finland",
     pricePerNight: 190,
     images: [providerImages["cabins:c1"].image, "https://cdn-datahub.visitfinland.com/images/f9ad30d0-0a6f-11f0-88da-256e05b1f1a0.jpeg?s=1600"],
@@ -270,6 +271,7 @@ export const cabins: Cabin[] = [
       de: "Ein restauriertes Boutique-Haus von 1840 im Herzen von Mathildedal, mit individuell gestalteten Zimmern und Frühstück inklusive."
     },
     location: "Mathildedal, Salo",
+    locationByLocale: { fi: "Mathildedal, Salo", en: "Mathildedal, Salo", es: "Mathildedal, Salo", de: "Mathildedal, Salo" },
     region: "Southwest Finland",
     pricePerNight: 180,
     images: [providerImages["cabins:c2"].image],
@@ -288,6 +290,7 @@ export const cabins: Cabin[] = [
       de: "Ein Hafenhotel mit sechs Zimmern am Meer. Die Preise 2027 beginnen bei 154 € für eine Person und 184 € für zwei in den Zimmern im Erdgeschoss; Frühstück inklusive."
     },
     location: "Mathildedal harbour",
+    locationByLocale: { fi: "Mathildedalin satama, Salo", en: "Mathildedal harbour, Salo", es: "Puerto de Mathildedal, Salo", de: "Hafen von Mathildedal, Salo" },
     region: "Southwest Finland",
     pricePerNight: 184,
     images: [providerImages["cabins:c3"].image],
@@ -306,6 +309,7 @@ export const cabins: Cabin[] = [
       de: "Kleine Naturhütten im Nationalpark Teijo, nahe Wanderwegen, Stränden, Angeln, Ausrüstungsverleih und Sauna."
     },
     location: "Teijo National Park, Salo",
+    locationByLocale: { fi: "Teijon kansallispuisto, Salo", en: "Teijo National Park, Salo", es: "Parque Nacional de Teijo, Salo", de: "Nationalpark Teijo, Salo" },
     region: "Southwest Finland",
     pricePerNight: 100,
     images: [providerImages["cabins:c4"].image],
@@ -324,6 +328,7 @@ export const cabins: Cabin[] = [
       de: "Acht Schärenhäuser in Särkisalo mit holzbeheizter Sauna, Steg, Ruderboot und Abendsonne. Optionen für 4–10 Gäste."
     },
     location: "Särkisalo, Salo",
+    locationByLocale: { fi: "Särkisalo, Salo", en: "Särkisalo, Salo", es: "Särkisalo, Salo", de: "Särkisalo, Salo" },
     region: "Southwest Finland",
     pricePerNight: 0,
     images: [providerImages["cabins:c5"].image],
@@ -342,6 +347,7 @@ export const cabins: Cabin[] = [
       de: "Baumhäuser und Glamping-Zelte im Wald. Übernachtungen ab 70 € pro Person; Villen ab 675 € pro Woche."
     },
     location: "Kimitoön, near Salo region",
+    locationByLocale: { fi: "Kemiönsaari, Salon seutu", en: "Kimitoön, near Salo", es: "Kimitoön, cerca de Salo", de: "Kimitoön, nahe Salo" },
     region: "Southwest Finland",
     pricePerNight: 70,
     images: [providerImages["cabins:c6"].image],
@@ -360,6 +366,7 @@ export const cabins: Cabin[] = [
       de: "Camping am Meer nahe dem Zentrum von Naantali, mit Camping- und Ferienhäusern sowie Zeltplätzen. Preis beim Anbieter prüfen."
     },
     location: "Naantali",
+    locationByLocale: { fi: "Naantali", en: "Naantali", es: "Naantali", de: "Naantali" },
     region: "Southwest Finland",
     pricePerNight: 69,
     images: [providerImages["cabins:c7"].image],
@@ -378,6 +385,7 @@ export const cabins: Cabin[] = [
       de: "Ruhige Ferienhäuser im Schärenwald nahe Naantali mit Holzsauna und Kamin. Ab 120 €/Nacht für zwei Personen."
     },
     location: "Naantali archipelago",
+    locationByLocale: { fi: "Naantalin saaristo", en: "Naantali archipelago", es: "Archipiélago de Naantali", de: "Schären von Naantali" },
     region: "Southwest Finland",
     pricePerNight: 120,
     images: [providerImages["cabins:c8"].image],
@@ -396,6 +404,7 @@ export const cabins: Cabin[] = [
       de: "Ein wirklich besonderer Aufenthalt: ein Spider Tent zwischen den Bäumen, etwa 500 m vom Hofzentrum entfernt. Ab 50 €/Nacht für eine, 70 € für zwei und 90 € für drei Personen."
     },
     location: "Naantali archipelago",
+    locationByLocale: { fi: "Naantalin saaristo", en: "Naantali archipelago", es: "Archipiélago de Naantali", de: "Schären von Naantali" },
     region: "Southwest Finland",
     pricePerNight: 50,
     images: [providerImages["cabins:c9"].image],
@@ -414,6 +423,7 @@ export const cabins: Cabin[] = [
       de: "Ein eindrucksvolles Resort auf den roten Granitklippen Nord-Ålands, mit Meer, Sauna, Restaurant und Schärennatur."
     },
     location: "Geta, Åland",
+    locationByLocale: { fi: "Geta, Ahvenanmaa", en: "Geta, Åland", es: "Geta, Åland", de: "Geta, Åland" },
     region: "Åland",
     pricePerNight: 200,
     images: [providerImages["cabins:c11"].image],
@@ -432,6 +442,7 @@ export const cabins: Cabin[] = [
       de: "Zeltsuiten aus Segeltuch in den Schären: eine komfortable Art, naturnah zu schlafen, besonders für Paare."
     },
     location: "Geta, Åland",
+    locationByLocale: { fi: "Geta, Ahvenanmaa", en: "Geta, Åland", es: "Geta, Åland", de: "Geta, Åland" },
     region: "Åland",
     pricePerNight: 180,
     images: [providerImages["cabins:c12"].image],

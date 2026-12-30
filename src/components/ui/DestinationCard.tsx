@@ -9,6 +9,7 @@ import type { Destination, Locale } from "@/types";
 import { providerImageAlt } from "@/lib/image-alt";
 import { photoLibrary } from "@/lib/photo-library";
 import { destinationPath } from "@/lib/utils";
+import { localizeRegion } from "@/lib/region-labels";
 
 function destinationFallback(slug: string): string {
   const normalized = slug.toLowerCase();
@@ -51,7 +52,7 @@ export function DestinationCard({ destination, index = 0 }: { destination: Desti
       <div className="absolute inset-0 bg-gradient-to-t from-[#17261a]/90 via-[#17261a]/18 to-transparent" />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-5 sm:p-6">
         <span className="rounded-full border border-white/45 bg-white/90 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-brand-900 shadow-sm backdrop-blur-sm">
-          {destination.region}
+          {localizeRegion(destination.region, locale)}
         </span>
         <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-brand-900 shadow-sm transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

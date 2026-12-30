@@ -70,7 +70,7 @@ const basePaths = [
   "destinations/rosala",
   "destinations/bengtskar",
   "destinations/teijon-ruukkikyla",
-  "salo",
+  // "salo" itself redirects to salo/kylat, so only the target is listed.
   "salo/kylat",
   "map",
   "turku",
@@ -119,7 +119,10 @@ const basePaths = [
   "guides/first-trip-to-finland",
   "caravan",
   "for-businesses",
+  "providers",
   "photo-credits",
+  "about",
+  "accessibility",
   "privacy",
   "terms",
 ];
@@ -190,14 +193,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...blogPosts.flatMap((post) =>
         locales.map((locale) => entry("blog/" + post.slug, locale, "monthly", 0.6)),
       ),
-      ...((pagesResult.data ?? []).map((page) => ({
-        url: siteUrl + "/" + page.locale + "/pages/" + page.slug,
-        ...(page.updated_at && Number.isFinite(Date.parse(page.updated_at))
-          ? { lastModified: new Date(page.updated_at) }
-          : {}),
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      }))),
+      // CMS pages: hreflang only for locales where the slug is published.
+      ...((pagesResult.data ?? []).map((page) => {
+        const existingLocales = locales.filter((candidate) =>
+          (pagesResult.data ?? []).some((row) => row.slug === page.slug && row.locale === candidate),
+        );
+        return {
+          url: siteUrl + "/" + page.locale + "/pages/" + page.slug,
+          ...(page.updated_at && Number.isFinite(Date.parse(page.updated_at))
+            ? { lastModified: new Date(page.updated_at) }
+            : {}),
+          changeFrequency: "monthly" as const,
+          priority: 0.5,
+          alternates: {
+            languages: {
+              ...Object.fromEntries(
+                existingLocales.map((candidate) => [candidate, siteUrl + "/" + candidate + "/pages/" + page.slug]),
+              ),
+              ...(existingLocales.includes("en")
+                ? { "x-default": siteUrl + "/en/pages/" + page.slug }
+                : {}),
+            },
+          },
+        };
+      })),
     ];
 
     return [...staticEntries, ...providerEntries, ...dynamicEntries].filter(

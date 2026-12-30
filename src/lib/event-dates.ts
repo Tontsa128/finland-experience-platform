@@ -65,7 +65,8 @@ export function isEventOngoing(event: DatedEvent, today: string = helsinkiToday(
  * "This week" membership: starts within the next 7 days (today..today+7) or
  * is already ongoing. Past events never qualify.
  */
-export function isThisWeek(event: DatedEvent, today: string = helsinkiToday()): boolean {
+export function isThisWeek(event: DatedEvent & { status?: EventStatus }, today: string = helsinkiToday()): boolean {
+  if (event.status === "cancelled" || event.status === "draft") return false;
   if (isEventPast(event, today)) return false;
   const start = eventDay(event.start);
   return start < today || start <= addDays(today, 7);
@@ -76,11 +77,12 @@ export function isThisWeek(event: DatedEvent, today: string = helsinkiToday()): 
  * (then end day); already-ongoing events after them, soonest-ending first.
  * Past events are excluded.
  */
-export function sortEventsForListing<T extends DatedEvent>(events: T[], today: string = helsinkiToday()): T[] {
-  const starting = events
+export function sortEventsForListing<T extends DatedEvent & { status?: EventStatus }>(events: T[], today: string = helsinkiToday()): T[] {
+  const visible = events.filter((event) => event.status !== "cancelled" && event.status !== "draft");
+  const starting = visible
     .filter((event) => eventDay(event.start) >= today)
     .sort((a, b) => eventDay(a.start).localeCompare(eventDay(b.start)) || eventDay(a.end || a.start).localeCompare(eventDay(b.end || b.start)));
-  const ongoing = events
+  const ongoing = visible
     .filter((event) => isEventOngoing(event, today))
     .sort((a, b) => eventDay(a.end || a.start).localeCompare(eventDay(b.end || b.start)) || eventDay(a.start).localeCompare(eventDay(b.start)));
   return [...starting, ...ongoing];
@@ -90,7 +92,7 @@ export function sortEventsForListing<T extends DatedEvent>(events: T[], today: s
  * "This week" selection: events starting in the next 7 days first (by start
  * day), then ongoing events (soonest-ending first), capped at `limit`.
  */
-export function selectThisWeek<T extends DatedEvent>(events: T[], today: string = helsinkiToday(), limit = 6): T[] {
+export function selectThisWeek<T extends DatedEvent & { status?: EventStatus }>(events: T[], today: string = helsinkiToday(), limit = 6): T[] {
   return sortEventsForListing(events.filter((event) => isThisWeek(event, today)), today).slice(0, limit);
 }
 

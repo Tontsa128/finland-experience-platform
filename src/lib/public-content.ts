@@ -280,11 +280,15 @@ export async function getPublishedProperties(): Promise<Cabin[]> {
           en: translatedValue("en", descriptions, fallback?.description.en || ""),
           de: translatedValue("de", descriptions, fallback?.description.de || translatedValue("en", descriptions)),
         },
-        location: locations.fi || locations.en || property.region || "",
+        // Curated localized place names win over CMS location_name, which
+        // has carried English labels (e.g. "Teijo National Park, Salo")
+        // into the Finnish field; CMS values fill in only for new slugs.
+        location: fallback?.location || locations.en || locations.fi || property.region || "",
         locationByLocale: {
-          fi: translatedValue("fi", locations, property.region || ""),
-          es: translatedValue("es", locations, translatedValue("en", locations, property.region || "")),
-          en: translatedValue("en", locations, property.region || ""),
+          fi: fallback?.locationByLocale?.fi || translatedValue("fi", locations, property.region || ""),
+          es: fallback?.locationByLocale?.es || translatedValue("es", locations, translatedValue("en", locations, property.region || "")),
+          en: fallback?.locationByLocale?.en || translatedValue("en", locations, property.region || ""),
+          de: fallback?.locationByLocale?.de || translatedValue("de", locations, translatedValue("en", locations, property.region || "")),
         },
         region: property.region || "",
         pricePerNight: Number(property.base_price_eur || 0),

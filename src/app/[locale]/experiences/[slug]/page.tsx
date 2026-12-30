@@ -10,6 +10,7 @@ import { formatPrice, locales } from "@/lib/utils";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
 import { withUtm } from "@/lib/outbound";
 import ExperienceMap from "@/components/experiences/ExperienceMap";
+import { localizeRegion } from "@/lib/region-labels";
 
 export const revalidate = 60;
 
@@ -68,7 +69,7 @@ export default async function ExperienceDetail({ params }: { params: Promise<{ l
             <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] sm:text-7xl">{getLocalized(experience.name, locale)}</h1>
             <p className="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{getLocalized(experience.description, locale)}</p>
             <div className="mt-7 flex flex-wrap items-center gap-4 text-sm text-white/80">
-              {experience.region ? <span>{experience.region}</span> : null}
+              {experience.region ? <span>{localizeRegion(experience.region, locale)}</span> : null}
               {experience.region && experience.duration ? <span aria-hidden="true">•</span> : null}
               {experience.duration ? <span>{experience.duration}</span> : null}
             </div>

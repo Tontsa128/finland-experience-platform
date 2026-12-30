@@ -5,7 +5,20 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import type { Cabin, Locale } from "@/types";
 import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/image-alt";
-import { cabinPriceLabel } from "@/lib/price-display";
+import { cabinPriceLabel, hasSourcedPrice } from "@/lib/price-display";
+
+const capacityLabel: Record<Locale, (n: number) => string> = {
+  fi: (n) => `Enintään ${n} hlö`,
+  en: (n) => `Up to ${n} guests`,
+  es: (n) => `Hasta ${n} personas`,
+  de: (n) => `Bis zu ${n} Gäste`,
+};
+const priceCheckedLabel: Record<Locale, string> = {
+  fi: "Hinta tarkistettu",
+  en: "Price checked",
+  es: "Precio comprobado el",
+  de: "Preis geprüft am",
+};
 
 export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }) {
   const locale = useLocale() as Locale;
@@ -31,6 +44,13 @@ export function CabinCard({ cabin, index = 0 }: { cabin: Cabin; index?: number }
         <h3 className="font-display text-xl font-semibold text-brand-900">{cabin.name[locale as keyof typeof cabin.name] || cabin.name.en}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{cabin.description[locale as keyof typeof cabin.description] || cabin.description.en}</p>
         <div className="mt-4 text-sm font-semibold text-brand-900">{price}</div>
+        {(cabin.maxGuests > 0 || hasSourcedPrice(cabin)) && (
+          <div className="mt-1 text-xs text-slate-500">
+            {cabin.maxGuests > 0 ? capacityLabel[locale](cabin.maxGuests) : null}
+            {cabin.maxGuests > 0 && hasSourcedPrice(cabin) ? " · " : null}
+            {hasSourcedPrice(cabin) ? `${priceCheckedLabel[locale]} ${cabin.priceCheckedAt}` : null}
+          </div>
+        )}
         <div className="mt-2 text-xs text-slate-500">{locale === "fi" ? "Varaus palveluntarjoajalta" : locale === "es" ? "Reserva con el proveedor" : locale === "de" ? "Buchung beim Anbieter" : "Booking with provider"}</div>
       </div>
     </Link>

@@ -79,9 +79,9 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
             <h2 className="mt-3 font-display text-4xl font-bold text-brand-950 sm:text-5xl">{copy.dream}</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-700">{getLocalized(c.description, locale)}</p>
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-slate-50 p-4"><MapPin className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.location}</p></div>
-              <div className="rounded-2xl bg-slate-50 p-4"><Users className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.maxGuests} {locale === "fi" ? "hlö" : locale === "es" ? "personas" : "guests"}</p></div>
-              <div className="rounded-2xl bg-slate-50 p-4"><BedDouble className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.bedrooms} {locale === "fi" ? "makuuhuonetta" : locale === "es" ? "habitaciones" : "bedrooms"}</p></div>
+              <div className="rounded-2xl bg-slate-50 p-4"><MapPin className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.locationByLocale?.[locale] || c.location}</p></div>
+              <div className="rounded-2xl bg-slate-50 p-4"><Users className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.maxGuests} {locale === "fi" ? "hlö" : locale === "es" ? "personas" : locale === "de" ? "Gäste" : "guests"}</p></div>
+              <div className="rounded-2xl bg-slate-50 p-4"><BedDouble className="h-5 w-5 text-brand-600" /><p className="mt-2 text-sm text-slate-600">{c.bedrooms} {locale === "fi" ? "makuuhuonetta" : locale === "es" ? "habitaciones" : locale === "de" ? "Schlafzimmer" : "bedrooms"}</p></div>
             </div>
             {c.features.length > 0 && (
               <div className="mt-7 flex flex-wrap gap-2">
@@ -90,7 +90,7 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
                 ))}
               </div>
             )}
-            {c.provider ? <p className="mt-6 text-sm text-slate-500">{locale === "fi" ? "Palveluntarjoaja" : locale === "es" ? "Proveedor" : "Provider"}: <span className="font-semibold text-slate-700">{c.provider}</span></p> : null}
+            {c.provider ? <p className="mt-6 text-sm text-slate-500">{locale === "fi" ? "Palveluntarjoaja" : locale === "es" ? "Proveedor" : locale === "de" ? "Anbieter" : "Provider"}: <span className="font-semibold text-slate-700">{c.provider}</span></p> : null}
           </div>
 
           <aside className="h-fit rounded-[2rem] border bg-white p-7 shadow-card lg:sticky lg:top-28">

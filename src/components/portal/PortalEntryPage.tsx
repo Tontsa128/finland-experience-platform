@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Lightbulb, MapPin, Search } from "lucide-react";
 import type { PortalEntry, PortalLocale, RouteEntry } from "@/lib/portal-content";
+import { practicalBasics, practicalBasicsTitle, practicalGlossary, practicalGlossaryTitle } from "@/lib/portal-content";
 import { portalSubpages } from "@/lib/portal-subpages";
 import { getPublishedDestinations, getPublishedExperiences, getPublishedProperties } from "@/lib/public-content";
 import { destinations as fallbackDestinations, cabins as fallbackCabins, experiences as fallbackExperiences } from "@/lib/data";
@@ -23,12 +24,14 @@ export const portalUi: Record<PortalLocale, {
 };
 
 export function PortalCard({ entry, locale, href }: { entry: PortalEntry; locale: PortalLocale; href: string }) {
+  const curation = "curation" in entry ? (entry as RouteEntry).curation : null;
   return (
     <Link href={href} className="group relative isolate flex min-h-44 min-w-0 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft">
       <Image src={entry.image} alt={entry.imageAlt[locale]} fill sizes="(max-width:640px) 100vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
       <span className="mt-auto w-full min-w-0 p-4 sm:p-5">
         <strong className="block break-words font-display text-lg font-bold leading-tight sm:text-xl">{entry.title[locale]}</strong>
+        {curation && <span className="mt-1 inline-block rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">{curation.label[locale]}</span>}
         <span className="mt-1 line-clamp-2 block break-words text-xs leading-snug text-white/85">{entry.intro[locale]}</span>
       </span>
     </Link>
@@ -43,6 +46,7 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
 }) {
   const ui = portalUi[locale];
   const stops = "stops" in entry ? entry.stops[locale] : null;
+  const curation = "curation" in entry ? entry.curation : null;
   const extra = portalSubpages[entry.slug];
 
   const [cmsDestinations, cmsCabins, cmsExperiences] = await Promise.all([
@@ -87,6 +91,7 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
           <Link href={backHref} className="text-xs font-bold uppercase tracking-[.18em] text-white/85 underline underline-offset-4 hover:text-white">{backLabel}</Link>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">{entry.title[locale]}</h1>
           {"days" in entry && <p className="mt-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold">{entry.days[locale]}</p>}
+          {curation && <p className="ml-2 mt-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold">{curation.label[locale]}</p>}
           <p className="mt-4 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">{entry.intro[locale]}</p>
         </div>
       </section>
@@ -110,6 +115,28 @@ export async function PortalEntryPage({ entry, locale, backHref, backLabel }: {
                   </li>
                 ))}
               </ol>
+              {curation && <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900"><strong>{curation.label[locale]}.</strong> {curation.note[locale]}</p>}
+            </>
+          )}
+          {entry.slug === "practical-finland" && (
+            <>
+              <h2 className="mt-10 font-display text-2xl font-bold text-brand-950">{practicalGlossaryTitle[locale]}</h2>
+              <dl className="mt-4 space-y-3">
+                {practicalGlossary.map((item) => (
+                  <div key={item.term.fi} className="rounded-2xl border border-slate-200 px-4 py-3">
+                    <dt className="text-sm font-bold text-brand-950">{item.term[locale]}</dt>
+                    <dd className="mt-1 text-sm leading-6 text-slate-700">{item.explanation[locale]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h2 className="mt-10 font-display text-2xl font-bold text-brand-950">{practicalBasicsTitle[locale]}</h2>
+              <ul className="mt-4 space-y-3">
+                {practicalBasics[locale].map((fact) => (
+                  <li key={fact} className="flex gap-3 rounded-2xl border border-slate-200 px-4 py-3 text-sm leading-6 text-slate-700">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />{fact}
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           {extra && (

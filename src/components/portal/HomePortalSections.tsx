@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
-import { ArrowRight, CalendarDays, Map as MapIcon, MapPin, Search } from "lucide-react";
+import { ArrowRight, Bike, CalendarDays, Check, Compass, Flame, Handshake, Heart, Languages, Map as MapIcon, MapPin, Receipt, Search, Trees, Users } from "lucide-react";
 import { themes, routes, type PortalLocale } from "@/lib/portal-content";
-import { PortalCard } from "@/components/portal/PortalEntryPage";
 import { varsinaissuomiEvents } from "@/lib/varsinaissuomi-events";
 import { resolveEventImage } from "@/lib/event-images";
 import { eventLocation, formatEventRange, helsinkiToday, selectThisWeek } from "@/lib/event-dates";
@@ -26,7 +25,9 @@ const copy: Record<PortalLocale, {
   areasTitle: string; areasIntro: string; openMap: string; allAreas: string; mapAlt: string;
   routesTitle: string; routesIntro: string; allRoutes: string;
   newsletterTitle: string; newsletterText: string;
-  businessTitle: string; businessText: string; businessCta: string;
+  businessTitle: string; businessText: string; businessCta: string; businessBenefits: string[];
+  heroDistance: string; exploreCta: string; quickLabel: string; quickPicks: [string, string][];
+  trust: [string, string, string];
 }> = {
   fi: {
     where: "Minne?", whereHint: "Alue, kaupunki tai kohde", category: "Kategoria", when: "Milloin?", who: "Kenelle?", search: "Hae",
@@ -53,6 +54,12 @@ const copy: Record<PortalLocale, {
     businessTitle: "Oletko matkailuyrittäjä?",
     businessText: "Tuo yrityksesi eurooppalaisten matkailijoiden löydettäväksi neljällä kielellä.",
     businessCta: "Liity mukaan",
+    businessBenefits: ["Näkyvyys neljällä kielellä (FI/EN/ES/DE)", "Matkailija ohjataan suoraan yrityksellesi varaamaan", "Ei välityspalkkiota – varaus ja maksu suoraan sinulle"],
+    heroDistance: "Salo ja Varsinais-Suomi: noin 1,5 h Helsingistä ja noin 45 min Turusta autolla.",
+    exploreCta: "Tutustu kohteisiin",
+    quickLabel: "Pikavalinnat",
+    quickPicks: [["Sauna", "search?palvelut=sauna"], ["Mökki", "search?type=accommodation"], ["Saaristo", "search?palvelut=archipelago"], ["Caravaani", "caravan"], ["Reitit", "routes"]],
+    trust: ["Varaa suoraan paikalliselta", "Hinnat lähteellä", "Neljällä kielellä · FI EN ES DE"],
   },
   en: {
     where: "Where?", whereHint: "Region, town or destination", category: "Category", when: "When?", who: "Who for?", search: "Search",
@@ -79,6 +86,12 @@ const copy: Record<PortalLocale, {
     businessTitle: "Are you a travel business?",
     businessText: "Bring your business within reach of European travellers in four languages.",
     businessCta: "Join us",
+    businessBenefits: ["Visibility in four languages (FI/EN/ES/DE)", "Travellers are directed straight to your business to book", "No booking commission – bookings and payment go directly to you"],
+    heroDistance: "Salo and Southwest Finland: about 1.5 hours from Helsinki and about 45 minutes from Turku by car.",
+    exploreCta: "Explore destinations",
+    quickLabel: "Quick picks",
+    quickPicks: [["Sauna", "search?palvelut=sauna"], ["Cottages", "search?type=accommodation"], ["Archipelago", "search?palvelut=archipelago"], ["Caravan", "caravan"], ["Routes", "routes"]],
+    trust: ["Book directly with local providers", "Prices shown with their source", "Four languages · FI EN ES DE"],
   },
   es: {
     where: "¿Dónde?", whereHint: "Región, ciudad o destino", category: "Categoría", when: "¿Cuándo?", who: "¿Para quién?", search: "Buscar",
@@ -105,6 +118,12 @@ const copy: Record<PortalLocale, {
     businessTitle: "¿Tienes una empresa turística?",
     businessText: "Haz que los viajeros europeos te encuentren en cuatro idiomas.",
     businessCta: "Únete",
+    businessBenefits: ["Visibilidad en cuatro idiomas (FI/EN/ES/DE)", "El viajero llega directamente a tu empresa para reservar", "Sin comisión de reserva: la reserva y el pago van directos a ti"],
+    heroDistance: "Salo y el suroeste de Finlandia: a unas 1,5 horas de Helsinki y unos 45 minutos de Turku en coche.",
+    exploreCta: "Descubre los destinos",
+    quickLabel: "Accesos rápidos",
+    quickPicks: [["Sauna", "search?palvelut=sauna"], ["Cabañas", "search?type=accommodation"], ["Archipiélago", "search?palvelut=archipelago"], ["Caravana", "caravan"], ["Rutas", "routes"]],
+    trust: ["Reserva directamente con proveedores locales", "Precios con su fuente", "Cuatro idiomas · FI EN ES DE"],
   },
   de: {
     where: "Wohin?", whereHint: "Region, Ort oder Reiseziel", category: "Kategorie", when: "Wann?", who: "Für wen?", search: "Suchen",
@@ -131,6 +150,12 @@ const copy: Record<PortalLocale, {
     businessTitle: "Sind Sie ein Reiseunternehmen?",
     businessText: "Bringen Sie Ihr Unternehmen in vier Sprachen zu europäischen Reisenden.",
     businessCta: "Mitmachen",
+    businessBenefits: ["Sichtbarkeit in vier Sprachen (FI/EN/ES/DE)", "Reisende werden direkt zu Ihrem Unternehmen zur Buchung geleitet", "Keine Buchungsprovision – Buchung und Zahlung direkt an Sie"],
+    heroDistance: "Salo und Südwestfinnland: ca. 1,5 Stunden von Helsinki und ca. 45 Minuten von Turku mit dem Auto.",
+    exploreCta: "Reiseziele entdecken",
+    quickLabel: "Schnellauswahl",
+    quickPicks: [["Sauna", "search?palvelut=sauna"], ["Ferienhäuser", "search?type=accommodation"], ["Schären", "search?palvelut=archipelago"], ["Wohnmobil", "caravan"], ["Routen", "routes"]],
+    trust: ["Direkt bei lokalen Anbietern buchen", "Preise mit Quellenangabe", "Vier Sprachen · FI EN ES DE"],
   },
 };
 
@@ -175,9 +200,18 @@ export function SeasonalHero({ locale, cmsImageUrl }: { locale: PortalLocale; cm
       <div className="container-narrow min-w-0 pb-6 pt-12 sm:pb-8 sm:pt-16">
         <h1 className="max-w-3xl break-words font-display text-[clamp(1.9rem,6vw,3.6rem)] font-bold leading-[1.05] tracking-[-.02em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">{hero.title}</h1>
         <p className="mt-3 max-w-2xl break-words text-base leading-7 text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] sm:text-lg">{hero.intro}</p>
-        <Link href={`/${locale}/events?when=week`} className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 transition hover:bg-gold-300">
-          <span className="min-w-0 break-words">{hero.cta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </Link>
+        <p className="mt-2 flex max-w-2xl items-start gap-1.5 break-words text-sm font-semibold leading-6 text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)]">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="min-w-0">{t.heroDistance}</span>
+        </p>
+        <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2.5">
+          <Link href={`/${locale}/events?when=week`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 transition hover:bg-gold-300">
+            <span className="min-w-0 break-words">{hero.cta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+          <Link href={`/${locale}/destinations`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/60 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20">
+            <span className="min-w-0 break-words">{t.exploreCta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
 
         <form action={`/${locale}/search`} method="GET" className="mt-6 grid min-w-0 max-w-5xl gap-2 rounded-3xl bg-white p-3 text-slate-900 shadow-soft sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
           <label className="block min-w-0">
@@ -206,12 +240,45 @@ export function SeasonalHero({ locale, cmsImageUrl }: { locale: PortalLocale; cm
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />{t.search}
           </button>
         </form>
+        <nav aria-label={t.quickLabel} className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wide text-white/85">{t.quickLabel}:</span>
+          {t.quickPicks.map(([label, target]) => (
+            <Link key={target} href={`/${locale}/${target}`} className="inline-flex min-h-10 max-w-full items-center rounded-full border border-white/50 bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur transition hover:bg-white/25">
+              <span className="min-w-0 break-words">{label}</span>
+            </Link>
+          ))}
+        </nav>
         {!cmsImage && (
           <p className="mt-3 text-right text-[10px] leading-4 text-white/85">
             <a href={hero.creditUrl} target="_blank" rel="noreferrer" className="underline decoration-white/50 underline-offset-2 hover:text-white">{t.photoCredit} {hero.credit}</a>
           </p>
         )}
       </div>
+    </section>
+  );
+}
+
+/**
+ * Trust strip directly under the hero. Claims stay checkable: direct
+ * booking, prices carry their source, four languages. No "verified
+ * destinations" claim — not every listing has been checked.
+ */
+export function TrustStrip({ locale }: { locale: PortalLocale }) {
+  const t = copy[locale];
+  const icons = [Handshake, Receipt, Languages];
+  return (
+    <section className="border-b border-slate-100 bg-white">
+      <ul className="container-narrow flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 py-3.5">
+        {t.trust.map((item, index) => {
+          const Icon = icons[index];
+          return (
+            <li key={item} className="flex min-w-0 items-center gap-2 text-[13px] font-bold text-brand-950">
+              <Icon className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+              <span className="min-w-0 break-words">{item}</span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -236,8 +303,8 @@ export function ThisWeekEvents({ locale }: { locale: PortalLocale }) {
                     <CalendarDays className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{formatEventRange(event.start, event.end, locale)}</span>
                   </span>
                 </div>
-                <div className="min-w-0 p-4">
-                  <h3 className="break-words font-display text-base font-bold leading-tight text-brand-950">{title}</h3>
+                <div className="min-w-0 p-3.5">
+                  <h3 className="break-words font-display text-[15px] font-bold leading-tight text-brand-950">{title}</h3>
                   <p className="mt-1 flex min-w-0 items-center gap-1 text-xs font-semibold text-slate-500"><MapPin className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{event.locality} · {eventLocation(event, locale)}</span></p>
                 </div>
               </Link>
@@ -251,16 +318,39 @@ export function ThisWeekEvents({ locale }: { locale: PortalLocale }) {
   );
 }
 
-/** 4. Themes: 6 cards + link to all themes. */
+const themeTiles: Record<string, { icon: typeof Heart; hook: Record<PortalLocale, string> }> = {
+  couples: { icon: Heart, hook: { fi: "Sauna, hiljaisuus ja kahden aika", en: "Sauna, silence and time for two", es: "Sauna, silencio y tiempo en pareja", de: "Sauna, Stille und Zeit zu zweit" } },
+  families: { icon: Users, hook: { fi: "Lyhyet matkat, rannat ja Moominworld", en: "Short distances, beaches and Moominworld", es: "Distancias cortas, playas y Moominworld", de: "Kurze Wege, Strände und Moominworld" } },
+  countryside: { icon: Trees, hook: { fi: "Kylät, maatilat ja rauhalliset tiet", en: "Villages, farms and quiet roads", es: "Pueblos, granjas y caminos tranquilos", de: "Dörfer, Höfe und ruhige Straßen" } },
+  "sauna-wellbeing": { icon: Flame, hook: { fi: "Löyly, avanto ja palautuminen", en: "Steam, ice swimming and recovery", es: "Vapor, baño helado y recuperación", de: "Aufguss, Eisbad und Erholung" } },
+  adventure: { icon: Compass, hook: { fi: "Melontaa, vaellusta ja saariseikkailuja", en: "Paddling, hiking and island adventures", es: "Remo, senderismo y aventuras en islas", de: "Paddeln, Wandern und Inselabenteuer" } },
+  cycling: { icon: Bike, hook: { fi: "Saaristoreitit ja lautat pyörällä", en: "Archipelago routes and ferries by bike", es: "Rutas del archipiélago y ferris en bici", de: "Schärenrouten und Fähren per Rad" } },
+};
+
+/** 4. Themes: 6 visual tiles (image, icon, title, one-line hook). */
 export function ThemesSection({ locale }: { locale: PortalLocale }) {
   const t = copy[locale];
   return (
-    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="themes-heading">
+    <section className="container-narrow min-w-0 py-8 sm:py-10" aria-labelledby="themes-heading">
       <SectionHeading id="themes-heading" title={t.themesTitle} intro={t.themesIntro} href={`/${locale}/themes`} linkLabel={t.allThemes} />
-      <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {themes.slice(0, 6).map((theme) => (
-          <PortalCard key={theme.slug} entry={theme} locale={locale} href={`/${locale}/themes/${theme.slug}`} />
-        ))}
+      <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-3">
+        {themes.slice(0, 6).map((theme) => {
+          const tile = themeTiles[theme.slug];
+          const Icon = tile?.icon ?? Compass;
+          return (
+            <Link key={theme.slug} href={`/${locale}/themes/${theme.slug}`} className="group relative isolate flex min-h-36 min-w-0 overflow-hidden rounded-2xl bg-brand-950 text-white shadow-soft sm:min-h-44">
+              <Image src={theme.image} alt={theme.imageAlt[locale]} fill sizes="(max-width:640px) 50vw,33vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 backdrop-blur">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="mt-auto w-full min-w-0 p-3.5 sm:p-4">
+                <strong className="block break-words font-display text-base font-bold leading-tight sm:text-lg">{theme.title[locale]}</strong>
+                <span className="mt-0.5 line-clamp-1 block break-words text-xs text-white/85">{tile?.hook[locale] ?? theme.intro[locale]}</span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -277,7 +367,8 @@ export function AreasSection({ locale, destinations }: { locale: PortalLocale; d
     ...withImages.filter((destination) => !AREA_PRIORITY.includes(destination.slug)),
   ].slice(0, 6);
   return (
-    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="areas-heading">
+    <section className="border-y border-slate-100 bg-white" aria-labelledby="areas-heading">
+      <div className="container-narrow min-w-0 py-8 sm:py-10">
       <SectionHeading id="areas-heading" title={t.areasTitle} intro={t.areasIntro} href={`/${locale}/destinations`} linkLabel={t.allAreas} />
       <Link href={`/${locale}/map`} className="group relative isolate mb-3 flex min-h-44 min-w-0 overflow-hidden rounded-3xl bg-brand-950 text-white shadow-soft sm:min-h-52">
         <Image src="/images/hero/archipelago.svg" alt={t.mapAlt} fill sizes="100vw" unoptimized className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
@@ -307,19 +398,31 @@ export function AreasSection({ locale, destinations }: { locale: PortalLocale; d
           );
         })}
       </div>
+      </div>
     </section>
   );
 }
 
-/** 6. Routes: 3 cards. */
+/** 6. Routes: 3 compact cards (image, duration, title). */
 export function RoutesSection({ locale }: { locale: PortalLocale }) {
   const t = copy[locale];
   return (
-    <section className="container-narrow min-w-0 pb-8 sm:pb-10" aria-labelledby="routes-heading">
+    <section className="container-narrow min-w-0 py-8 sm:py-10" aria-labelledby="routes-heading">
       <SectionHeading id="routes-heading" title={t.routesTitle} intro={t.routesIntro} href={`/${locale}/routes`} linkLabel={t.allRoutes} />
       <div className="grid min-w-0 gap-3 sm:grid-cols-3">
         {routes.slice(0, 3).map((route) => (
-          <PortalCard key={route.slug} entry={route} locale={locale} href={`/${locale}/routes/${route.slug}`} />
+          <Link key={route.slug} href={`/${locale}/routes/${route.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <Image src={route.image} alt={route.imageAlt[locale]} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
+                <CalendarDays className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{route.days[locale]}</span>
+              </span>
+            </div>
+            <div className="min-w-0 p-3.5">
+              <h3 className="break-words font-display text-[15px] font-bold leading-tight text-brand-950">{route.title[locale]}</h3>
+              {route.curation && <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-brand-700">{route.curation.label[locale]}</p>}
+            </div>
+          </Link>
         ))}
       </div>
     </section>
@@ -330,7 +433,7 @@ export function RoutesSection({ locale }: { locale: PortalLocale }) {
 export function NewsletterBusiness({ locale }: { locale: PortalLocale }) {
   const t = copy[locale];
   return (
-    <section className="container-narrow min-w-0 pb-12 sm:pb-16">
+    <section className="container-narrow min-w-0 py-8 pb-12 sm:py-10 sm:pb-16">
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <div className="min-w-0 rounded-3xl bg-brand-950 p-6 text-white sm:p-8">
           <h2 className="break-words font-display text-2xl font-bold">{t.newsletterTitle}</h2>
@@ -340,6 +443,14 @@ export function NewsletterBusiness({ locale }: { locale: PortalLocale }) {
         <div className="min-w-0 rounded-3xl bg-brand-50 p-6 sm:p-8">
           <h2 className="break-words font-display text-2xl font-bold text-brand-950">{t.businessTitle}</h2>
           <p className="mt-2 break-words text-sm leading-6 text-slate-600">{t.businessText}</p>
+          <ul className="mt-3 space-y-2">
+            {t.businessBenefits.map((benefit) => (
+              <li key={benefit} className="flex min-w-0 items-start gap-2 text-sm font-semibold leading-6 text-brand-950">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+                <span className="min-w-0 break-words">{benefit}</span>
+              </li>
+            ))}
+          </ul>
           <Link href={`/${locale}/for-businesses`} className="mt-4 inline-flex min-h-11 max-w-full items-center gap-1 rounded-full bg-brand-950 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-800">
             <span className="min-w-0 break-words">{t.businessCta}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>

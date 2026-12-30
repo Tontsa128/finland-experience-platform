@@ -88,3 +88,53 @@ test("naantali providers have detail-page data without published emails", () => 
     assert.ok(!/@/.test(JSON.stringify(provider.description)), provider.id + " no email");
   }
 });
+
+import { practicalBasics, practicalGlossary } from "@/lib/portal-content";
+import { cabins } from "@/lib/data";
+
+test("routes are labelled curated or indicative in all languages", () => {
+  for (const route of routes) {
+    assert.ok(["curated", "indicative"].includes(route.curation.kind), route.slug);
+    for (const locale of locales) {
+      assert.ok(route.curation.label[locale]?.length > 3, route.slug + " label " + locale);
+      assert.ok(route.curation.note[locale]?.length > 40, route.slug + " note " + locale);
+    }
+  }
+  assert.ok(routes.some((r) => r.curation.kind === "curated"));
+  assert.ok(routes.some((r) => r.curation.kind === "indicative"));
+});
+
+test("theme card intros stay within two sentences", () => {
+  for (const theme of themes) {
+    for (const locale of locales) {
+      const sentences = theme.intro[locale].split(/[.!?]+/).filter((s) => s.trim().length > 0);
+      assert.ok(sentences.length <= 2, theme.slug + " " + locale + " sentences");
+      assert.ok(theme.intro[locale].length <= 160, theme.slug + " " + locale + " length");
+    }
+  }
+});
+
+test("practical guide glossary and basics cover all languages without invented schedules", () => {
+  assert.ok(practicalGlossary.length >= 3);
+  for (const item of practicalGlossary) {
+    for (const locale of locales) {
+      assert.ok(item.term[locale]?.length > 2, item.term.fi + " term " + locale);
+      assert.ok(item.explanation[locale]?.length > 60, item.term.fi + " explanation " + locale);
+    }
+  }
+  for (const locale of locales) {
+    assert.equal(practicalBasics[locale].length, 5, locale + " basics");
+    const joined = practicalBasics[locale].join(" ");
+    assert.ok(joined.includes("HEL") && joined.includes("TKU") && joined.includes("EUR"), locale + " facts");
+    assert.ok(!/\d{1,2}[:.]\d{2}/.test(joined), locale + " no invented times");
+  }
+});
+
+test("cabin locations are localized, no English place names in Finnish", () => {
+  for (const cabin of cabins) {
+    for (const locale of locales) {
+      assert.ok(cabin.locationByLocale?.[locale], cabin.slug + " location " + locale);
+    }
+    assert.ok(!/National Park|Kimitoön|near Salo|harbour|archipelago/i.test(cabin.locationByLocale?.fi ?? ""), cabin.slug + " fi location");
+  }
+});

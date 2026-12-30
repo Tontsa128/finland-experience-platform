@@ -42,12 +42,15 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
   const portalItems = [["themes", "themes"], ["routes", "routes"], ["caravan", "caravan"], ["seasons", "seasons"], ["guides", "guides"], ["forBusinesses", "for-businesses"]] as const;
   const withPortal = [...withMap, ...portalItems.filter(([key]) => !withMap.some(([existing]) => existing === key))];
   const items = withPortal.some(([key]) => key === "home") ? withPortal : [["home", ""] as const, ...withPortal];
-  // Desktop: destinations, stays and experiences included; home is the logo,
-  // caravan/seasons/guides stay in the full (mobile) menu.
-  const desktopOrder = ["destinations", "accommodations", "experiences", "map", "themes", "routes", "events"];
-  // Stays/experiences must reach the desktop menu even if the CMS
-  // navigation does not list them.
-  const desktopSource = [...items, ...([["accommodations", "accommodations"], ["experiences", "experiences"]] as const).filter(([key]) => !items.some(([id]) => id === key))];
+  // Main navigation is condensed to six items (home is the logo).
+  // Everything else (themes, sauna, caravan, seasons, guides, blog,
+  // contact, for businesses, …) stays reachable from the footer.
+  // "Plan" and "My account" are action buttons, not nav items.
+  const desktopOrder = ["destinations", "accommodations", "experiences", "events", "routes", "map"];
+  // These six must reach the main menu even if the CMS navigation
+  // does not list them.
+  const ensuredItems = [["destinations", "destinations"], ["accommodations", "accommodations"], ["experiences", "experiences"], ["events", "events"], ["routes", "routes"], ["map", "map"]] as const;
+  const desktopSource = [...items, ...ensuredItems.filter(([key]) => !items.some(([id]) => id === key))];
   const desktopItems = desktopOrder.flatMap((key) => {
     const item = desktopSource.find(([id]) => id === key);
     return item ? [item] : [];
@@ -129,7 +132,7 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
               );
             })}
           </nav>
-          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-xs font-bold text-brand-950 transition hover:bg-brand-50 sm:inline-flex"><Heart className="h-5 w-5 shrink-0" strokeWidth={1.8} aria-hidden="true" /><span className="xl:hidden 2xl:inline">{ui.plan}</span></Link>
+          <Link href={`/${locale}/plan`} aria-label={ui.plan} title={ui.plan} className="hidden min-h-10 items-center justify-center gap-1.5 rounded-full border border-brand-950/25 bg-gold-400 px-3.5 text-xs font-bold text-brand-950 transition hover:bg-gold-300 sm:inline-flex"><Heart className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" /><span className="xl:hidden 2xl:inline">{ui.plan}</span></Link>
           <Link href={`/${locale}/account/login`} className="hidden min-h-10 items-center gap-2 rounded-full bg-brand-950 px-4 text-xs font-bold text-white transition hover:bg-brand-800 sm:inline-flex"><UserRound className="h-4 w-4" />{ui.account}</Link>
           <button type="button" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-950 shadow-sm sm:h-10 sm:w-10 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? ui.close : ui.open} aria-expanded={open} aria-controls="mobile-menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -138,8 +141,9 @@ export function Header({ navigation = [] }: { navigation?: NavigationItem[] }) {
       </div>
 
       {open && <nav id="mobile-menu" aria-label={locale === "fi" ? "Mobiilivalikko" : locale === "es" ? "Menú móvil" : locale === "de" ? "Mobiles Menü" : "Mobile menu"} className="border-t border-slate-100 bg-white px-4 py-3 shadow-lg xl:hidden"><div className="container-narrow grid gap-1 sm:grid-cols-2">
-        {items.map(([key, target]) => <Link key={key} href={href(target)} onClick={() => setOpen(false)} aria-current={path === href(target) ? "page" : undefined} className="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-950">{labelFor(key)}</Link>)}
-        <Link href={`/${locale}/account/login`} onClick={() => setOpen(false)} className="rounded-xl bg-brand-950 px-3 py-3 text-sm font-bold text-white">{ui.account} · {ui.login}</Link>
+        {desktopItems.map(([key, target]) => <Link key={key} href={href(target)} onClick={() => setOpen(false)} aria-current={path === href(target) ? "page" : undefined} className="rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-950">{labelFor(key)}</Link>)}
+        <Link href={`/${locale}/plan`} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-xl bg-gold-400 px-3 py-3 text-sm font-bold text-brand-950"><Heart className="h-4 w-4 shrink-0" aria-hidden="true" />{ui.plan}</Link>
+        <Link href={`/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex items-center gap-2 rounded-xl bg-brand-950 px-3 py-3 text-sm font-bold text-white"><UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />{ui.account} · {ui.login}</Link>
       </div></nav>}
     </header>
   );

@@ -35,10 +35,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Mökki järven rannalla", "A cottage by a lake", "Una cabaña junto a un lago", "Ein Ferienhaus am See"),
     title: { fi: "Kahdelle – romanttinen Suomi", en: "For two – romantic Finland", es: "Para dos – Finlandia romántica", de: "Für zwei – romantisches Finnland" },
     intro: {
-      fi: "Hiljaisuus, sauna ja vesi ovat suomalaisen romantiikan ydin. Valitse järvimökki, saaristomajatalo tai kartano ja varaa suoraan palveluntarjoajalta.",
-      en: "Silence, sauna and water are the heart of Finnish romance. Choose a lakeside cottage, an archipelago guesthouse or a manor and book directly with the provider.",
-      es: "El silencio, la sauna y el agua son el corazón del romanticismo finlandés. Elige una cabaña junto al lago, una casa rural en el archipiélago o una mansión y reserva directamente con el proveedor.",
-      de: "Stille, Sauna und Wasser sind das Herz finnischer Romantik. Wählen Sie ein Ferienhaus am See, eine Pension in den Schären oder ein Herrenhaus und buchen Sie direkt beim Anbieter.",
+      fi: "Hiljaisuus, sauna ja vesi – suomalaisen romantiikan ydin. Varaa mökki tai majatalo suoraan palveluntarjoajalta.",
+      en: "Silence, sauna and water: the heart of Finnish romance. Book a cottage or guesthouse directly with the provider.",
+      es: "Silencio, sauna y agua: el corazón del romanticismo finlandés. Reserva directamente con el proveedor.",
+      de: "Stille, Sauna und Wasser – das Herz finnischer Romantik. Direkt beim Anbieter buchen.",
     },
     highlights: {
       fi: ["Mökki kahdelle saunalla ja uimarannalla", "Romanttinen viikonloppu saaristossa", "Häämatka ja vuosipäivä rauhassa luonnon keskellä"],
@@ -55,10 +55,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Naantalin vanhakaupunki", "Naantali old town", "Casco antiguo de Naantali", "Altstadt von Naantali"),
     title: { fi: "Lapsiperheille", en: "For families with children", es: "Para familias con niños", de: "Für Familien mit Kindern" },
     intro: {
-      fi: "Muumimaailma Naantalissa, uimarannat, eläimet ja lyhyet etäisyydet tekevät Varsinais-Suomesta helpon perheloman. Tarkista liput ja aukiolo aina järjestäjältä.",
-      en: "Moominworld in Naantali, swimming beaches, animals and short distances make Southwest Finland an easy family holiday. Always check tickets and opening times with the organiser.",
-      es: "Moominworld en Naantali, playas, animales y distancias cortas hacen del suroeste de Finlandia unas vacaciones familiares fáciles. Comprueba siempre entradas y horarios con el organizador.",
-      de: "Die Mumins-Welt in Naantali, Badestrände, Tiere und kurze Wege machen Südwestfinnland zu einem leichten Familienurlaub. Tickets und Öffnungszeiten immer beim Veranstalter prüfen.",
+      fi: "Muumimaailma, uimarannat ja lyhyet etäisyydet tekevät perhelomasta helpon. Tarkista liput ja aukiolo järjestäjältä.",
+      en: "Moominworld, swimming beaches and short distances make an easy family holiday. Check tickets and opening times with the organiser.",
+      es: "Moominworld, playas y distancias cortas: vacaciones familiares fáciles. Comprueba entradas y horarios con el organizador.",
+      de: "Mumins-Welt, Badestrände und kurze Wege machen den Familienurlaub leicht. Tickets und Öffnungszeiten beim Veranstalter prüfen.",
     },
     highlights: {
       fi: ["Muumimaailma ja Naantalin vanhakaupunki", "Perhemökit ja leirintäalueet rannan lähellä", "Luontopolut ja elämyskohteet lapsille"],
@@ -75,10 +75,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Mathildedalin ruukkikylä", "Mathildedal ironworks village", "Pueblo herrero de Mathildedal", "Hüttendorf Mathildedal"),
     title: { fi: "Maaseutu ja ruukkikylät", en: "Countryside and ironworks villages", es: "Campo y pueblos herreros", de: "Land und Hüttendörfer" },
     intro: {
-      fi: "Maatilat, tilapuodit, ruukkikylät ja isäntäväen oma tarina. Mathildedal, Teijo ja Särkisalo ovat maaseudun ja ruukkikylien kohteita.",
-      en: "Farms, farm shops, ironworks villages and the hosts' own story. Mathildedal, Teijo and Särkisalo are countryside and ironworks-village destinations.",
-      es: "Granjas, tiendas de granja, pueblos herreros y la historia de los anfitriones. Mathildedal, Teijo y Särkisalo son destinos de campo y pueblos herreros.",
-      de: "Bauernhöfe, Hofläden, Hüttendörfer und die Geschichte der Gastgeber. Mathildedal, Teijo und Särkisalo sind Ziele auf dem Land und in Hüttendörfern.",
+      fi: "Maatilat, tilapuodit ja ruukkikylät isäntäväen tarinoineen. Mathildedal, Teijo ja Särkisalo odottavat.",
+      en: "Farms, farm shops and ironworks villages with their hosts' stories. Mathildedal, Teijo and Särkisalo await.",
+      es: "Granjas, tiendas de granja y pueblos herreros con sus historias. Te esperan Mathildedal, Teijo y Särkisalo.",
+      de: "Bauernhöfe, Hofläden und Hüttendörfer mit den Geschichten der Gastgeber. Mathildedal, Teijo und Särkisalo warten.",
     },
     highlights: {
       fi: ["Maatilamajoitus ja tilapuodit", "Mathildedalin ja Teijon ruukkikylät", "Paikalliset tuotteet suoraan tekijältä"],
@@ -95,10 +95,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Perinteinen savusauna", "A traditional Finnish smoke sauna", "Una sauna de humo tradicional", "Eine traditionelle Rauchsauna"),
     title: { fi: "Sauna ja hyvinvointi", en: "Sauna and wellbeing", es: "Sauna y bienestar", de: "Sauna und Wohlbefinden" },
     intro: {
-      fi: "Savusauna, rantasauna, avantouinti ja hiljaisuus. Suomalainen sauna ei ole ohjelmanumero vaan tapa pysähtyä – varaa oma vuorosi suoraan saunan pitäjältä.",
-      en: "Smoke sauna, shore sauna, winter swimming and silence. A Finnish sauna is not a programme item but a way to slow down – book your own session directly with the sauna keeper.",
-      es: "Sauna de humo, sauna junto al agua, baño invernal y silencio. La sauna finlandesa no es un espectáculo, es una forma de parar: reserva tu turno directamente.",
-      de: "Rauchsauna, Strandsauna, Winterschwimmen und Stille. Die finnische Sauna ist kein Programmpunkt, sondern eine Art anzuhalten – buchen Sie Ihre Zeit direkt beim Saunabetreiber.",
+      fi: "Savusauna, rantasauna ja hiljaisuus. Varaa oma vuorosi suoraan saunan pitäjältä.",
+      en: "Smoke sauna, shore sauna and silence. Book your own session directly with the sauna keeper.",
+      es: "Sauna de humo, sauna junto al agua y silencio. Reserva tu turno directamente.",
+      de: "Rauchsauna, Strandsauna und Stille. Buchen Sie Ihre Zeit direkt beim Saunabetreiber.",
     },
     highlights: {
       fi: ["Savusaunat ja yleiset saunat", "Saunaelämys kahdelle tai ryhmälle", "Hyvinvointiviikonloput ja jooga luonnossa"],
@@ -115,10 +115,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Teijon kansallispuiston suo", "A bog in Teijo National Park", "Turbera en el Parque Nacional de Teijo", "Moor im Nationalpark Teijo"),
     title: { fi: "Seikkailu ja luonto", en: "Adventure and nature", es: "Aventura y naturaleza", de: "Abenteuer und Natur" },
     intro: {
-      fi: "Kansallispuistot, melonta, vaellus ja saariston vedet. Teijon kansallispuisto ja Saaristomeri tarjoavat seikkailun ilman ruuhkia.",
-      en: "National parks, kayaking, hiking and archipelago waters. Teijo National Park and the Archipelago Sea offer adventure without crowds.",
-      es: "Parques nacionales, kayak, senderismo y aguas del archipiélago. El Parque Nacional de Teijo y el mar del Archipiélago ofrecen aventura sin multitudes.",
-      de: "Nationalparks, Kajakfahren, Wandern und Schärengewässer. Der Nationalpark Teijo und das Schärenmeer bieten Abenteuer ohne Gedränge.",
+      fi: "Kansallispuistot, melonta ja saariston vedet ilman ruuhkia. Teijo ja Saaristomeri tarjoavat seikkailun.",
+      en: "National parks, kayaking and archipelago waters without crowds. Teijo and the Archipelago Sea deliver the adventure.",
+      es: "Parques nacionales, kayak y aguas del archipiélago sin multitudes. Teijo y el mar del Archipiélago te esperan.",
+      de: "Nationalparks, Kajakfahren und Schärengewässer ohne Gedränge. Teijo und das Schärenmeer liefern das Abenteuer.",
     },
     highlights: {
       fi: ["Melonta ja SUP Teijon vesillä", "Vaellus kansallispuistossa", "Veneily ja saaristoseikkailut"],
@@ -135,10 +135,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Pyöräilijä Saariston rengastiellä", "A cyclist on the Archipelago Trail", "Ciclista en la ruta del archipiélago", "Radfahrerin auf der Schärenringstraße"),
     title: { fi: "Pyöräily ja reitit", en: "Cycling and trails", es: "Ciclismo y rutas", de: "Radfahren und Routen" },
     intro: {
-      fi: "Saariston rengastie on Suomen tunnetuin pyöräreitti: lautat, kylät ja satamat rytmittävät päivää. Vuokraa pyörä paikallisesti ja yövy reitin varrella.",
-      en: "The Archipelago Trail is Finland's best-known cycling route: ferries, villages and harbours set the rhythm of the day. Rent a bike locally and stay along the route.",
-      es: "La ruta del archipiélago es la ruta ciclista más conocida de Finlandia: ferris, pueblos y puertos marcan el ritmo. Alquila la bici localmente y duerme en la ruta.",
-      de: "Die Schärenringstraße ist Finnlands bekannteste Radroute: Fähren, Dörfer und Häfen geben den Tagesrhythmus vor. Fahrrad lokal mieten und entlang der Route übernachten.",
+      fi: "Saariston rengastie: lautat, kylät ja satamat rytmittävät päivää. Vuokraa pyörä paikallisesti.",
+      en: "The Archipelago Trail: ferries, villages and harbours set the day's rhythm. Rent a bike locally.",
+      es: "La ruta del archipiélago: ferris, pueblos y puertos marcan el ritmo. Alquila la bici localmente.",
+      de: "Die Schärenringstraße: Fähren, Dörfer und Häfen geben den Rhythmus vor. Fahrrad lokal mieten.",
     },
     highlights: {
       fi: ["Saariston rengastie pyörällä", "Pyörävuokraus ja huolto paikallisesti", "Majoitus reitin varrella"],
@@ -154,10 +154,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Vene Särkisalon saaristossa", "A boat in the Särkisalo archipelago", "Un barco en el archipiélago de Särkisalo", "Ein Boot in den Schären von Särkisalo"),
     title: { fi: "Kalastus", en: "Fishing", es: "Pesca", de: "Angeln" },
     intro: {
-      fi: "Meri, mökki, vene ja rauhallinen kalastuspäivä. Särkisalon ja Kemiönsaaren saaristo sopii kalastuslomaan – tarkista kalastusluvat ja oppaat palveluntarjoajalta.",
-      en: "Sea, cottage, boat and a quiet day of fishing. The Särkisalo and Kimitoön archipelagos suit a fishing holiday – check fishing permits and guides with the provider.",
-      es: "Mar, cabaña, barco y un día tranquilo de pesca. Los archipiélagos de Särkisalo y Kimitoön son ideales: comprueba permisos y guías con el proveedor.",
-      de: "Meer, Ferienhaus, Boot und ein ruhiger Angeltag. Die Schären von Särkisalo und Kimitoön eignen sich für Angelurlaub – Angelscheine und Guides beim Anbieter prüfen.",
+      fi: "Meri, mökki, vene ja rauhallinen kalastuspäivä. Tarkista luvat ja oppaat palveluntarjoajalta.",
+      en: "Sea, cottage, boat and a quiet day of fishing. Check permits and guides with the provider.",
+      es: "Mar, cabaña, barco y un día tranquilo de pesca. Comprueba permisos y guías con el proveedor.",
+      de: "Meer, Ferienhaus, Boot und ein ruhiger Angeltag. Angelscheine und Guides beim Anbieter prüfen.",
     },
     highlights: {
       fi: ["Kalastusoppaat ja venenvuokraus", "Mökkiloma kalastusvesien äärellä", "Kalastusluvat kuntoon ennen lähtöä"],
@@ -173,10 +173,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Bengtskärin majakka", "Bengtskär lighthouse", "Faro de Bengtskär", "Leuchtturm Bengtskär"),
     title: { fi: "Erikoismajoitus", en: "Unique stays", es: "Alojamientos únicos", de: "Besondere Unterkünfte" },
     intro: {
-      fi: "Majakat, puuteltat, glamping ja historialliset rakennukset. Bengtskärin majakka ja Storfinnhovan glamping ovat elämyksiä jo itsessään.",
-      en: "Lighthouses, tree tents, glamping and historic buildings. The Bengtskär lighthouse and Storfinnhova glamping are experiences in themselves.",
-      es: "Faros, tiendas en los árboles, glamping y edificios históricos. El faro de Bengtskär y el glamping de Storfinnhova ya son una experiencia.",
-      de: "Leuchttürme, Baumzelte, Glamping und historische Gebäude. Der Leuchtturm Bengtskär und das Storfinnhova-Glamping sind Erlebnisse für sich.",
+      fi: "Majakat, puuteltat, glamping ja historialliset rakennukset. Yöpyminen on elämys jo itsessään.",
+      en: "Lighthouses, tree tents, glamping and historic buildings. The stay itself is the experience.",
+      es: "Faros, tiendas en los árboles, glamping y edificios históricos. Dormir ya es la experiencia.",
+      de: "Leuchttürme, Baumzelte, Glamping und historische Gebäude. Die Übernachtung ist das Erlebnis.",
     },
     highlights: {
       fi: ["Yö majakassa ulkosaaristossa", "Glamping ja puuteltat", "Kartano- ja huvilamajoitus"],
@@ -193,10 +193,10 @@ export const themes: PortalEntry[] = [
     imageAlt: alt("Ruokailua meren äärellä Mathildedalissa", "Dining by the sea in Mathildedal", "Comida junto al mar en Mathildedal", "Essen am Meer in Mathildedal"),
     title: { fi: "Lähiruoka ja paikalliset maut", en: "Local food and flavours", es: "Comida local y sabores", de: "Regionale Küche und Aromen" },
     intro: {
-      fi: "Kyläpanimo, leipomot, tilapuodit ja satamaravintolat. Suomalainen lähiruoka maistuu parhaalta siellä, missä se on tehty.",
-      en: "A village brewery, bakeries, farm shops and harbour restaurants. Finnish local food tastes best where it was made.",
-      es: "Cervecería del pueblo, panaderías, tiendas de granja y restaurantes del puerto. La comida local finlandesa sabe mejor donde se hace.",
-      de: "Dorfbrauerei, Bäckereien, Hofläden und Hafenrestaurants. Finnische Regionalküche schmeckt dort am besten, wo sie gemacht wird.",
+      fi: "Kyläpanimo, leipomot, tilapuodit ja satamaravintolat. Lähiruoka maistuu parhaalta siellä, missä se on tehty.",
+      en: "Village brewery, bakeries, farm shops and harbour restaurants. Local food tastes best where it was made.",
+      es: "Cervecería, panaderías, tiendas de granja y restaurantes del puerto. La comida local sabe mejor donde se hace.",
+      de: "Dorfbrauerei, Bäckereien, Hofläden und Hafenrestaurants. Regionalküche schmeckt am besten, wo sie gemacht wird.",
     },
     highlights: {
       fi: ["Ravintolat ja kahvilat paikkakunnittain", "Tilapuodit ja paikalliset tuotteet", "Ruokakurssit ja maistelut"],
@@ -288,9 +288,18 @@ export const seasons: PortalEntry[] = [
   },
 ];
 
+export type RouteCuration = {
+  /** curated = stops are covered by this site's checked catalogue/guides;
+   *  indicative = direction only, transport and seasonality must be verified. */
+  kind: "curated" | "indicative";
+  label: LocalizedText;
+  note: LocalizedText;
+};
+
 export type RouteEntry = PortalEntry & {
   days: LocalizedText;
   stops: LocalizedList;
+  curation: RouteCuration;
 };
 
 export const routes: RouteEntry[] = [
@@ -300,6 +309,16 @@ export const routes: RouteEntry[] = [
     imageAlt: alt("Mathildedalin satama auringonlaskussa", "Mathildedal harbour at sunset", "Puerto de Mathildedal al atardecer", "Hafen von Mathildedal bei Sonnenuntergang"),
     title: { fi: "Viikonloppu Varsinais-Suomessa", en: "A weekend in Southwest Finland", es: "Un fin de semana en el suroeste de Finlandia", de: "Ein Wochenende in Südwestfinnland" },
     days: { fi: "2–3 päivää", en: "2–3 days", es: "2–3 días", de: "2–3 Tage" },
+    curation: {
+      kind: "curated",
+      label: { fi: "Kuratoitu reitti", en: "Curated route", es: "Ruta seleccionada", de: "Kuratierte Route" },
+      note: {
+        fi: "Pysähdykset ovat sivuston tarkistetun katalogin ja alueoppaiden piirissä. Aukiolo, hinnat ja saatavuus vahvistetaan silti aina palveluntarjoajalta.",
+        en: "The stops are covered by this site's checked catalogue and area guides. Opening hours, prices and availability are still always confirmed with the provider.",
+        es: "Las paradas están cubiertas por el catálogo comprobado y las guías de zona de este sitio. Horarios, precios y disponibilidad se confirman siempre con el proveedor.",
+        de: "Die Stopps sind durch den geprüften Katalog und die Regionsführer dieser Website abgedeckt. Öffnungszeiten, Preise und Verfügbarkeit werden trotzdem immer beim Anbieter bestätigt.",
+      },
+    },
     intro: {
       fi: "Turun vanhakaupunki, Naantalin satama ja Mathildedalin ruukkikylä mahtuvat yhteen viikonloppuun. Yövy paikallisesti ja varaa jokainen palvelu suoraan tekijältä.",
       en: "Turku old town, Naantali harbour and the Mathildedal ironworks village fit into one weekend. Stay locally and book each service directly with its provider.",
@@ -327,6 +346,16 @@ export const routes: RouteEntry[] = [
     imageAlt: alt("Talo Turun saaristossa", "A house in the Turku archipelago", "Una casa en el archipiélago de Turku", "Ein Haus in den Turkuer Schären"),
     title: { fi: "7 päivää rannikolla ja saaristossa", en: "7 days on the coast and in the archipelago", es: "7 días en la costa y el archipiélago", de: "7 Tage an Küste und in den Schären" },
     days: { fi: "7 päivää", en: "7 days", es: "7 días", de: "7 Tage" },
+    curation: {
+      kind: "indicative",
+      label: { fi: "Suuntaa-antava reittiehdotus", en: "Indicative route idea", es: "Idea de ruta orientativa", de: "Orientierende Routenidee" },
+      note: {
+        fi: "Suuntaa-antava kokonaisuus: lauttojen ja yhteysalusten aikataulut sekä majakkaretken kausi määräävät toteutuksen. Tarkista kuljetukset liikennöitsijöiltä ennen varauksia.",
+        en: "An indicative whole: ferry and connection-boat timetables and the lighthouse-trip season decide how it works in practice. Check transport with operators before booking.",
+        es: "Un conjunto orientativo: los horarios de ferris y la temporada de la excursión al faro deciden la realización. Comprueba el transporte con los operadores antes de reservar.",
+        de: "Ein orientierendes Ganzes: Fähr- und Verbindungsfahrpläne sowie die Saison der Leuchtturmfahrt entscheiden über die Umsetzung. Transport vor der Buchung bei den Betreibern prüfen.",
+      },
+    },
     intro: {
       fi: "Viikko Turusta saariston kautta Hankoon: lautat, kylät, majakat ja satamaravintolat. Reitti toimii autolla, pyörällä tai caravaanilla – tarkista lauttojen aikataulut järjestäjiltä.",
       en: "A week from Turku through the archipelago to Hanko: ferries, villages, lighthouses and harbour restaurants. The route works by car, bike or caravan – check ferry timetables with operators.",
@@ -353,6 +382,16 @@ export const routes: RouteEntry[] = [
     image: photoLibrary.helsinkiHarbour,
     imageAlt: alt("Helsingin satama", "Helsinki harbour", "Puerto de Helsinki", "Hafen von Helsinki"),
     title: { fi: "14 päivää: Helsinki, saaristo ja järvet", en: "14 days: Helsinki, archipelago and lakes", es: "14 días: Helsinki, archipiélago y lagos", de: "14 Tage: Helsinki, Schären und Seen" },
+    curation: {
+      kind: "indicative",
+      label: { fi: "Suuntaa-antava reittiehdotus", en: "Indicative route idea", es: "Idea de ruta orientativa", de: "Orientierende Routenidee" },
+      note: {
+        fi: "Suuntaa-antava kokonaisuus, joka ulottuu sivuston tarkistetun alueen ulkopuolelle järviseudulle. Kuljetukset, majoitukset ja kausipalvelut tarkistetaan jokaiselta palveluntarjoajalta erikseen.",
+        en: "An indicative whole that extends beyond this site's checked area into Lakeland. Transport, stays and seasonal services are checked separately with each provider.",
+        es: "Un conjunto orientativo que va más allá de la zona comprobada de este sitio, hacia la región de los lagos. Transporte, alojamientos y servicios de temporada se comprueban con cada proveedor.",
+        de: "Ein orientierendes Ganzes, das über das geprüfte Gebiet dieser Website hinaus in die Seenregion reicht. Transport, Unterkünfte und Saisonleistungen werden bei jedem Anbieter einzeln geprüft.",
+      },
+    },
     days: { fi: "14 päivää", en: "14 days", es: "14 días", de: "14 Tage" },
     intro: {
       fi: "Kahden viikon matka eurooppalaiselle: saavu Helsinkiin, kierrä rannikko ja saaristo, jatka järvimaisemiin ja palaa rauhassa. Jokainen yö varataan suoraan paikalliselta palveluntarjoajalta.",
@@ -459,3 +498,116 @@ export const guides: PortalEntry[] = [
     guidePath: "travel-guide",
   },
 ];
+
+// Glossary + travel basics for the practical guide (guides/practical-finland).
+// Cultural terms are explained for EN/ES/DE readers (FI gets the same section
+// for consistency). No timetables or prices are stated here on purpose:
+// schedules, rental terms and seasonal opening are checked with operators.
+export type GlossaryTerm = {
+  term: LocalizedText;
+  explanation: LocalizedText;
+};
+
+export const practicalGlossaryTitle: LocalizedText = {
+  fi: "Sanasto: suomalaisia käsitteitä",
+  en: "Glossary: Finnish concepts explained",
+  es: "Glosario: conceptos finlandeses",
+  de: "Glossar: finnische Begriffe erklärt",
+};
+
+export const practicalGlossary: GlossaryTerm[] = [
+  {
+    term: {
+      fi: "Ruukkikylä",
+      en: "Ruukkikylä – ironworks village",
+      es: "Ruukkikylä – pueblo herrero (siderúrgico)",
+      de: "Ruukkikylä – Hüttendorf",
+    },
+    explanation: {
+      fi: "Historiallinen rautaruukin ympärille syntynyt kylä, kuten Mathildedal, Teijo ja Taalintehdas. Vanhat ruukkirakennukset, työläisasunnot ja satama kertovat teollisuushistoriasta, ja kylissä on nykyisin kahviloita, puoteja ja majoitusta.",
+      en: "A village that grew around a historic ironworks, such as Mathildedal, Teijo and Dalsbruk (Taalintehdas). Old ironworks buildings, workers' housing and the harbour tell the industrial story; today the villages have cafés, shops and places to stay.",
+      es: "Un pueblo surgido en torno a una antigua ferrería, como Mathildedal, Teijo y Dalsbruk (Taalintehdas). Los edificios de la ferrería, las viviendas obreras y el puerto cuentan su historia industrial; hoy hay cafés, tiendas y alojamientos.",
+      de: "Ein Dorf, das rund um ein historisches Eisenwerk entstand, etwa Mathildedal, Teijo und Dalsbruk (Taalintehdas). Alte Hüttengebäude, Arbeiterhäuser und der Hafen erzählen die Industriegeschichte; heute gibt es Cafés, Läden und Unterkünfte.",
+    },
+  },
+  {
+    term: {
+      fi: "Savusauna",
+      en: "Savusauna – smoke sauna",
+      es: "Savusauna – sauna de humo",
+      de: "Savusauna – Rauchsauna",
+    },
+    explanation: {
+      fi: "Perinteinen sauna, joka lämmitetään puulla ilman savupiippua: savu täyttää löylyhuoneen lämmityksen aikana ja tuuletetaan pois ennen kylpemistä. Lopputuloksena ovat erityisen pehmeät löylyt ja savun tuoksu. Savusauna varataan yleensä etukäteen omana vuorona.",
+      en: "A traditional sauna heated with wood and no chimney: smoke fills the steam room while it heats and is aired out before bathing. The result is exceptionally soft heat and a scent of smoke. A smoke sauna is usually booked in advance as your own session.",
+      es: "Sauna tradicional calentada con leña y sin chimenea: el humo llena la sala durante el calentamiento y se ventila antes del baño. El resultado es un calor especialmente suave y aroma a humo. Suele reservarse con antelación como turno propio.",
+      de: "Eine traditionelle, mit Holz und ohne Schornstein beheizte Sauna: Rauch füllt den Raum beim Heizen und wird vor dem Baden ausgelüftet. Das Ergebnis ist besonders sanfte Hitze mit Rauchduft. Eine Rauchsauna wird meist im Voraus als eigene Zeit gebucht.",
+    },
+  },
+  {
+    term: {
+      fi: "Caravaanari",
+      en: "Caravaanari – caravan traveller",
+      es: "Caravaanari – viajero en caravana/autocaravana",
+      de: "Caravaanari – Wohnmobil-/Wohnwagenreisende",
+    },
+    explanation: {
+      fi: "Matkailuautolla tai asuntovaunulla matkustava. Suomessa caravaanarit yöpyvät leirintäalueilla ja matkaparkeissa; palvelut, kausi ja talviaukiolo vaihtelevat paikasta toiseen, joten ne tarkistetaan aina alueen omalta sivulta.",
+      en: "Someone travelling by motorhome or caravan. In Finland caravan travellers stay at campsites and motorhome stopovers; services, season and winter opening vary by place, so always check the site's own page.",
+      es: "Persona que viaja en autocaravana o caravana. En Finlandia pernoctan en campings y áreas de autocaravanas; servicios, temporada y apertura invernal varían según el lugar, así que comprueba siempre la página del sitio.",
+      de: "Wer mit Wohnmobil oder Wohnwagen reist. In Finnland übernachten Caravanreisende auf Campingplätzen und Wohnmobilstellplätzen; Leistungen, Saison und Winteröffnung unterscheiden sich je nach Ort – immer auf der Seite des Platzes prüfen.",
+    },
+  },
+  {
+    term: {
+      fi: "Mökki",
+      en: "Mökki – cottage",
+      es: "Mökki – cabaña",
+      de: "Mökki – Ferienhaus",
+    },
+    explanation: {
+      fi: "Suomalainen vapaa-ajan asunto, usein järven tai meren rannalla omalla saunalla. Mökin varustelu vaihtelee yksinkertaisesta ylelliseen, joten vesi, sähkö, liinavaatteet ja loppusiivous tarkistetaan varauksen yhteydessä.",
+      en: "A Finnish holiday cottage, often by a lake or the sea with its own sauna. Facilities range from simple to luxurious, so check water, electricity, bed linen and final cleaning when booking.",
+      es: "Casa de vacaciones finlandesa, a menudo junto a un lago o el mar y con sauna propia. El equipamiento va de sencillo a lujoso: comprueba agua, electricidad, ropa de cama y limpieza final al reservar.",
+      de: "Ein finnisches Ferienhaus, oft am See oder Meer mit eigener Sauna. Die Ausstattung reicht von einfach bis luxuriös – Wasser, Strom, Bettwäsche und Endreinigung bei der Buchung prüfen.",
+    },
+  },
+];
+
+export const practicalBasicsTitle: LocalizedText = {
+  fi: "Matkustamisen perusfaktat",
+  en: "Travel basics",
+  es: "Datos básicos para viajar",
+  de: "Grundlagen für die Reise",
+};
+
+export const practicalBasics: LocalizedList = {
+  fi: [
+    "Lentokentät: Helsinki-Vantaa (HEL) on Suomen pääkenttä ja Turussa on oma kenttänsä (TKU). Tarkista lennot ja yhteydet aina lentoyhtiöltä ja kentän sivuilta.",
+    "Vuokra-auto: autoja vuokrataan lentokentillä ja kaupungeissa. Varaa etukäteen ja tarkista vuokraehdot, vakuutus ja talvirenkaat vuokraamosta.",
+    "Lautat: saaristoon kuljetaan lautoilla ja yhteysaluksilla, joiden aikataulut ja kaudet vaihtelevat. Tarkista aikataulu liikennöitsijältä ennen matkaa.",
+    "Raha: valuutta on euro (EUR) ja korttimaksu toimii lähes kaikkialla; pieni käteinen on hyvä varalla maaseudulla.",
+    "Talviaukiolo: monet kahvilat, kohteet ja palvelut ovat kausiluonteisia tai auki rajoitetusti talvella. Tarkista aukiolo aina palveluntarjoajalta ennen lähtöä.",
+  ],
+  en: [
+    "Airports: Helsinki Airport (HEL) is Finland's main gateway and Turku has its own airport (TKU). Always check flights and connections with the airline and the airport.",
+    "Rental car: cars are rented at airports and in towns. Book in advance and check rental terms, insurance and winter tyres with the rental company.",
+    "Ferries: the archipelago is reached by ferries and connection boats whose timetables and seasons vary. Check the timetable with the operator before travelling.",
+    "Money: the currency is the euro (EUR) and card payment works almost everywhere; a little cash is a good backup in the countryside.",
+    "Winter opening: many cafés, sights and services are seasonal or open limited hours in winter. Always check opening times with the provider before you go.",
+  ],
+  es: [
+    "Aeropuertos: Helsinki-Vantaa (HEL) es la puerta principal de Finlandia y Turku tiene su propio aeropuerto (TKU). Comprueba vuelos y conexiones con la aerolínea y el aeropuerto.",
+    "Coche de alquiler: se alquilan coches en aeropuertos y ciudades. Reserva con antelación y comprueba condiciones, seguro y neumáticos de invierno con la empresa.",
+    "Ferris: al archipiélago se llega en ferris y barcos de enlace, con horarios y temporadas variables. Comprueba el horario con el operador antes de viajar.",
+    "Dinero: la moneda es el euro (EUR) y el pago con tarjeta funciona casi en todas partes; algo de efectivo ayuda en el campo.",
+    "Apertura en invierno: muchos cafés, lugares y servicios son de temporada o abren con horario reducido en invierno. Comprueba siempre los horarios con el proveedor.",
+  ],
+  de: [
+    "Flughäfen: Helsinki-Vantaa (HEL) ist Finnlands Haupttor, Turku hat einen eigenen Flughafen (TKU). Flüge und Anschlüsse immer bei Airline und Flughafen prüfen.",
+    "Mietwagen: Autos werden an Flughäfen und in Städten vermietet. Im Voraus buchen und Mietbedingungen, Versicherung und Winterreifen beim Vermieter prüfen.",
+    "Fähren: In die Schären geht es mit Fähren und Verbindungsschiffen, deren Fahrpläne und Saisons variieren. Fahrplan vor der Reise beim Betreiber prüfen.",
+    "Geld: Die Währung ist der Euro (EUR), Kartenzahlung geht fast überall; etwas Bargeld hilft auf dem Land.",
+    "Winteröffnung: Viele Cafés, Sehenswürdigkeiten und Leistungen sind saisonal oder im Winter nur eingeschränkt geöffnet. Öffnungszeiten immer beim Anbieter prüfen.",
+  ],
+};
