@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { ArrowRight, CalendarDays, Caravan, Map as MapIcon, MapPin, Search, ShieldCheck } from "lucide-react";
 import { themes, seasons, routes, guides, type PortalLocale } from "@/lib/portal-content";
 import { PortalCard } from "@/components/portal/PortalEntryPage";
@@ -25,8 +26,8 @@ const copy: Record<PortalLocale, {
     routesTitle: "Valmiit reitit – inspiroidu ja lähde", allRoutes: "Kaikki reitit",
     caravanTitle: "Caravaani ja automatkailu", caravanText: "Leirintäalueet, matkaparkit, palvelupisteet ja talvipaikat varmistetuista lähteistä.", caravanCta: "Tutustu caravaani-osioon",
     practicalTitle: "Käytännön Suomi",
-    adLabel: "Mainos", adTitle: "Tämä paikka on varattu kumppaneille", adText: "Mainospaikat merkitään aina selkeästi. Yritys: näy eurooppalaisille matkailijoille neljällä kielellä.", adCta: "Yrityksille",
-    newsletterTitle: "Tilaa vinkit aitoon Suomeen", newsletterText: "Sesongin kohteet, tapahtumat ja reitit – tilaus yhteydenottolomakkeella, ei roskapostia.", newsletterCta: "Tilaa uutiskirje",
+    adLabel: "Mainos", adTitle: "Näy eurooppalaisille matkailijoille neljällä kielellä", adText: "Mainospaikat merkitään aina selkeästi. Yritys: tavoita Espanjan, Saksan ja Englannin matkailijat paikallisella sisällöllä.", adCta: "Yrityksille",
+    newsletterTitle: "Tilaa vinkit aitoon Suomeen", newsletterText: "Sesongin kohteet, tapahtumat ja reitit suoraan sähköpostiisi.", newsletterCta: "Tilaa uutiskirje",
     businessTitle: "Oletko matkailuyrittäjä?", businessText: "Tuo yrityksesi eurooppalaisten matkailijoiden löydettäväksi neljällä kielellä.", businessCta: "Liity mukaan",
     categories: [["", "Kaikki kategoriat"], ["accommodation", "Majoitus"], ["experience", "Elämykset"], ["event", "Tapahtumat"], ["destination", "Kohteet"]],
     whens: [["", "Milloin tahansa"], ["kevät", "Kevät"], ["kesä", "Kesä"], ["syksy", "Syksy"], ["talvi", "Talvi"]],
@@ -42,8 +43,8 @@ const copy: Record<PortalLocale, {
     routesTitle: "Ready-made routes – get inspired and go", allRoutes: "All routes",
     caravanTitle: "Caravan and road travel", caravanText: "Campsites, motorhome parks, service points and winter pitches from verified sources.", caravanCta: "Explore the caravan section",
     practicalTitle: "Practical Finland",
-    adLabel: "Advertisement", adTitle: "This space is reserved for partners", adText: "Ad spaces are always clearly labelled. Businesses: be seen by European travellers in four languages.", adCta: "For businesses",
-    newsletterTitle: "Get tips for the real Finland", newsletterText: "Seasonal destinations, events and routes – subscribe via the contact form, no spam.", newsletterCta: "Subscribe",
+    adLabel: "Advertisement", adTitle: "Be seen by European travellers in four languages", adText: "Ad spaces are always clearly labelled. Businesses: reach travellers from Spain, Germany and the UK with local content.", adCta: "For businesses",
+    newsletterTitle: "Get tips for the real Finland", newsletterText: "Seasonal destinations, events and routes straight to your inbox.", newsletterCta: "Subscribe",
     businessTitle: "Are you a travel business?", businessText: "Bring your business within reach of European travellers in four languages.", businessCta: "Join us",
     categories: [["", "All categories"], ["accommodation", "Accommodation"], ["experience", "Experiences"], ["event", "Events"], ["destination", "Destinations"]],
     whens: [["", "Any time"], ["spring", "Spring"], ["summer", "Summer"], ["autumn", "Autumn"], ["winter", "Winter"]],
@@ -60,7 +61,7 @@ const copy: Record<PortalLocale, {
     caravanTitle: "Caravana y viajes por carretera", caravanText: "Campings, áreas de autocaravanas, puntos de servicio y plazas de invierno de fuentes verificadas.", caravanCta: "Explorar la sección caravana",
     practicalTitle: "Finlandia práctica",
     adLabel: "Publicidad", adTitle: "Este espacio está reservado para socios", adText: "Los espacios publicitarios siempre se etiquetan claramente. Empresas: visibilidad ante viajeros europeos en cuatro idiomas.", adCta: "Para empresas",
-    newsletterTitle: "Recibe consejos de la Finlandia auténtica", newsletterText: "Destinos de temporada, eventos y rutas: suscríbete por el formulario de contacto, sin spam.", newsletterCta: "Suscribirse",
+    newsletterTitle: "Recibe consejos de la Finlandia auténtica", newsletterText: "Destinos de temporada, eventos y rutas directamente en tu correo.", newsletterCta: "Suscribirse",
     businessTitle: "¿Tienes una empresa turística?", businessText: "Haz que los viajeros europeos te encuentren en cuatro idiomas.", businessCta: "Únete",
     categories: [["", "Todas las categorías"], ["accommodation", "Alojamiento"], ["experience", "Experiencias"], ["event", "Eventos"], ["destination", "Destinos"]],
     whens: [["", "En cualquier momento"], ["primavera", "Primavera"], ["verano", "Verano"], ["otoño", "Otoño"], ["invierno", "Invierno"]],
@@ -77,7 +78,7 @@ const copy: Record<PortalLocale, {
     caravanTitle: "Wohnmobil und Autoreisen", caravanText: "Campingplätze, Stellplätze, Servicestationen und Winterplätze aus geprüften Quellen.", caravanCta: "Wohnmobil-Bereich entdecken",
     practicalTitle: "Praktisches Finnland",
     adLabel: "Werbung", adTitle: "Dieser Platz ist für Partner reserviert", adText: "Werbeplätze werden immer klar gekennzeichnet. Unternehmen: sichtbar für europäische Reisende in vier Sprachen.", adCta: "Für Unternehmen",
-    newsletterTitle: "Tipps für das echte Finnland", newsletterText: "Saisonziele, Veranstaltungen und Routen – Anmeldung über das Kontaktformular, kein Spam.", newsletterCta: "Abonnieren",
+    newsletterTitle: "Tipps für das echte Finnland", newsletterText: "Saisonziele, Veranstaltungen und Routen direkt in Ihr Postfach.", newsletterCta: "Abonnieren",
     businessTitle: "Sind Sie ein Reiseunternehmen?", businessText: "Bringen Sie Ihr Unternehmen in vier Sprachen zu europäischen Reisenden.", businessCta: "Mitmachen",
     categories: [["", "Alle Kategorien"], ["accommodation", "Unterkünfte"], ["experience", "Erlebnisse"], ["event", "Veranstaltungen"], ["destination", "Reiseziele"]],
     whens: [["", "Jederzeit"], ["Frühling", "Frühling"], ["Sommer", "Sommer"], ["Herbst", "Herbst"], ["Winter", "Winter"]],
@@ -267,9 +268,7 @@ export function HomePortalBottom({ locale, hasPaidAds }: { locale: PortalLocale;
           <div className="rounded-3xl bg-brand-950 p-6 text-white sm:p-8">
             <h2 className="font-display text-2xl font-bold">{t.newsletterTitle}</h2>
             <p className="mt-2 text-sm leading-6 text-white/85">{t.newsletterText}</p>
-            <Link href={`/${locale}/contact`} className="mt-4 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-brand-950 transition hover:bg-brand-100">
-              {t.newsletterCta}<ArrowRight className="h-4 w-4" />
-            </Link>
+<NewsletterForm locale={locale} />
           </div>
           <div className="rounded-3xl bg-brand-50 p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold text-brand-950">{t.businessTitle}</h2>

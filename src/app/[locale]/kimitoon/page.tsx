@@ -17,7 +17,8 @@ const metadataCopy: LocalizedContent<{ title: string; description: string }> = {
   es: {
     title: "Kimito y Kimitoön – destinos y servicios del archipiélago",
     description: "Descubre Kimito y Kimitoön, pueblos isleños, alojamiento, gastronomía, naturaleza, cultura y experiencias marítimas."
-  }
+  },
+  de: { title: "Kimito und Kimitoön – Schärenziele und lokale Anbieter", description: "Entdecken Sie Kimito und Kimitoön, Inseldörfer, Unterkünfte, Küche, Natur, Kultur und maritime Erlebnisse." }
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

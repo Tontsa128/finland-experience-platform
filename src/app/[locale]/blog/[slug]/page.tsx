@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getPublishedBlogPosts } from "@/lib/public-content";
 import { blogPosts as fallbackPosts, getLocalized } from "@/lib/data";
-import { allowDemoFallback } from "@/lib/utils";
 import { localizedUrl } from "@/lib/seo";
 import type { Locale } from "@/types";
 
@@ -13,8 +12,7 @@ async function getPost(slug: string) {
   const posts = await getPublishedBlogPosts();
   const cmsPost = posts.find((post) => post.slug === slug);
   if (cmsPost) return cmsPost;
-  if (allowDemoFallback) return fallbackPosts.find((post) => post.slug === slug) ?? null;
-  return null;
+  return fallbackPosts.find((post) => post.slug === slug) ?? null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {

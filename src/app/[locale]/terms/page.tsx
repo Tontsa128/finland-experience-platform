@@ -28,7 +28,7 @@ const copy = {
     links: "Sivustolla voi olla linkkejä kolmansien osapuolten verkkosivuille. Näiden sivujen sisältö, saatavuus ja ehdot kuuluvat kyseisten palveluntarjoajien vastuulle.",
     contentTitle: "Sisältö",
     content: "Sivuston tekstejä, kuvia, tunnuksia ja muuta sisältöä saa käyttää vain voimassa olevien oikeuksien ja käyttöehtojen mukaisesti. Kuvien ja palveluntarjoajien materiaalien oikeudet kuuluvat niiden oikeudenhaltijoille.",
-    note: "Nämä ovat sivuston yleiset käyttöperiaatteet. Yrityskohtaiset yhteys- ja vastuuehdot on tarkistettava ja täydennettävä ennen lopullista tuotantojulkaisua.",
+    note: "Palvelun tarjoaa tmi Tonin autopalvelu, Salo. Sivusto on hakemisto- ja ohjauspalvelu, ei matkanjärjestäjä: emme myy matkapaketteja emmekä vastaa palveluntarjoajien palveluista, hinnoista tai saatavuudesta. Sponsoroitu sisältö merkitään aina mainokseksi. Näihin ehtoihin sovelletaan Suomen lakia. Yhteydenotot yhteydenottolomakkeella. Laittoman sisällön voi ilmoittaa samalla lomakkeella (DSA-ilmoituskanava).",
   },
   es: {
     eyebrow: "Finland Experience",
@@ -43,7 +43,7 @@ const copy = {
     links: "El sitio puede enlazar con páginas de terceros. El contenido, la disponibilidad y las condiciones de esas páginas corresponden a sus respectivos proveedores.",
     contentTitle: "Contenido",
     content: "Los textos, imágenes, marcas y demás contenidos del sitio solo pueden utilizarse de acuerdo con los derechos y condiciones aplicables. Los derechos sobre imágenes y materiales de proveedores pertenecen a sus respectivos titulares.",
-    note: "Estos son los principios generales de uso del sitio. Los datos de contacto y condiciones específicas de la empresa deben revisarse y completarse antes del lanzamiento definitivo.",
+    note: "El servicio lo ofrece tmi Tonin autopalvelu, Salo, Finlandia. Es un directorio y servicio de orientación, no un organizador de viajes: no vendemos paquetes ni respondemos de los servicios, precios o disponibilidad de los proveedores. El contenido patrocinado se marca siempre como publicidad. Se aplica la legislación finlandesa. Contacto mediante el formulario; el contenido ilícito puede notificarse por el mismo canal (DSA).",
   },
   en: {
     eyebrow: "Finland Experience",
@@ -58,7 +58,7 @@ const copy = {
     links: "The site may link to third-party websites. The content, availability and terms of those websites are the responsibility of their respective providers.",
     contentTitle: "Content",
     content: "Site text, images, branding and other content may only be used in accordance with applicable rights and terms. Rights in images and provider materials remain with their respective rights holders.",
-    note: "These are the site's general use principles. Company-specific contact and liability terms must be reviewed and completed before final production launch.",
+    note: "The service is provided by tmi Tonin autopalvelu, Salo, Finland. It is a directory and referral service, not a tour operator: we do not sell package travel and are not responsible for providers’ services, prices or availability. Sponsored content is always labelled as advertising. Finnish law applies. Contact us via the contact form; illegal content can be reported through the same channel (DSA notice mechanism).",
   },
   de: {
     eyebrow: "Finland Experience",
@@ -73,7 +73,7 @@ const copy = {
     links: "Die Website kann auf Websites Dritter verlinken. Inhalt, Verfügbarkeit und Bedingungen dieser Websites liegen in der Verantwortung der jeweiligen Anbieter.",
     contentTitle: "Inhalte",
     content: "Texte, Bilder, Marken und andere Inhalte der Website dürfen nur im Einklang mit den geltenden Rechten und Bedingungen verwendet werden. Rechte an Bildern und Anbietermaterialien verbleiben bei den jeweiligen Rechteinhabern.",
-    note: "Dies sind die allgemeinen Nutzungsgrundsätze der Website. Firmenspezifische Kontakt- und Haftungsbedingungen müssen vor dem endgültigen Produktionsstart geprüft und ergänzt werden.",
+    note: "Der Dienst wird von tmi Tonin autopalvelu, Salo, Finnland, angeboten. Es handelt sich um ein Verzeichnis- und Vermittlungsangebot, keinen Reiseveranstalter: Wir verkaufen keine Pauschalreisen und haften nicht für Leistungen, Preise oder Verfügbarkeit der Anbieter. Gesponserte Inhalte werden immer als Werbung gekennzeichnet. Es gilt finnisches Recht. Kontakt über das Kontaktformular; rechtswidrige Inhalte können über denselben Kanal gemeldet werden (DSA).",
   },
 } as const;
 

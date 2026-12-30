@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildLocalizedMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { photoCredits } from "@/lib/photo-library";
 import { providerImages } from "@/lib/provider-images";
@@ -42,6 +44,13 @@ const copy = {
     sourceNote: "Quelle / Rechtehinweis",
   },
 } satisfies LocalizedContent<Record<string, string>>;
+
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = (["fi", "en", "es", "de"].includes(raw) ? raw : "en") as Locale;
+  return buildLocalizedMetadata({ locale, title: copy[locale].title + " | Finland Experience", description: copy[locale].intro, path: "photo-credits" });
+}
 
 export default async function PhotoCreditsPage({
   params,

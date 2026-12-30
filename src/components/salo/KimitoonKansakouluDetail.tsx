@@ -216,6 +216,70 @@ const copy:LocalizedContent<Record<Kind,Copy>> = {
    contactTitle:"Reservas de mesa y contacto",contactText:"Confirma directamente la disponibilidad de mesas, el menú del día, alergias, comidas para grupos, celebraciones y servicios de sauna.",
    booking:"Contactar con el restaurante",website:"Web del restaurante Kansakoulu",map:"Abrir mapa",back:"Volver a restaurantes",credit:"Fotografías originales de Kansakoulu"
   }
+ },
+ de: {
+  stay:{
+   eyebrow:"Brännboda · Västanfjärd · Kimitoön",title:"Kansakoulu – ein charaktervolles Gästehaus in einer ehemaligen Dorfschule",
+   lead:"Übernachten Sie an einem Ort mit Geschichte. Die ehemalige Dorfschule von Brännboda verbindet die Atmosphäre eines historischen Schulhauses mit entspannter ländlicher Umgebung und einem Bed-&-Breakfast-Erlebnis im Gästehausstil auf Kimitoön.",
+   storyTitle:"Eine ehemalige Schule, ein besonderer Schärenaufenthalt",
+   story:"Kansakoulu liegt in Västanfjärd auf Kimitoön. Die Vergangenheit des Gebäudes bleibt Teil des Erlebnisses: Die Zimmer sind individuell eingerichtet und unterschiedlich groß, die Renovierung respektierte den Charakter der alten Schule. Statt eines Standard-Kettenhotels bietet es eine persönliche Basis für die Schären. Restaurantangebote gibt es im selben Haus, je nach Saison und bestätigten Öffnungszeiten.",
+   experienceTitle:"Was den Aufenthalt besonders macht",
+   experiences:[
+    {title:"Individuell gestaltete Zimmer",text:"Die Zimmer unterscheiden sich in Größe und Einrichtungsstil. Die Unterkunftsseite des Hauses sagt, sie seien zwischen Herbst 2016 und Frühjahr 2017 mit Respekt vor der Schulgeschichte renoviert worden."},
+    {title:"Die Atmosphäre einer historischen Schule",text:"Die Eigentümer beschreiben die Zimmer spielerisch als ehemalige Klassenzimmer. Die Geschichte des Gebäudes ist Teil des Charakters."},
+    {title:"Gartenunterstand und Grillbereich",text:"Die offizielle Unterkunftsseite erwähnt einen Unterstand und Grillbereich im Hof für Reisende und Wanderer. Prüfen Sie die Verfügbarkeit von Grillprodukten direkt."},
+    {title:"Restaurant vor Ort",text:"Gästehaus und Restaurant teilen sich dasselbe Grundstück. Bestätigen Sie Verpflegung, Öffnungszeiten und eventuelle Vorbuchungspflichten beim Betreiber."}
+   ],
+   facilitiesTitle:"Wichtige Details vor der Buchung",
+   facilities:[
+    {title:"Bäder und Toiletten",text:"Nach der eigenen Unterkunftsseite des Hauses haben die Gästezimmer keine eigenen Duschen oder Toiletten. Renovierte gemeinsame Dusch- und Toilettenräume liegen am Flur."},
+    {title:"Zimmertypen",text:"Zimmergrößen und Grundrisse variieren. Bestätigen Sie Belegung, Bettenkonfiguration und Badregelung für das konkrete Zimmer vor der Buchung."},
+    {title:"Anreise",text:"Die Adresse ist Brännbodantie 71, 25830 Västanfjärd. Bestätigen Sie Check-in und Anreisehinweise in Ihrer Buchungsbestätigung oder beim Haus."}
+   ],
+   practicalTitle:"Besucherinformationen",
+   practical:[{label:"Adresse",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Telefon",value:"+358 44 977 6810"},{label:"Unterkunft",value:"Bed & Breakfast / Gästehaus"},{label:"Preise",value:"Doppelzimmer 69 €, Dreibettzimmer 89 €, Vierbettzimmer 99 €, Frühstück 9,90 €/Person (majatalokansakoulu.fi)"},{label:"Bad",value:"Gemeinsame Flureinrichtungen – Zimmerdetails bestätigen"}],
+   galleryTitle:"Restaurant und regionale Küche im Gästehaus",reviewsTitle:"Gästebewertungen",reviewsIntro:"Bewertungen werden von unabhängigen Plattformen veröffentlicht. Zahlen geprüft am 30. Oktober 2026; Werte und Bewertungszahlen können sich ändern, prüfen Sie daher vor der Buchung immer die Originalplattform.",
+   reviews:[
+    {source:"Google",score:"4.5 / 5",count:"423 Bewertungen",detail:"Gesamtwert im Google-Travel-Profil des Hauses. Er bezieht sich auf das gesamte Kansakoulu, nicht nur auf die Unterkunft.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
+    {source:"Booking.com",score:"8.6 / 10",count:"275 Unterkunftsbewertungen",detail:"Gästebewertungen auf Booking.com. Der Eintrag hebt freundliches Personal und Frühstück als positive Merkmale hervor.",url:"https://www.booking.com/hotel/fi/kansakoulu.fi.html"}
+   ],
+   sourceTitle:"Inhalte und Fotos: eigene Website von Kansakoulu und die genannten Bewertungsplattformen",
+   hoursTitle:"Verfügbarkeit und Buchung",hoursText:"Zimmerverfügbarkeit, Check-in, Preise und zimmerspezifische Bedingungen können variieren. Die offizielle Website bietet keine Live-Verfügbarkeit. Prüfen Sie aktuelle Zimmer und Bedingungen direkt über den Buchungsservice.",
+   contactTitle:"Kontakt und direkt buchen",contactText:"Fragen Sie vor der Buchung nach Zimmertyp, gemeinsamen Bädern, Frühstück, Haustieren, Zugänglichkeit und Anreise.",
+   booking:"Zimmer prüfen und buchen",website:"Offizielle Website von Kansakoulu",map:"Karte öffnen",back:"Zurück zu den Unterkünften",credit:"Originalbilder von Kansakoulu"
+  },
+  food:{
+   eyebrow:"Brännboda · Västanfjärd · Kimitoön",title:"Restaurant Kansakoulu – regionale Aromen in einem historischen Schulhaus",
+   lead:"Entdecken Sie ein besonderes Inselrestaurant, in dem die Geschichte einer ehemaligen Dorfschule auf regionale Zutaten und einladende Räume trifft. Das Restaurant gehört zum Gästehaus Kansakoulu in Västanfjärd.",
+   storyTitle:"Küche und Feiern in einer ehemaligen Schule",
+   story:"Die offizielle Restaurantseite von Kansakoulu beschreibt Restaurant, Festsaal, Terrasse und Saunaeinrichtungen in der ehemaligen Schule von Brännboda. Die Küche sagt, sie verwende finnische Zutaten und Produkte lokaler Erzeuger auf Kimitoön. Die Website erwähnt tägliches Mittagessen in der Sommersaison, bietet aber kein aktuelles Menü oder bestätigte heutige Öffnungszeiten. Prüfen Sie das heutige Angebot direkt beim Restaurant.",
+   experienceTitle:"Das Restaurant und seine Räume",
+   experiences:[
+    {title:"Restaurant und saisonales Mittagessen",text:"Die offizielle Website erwähnt tägliches Mittagessen in der Sommersaison. Fragen Sie das Restaurant nach aktuellen Gerichten, À-la-carte-Optionen, Preisen und Ernährungsbedürfnissen."},
+    {title:"Der Saal des Schulleiters",text:"Der Festsaal wird als geeignet für Geburtstage, Familienfeiern, Firmenveranstaltungen, Konfirmationen und Abschlussfeiern beschrieben. Die offizielle Seite erwähnt Sitzplätze für etwa 100 Gäste."},
+    {title:"Pub Jälki-istunto und Lehtorin Viinikellari",text:"Diese werden als Teil des Restaurantkonzepts von Kansakoulu genannt. Bestätigen Sie Öffnungszeiten, aktuelles Angebot und Veranstaltungsprogramm direkt."},
+    {title:"Kaffela und Terrassen",text:"Café und Terrassen ergänzen die Restauranträume. Ihre Verfügbarkeit kann je nach Saison und privaten Veranstaltungen variieren."},
+    {title:"Ecke für regionale Produkte",text:"Die offizielle Seite zu regionalen Produkten sagt, die Küche verwende Zutaten von Erzeugern auf Kimitoön und lokal hergestellte Produkte könnten vor Ort gekauft werden."}
+   ],
+   facilitiesTitle:"Feiern, Gruppen und praktische Details",
+   facilities:[
+    {title:"Feiern und Veranstaltungen",text:"Das Restaurant sagt, es könne schlüsselfertige Feiern arrangieren und bei der Beschaffung von Unterhaltung helfen. Fordern Sie ein maßgeschneidertes Angebot an und bestätigen Sie alle Vereinbarungen direkt."},
+    {title:"Alkohollizenz",text:"Die offizielle Restaurantseite gibt an, der Ort habe eine A-Alkohollizenz. Gäste könnten daher keine eigenen Getränke mitbringen oder einen externen Caterer für Feiern nutzen."},
+    {title:"Menü und Ernährungsbedürfnisse",text:"Die offizielle Website veröffentlicht kein aktuelles Menü oder Gerichtpreise. Kontaktieren Sie das Restaurant vor dem Besuch direkt zu Allergien und Ernährungsbedürfnissen."}
+   ],
+   practicalTitle:"Kontaktdaten des Restaurants",
+   practical:[{label:"Adresse",value:"Brännbodantie 71, 25830 Västanfjärd, Kimitoön"},{label:"Telefon",value:"+358 44 977 6810"},{label:"Gastronomie",value:"Restaurant, saisonales Mittagessen, private Veranstaltungen und Gruppendienste"},{label:"Regionale Küche",value:"Zutaten und Produkte von Erzeugern auf Kimitoön"}],
+   galleryTitle:"Fotos von Restaurant und regionaler Küche",reviewsTitle:"Gästebewertungen zum Restaurant",reviewsIntro:"Bewertungen stammen von unabhängigen Plattformen. Zahlen geprüft am 30. Oktober 2026. Finland Experience schreibt oder ändert keine Kundenbewertungen.",
+   reviews:[
+    {source:"Google",score:"4.5 / 5",count:"423 Bewertungen",detail:"Gesamtwert im Google-Travel-Profil des Hauses. Dies ist keine reine Restaurantbewertung.",url:"https://www.google.com/maps/search/?api=1&query=Ravintola+Kansakoulu+ja+Majatalo+V%C3%A4stanfj%C3%A4rd"},
+    {source:"Tripadvisor",score:"4.4 / 5",count:"33 Restaurantbewertungen",detail:"Tripadvisor-Eintrag für Ravintola Kansakoulu ja Majatalo. Lesen Sie die Originalbewertungen auf der Plattform.",url:"https://www.tripadvisor.com/Restaurant_Review-g800217-d13203411-Reviews-Ravintola_Kansakoulu_ja_Majatalo-Vastanfjard_Kimito_Island_Southwest_Finland.html"}
+   ],
+   sourceTitle:"Inhalte und Fotos: offizielle Restaurant- und Regionalseiten von Kansakoulu sowie Bewertungsplattformen",
+   menuTitle:"Menü und heutige Gerichte",menuText:"Die offizielle Website von Kansakoulu beschreibt das Restaurantkonzept und saisonales Mittagessen, aber ein aktuelles Menü, Gerichtpreise und die heutige Auswahl konnten zum Recherchezeitpunkt öffentlich nicht verifiziert werden.",menuNote:"Wir veröffentlichen keine erfundenen Menüs oder veralteten Preise. Fragen Sie das Restaurant direkt nach dem heutigen Menü.",
+   hoursTitle:"Öffnungszeiten",hoursText:"Die zugängliche offizielle Website erwähnt tägliches Mittagessen in der Sommersaison, aber aktuelle taggenaue Öffnungszeiten konnten nicht verifiziert werden. Rufen Sie an oder schreiben Sie vor der Reise.",
+   contactTitle:"Tischanfragen und Kontakt",contactText:"Prüfen Sie Tischverfügbarkeit, heutiges Menü, Allergien, Gruppenessen, Feiern und Saunaangebote direkt bei Kansakoulu.",
+   booking:"Restaurant kontaktieren",website:"Website des Restaurants Kansakoulu",map:"Karte öffnen",back:"Zurück zu den Restaurants",credit:"Originalbilder von Kansakoulu"
+  }
  }
 };
 
@@ -249,7 +313,7 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
   </section>
   <section className="bg-stone-50 py-12 sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.facilitiesTitle}</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{t.facilities.map((item)=><article key={item.title} className="rounded-2xl border border-stone-200 bg-white p-5"><ThemedCardImage topic={item.title + " " + item.text} alt={item.title} className="mb-4 h-28" /><h3 className="font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p></article>)}</div></div></section>
   <section className="container-narrow py-10">
-   <h2 className="font-display text-2xl font-bold">{locale==="fi"?"Tutustu myös Kansakoulun muihin palveluihin":locale==="es"?"Otros servicios de Kansakoulu":"More from Kansakoulu"}</h2>
+   <h2 className="font-display text-2xl font-bold">{locale==="fi"?"Tutustu myös Kansakoulun muihin palveluihin":locale==="es"?"Otros servicios de Kansakoulu":locale==="de"?"Mehr von Kansakoulu":"More from Kansakoulu"}</h2>
    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     {[
      {href:"https://www.majatalokansakoulu.fi/ravintola/",label:locale==="fi"?"Ravintola":locale==="es"?"Restaurante":locale==="de"?"Restaurant":"Restaurant"},
@@ -261,7 +325,7 @@ export function KimitoonKansakouluDetail({locale,kind}:{locale:Locale;kind:Kind}
   </section>
   {kind==="food"&&<section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.menuTitle}</h2><p className="mt-4 max-w-4xl text-lg leading-8 text-slate-700">{t.menuText}</p><p className="mt-3 rounded-2xl bg-amber-50 p-5 text-sm leading-7 text-amber-950">{t.menuNote}</p><a href="https://www.majatalokansakoulu.fi/ravintola/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-bold text-brand-800 underline">{t.website} ↗</a></section>}
   {galleryPhotos.length > 0 && <section className="container-narrow py-12 sm:py-16"><h2 className="font-display text-3xl font-bold">{t.galleryTitle}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{galleryPhotos.map((photo)=><figure key={photo.src} className="overflow-hidden rounded-2xl bg-stone-100"><div className="relative h-72 sm:h-80"><Image src={photo.src} alt={localized(photo.alt, locale) ?? photo.alt.en} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover"/></div><figcaption className="p-3 text-xs text-slate-500">{localized(photo.alt, locale) ?? photo.alt.en} · {t.credit} · majatalokansakoulu.fi</figcaption></figure>)}</div></section>}
-  <section className="bg-brand-950 py-12 text-white sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.reviewsTitle}</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-white/75">{t.reviewsIntro}</p><div className="mt-6 grid gap-4 md:grid-cols-2">{t.reviews.map((review)=><article key={review.source} className="rounded-2xl border border-white/15 bg-white/5 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-gold-300">{review.source}</p><div className="mt-3 flex flex-wrap items-baseline gap-3"><strong className="font-display text-3xl">{review.score}</strong><span className="text-sm text-white/70">{review.count}</span></div><p className="mt-3 text-sm leading-7 text-white/80">{review.detail}</p><a href={review.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex font-semibold text-gold-300 underline underline-offset-4">{locale==="fi"?"Lue alkuperäiset arviot":locale==="es"?"Leer opiniones originales":"Read original reviews"} ↗</a></article>)}</div></div></section>
+  <section className="bg-brand-950 py-12 text-white sm:py-16"><div className="container-narrow"><h2 className="font-display text-3xl font-bold">{t.reviewsTitle}</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-white/75">{t.reviewsIntro}</p><div className="mt-6 grid gap-4 md:grid-cols-2">{t.reviews.map((review)=><article key={review.source} className="rounded-2xl border border-white/15 bg-white/5 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-gold-300">{review.source}</p><div className="mt-3 flex flex-wrap items-baseline gap-3"><strong className="font-display text-3xl">{review.score}</strong><span className="text-sm text-white/70">{review.count}</span></div><p className="mt-3 text-sm leading-7 text-white/80">{review.detail}</p><a href={review.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex font-semibold text-gold-300 underline underline-offset-4">{locale==="fi"?"Lue alkuperäiset arviot":locale==="es"?"Leer opiniones originales":locale==="de"?"Originalbewertungen lesen":"Read original reviews"} ↗</a></article>)}</div></div></section>
   <section className="border-y border-stone-200 bg-stone-50 py-8"><div className="container-narrow flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-sm font-semibold text-brand-700">{t.sourceTitle}</p><p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500">{t.hoursTitle}: {t.hoursText}</p><p className="mt-2 text-xs text-slate-500">{t.contactTitle}: {t.contactText}</p></div><Link href={"/"+locale+"/destinations/kemionsaari/"+backPath} className="font-semibold text-brand-800 underline underline-offset-4">{t.back} →</Link></div></section>
  </main>;
 }

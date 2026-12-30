@@ -14,18 +14,19 @@ type MapPoint = {
 };
 
 const points: MapPoint[] = [
-  { id: "salo", lat: 60.383, lng: 23.133, kind: "destination", name: { fi: "Salo", es: "Salo", en: "Salo" }, description: { fi: "Lounais-Suomen rannikkoseutu ja hyvä lähtöpiste alueen kyliin.", es: "Una localidad costera del suroeste de Finlandia y buen punto de partida para explorar la región.", en: "A coastal town in southwest Finland and a useful base for exploring the region." }, href: "/salo/kylat" },
-  { id: "pernio", lat: 60.200, lng: 23.133, kind: "destination", name: { fi: "Perniö", es: "Perniö", en: "Perniö" }, description: { fi: "Maaseutukyliä, paikallista elämää ja reittejä kohti rannikkoa.", es: "Pueblos rurales, vida local y rutas hacia la costa.", en: "Rural villages, local life and routes towards the coast." }, href: "/salo/pernio" },
-  { id: "mathildedal", lat: 60.1660, lng: 22.9540, kind: "destination", name: { fi: "Mathildedal", es: "Mathildedal", en: "Mathildedal" }, description: { fi: "Historiallinen ruukkikylä meren ja Teijon luonnon lähellä.", es: "Un pueblo histórico de antiguas ferrerías junto al mar y la naturaleza de Teijo.", en: "A historic ironworks village close to the sea and Teijo's nature." }, href: "/salo/mathildedal" },
-  { id: "teijo", lat: 60.2050, lng: 23.0000, kind: "destination", name: { fi: "Teijon kansallispuisto", es: "Parque Nacional de Teijo", en: "Teijo National Park" }, description: { fi: "Järviä, metsiä, retkeilyreittejä ja rannikon luontoa.", es: "Lagos, bosques, rutas de senderismo y naturaleza costera.", en: "Lakes, forests, hiking trails and coastal nature." }, href: "/salo/teijo" },
-  { id: "turku", lat: 60.4518, lng: 22.2666, kind: "reference", name: { fi: "Turku", es: "Turku", en: "Turku" }, description: { fi: "Tunnettu vertailukohta Lounais-Suomessa.", es: "Una ciudad de referencia en el suroeste de Finlandia.", en: "A familiar reference city in southwest Finland." } },
-  { id: "helsinki", lat: 60.1699, lng: 24.9384, kind: "reference", name: { fi: "Helsinki", es: "Helsinki", en: "Helsinki" }, description: { fi: "Suomen pääkaupunki ja kansainvälinen saapumiskohde.", es: "La capital de Finlandia y un punto de llegada internacional.", en: "Finland's capital and an international arrival point." } },
+  { id: "salo", lat: 60.383, lng: 23.133, kind: "destination", name: { fi: "Salo", es: "Salo", en: "Salo", de: "Salo" }, description: { fi: "Lounais-Suomen rannikkoseutu ja hyvä lähtöpiste alueen kyliin.", es: "Una localidad costera del suroeste de Finlandia y buen punto de partida para explorar la región.", en: "A coastal town in southwest Finland and a useful base for exploring the region.", de: "Eine Küstenstadt in Südwestfinnland und ein guter Ausgangspunkt für die Region." }, href: "/salo/kylat" },
+  { id: "pernio", lat: 60.200, lng: 23.133, kind: "destination", name: { fi: "Perniö", es: "Perniö", en: "Perniö", de: "Perniö" }, description: { fi: "Maaseutukyliä, paikallista elämää ja reittejä kohti rannikkoa.", es: "Pueblos rurales, vida local y rutas hacia la costa.", en: "Rural villages, local life and routes towards the coast.", de: "Ländliche Dörfer, lokales Leben und Wege zur Küste." }, href: "/salo/pernio" },
+  { id: "mathildedal", lat: 60.1660, lng: 22.9540, kind: "destination", name: { fi: "Mathildedal", es: "Mathildedal", en: "Mathildedal", de: "Mathildedal" }, description: { fi: "Historiallinen ruukkikylä meren ja Teijon luonnon lähellä.", es: "Un pueblo histórico de antiguas ferrerías junto al mar y la naturaleza de Teijo.", en: "A historic ironworks village close to the sea and Teijo's nature.", de: "Ein historisches Hüttendorf nahe am Meer und der Natur von Teijo." }, href: "/salo/mathildedal" },
+  { id: "teijo", lat: 60.2050, lng: 23.0000, kind: "destination", name: { fi: "Teijon kansallispuisto", es: "Parque Nacional de Teijo", en: "Teijo National Park", de: "Nationalpark Teijo" }, description: { fi: "Järviä, metsiä, retkeilyreittejä ja rannikon luontoa.", es: "Lagos, bosques, rutas de senderismo y naturaleza costera.", en: "Lakes, forests, hiking trails and coastal nature.", de: "Seen, Wälder, Wanderwege und Küstennatur." }, href: "/salo/teijo" },
+  { id: "turku", lat: 60.4518, lng: 22.2666, kind: "reference", name: { fi: "Turku", es: "Turku", en: "Turku", de: "Turku" }, description: { fi: "Tunnettu vertailukohta Lounais-Suomessa.", es: "Una ciudad de referencia en el suroeste de Finlandia.", en: "A familiar reference city in southwest Finland.", de: "Eine bekannte Bezugsstadt in Südwestfinnland." } },
+  { id: "helsinki", lat: 60.1699, lng: 24.9384, kind: "reference", name: { fi: "Helsinki", es: "Helsinki", en: "Helsinki", de: "Helsinki" }, description: { fi: "Suomen pääkaupunki ja kansainvälinen saapumiskohde.", es: "La capital de Finlandia y un punto de llegada internacional.", en: "Finland's capital and an international arrival point.", de: "Finnlands Hauptstadt und ein internationaler Ankunftsort." } },
 ];
 
 const copy: LocalizedContent<{ selected: string; hint: string; attribution: string }> = {
   fi: { selected: "Lounais-Suomen kohteet", hint: "Valitse kartalta kohde nähdäksesi lisätiedot.", attribution: "Kartta-aineisto © OpenStreetMapin tekijät" },
   es: { selected: "Destinos del suroeste de Finlandia", hint: "Selecciona un lugar en el mapa para ver más información.", attribution: "Datos del mapa © colaboradores de OpenStreetMap" },
   en: { selected: "Southwest Finland destinations", hint: "Select a place on the map to see more information.", attribution: "Map data © OpenStreetMap contributors" },
+  de: { selected: "Reiseziele in Südwestfinnland", hint: "Wählen Sie einen Ort auf der Karte für weitere Informationen.", attribution: "Kartendaten © OpenStreetMap-Mitwirkende" },
 };
 
 export default function FinlandExperienceMap({ locale }: { locale: Locale }) {
@@ -71,7 +72,7 @@ export default function FinlandExperienceMap({ locale }: { locale: Locale }) {
           const link = document.createElement("a");
           link.className = "mt-3 inline-block text-xs font-bold text-emerald-800 underline";
           link.href = "/" + locale + point.href;
-          link.textContent = locale === "fi" ? "Tutustu alueeseen" : locale === "es" ? "Descubrir la zona" : "Explore the area";
+          link.textContent = locale === "fi" ? "Tutustu alueeseen" : locale === "es" ? "Descubrir la zona" : locale === "de" ? "Region entdecken" : "Explore the area";
           popup.append(link);
         }
         marker.bindPopup(popup);
@@ -96,8 +97,8 @@ export default function FinlandExperienceMap({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
         <div><p className="text-sm font-bold text-brand-950">{labels.selected}</p><p className="mt-1 text-xs text-slate-500">{labels.hint}</p></div>
         <div className="flex items-center gap-3 text-xs text-slate-600">
-          <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-amber-600" />{locale === "fi" ? "Kohteet" : locale === "es" ? "Destinos" : "Destinations"}</span>
-          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-slate-500" />{locale === "fi" ? "Kaupungit" : locale === "es" ? "Ciudades" : "Cities"}</span>
+          <span className="inline-flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-amber-600" />{locale === "fi" ? "Kohteet" : locale === "es" ? "Destinos" : locale === "de" ? "Reiseziele" : "Destinations"}</span>
+          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-slate-500" />{locale === "fi" ? "Kaupungit" : locale === "es" ? "Ciudades" : locale === "de" ? "Städte" : "Cities"}</span>
         </div>
       </div>
       <div ref={mapElement} className="h-[440px] w-full bg-slate-100 sm:h-[560px]" role="application" aria-label={labels.selected} />

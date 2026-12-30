@@ -4,17 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BedDouble, MapPin, Sparkles, Users } from "lucide-react";
 import { getPublishedProperties } from "@/lib/public-content";
-import { cabins as fallbackCabins, getLocalized } from "@/lib/data";
+import { getLocalized } from "@/lib/data";
 import type { Locale } from "@/types";
-import { allowDemoFallback, formatPrice, locales } from "@/lib/utils";
+import { formatPrice, locales } from "@/lib/utils";
 import { buildLocalizedMetadata, siteUrl } from "@/lib/seo";
+import { withUtm } from "@/lib/outbound";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   if (!locales.includes(locale)) return {};
   const cmsCabins = await getPublishedProperties();
-  const source = cmsCabins.length || !allowDemoFallback ? cmsCabins : fallbackCabins;
+  const source = cmsCabins;
   const cabin = source.find((item) => item.slug === slug);
   if (!cabin) return {};
   return buildLocalizedMetadata({
@@ -30,7 +31,7 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   const cmsCabins = await getPublishedProperties();
-  const cabins = cmsCabins.length || !allowDemoFallback ? cmsCabins : fallbackCabins;
+  const cabins = cmsCabins;
   const c = cabins.find((x) => x.slug === slug);
   if (!c) notFound();
 
@@ -38,7 +39,9 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
     ? { eyebrow: "Sinun kesäpaikkasi Suomessa", sectionEyebrow: "Kohteen tiedot", dream: "Tee majoituksesta osa matkan tunnetta.", text: "Avaa ovi, hengitä metsän tuoksua ja anna päivän alkaa ilman kiirettä.", more: "Löydä lisää majoituksia", provider: "Siirry vuokraajalle", note: "Emme myy tätä majoitusta. Ohjaamme sinut suoraan palveluntarjoajan omaan varaukseen." }
     : locale === "es"
       ? { eyebrow: "Tu refugio de verano en Finlandia", sectionEyebrow: "Detalles del alojamiento", dream: "Haz que el alojamiento forme parte del viaje.", text: "Abre la puerta, respira el bosque y deja que el día empiece sin prisas.", more: "Ver más alojamientos", provider: "Ir al proveedor", note: "No vendemos este alojamiento. Te dirigimos directamente a la reserva del proveedor." }
-      : { eyebrow: "Your Finnish summer hideaway", sectionEyebrow: "Stay details", dream: "Let your stay become part of the journey.", text: "Open the door, breathe in the forest and let the day begin without a hurry.", more: "Explore more stays", provider: "Visit provider", note: "We do not sell this accommodation. We send you directly to the provider's own booking." };
+      : locale === "de"
+        ? { eyebrow: "Ihr finnisches Sommerrefugium", sectionEyebrow: "Details zur Unterkunft", dream: "Lassen Sie die Unterkunft Teil der Reise werden.", text: "Öffnen Sie die Tür, atmen Sie den Wald und lassen Sie den Tag ohne Eile beginnen.", more: "Mehr Unterkünfte entdecken", provider: "Zum Anbieter", note: "Wir verkaufen diese Unterkunft nicht. Wir leiten Sie direkt zur Buchung des Anbieters." }
+        : { eyebrow: "Your Finnish summer hideaway", sectionEyebrow: "Stay details", dream: "Let your stay become part of the journey.", text: "Open the door, breathe in the forest and let the day begin without a hurry.", more: "Explore more stays", provider: "Visit provider", note: "We do not sell this accommodation. We send you directly to the provider's own booking." };
 
   return (
     <div className="bg-white">
@@ -95,7 +98,7 @@ export default async function CabinDetail({ params }: { params: Promise<{ locale
             <div className="mt-1 text-3xl font-bold text-brand-950">{c.pricePerNight > 0 ? formatPrice(c.pricePerNight, locale) : "—"}</div>
             <p className="text-sm text-slate-500">{c.priceNote?.[locale] || (locale === "fi" ? "Tarkista ajantasainen hinta palveluntarjoajalta." : locale === "es" ? "Consulta el precio actual con el proveedor." : "Check the current price with the provider.")}</p>
             <div className="mt-6 rounded-2xl bg-brand-50 p-4 text-sm leading-relaxed text-brand-900">{copy.note}</div>
-            {c.bookingUrl ? <a href={c.bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-800">{copy.provider}<ArrowUpRight className="h-4 w-4" /></a> : <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs text-amber-800">{locale === "fi" ? "Vuokraajan linkki lisätään tähän kohteeseen." : locale === "es" ? "El enlace del proveedor se añadirá aquí." : "The provider link will be added here."}</p>}
+            {c.bookingUrl ? <a href={withUtm(c.bookingUrl, "accommodation-" + c.slug)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-800">{copy.provider}<ArrowUpRight className="h-4 w-4" /></a> : <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs text-amber-800">{locale === "fi" ? "Vuokraajan linkki lisätään tähän kohteeseen." : locale === "es" ? "El enlace del proveedor se añadirá aquí." : "The provider link will be added here."}</p>}
             
             <Link href={`/${locale}/accommodations`} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-800 hover:text-brand-600">{copy.more}<ArrowRight className="h-4 w-4" /></Link>
           </aside>

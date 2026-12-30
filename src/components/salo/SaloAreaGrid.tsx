@@ -7,14 +7,14 @@ import { SaloEditorialCard } from "@/components/salo/SaloEditorialCard";
 const areaSlugs = Object.keys(areaProviderIds) as SaloArea[];
 
 const areaNames: Record<SaloArea, LocalizedContent<string>> = {
-  mathildedal: { fi: "Mathildedal", en: "Mathildedal", es: "Mathildedal" },
-  teijo: { fi: "Teijo", en: "Teijo", es: "Teijo" },
-  sarkisalo: { fi: "Särkisalo & Förby", en: "Särkisalo & Förby", es: "Särkisalo y Förby" },
-  pernio: { fi: "Perniö", en: "Perniö", es: "Perniö" },
-  halikko: { fi: "Halikko", en: "Halikko", es: "Halikko" },
-  vaskio: { fi: "Vaskio", en: "Vaskio", es: "Vaskio" },
-  suomusjarvi: { fi: "Suomusjärvi", en: "Suomusjärvi", es: "Suomusjärvi" },
-  salo: { fi: "Salo & lähialueet", en: "Salo & nearby areas", es: "Salo y alrededores" },
+  mathildedal: { fi: "Mathildedal", en: "Mathildedal", es: "Mathildedal", de: "Mathildedal" },
+  teijo: { fi: "Teijo", en: "Teijo", es: "Teijo", de: "Teijo" },
+  sarkisalo: { fi: "Särkisalo & Förby", en: "Särkisalo & Förby", es: "Särkisalo y Förby", de: "Särkisalo & Förby" },
+  pernio: { fi: "Perniö", en: "Perniö", es: "Perniö", de: "Perniö" },
+  halikko: { fi: "Halikko", en: "Halikko", es: "Halikko", de: "Halikko" },
+  vaskio: { fi: "Vaskio", en: "Vaskio", es: "Vaskio", de: "Vaskio" },
+  suomusjarvi: { fi: "Suomusjärvi", en: "Suomusjärvi", es: "Suomusjärvi", de: "Suomusjärvi" },
+  salo: { fi: "Salo & lähialueet", en: "Salo & nearby areas", es: "Salo y alrededores", de: "Salo & Umgebung" },
 };
 
 function getAreaImage(area: SaloArea) {
@@ -53,15 +53,15 @@ function getAreaImage(area: SaloArea) {
 
 export function SaloAreaGrid({ locale }: { locale: Locale }) {
   const labels = {
-    eyebrow: locale === "fi" ? "Salon kylät ja alueet" : locale === "es" ? "Pueblos y zonas de Salo" : "Salo villages and areas",
-    title: locale === "fi" ? "Valitse kylä, johon haluat tutustua" : locale === "es" ? "Elige el pueblo que quieres descubrir" : "Choose a village to explore",
+    eyebrow: locale === "fi" ? "Salon kylät ja alueet" : locale === "es" ? "Pueblos y zonas de Salo" : locale === "de" ? "Dörfer und Regionen von Salo" : "Salo villages and areas",
+    title: locale === "fi" ? "Valitse kylä, johon haluat tutustua" : locale === "es" ? "Elige el pueblo que quieres descubrir" : locale === "de" ? "Wählen Sie ein Dorf zum Entdecken" : "Choose a village to explore",
     description: locale === "fi"
       ? "Avaa kylän oma esittely ja löydä sen majoitus, ruoka, luonto ja paikalliset elämykset."
       : locale === "es"
         ? "Abre la guía del pueblo para descubrir alojamiento, gastronomía, naturaleza y experiencias locales."
-        : "Open a village guide to find its accommodation, food, nature and local experiences.",
-    open: locale === "fi" ? "Tutustu alueeseen" : locale === "es" ? "Explorar la zona" : "Explore the area",
-    photo: locale === "fi" ? "Kuvan lähde:" : locale === "es" ? "Fuente de la foto:" : "Photo source:",
+        : locale === "de" ? "Öffnen Sie einen Dorfführer und finden Sie Unterkünfte, Küche, Natur und lokale Erlebnisse." : "Open a village guide to find its accommodation, food, nature and local experiences.",
+    open: locale === "fi" ? "Tutustu alueeseen" : locale === "es" ? "Explorar la zona" : locale === "de" ? "Region entdecken" : "Explore the area",
+    photo: locale === "fi" ? "Kuvan lähde:" : locale === "es" ? "Fuente de la foto:" : locale === "de" ? "Fotoquelle:" : "Photo source:",
   };
 
   return (

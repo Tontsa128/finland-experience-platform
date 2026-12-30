@@ -9,99 +9,108 @@ import { localized } from "@/lib/utils";
 const gallery = [
   {
     image: photoLibrary.saunaWhisking,
-    title: { fi: "Vihta ja löyly", es: "Vihta y löyly", en: "Whisking & löyly" },
+    title: { fi: "Vihta ja löyly", es: "Vihta y löyly", en: "Whisking & löyly", de: "Schlagen mit Vihta & Löyly" },
     text: {
       fi: "Perinteinen vihtominen kuuluu elävään saunakulttuuriin.",
       es: "La vihta forma parte de la cultura viva de la sauna finlandesa.",
       en: "Traditional whisking is part of Finland's living sauna culture.",
+      de: "Traditionelles Schlagen mit Vihta gehört zu Finnlands lebendiger Saunakultur.",
     },
     credit: "Ville Kurki",
     source: "https://commons.wikimedia.org/wiki/File:Traditional_Finnish_sauna_whisking_and_l%C3%B6yly.jpg",
   },
   {
     image: photoLibrary.saunaTraditionalSmoke,
-    title: { fi: "Perinteinen savusauna", es: "Sauna de humo tradicional", en: "Traditional smoke sauna" },
+    title: { fi: "Perinteinen savusauna", es: "Sauna de humo tradicional", en: "Traditional smoke sauna", de: "Traditionelle Rauchsauna" },
     text: {
       fi: "Savusauna on suomalaisen saunaperinteen vanha ja tunnistettava muoto.",
       es: "La sauna de humo es una forma antigua y reconocible de la tradición finlandesa.",
       en: "The smoke sauna is an old and distinctive form of Finnish sauna tradition.",
+      de: "Die Rauchsauna ist eine alte und besondere Form finnischer Saunatradition.",
     },
     credit: "JP Korpi-Vartiainen",
     source: "https://commons.wikimedia.org/wiki/File:Traditional_Finnish_smoke_sauna.jpg",
   },
   {
     image: photoLibrary.saunaCottage,
-    title: { fi: "Mökki ja järvi", es: "Cabaña junto al lago", en: "Cottage by the lake" },
+    title: { fi: "Mökki ja järvi", es: "Cabaña junto al lago", en: "Cottage by the lake", de: "Ferienhaus am See" },
     text: {
       fi: "Sauna ja mökki kuuluvat suomalaisessa kesässä usein samaan maisemaan.",
       es: "En verano, la sauna y la cabaña suelen formar parte del mismo paisaje.",
       en: "In Finnish summer, sauna and cottage often belong to the same landscape.",
+      de: "Im finnischen Sommer gehören Sauna und Ferienhaus oft zur selben Landschaft.",
     },
     credit: "Kospo75",
     source: "https://commons.wikimedia.org/wiki/File:Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg",
   },
   {
     image: photoLibrary.sauna,
-    title: { fi: "Moderni sauna-spa", es: "Sauna-spa moderna", en: "Modern sauna spa" },
+    title: { fi: "Moderni sauna-spa", es: "Sauna-spa moderna", en: "Modern sauna spa", de: "Modernes Sauna-Spa" },
     text: {
       fi: "Löyly Helsingissä näyttää, kuinka saunakulttuuri elää modernissa kaupunkiympäristössä.",
       es: "Löyly en Helsinki muestra cómo la cultura de sauna vive también en un entorno urbano moderno.",
       en: "Löyly in Helsinki shows how sauna culture also lives in a modern urban setting.",
+      de: "Löyly in Helsinki zeigt, wie Saunakultur auch in moderner städtischer Umgebung lebt.",
     },
     credit: "Sandun De Silva",
     source: "https://commons.wikimedia.org/wiki/File:L%C3%B6yly_Sauna,_Helsinki_(2022).jpg",
   },
   {
     image: photoLibrary.saunaBoat,
-    title: { fi: "Saunalautta", es: "Sauna flotante", en: "Floating sauna" },
+    title: { fi: "Saunalautta", es: "Sauna flotante", en: "Floating sauna", de: "Schwimmende Sauna" },
     text: {
       fi: "Sauna ja vesi kohtaavat saunalautassa – suomalainen yhdistelmä parhaimmillaan.",
       es: "La sauna y el agua se unen en una sauna flotante.",
       en: "Sauna and water meet in a floating sauna.",
+      de: "Sauna und Wasser treffen sich in einer schwimmenden Sauna.",
     },
     credit: "Santeri Viinamäki",
     source: "https://commons.wikimedia.org/wiki/File:Sauna_boat_20180802.jpg",
   },
   {
     image: photoLibrary.saunaBucketVasta,
-    title: { fi: "Kiulu, kauha ja vihta", es: "Cubo, cucharón y vihta", en: "Bucket, ladle & vihta" },
+    title: { fi: "Kiulu, kauha ja vihta", es: "Cubo, cucharón y vihta", en: "Bucket, ladle & vihta", de: "Eimer, Kelle & Vihta" },
     text: {
       fi: "Vesi, kivet, löylykauha ja vihta ovat saunan pieniä mutta tärkeitä symboleja.",
       es: "Agua, piedras, cucharón y vihta son pequeños pero importantes símbolos de la sauna.",
       en: "Water, stones, ladle and vihta are small but important sauna symbols.",
+      de: "Wasser, Steine, Kelle und Vihta sind kleine, aber wichtige Saunasymbole.",
     },
     credit: "Santeri Viinamäki",
     source: "https://commons.wikimedia.org/wiki/File:Sauna_bucket_and_vihta_20180814.jpg",
   },
   {
     image: photoLibrary.saunaVasta,
-    title: { fi: "Koivuvihta", es: "Vihta de abedul", en: "Birch vihta" },
+    title: { fi: "Koivuvihta", es: "Vihta de abedul", en: "Birch vihta", de: "Birken-Vihta" },
     text: {
       fi: "Koivuvihdalla ihoa voidaan kevyesti vastoa ja tuoda saunaan metsän tuoksua.",
       es: "La vihta de abedul se usa suavemente para estimular la piel y aportar aroma.",
       en: "A birch vihta can be used gently to stimulate the skin and bring a forest scent.",
+      de: "Eine Birken-Vihta kann sanft verwendet werden, um die Haut zu stimulieren und Waldduft zu bringen.",
     },
     credit: "Michael Niederdorfer",
     source: "https://commons.wikimedia.org/wiki/File:Finnish_Vasta_(Vihta).jpg",
   },
   {
     image: photoLibrary.saunaRajaportti,
-    title: { fi: "Rajaportin sauna", es: "Sauna de Rajaportti", en: "Rajaportti sauna" },
+    title: { fi: "Rajaportin sauna", es: "Sauna de Rajaportti", en: "Rajaportti sauna", de: "Sauna Rajaportti" },
     text: {
       fi: "Sauna on myös kaupunkikulttuuria ja yhdessä jaettua arkea.",
       es: "La sauna también es cultura urbana y una experiencia compartida.",
       en: "Sauna is also urban culture and a shared everyday tradition.",
+      de: "Sauna ist auch Stadtkultur und eine gemeinsame Alltagstradition.",
     },
     credit: "Visa580",
     source: "https://commons.wikimedia.org/wiki/File:Rajaportti_sauna1.jpg",
   },
   {
     image: photoLibrary.herrankukkaroSauna,
-    title: { fi: "Sauna saaristossa", es: "Sauna en el archipiélago", en: "Sauna in the archipelago" },
+    title: { fi: "Sauna saaristossa", es: "Sauna en el archipiélago", en: "Sauna in the archipelago", de: "Sauna in den Schären" },
     text: {
       fi: "Herrankukkaron saaristoympäristössä sauna, meri ja paikallinen tunnelma kohtaavat.",
       es: "En Herrankukkaro, sauna, mar y archipiélago forman una experiencia.",
       en: "At Herrankukkaro, sauna, sea and archipelago become one experience.",
+      de: "In Herrankukkaro werden Sauna, Meer und Schären zu einem Erlebnis.",
     },
     credit: "Herrankukkaro",
     source: "https://www.herrankukkaro.fi/kokous/saunat-ja-kylvyt",
@@ -268,6 +277,59 @@ const copy = {
     sourceResearch2025: "PubMed · 2025 systematic review",
     image: "Image",
   },
+  de: {
+    eyebrow: "SAUNA · FINNLAND",
+    title: "Die finnische Sauna ist mehr als ein heißer Raum.",
+    intro: "Sie ist ein Ort, um langsamer zu werden, sich zu waschen, sich zu verbinden und zum eigenen Rhythmus zurückzukehren. Entdecken Sie ihre Wurzeln, Traditionen, Löyly, Vihta und was die Forschung wirklich über Wohlbefinden sagt.",
+    heritage: "Lebendiges Kulturerbe",
+    heritageText: "Die Saunakultur in Finnland ist in die Repräsentative Liste des immateriellen Kulturerbes der Menschheit der UNESCO aufgenommen. Sie lebt in Häusern, Ferienhäusern, öffentlichen Saunen und neuen städtischen Saunaräumen.",
+    rootsTitle: "Die Wurzeln der Sauna",
+    rootsText: "Die finnische Sauna wurde lange vor heutigen Elektroöfen Teil des Alltags. Die Rauchsauna ist eine alte Form: Holz erhitzt die Steine, Rauch wird vor dem Baden abgeleitet und die Wärme bleibt im Raum. Historisch war Sauna mehr als Waschen: ein Ort für Sauberkeit, Ruhe, Gemeinschaft und wichtige Momente im Leben.",
+    cinematicTitle: "Atmen Sie ein. Lassen Sie die Eile draußen.",
+    cinematicText: "Eine Sauna braucht keinen Zeitplan. Nehmen Sie Ihr Handtuch, setzen Sie sich auf die Bänke, hören Sie dem Ofen zu und lassen Sie See, Meer oder Wald für einen Moment Ihre ganze Welt werden.",
+    loylyPanelEyebrow: "LÖYLY · FINNLAND",
+    loylyPanelTitle: "Löyly ist ein Gefühl, das man zu erkennen lernt.",
+    loylyPanelText: "Wasser trifft heiße Steine. Die Luft wird feuchter. Wärme verändert sich auf der Haut. Guter Löyly ist persönlich – er muss nicht intensiv sein, um gut zu sein.",
+    loylySteps: [["01", "Wasser"], ["02", "Steine"], ["03", "Fühlen"]] as const,
+    löylyTitle: "Löyly – das Herz der Sauna",
+    löylyText: "Wenn Wasser auf heiße Steine geworfen wird, entsteht Löyly. Bei gutem Löyly geht es nicht um maximale Hitze, sondern um ein angenehmes Gleichgewicht aus Wärme, Feuchtigkeit und Ruhe. In Finnland bezeichnet Löyly auch Geist und Atmosphäre der Sauna.",
+    ritualTitle: "Der traditionelle Rhythmus",
+    ritual: [
+      ["1", "Langsam aufheizen", "Lassen Sie den Raum eine angenehme Temperatur erreichen und treten Sie ohne Eile ein."],
+      ["2", "Löyly", "Geben Sie nach Ihrer Vorliebe Wasser auf die Steine und hören Sie darauf, wie Sie sich fühlen."],
+      ["3", "Vihta", "Ein blättriger Birkenquast kann sanft verwendet werden, um die Haut zu stimulieren und Waldduft in die Sauna zu bringen."],
+      ["4", "Abkühlen", "Gehen Sie hinaus, duschen oder schwimmen Sie. Abkühlung ist Teil des Rhythmus, kein Wettkampf."],
+      ["5", "Ruhen", "Lassen Sie die Wärme sich setzen und kehren Sie erst zurück, wenn es sich richtig anfühlt."],
+    ],
+    wellnessTitle: "Sauna und Wohlbefinden",
+    wellnessIntro: "Denken Sie bei Sauna-Wohlbefinden zuerst an ein Erlebnis: Wärme, Stille, Waschen, soziale Verbindung und Erholung. Forschung zeigt interessante Zusammenhänge, rechtfertigt aber nicht, einem Einzelnen medizinische Vorteile zu versprechen.",
+    wellness: [
+      [Flame, "Entspannung", "Wärme und eine ruhige Umgebung können Entspannung und Erholung unterstützen. Finnische Saunakultur betont das Langsamerwerden."],
+      [Moon, "Schlaf und Ruhe", "Das entspannte Gefühl nach der Sauna kann manchen helfen, zur Ruhe zu kommen. Die Belege bleiben begrenzt."],
+      [HeartPulse, "Kreislauf", "Wärme erhöht vorübergehend den Blutfluss und verändert Herz-Kreislauf-Reaktionen. Belege für langfristige Gesundheitsvorteile bleiben gemischt."],
+      [ShieldCheck, "Sicher saunieren", "Bleiben Sie hydriert, hören Sie auf Ihren Körper und vermeiden Sie Sauna im alkoholisierten Zustand. Bei relevanten Gesundheitszuständen oder Medikamenten holen Sie bei Bedarf professionellen Rat ein."],
+    ],
+    researchTitle: "Was sagt die Forschung?",
+    researchText: "Beobachtungsstudien haben häufiges Saunabaden mit einigen geringeren Herz-Kreislauf-Risiken verknüpft. Eine systematische Übersicht randomisierter Studien von 2025 fand jedoch keine signifikanten gepoolten Effekte passiver Erwärmung auf die meisten untersuchten Herz-Kreislauf- und Stoffwechselmarker. Wir beschreiben daher mögliche Zusammenhänge, keine Behandlungseffekte.",
+    traditionsTitle: "Traditionen, die noch leben",
+    traditions: [
+      ["Ferienhaussauna", "An See oder Meer wird Sauna oft mit Schwimmen, einem Snack und einem langen Sommerabend verbunden."],
+      ["Rauchsauna", "Die Rauchsauna trägt ein besonderes Aroma und eine starke Verbindung zur älteren finnischen Saunatradition."],
+      ["Städtische Sauna", "Öffentliche Saunen bringen die Tradition in die Stadt und schaffen gemeinsame Räume für Einheimische und Reisende."],
+      ["Sauna-Spa", "Spas fügen Pools, Behandlungen und Restaurants hinzu und halten Sauna im Herzen des Erlebnisses."],
+    ],
+    galleryTitle: "Sauna in Bildern",
+    galleryIntro: "Rauchsaunen, Ferienhäuser, städtische Saunen, schwimmende Saunen und Vihta. Wo immer möglich verwenden wir offen lizenzierte Bilder oder Partnerbilder mit Quellenangabe.",
+    ctaTitle: "Finden Sie einen Ort, an dem Sauna zur Reise gehört.",
+    ctaText: "Entdecken Sie Ferienhäuser, Unterkünfte, die Schären und Erlebnisse. Buchung und Zahlung erfolgen immer direkt beim Anbieter.",
+    cta: "Sauna-Unterkunft finden",
+    ctaExperience: "Saunaerlebnisse ansehen",
+    sources: "Quellen und Faktenprüfung",
+    sourceUnesco: "UNESCO · Saunakultur in Finnland",
+    sourceResearch: "PubMed · Sauna und Herz-Kreislauf-Belege",
+    sourceResearch2025: "PubMed · systematische Übersicht 2025",
+    image: "Bild",
+  },
 } as const;
 
 const sources = {
@@ -282,7 +344,7 @@ function localeOf(value: string): Locale {
 
 export function LegacySaunaContent({ locale }: { locale: Locale }) {
   const x = localized(copy, locale) ?? copy.en;
-  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : "Photo:";
+  const photoCreditLabel = locale === "fi" ? "Kuva:" : locale === "es" ? "Foto:" : locale === "de" ? "Foto:" : "Photo:";
 
   return (
     <div className="bg-white text-brand-950">

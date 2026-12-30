@@ -37,7 +37,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Naantalin virallinen matkailusivusto: nähtävyydet, tapahtumat, majoitus, saaristo ja aktiviteetit.",
       es: "Sitio oficial de turismo de Naantali: lugares, eventos, alojamiento, archipiélago y actividades.",
-      en: "Naantali's official tourism site for sights, events, accommodation, archipelago and activities."
+      en: "Naantali's official tourism site for sights, events, accommodation, archipelago and activities.",
+      de: "Offizielle Tourismus-Website von Naantali für Sehenswürdigkeiten, Veranstaltungen, Unterkünfte, Schären und Aktivitäten."
     },
     url: "https://visitnaantali.com"
   },
@@ -48,7 +49,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Kailon saaren koko perheen elämyspuisto Naantalin vanhankaupungin kupeessa.",
       es: "Parque temático familiar en la isla de Kailo, junto al casco antiguo de Naantali.",
-      en: "A family experience park on Kailo Island beside Naantali Old Town."
+      en: "A family experience park on Kailo Island beside Naantali Old Town.",
+      de: "Ein Familienerlebnispark auf der Insel Kailo neben der Altstadt von Naantali."
     },
     url: "https://www.muumimaailma.fi"
   },
@@ -59,7 +61,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Kylpylähotelli meren äärellä: allasosastot, saunamaailma, hoidot ja ravintolat.",
       es: "Spa-hotel junto al mar con piscinas, saunas, tratamientos y restaurantes.",
-      en: "Seaside spa hotel with pools, sauna world, treatments and restaurants."
+      en: "Seaside spa hotel with pools, sauna world, treatments and restaurants.",
+      de: "Spa-Hotel am Meer mit Pools, Saunawelt, Behandlungen und Restaurants."
     },
     url: "https://www.naantalispa.fi",
     image: image("naantalispa-aerial-2021-1-1800x750-1-870x580.jpg"),
@@ -72,7 +75,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Pieni majoituskohde Naantalin vanhankaupungin ja sataman yhteydessä.",
       es: "Alojamiento boutique cerca del casco antiguo y el puerto de Naantali.",
-      en: "Small accommodation near Naantali Old Town and harbour."
+      en: "Small accommodation near Naantali Old Town and harbour.",
+      de: "Kleine Unterkunft nahe Altstadt und Hafen von Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("Amandis_majoitus_huone_1600px-1-870x580.webp"),
@@ -85,7 +89,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Vanhankaupungin tunnelmallinen majoituskohde Naantalissa.",
       es: "Alojamiento con encanto en el casco antiguo de Naantali.",
-      en: "Charming accommodation in Naantali Old Town."
+      en: "Charming accommodation in Naantali Old Town.",
+      de: "Charmante Unterkunft in der Altstadt von Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("62b99e929414533d0f36ee4c_Hotel-bridget-inn-Naantali-osoite-800-e1767965329895-510x580.jpg"),
@@ -98,7 +103,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Saaristokohde, savusaunat, kokous- ja juhlapalvelut sekä retki- ja elämysohjelmat.",
       es: "Destino del archipiélago con saunas de humo, eventos y experiencias.",
-      en: "Archipelago destination with smoke saunas, events and experience programmes."
+      en: "Archipelago destination with smoke saunas, events and experience programmes.",
+      de: "Schärenziel mit Rauchsaunen, Veranstaltungen und Erlebnisprogrammen."
     },
     url: "https://www.herrankukkaro.fi",
     image: image("IMG_0650__verkko-870x580.png"),
@@ -111,7 +117,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Naantalin sataman ja vanhankaupungin lähellä sijaitseva majoituskohde.",
       es: "Alojamiento cerca del puerto y el casco antiguo de Naantali.",
-      en: "Accommodation near Naantali harbour and Old Town."
+      en: "Accommodation near Naantali harbour and Old Town.",
+      de: "Unterkunft nahe Hafen und Altstadt von Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("hotelli-e1769076588935.jpg"),
@@ -124,7 +131,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Resort, golf, majoitus ja matkailuneuvonta Luonnonmaalla.",
       es: "Resort con golf, alojamiento e información turística en Luonnonmaa.",
-      en: "Resort with golf, accommodation and tourist information on Luonnonmaa."
+      en: "Resort with golf, accommodation and tourist information on Luonnonmaa.",
+      de: "Resort mit Golf, Unterkunft und Touristeninformation auf Luonnonmaa."
     },
     url: "https://kultarantaresort.fi",
     image: image("naantali-kultaranta-resort-golf-kenttaesittely-870x580.jpg"),
@@ -137,7 +145,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Huoneistoja Naantalin keskustan ja vanhankaupungin läheisyydessä.",
       es: "Apartamentos cerca del centro y el casco antiguo de Naantali.",
-      en: "Apartments close to Naantali centre and Old Town."
+      en: "Apartments close to Naantali centre and Old Town.",
+      de: "Apartments nahe Zentrum und Altstadt von Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("naantali-city-apartments-rooms-3-1030x687-1-870x580.jpg"),
@@ -150,7 +159,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Viihtyisä majoituskohde Naantalin vanhankaupungin tuntumassa.",
       es: "Alojamiento acogedor cerca del casco antiguo de Naantali.",
-      en: "Cosy accommodation near Naantali Old Town."
+      en: "Cosy accommodation near Naantali Old Town.",
+      de: "Gemütliche Unterkunft nahe der Altstadt von Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("101553401-576x580.jpg"),
@@ -163,7 +173,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Pieni ja persoonallinen majoituskohde Naantalin keskustassa.",
       es: "Alojamiento pequeño y con personalidad en Naantali.",
-      en: "Small, characterful accommodation in Naantali."
+      en: "Small, characterful accommodation in Naantali.",
+      de: "Kleine, charaktervolle Unterkunft in Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("Untitled-design-4-870x580.png"),
@@ -176,7 +187,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Bed & breakfast -majoitus Naantalin seudulla.",
       es: "Alojamiento bed & breakfast en la zona de Naantali.",
-      en: "Bed & breakfast accommodation in the Naantali area."
+      en: "Bed & breakfast accommodation in the Naantali area.",
+      de: "Bed-&-Breakfast-Unterkunft in der Region Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("Tammiston-870x580.webp"),
@@ -189,7 +201,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Majoituskohde Naantalin seudulla; ajantasainen hinta ja saatavuus palveluntarjoajalta.",
       es: "Alojamiento en la zona de Naantali; consulta precio y disponibilidad actuales al proveedor.",
-      en: "Accommodation in the Naantali area; check current price and availability with the provider."
+      en: "Accommodation in the Naantali area; check current price and availability with the provider.",
+      de: "Unterkunft in der Region Naantali; prüfen Sie aktuellen Preis und Verfügbarkeit beim Anbieter."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: image("Pihatalo_kokokuva-e1769076493614-870x580.webp"),
@@ -202,7 +215,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Saaristohotelli Velkualla. Sopii saaristopäivään, ruokailuun ja yöpymiseen.",
       es: "Hotel del archipiélago en Velkua, ideal para una estancia junto al mar.",
-      en: "Archipelago hotel in Velkua, ideal for a seaside stay."
+      en: "Archipelago hotel in Velkua, ideal for a seaside stay.",
+      de: "Schärenhotel in Velkua, ideal für einen Aufenthalt am Meer."
     },
     url: "https://www.vaihela.fi",
     image: image("0c68a788f8e5828e55e100e617d43be722b45da7-870x580.jpg"),
@@ -215,7 +229,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Mökkimajoitusta saariston rengastien varrella.",
       es: "Alojamiento en cabañas en la zona del archipiélago.",
-      en: "Cottage accommodation in the archipelago area."
+      en: "Cottage accommodation in the archipelago area.",
+      de: "Ferienhaus-Unterkunft in der Schärenregion."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/02/01BCF9550E2F70A7A59B7DEAA606E3D9-2048x1152-1-870x580.jpg",
@@ -228,7 +243,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Saaristokohde, jossa yhdistyvät mökkiloma, savusauna ja merellinen luonto.",
       es: "Destino insular que combina cabaña, sauna de humo y naturaleza marina.",
-      en: "Island destination combining cottages, smoke sauna and coastal nature."
+      en: "Island destination combining cottages, smoke sauna and coastal nature.",
+      de: "Inselziel, das Ferienhäuser, Rauchsauna und Küstennatur verbindet."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/Savusaunan-paljut-Paratiisisaari-2825-of-53-29-7f64ba61-432w.webp",
@@ -241,7 +257,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Saaristokohde ja retkipaikka Rymättylän suunnalla.",
       es: "Destino y lugar de excursión en el archipiélago de Rymättylä.",
-      en: "Island destination and excursion spot in the Rymättylä archipelago."
+      en: "Island destination and excursion spot in the Rymättylä archipelago.",
+      de: "Inselziel und Ausflugsort in den Schären von Rymättylä."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/luontopolku7_Retari_1200px-870x580.jpg",
@@ -254,7 +271,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Huvilamajoitusta saaristomaisemassa. Ajantasaiset hinnat tarkistetaan palveluntarjoajalta.",
       es: "Villa en el archipiélago. Consulta directamente las tarifas actuales.",
-      en: "Villa accommodation in the archipelago. Check current rates with the provider."
+      en: "Villa accommodation in the archipelago. Check current rates with the provider.",
+      de: "Villenunterkunft in den Schären. Prüfen Sie aktuelle Preise beim Anbieter."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/villasofiel-1-1198x800-1-870x580.jpg",
@@ -267,7 +285,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Leirintäalue Naantalissa.",
       es: "Camping en Naantali.",
-      en: "Camping in Naantali."
+      en: "Camping in Naantali.",
+      de: "Camping in Naantali."
     },
     url: "https://www.naantalicamping.fi",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/Untitled-design-5-401x580.png",
@@ -280,7 +299,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Matkailuajoneuvomajoitusta saariston rauhassa.",
       es: "Camping para autocaravanas en el archipiélago.",
-      en: "Caravan camping in the archipelago."
+      en: "Caravan camping in the archipelago.",
+      de: "Caravan-Camping in den Schären."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/1920.jpg",
@@ -293,7 +313,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Leirintä- ja matkailuajoneuvokohde meren läheisyydessä.",
       es: "Camping y área para vehículos recreativos cerca del mar.",
-      en: "Camping and motorhome site near the sea."
+      en: "Camping and motorhome site near the sea.",
+      de: "Camping- und Wohnmobilplatz nahe dem Meer."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/IMG_2811-2000x1200-1-870x580.jpeg",
@@ -306,7 +327,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Majoitusvaihtoehto Naantalin seudulla.",
       es: "Opción de alojamiento en la zona de Naantali.",
-      en: "Accommodation option in the Naantali area."
+      en: "Accommodation option in the Naantali area.",
+      de: "Unterkunftsoption in der Region Naantali."
     },
     url: "https://visitnaantali.com/majoitu-ja-nauti/majoitukset-naantalissa/",
     image: "https://visitnaantali.com/wp-content/uploads/2026/01/IMG_5562-5-870x580.jpeg",
@@ -319,7 +341,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Veneilyä ja saaristopalveluja Naantalin saaristossa.",
       es: "Navegación y servicios de archipiélago en Naantali.",
-      en: "Boating and archipelago services in Naantali."
+      en: "Boating and archipelago services in Naantali.",
+      de: "Bootfahren und Schärenangebote in Naantali."
     },
     url: "https://visitnaantali.com/nae-ja-koe/aktiviteetit/"
   },
@@ -330,7 +353,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Ohjattuja kalastusretkiä Naantalin saaristossa.",
       es: "Excursiones de pesca guiadas en el archipiélago de Naantali.",
-      en: "Guided fishing trips in the Naantali archipelago."
+      en: "Guided fishing trips in the Naantali archipelago.",
+      de: "Geführte Angelausflüge in den Schären von Naantali."
     },
     url: "https://visitnaantali.com/nae-ja-koe/aktiviteetit/"
   },
@@ -341,7 +365,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Golf-elämys Naantalin seudulla.",
       es: "Experiencia de golf en la zona de Naantali.",
-      en: "Golf experience in the Naantali area."
+      en: "Golf experience in the Naantali area.",
+      de: "Golf-Erlebnis in der Region Naantali."
     },
     url: "https://www.aurinkogolf.fi"
   },
@@ -352,7 +377,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Golfia Kultaranta Resortin merellisessä ympäristössä.",
       es: "Golf en el entorno costero de Kultaranta Resort.",
-      en: "Golf in the coastal setting of Kultaranta Resort."
+      en: "Golf in the coastal setting of Kultaranta Resort.",
+      de: "Golf in der Küstenumgebung des Kultaranta Resort."
     },
     url: "https://kultarantaresort.fi"
   },
@@ -363,7 +389,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Saaristomatka, jossa Naantali toimii yhtenä luonnollisena lähtöpisteenä.",
       es: "Ruta por el archipiélago con Naantali como uno de sus puntos de partida.",
-      en: "Archipelago route with Naantali as a natural starting point."
+      en: "Archipelago route with Naantali as a natural starting point.",
+      de: "Schärenroute mit Naantali als natürlichem Ausgangspunkt."
     },
     url: "https://visitnaantali.com/nae-ja-koe/saaristo/saariston-rengastiet/"
   },
@@ -374,7 +401,8 @@ export const naantaliProviders: NaantaliProvider[] = [
     description: {
       fi: "Maisemallinen kävelyreitti Naantalin saaristomaisemissa.",
       es: "Sendero paisajístico entre los paisajes del archipiélago de Naantali.",
-      en: "Scenic walking route through Naantali's archipelago landscapes."
+      en: "Scenic walking route through Naantali's archipelago landscapes.",
+      de: "Malerischer Wanderweg durch Naantalis Schärenlandschaften."
     },
     url: "https://visitnaantali.com"
   }

@@ -10,6 +10,7 @@ const copy: LocalizedContent<{ eyebrow: string; title: string; intro: string; re
   fi: { eyebrow: "Löydä oikea paikka", title: "Missä päin Suomea haluat vierailla?", intro: "Aloita Lounais-Suomesta. Kartta auttaa hahmottamaan, missä Salo, Perniö, Mathildedal ja Teijon kansallispuisto sijaitsevat suhteessa Turkuun ja Helsinkiin.", region: "Aloitamme Lounais-Suomesta", context: "Turku ja Helsinki ovat kartalla vertailukohtia. Kartan pisteet näyttävät alueiden sijainnin, eivät reittiohjeita tai tarkkoja ajoaikoja.", locations: ["Salo", "Perniö", "Mathildedal", "Teijon kansallispuisto"] },
   es: { eyebrow: "Encuentra tu lugar", title: "¿En qué parte de Finlandia quieres viajar?", intro: "Empieza por el suroeste de Finlandia. El mapa te ayuda a situar Salo, Perniö, Mathildedal y el Parque Nacional de Teijo en relación con Turku y Helsinki.", region: "Empezamos en el suroeste de Finlandia", context: "Turku y Helsinki sirven como puntos de referencia. Los marcadores muestran ubicaciones, no rutas ni tiempos exactos de viaje.", locations: ["Salo", "Perniö", "Mathildedal", "Parque Nacional de Teijo"] },
   en: { eyebrow: "Find your place", title: "Where in Finland would you like to explore?", intro: "Start in Southwest Finland. The map helps you locate Salo, Perniö, Mathildedal and Teijo National Park in relation to Turku and Helsinki.", region: "Starting in Southwest Finland", context: "Turku and Helsinki are shown as reference points. Map pins show locations, not routes or exact journey times.", locations: ["Salo", "Perniö", "Mathildedal", "Teijo National Park"] },
+  de: { eyebrow: "Finden Sie Ihren Ort", title: "Welche Region Finnlands möchten Sie entdecken?", intro: "Beginnen Sie in Südwestfinnland. Die Karte hilft Ihnen, Salo, Perniö, Mathildedal und den Nationalpark Teijo im Verhältnis zu Turku und Helsinki einzuordnen.", region: "Wir beginnen in Südwestfinnland", context: "Turku und Helsinki dienen als Bezugspunkte. Die Markierungen zeigen Orte, keine Routen oder genauen Fahrzeiten.", locations: ["Salo", "Perniö", "Mathildedal", "Nationalpark Teijo"] },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     fi: { title: "Suomen matkailukartta | Finland Experience", description: "Löydä Salo, Perniö, Mathildedal ja Teijon kansallispuisto Suomen kartalta." },
     es: { title: "Mapa turístico de Finlandia | Finland Experience", description: "Encuentra Salo, Perniö, Mathildedal y el Parque Nacional de Teijo en el mapa de Finlandia." },
     en: { title: "Finland travel map | Finland Experience", description: "Find Salo, Perniö, Mathildedal and Teijo National Park on the map of Finland." },
+    de: { title: "Finnland-Reisekarte | Finland Experience", description: "Finden Sie Salo, Perniö, Mathildedal und den Nationalpark Teijo auf der Finnlandkarte." },
   };
   const meta = localized(metaCopy, locale) ?? metaCopy.en;
   return buildLocalizedMetadata({ locale, title: meta.title, description: meta.description, path: "map" });

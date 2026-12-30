@@ -69,7 +69,7 @@ export default function ExperienceMap({ items, locale, selectedSlug, onSelect, c
         iconAnchor: [selected ? 19 : 15, selected ? 19 : 15],
       });
       const directions = `https://www.google.com/maps/dir/?api=1&destination=${item.coordinates!.lat},${item.coordinates!.lng}`;
-      const navigateLabel = locale === "fi" ? "Navigoi tähän" : locale === "es" ? "Navegar aquí" : "Navigate here";
+      const navigateLabel = locale === "fi" ? "Navigoi tähän" : locale === "es" ? "Navegar aquí" : locale === "de" ? "Hierher navigieren" : "Navigate here";
       const marker = L.marker([item.coordinates!.lat, item.coordinates!.lng], { icon })
         .addTo(map)
         .bindTooltip(label(item, locale), { direction: "top", offset: [0, -12] })
@@ -94,15 +94,15 @@ export default function ExperienceMap({ items, locale, selectedSlug, onSelect, c
       {mapError ? (
         <div className="flex h-[480px] w-full items-center justify-center p-8 text-center sm:h-[560px]">
           <div>
-            <p className="font-semibold text-slate-800">{locale === "fi" ? "Karttaa ei voitu ladata." : locale === "es" ? "No se pudo cargar el mapa." : "The map could not be loaded."}</p>
-            <p className="mt-2 text-sm text-slate-500">{locale === "fi" ? "Kohteiden navigointi toimii edelleen kohdekorteista." : locale === "es" ? "La navegación sigue disponible desde las tarjetas." : "Navigation is still available from the experience cards."}</p>
+            <p className="font-semibold text-slate-800">{locale === "fi" ? "Karttaa ei voitu ladata." : locale === "es" ? "No se pudo cargar el mapa." : locale === "de" ? "Die Karte konnte nicht geladen werden." : "The map could not be loaded."}</p>
+            <p className="mt-2 text-sm text-slate-500">{locale === "fi" ? "Kohteiden navigointi toimii edelleen kohdekorteista." : locale === "es" ? "La navegación sigue disponible desde las tarjetas." : locale === "de" ? "Die Navigation ist weiterhin über die Erlebniskarten verfügbar." : "Navigation is still available from the experience cards."}</p>
           </div>
         </div>
       ) : (
-        <div ref={mapRef} className="h-[480px] w-full sm:h-[560px]" aria-label={locale === "fi" ? "Interaktiivinen kartta" : locale === "es" ? "Mapa interactivo" : "Interactive map"} />
+        <div ref={mapRef} className="h-[480px] w-full sm:h-[560px]" aria-label={locale === "fi" ? "Interaktiivinen kartta" : locale === "es" ? "Mapa interactivo" : locale === "de" ? "Interaktive Karte" : "Interactive map"} />
       )}
       <div className="pointer-events-none absolute bottom-3 left-3 rounded-xl bg-white/95 px-3 py-2 text-xs text-slate-600 shadow">
-        {locale === "fi" ? "Kartta: OpenStreetMap" : locale === "es" ? "Mapa: OpenStreetMap" : "Map: OpenStreetMap"}
+        {locale === "fi" ? "Kartta: OpenStreetMap" : locale === "es" ? "Mapa: OpenStreetMap" : locale === "de" ? "Karte: OpenStreetMap" : "Map: OpenStreetMap"}
       </div>
     </div>
   );

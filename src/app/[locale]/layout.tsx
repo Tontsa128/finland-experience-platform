@@ -10,6 +10,7 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "sonner";
 import { CookieConsent } from "@/components/legal/CookieConsent";
+import { Analytics } from "@/components/analytics/Analytics";
 import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import { getPublishedNavigation } from "@/lib/public-content";
 
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
         <MobileBottomNav />
         <WhatsAppButton locale={locale} />
         <CookieConsent />
+        <Analytics />
         <Toaster position="top-center" richColors />
       </div>
     </NextIntlClientProvider>

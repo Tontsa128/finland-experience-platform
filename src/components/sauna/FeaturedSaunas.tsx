@@ -23,10 +23,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Varaa oma saunavuoro järvimaisemassa retkeilyreittien ja kansallispuiston luonnon äärellä. Sauna, pukuhuone, suihkutila ja terassi; uimapaikka on vieressä.",
       en: "Book a private sauna session beside the lake, close to hiking trails and the national park. Includes a changing room, shower and terrace, with a swimming spot nearby.",
-      es: "Reserva una sesión privada junto al lago, cerca de rutas y del parque nacional. Incluye vestuario, ducha y terraza, con una zona de baño al lado."
+      es: "Reserva una sesión privada junto al lago, cerca de rutas y del parque nacional. Incluye vestuario, ducha y terraza, con una zona de baño al lado.",
+      de: "Buchen Sie eine private Saunazeit am See, nahe Wanderwegen und Nationalpark. Mit Umkleideraum, Dusche und Terrasse, Badestelle in der Nähe."
     },
-    access: { fi: "Yksityisvaraus verkossa", en: "Private booking online", es: "Reserva privada en línea" },
-    type: { fi: "Vuokrasauna · järvenranta", en: "Rental sauna · lakeside", es: "Sauna de alquiler · junto al lago" },
+    access: { fi: "Yksityisvaraus verkossa", en: "Private booking online", es: "Reserva privada en línea", de: "Private Buchung online" },
+    type: { fi: "Vuokrasauna · järvenranta", en: "Rental sauna · lakeside", es: "Sauna de alquiler · junto al lago", de: "Miet-Sauna · am See" },
     image: "https://cdn.johku.com/naturaviva/files/761/w374-h237-s/image.matildanj%C3%A4rven%20sauna.jpg",
     imageCredit: "Natura Viva",
     source: "https://tervarumpu.fi/fi_FI/naturaviva-sauna-teijon-kansallispuisto",
@@ -39,10 +40,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Yksityinen saunahetki sataman tunnelmassa. Kaksi saunaa, lounge ja katettu meriterassi; ulkoporeallas on varattavissa lisäpalveluna.",
       en: "Enjoy a private sauna session by the harbour, with two saunas, a lounge and a covered sea-view terrace. An outdoor hot tub is available as an extra.",
-      es: "Disfruta de una sesión privada junto al puerto, con dos saunas, salón y terraza cubierta con vistas al mar. También se puede reservar un jacuzzi exterior."
+      es: "Disfruta de una sesión privada junto al puerto, con dos saunas, salón y terraza cubierta con vistas al mar. También se puede reservar un jacuzzi exterior.",
+      de: "Genießen Sie eine private Saunazeit am Hafen, mit zwei Saunen, Lounge und überdachter Terrasse mit Meerblick. Ein Badezuber im Freien ist als Extra verfügbar."
     },
-    access: { fi: "Yksityisvaraus · tarkista hinnat ja vapaat ajat", en: "Private booking · check prices and availability", es: "Reserva privada · consulta precios y disponibilidad" },
-    type: { fi: "Vuokrasauna · spa", en: "Rental sauna · spa", es: "Sauna de alquiler · spa" },
+    access: { fi: "Yksityisvaraus · tarkista hinnat ja vapaat ajat", en: "Private booking · check prices and availability", es: "Reserva privada · consulta precios y disponibilidad", de: "Private Buchung · Preise und Verfügbarkeit prüfen" },
+    type: { fi: "Vuokrasauna · spa", en: "Rental sauna · spa", es: "Sauna de alquiler · spa", de: "Miet-Sauna · Spa" },
     image: "https://cdn-datahub.visitfinland.com/images/e6b2c520-c1cf-11ed-8fb6-cd05a147400e.jpeg?s=1280",
     imageCredit: "Mathildan Marina / Visit Finland DataHub",
     source: "https://mathildanmarina.fi/saunat/",
@@ -55,10 +57,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Ruukkikylän katolla sijaitseva maisemasauna yhdistää historiallisen miljöön ja avarat näkymät. Varmista saunan varausmahdollisuus suoraan hotellilta.",
       en: "A rooftop sauna in the historic ironworks village, combining heritage surroundings with open views. Contact the hotel to confirm booking options.",
-      es: "Una sauna panorámica en la azotea del pueblo histórico, con vistas abiertas y ambiente patrimonial. Consulta directamente con el hotel las opciones de reserva."
+      es: "Una sauna panorámica en la azotea del pueblo histórico, con vistas abiertas y ambiente patrimonial. Consulta directamente con el hotel las opciones de reserva.",
+      de: "Eine Dachsauna im historischen Hüttendorf, die Erbe-Umgebung mit offenen Ausblicken verbindet. Kontaktieren Sie das Hotel, um Buchungsmöglichkeiten zu bestätigen."
     },
-    access: { fi: "Tiedustele varaus suoraan hotellilta", en: "Enquire directly with the hotel", es: "Consulta directamente con el hotel" },
-    type: { fi: "Vuokrasauna · saatavuus varmistettava", en: "Rental sauna · availability to confirm", es: "Sauna de alquiler · confirmar disponibilidad" },
+    access: { fi: "Tiedustele varaus suoraan hotellilta", en: "Enquire directly with the hotel", es: "Consulta directamente con el hotel", de: "Direkt beim Hotel anfragen" },
+    type: { fi: "Vuokrasauna · saatavuus varmistettava", en: "Rental sauna · availability to confirm", es: "Sauna de alquiler · confirmar disponibilidad", de: "Miet-Sauna · Verfügbarkeit zu bestätigen" },
     image: "https://cdn-datahub.visitfinland.com/images/67490c50-bc54-11ef-9fcc-d37cec752366.jpeg?s=1280",
     imageCredit: "Hotel Mathildedal / Visit Finland DataHub",
     source: "https://mathildedal.fi/",
@@ -70,10 +73,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Puulämmitteinen sauna lähdepohjaisen metsälampin rannalla. Saunan voi vuokrata yksityiskäyttöön; rannalla on myös laituri ja talvella avanto.",
       en: "A wood-heated sauna beside a spring-fed forest pond. The sauna can be rented privately; there is a pier and an ice-swimming hole in winter.",
-      es: "Sauna de leña junto a una laguna forestal alimentada por manantiales. Se puede alquilar en privado; hay muelle y baño en hielo en invierno."
+      es: "Sauna de leña junto a una laguna forestal alimentada por manantiales. Se puede alquilar en privado; hay muelle y baño en hielo en invierno.",
+      de: "Eine holzbeheizte Sauna an einem quellgespeisten Waldteich. Die Sauna kann privat gemietet werden; es gibt einen Steg und im Winter ein Eisbadloch."
     },
-    access: { fi: "Yksityisvuokraus ja varauskalenteri", en: "Private rental and booking calendar", es: "Alquiler privado y calendario de reservas" },
-    type: { fi: "Vuokrasauna · puulämmitteinen", en: "Rental sauna · wood-heated", es: "Sauna de alquiler · leña" },
+    access: { fi: "Yksityisvuokraus ja varauskalenteri", en: "Private rental and booking calendar", es: "Alquiler privado y calendario de reservas", de: "Private Miete und Buchungskalender" },
+    type: { fi: "Vuokrasauna · puulämmitteinen", en: "Rental sauna · wood-heated", es: "Sauna de alquiler · leña", de: "Miet-Sauna · holzbeheizt" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2024/03/Myllytyry-sauna-1366x768.jpg",
     imageCredit: "Visit Salo / Hajalan kyläyhdistys",
     source: "https://kohteet.visitsalo.fi/myllytyryn-uimapaikka/",
@@ -86,10 +90,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Puulämmitteinen sauna Naarjärven rannalla. Kesällä sauna lämpiää perjantaisin, talvella avantouintisauna lauantaisin; tupa ja sauna ovat myös vuokrattavissa.",
       en: "A wood-heated sauna on the shore of Lake Naarjärvi. Summer sauna on Fridays and winter ice-swimming sauna on Saturdays; the sauna and cabin can also be rented.",
-      es: "Sauna de leña junto al lago Naarjärvi. Sauna de verano los viernes y sauna para baño en hielo los sábados en invierno; también se alquilan la sauna y la cabaña."
+      es: "Sauna de leña junto al lago Naarjärvi. Sauna de verano los viernes y sauna para baño en hielo los sábados en invierno; también se alquilan la sauna y la cabaña.",
+      de: "Eine holzbeheizte Sauna am Ufer des Sees Naarjärvi. Sommersauna freitags und Winter-Eisbadesauna samstags; Sauna und Hütte können auch gemietet werden."
     },
-    access: { fi: "Yleisövuoroja ja yksityisvuokraus", en: "Public sessions and private rental", es: "Turnos públicos y alquiler privado" },
-    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler" },
+    access: { fi: "Yleisövuoroja ja yksityisvuokraus", en: "Public sessions and private rental", es: "Turnos públicos y alquiler privado", de: "Öffentliche Zeiten und private Miete" },
+    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler", de: "Öffentliche Sauna · Miete" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2024/03/Laineranta-Kuva-Jaana-Joutsen-1024x768.jpg",
     imageCredit: "Jaana Joutsen / Visit Salo",
     source: "https://kohteet.visitsalo.fi/lainerannan-uimapaikka/",
@@ -101,10 +106,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Merellinen kaupungin sauna, jossa on suihku- ja pukeutumistilat. Kesäisin yleisiä saunavuoroja ja erikseen varattava yksityiskäyttö.",
       en: "A municipal sauna in a maritime setting, with shower and changing facilities. Public sessions run in summer, and private use can be booked separately.",
-      es: "Sauna municipal en un entorno marítimo, con duchas y vestuarios. Hay turnos públicos en verano y se puede reservar para uso privado."
+      es: "Sauna municipal en un entorno marítimo, con duchas y vestuarios. Hay turnos públicos en verano y se puede reservar para uso privado.",
+      de: "Eine städtische Sauna in maritimer Umgebung, mit Dusch- und Umkleideeinrichtungen. Öffentliche Zeiten im Sommer, private Nutzung separat buchbar."
     },
-    access: { fi: "Yleisövuorot kesällä · yksityisvaraus erikseen", en: "Public summer sessions · separate private booking", es: "Turnos públicos en verano · reserva privada por separado" },
-    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler" },
+    access: { fi: "Yleisövuorot kesällä · yksityisvaraus erikseen", en: "Public summer sessions · separate private booking", es: "Turnos públicos en verano · reserva privada por separado", de: "Öffentliche Sommerzeiten · separate private Buchung" },
+    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler", de: "Öffentliche Sauna · Miete" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2026/03/Niksaari-2-1024x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/niksaaren-sauna/",
@@ -117,10 +123,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Hiekkaranta, laituri, sauna ja grillikatos tekevät Naarjärvestä klassisen kesäisen uimapaikan. Talviuintiseurat voivat tiedustella saunan vuokraamista.",
       en: "A sandy beach, pier, sauna and barbecue shelter make Naarjärvi a classic summer swimming spot. Winter-swimming clubs can enquire about sauna rental.",
-      es: "La playa de arena, el muelle, la sauna y la zona de barbacoa hacen de Naarjärvi un lugar clásico para bañarse en verano. Los clubes de baño invernal pueden consultar el alquiler."
+      es: "La playa de arena, el muelle, la sauna y la zona de barbacoa hacen de Naarjärvi un lugar clásico para bañarse en verano. Los clubes de baño invernal pueden consultar el alquiler.",
+      de: "Sandstrand, Steg, Sauna und Grillunterstand machen Naarjärvi zu einer klassischen Sommerbadestelle. Winterschwimmvereine können Saunamiete anfragen."
     },
-    access: { fi: "Yleinen sauna aukioloaikoina · talvikauden vuorot järjestäjiltä", en: "Public sauna during opening hours · ask organisers about winter sessions", es: "Sauna pública en horario de apertura · consulta los turnos de invierno" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
+    access: { fi: "Yleinen sauna aukioloaikoina · talvikauden vuorot järjestäjiltä", en: "Public sauna during opening hours · ask organisers about winter sessions", es: "Sauna pública en horario de apertura · consulta los turnos de invierno", de: "Öffentliche Sauna während der Öffnungszeiten · Veranstalter zu Winterzeiten fragen" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/06/Nartsi-sauna-1024x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/naarjarven-uimaranta/",
@@ -132,10 +139,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Kaksi saunaa, suihkut, pukuhuoneet, matala hiekkaranta ja laiturit. Sauna toimii uimalan ilmoitettuina aukioloaikoina.",
       en: "Two saunas, showers, changing rooms, a shallow sandy beach and piers. Sauna access follows the swimming facility's published opening hours.",
-      es: "Dos saunas, duchas, vestuarios, playa de arena poco profunda y muelles. La sauna abre según el horario publicado de la zona de baño."
+      es: "Dos saunas, duchas, vestuarios, playa de arena poco profunda y muelles. La sauna abre según el horario publicado de la zona de baño.",
+      de: "Zwei Saunen, Duschen, Umkleideräume, flacher Sandstrand und Stege. Der Saunazugang folgt den veröffentlichten Öffnungszeiten der Badeanlage."
     },
-    access: { fi: "Yleinen sauna uimalan aukioloaikoina", en: "Public sauna during swimming facility opening hours", es: "Sauna pública durante el horario de la zona de baño" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
+    access: { fi: "Yleinen sauna uimalan aukioloaikoina", en: "Public sauna during swimming facility opening hours", es: "Sauna pública durante el horario de la zona de baño", de: "Öffentliche Sauna während der Öffnungszeiten der Badeanlage" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Lehmij%C3%A4rven-uimarannan-sauna-web.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/lehmijarven-uimaranta/",
@@ -147,10 +155,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Kirkasvetinen järvi, hiekkaranta, laituri ja sauna. Talviuintiseurat voivat tiedustella saunan vuokraamista talviuintikäyttöön.",
       en: "A clear-water lake with a sandy beach, pier and sauna. Winter-swimming clubs can enquire about renting the sauna for winter swimming.",
-      es: "Lago de aguas claras con playa de arena, muelle y sauna. Los clubes de baño invernal pueden consultar el alquiler de la sauna."
+      es: "Lago de aguas claras con playa de arena, muelle y sauna. Los clubes de baño invernal pueden consultar el alquiler de la sauna.",
+      de: "Ein See mit klarem Wasser, Sandstrand, Steg und Sauna. Winterschwimmvereine können Miete der Sauna für Winterschwimmen anfragen."
     },
-    access: { fi: "Yleinen sauna · talvikauden vuorot järjestäjiltä", en: "Public sauna · ask organisers about winter sessions", es: "Sauna pública · consulta los turnos de invierno" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
+    access: { fi: "Yleinen sauna · talvikauden vuorot järjestäjiltä", en: "Public sauna · ask organisers about winter sessions", es: "Sauna pública · consulta los turnos de invierno", de: "Öffentliche Sauna · Veranstalter zu Winterzeiten fragen" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Nummij%C3%A4rven-saunarakennus-web-1366x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/nummijarven-uimaranta/",
@@ -162,10 +171,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Loivasti syvenevä hiekkaranta ja yhteiset sauna- ja pesutilat. Talviuintiseurat voivat tiedustella saunavuoroja järjestäjiltä.",
       en: "A gently sloping sandy beach with shared sauna and washing facilities. Winter-swimming clubs can enquire about sauna sessions.",
-      es: "Playa de arena de pendiente suave con sauna y duchas compartidas. Los clubes de baño invernal pueden consultar los turnos."
+      es: "Playa de arena de pendiente suave con sauna y duchas compartidas. Los clubes de baño invernal pueden consultar los turnos.",
+      de: "Ein sanft abfallender Sandstrand mit gemeinsamen Sauna- und Wascheinrichtungen. Winterschwimmvereine können Saunazeiten anfragen."
     },
-    access: { fi: "Yleinen sauna aukioloaikoina", en: "Public sauna during opening hours", es: "Sauna pública en horario de apertura" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
+    access: { fi: "Yleinen sauna aukioloaikoina", en: "Public sauna during opening hours", es: "Sauna pública en horario de apertura", de: "Öffentliche Sauna während der Öffnungszeiten" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/06/Uimaranta-M%C3%A4ry_-1366x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/marynummen-uimaranta/",
@@ -177,10 +187,11 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Hiekkaranta, laituri, sauna ja grillikatos metsäisen järvimaiseman äärellä. Tarkista ennen uintia kaupungin ajantasaiset uimavesitiedotteet.",
       en: "A sandy beach, pier, sauna and barbecue shelter beside a forest lake. Check the city's current bathing-water notices before swimming.",
-      es: "Playa de arena, muelle, sauna y zona de barbacoa junto a un lago rodeado de bosque. Consulta los avisos actuales sobre el agua antes de bañarte."
+      es: "Playa de arena, muelle, sauna y zona de barbacoa junto a un lago rodeado de bosque. Consulta los avisos actuales sobre el agua antes de bañarte.",
+      de: "Sandstrand, Steg, Sauna und Grillunterstand an einem Waldsee. Prüfen Sie vor dem Schwimmen die aktuellen Badewasserhinweise der Stadt."
     },
-    access: { fi: "Yleinen sauna aukioloaikoina", en: "Public sauna during opening hours", es: "Sauna pública en horario de apertura" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
+    access: { fi: "Yleinen sauna aukioloaikoina", en: "Public sauna during opening hours", es: "Sauna pública en horario de apertura", de: "Öffentliche Sauna während der Öffnungszeiten" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Varvoj%C3%A4rvi-web-1366x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki",
     source: "https://kohteet.visitsalo.fi/varvojarven-uimaranta/",
@@ -192,11 +203,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Salon kaupungin saunallinen uimaranta, jossa järjestetään myös talviuintia. Ajantasaiset vuorot ja maksut kannattaa tarkistaa kaupungin ja järjestäjien sivuilta.",
       en: "A City of Salo swimming beach with a sauna and winter swimming. Check current sessions and fees with the city and local organisers.",
-      es: "Playa municipal de Salo con sauna y baño invernal. Consulta los turnos y precios actuales con el ayuntamiento y los organizadores."
+      es: "Playa municipal de Salo con sauna y baño invernal. Consulta los turnos y precios actuales con el ayuntamiento y los organizadores.",
+      de: "Ein Badestrand der Stadt Salo mit Sauna und Winterschwimmen. Prüfen Sie aktuelle Zeiten und Gebühren bei Stadt und lokalen Veranstaltern."
     },
-    access: { fi: "Yleinen sauna · talviuintivuoroja", en: "Public sauna · winter swimming sessions", es: "Sauna pública · turnos de baño invernal" },
-    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg",
+    access: { fi: "Yleinen sauna · talviuintivuoroja", en: "Public sauna · winter swimming sessions", es: "Sauna pública · turnos de baño invernal", de: "Öffentliche Sauna · Winterschwimmzeiten" },
+    type: { fi: "Saunallinen uimaranta", en: "Swimming beach with sauna", es: "Playa con sauna", de: "Badestrand mit Sauna" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg?width=1280",
     imageCredit: "Kospo75 · CC BY-SA 3.0 · kuvituskuva",
     source: "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/",
     booking: "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/"
@@ -207,15 +219,16 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Kokkilan saunarakennuksen uusiminen vaikuttaa käyttöön kaudella 2026–2027. Tarkista kaupungilta, milloin sauna avataan uudelleen.",
       en: "Reconstruction of the Kokkila sauna building affects access during the 2026–2027 season. Check with the city for reopening information.",
-      es: "La renovación del edificio de sauna de Kokkila afecta al acceso durante la temporada 2026–2027. Consulta al ayuntamiento cuándo volverá a abrir."
+      es: "La renovación del edificio de sauna de Kokkila afecta al acceso durante la temporada 2026–2027. Consulta al ayuntamiento cuándo volverá a abrir.",
+      de: "Der Umbau des Saunagebäudes Kokkila beeinflusst den Zugang in der Saison 2026–2027. Prüfen Sie bei der Stadt Informationen zur Wiedereröffnung."
     },
-    access: { fi: "Huomio: saunarakennus poissa käytöstä rakennustöiden vuoksi", en: "Notice: sauna building unavailable during construction", es: "Aviso: sauna cerrada durante las obras" },
-    type: { fi: "Saunallinen uimaranta · tilapäinen käyttökatko", en: "Swimming beach with sauna · temporary closure", es: "Playa con sauna · cierre temporal" },
+    access: { fi: "Huomio: saunarakennus poissa käytöstä rakennustöiden vuoksi", en: "Notice: sauna building unavailable during construction", es: "Aviso: sauna cerrada durante las obras", de: "Hinweis: Saunagebäude während Bauarbeiten nicht verfügbar" },
+    type: { fi: "Saunallinen uimaranta · tilapäinen käyttökatko", en: "Swimming beach with sauna · temporary closure", es: "Playa con sauna · cierre temporal", de: "Badestrand mit Sauna · vorübergehende Schließung" },
     image: "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/05/Nummij%C3%A4rven-saunarakennus-web-1366x768.jpg",
     imageCredit: "Visit Salo / Salon kaupunki · kuvituskuva",
     source: "https://kohteet.visitsalo.fi/kokkilan-uimaranta/",
     booking: "https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ulkoliikuntapaikat/uimarannat/",
-    status: { fi: "Käyttökatko / rakennustyöt", en: "Unavailable during construction", es: "No disponible durante las obras" }
+    status: { fi: "Käyttökatko / rakennustyöt", en: "Unavailable during construction", es: "No disponible durante las obras", de: "Während Bauarbeiten nicht verfügbar" }
   },
   {
     name: "Teijon kyläsauna",
@@ -223,11 +236,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Perinteinen kyläsauna historiallisessa ruukkikylässä. Tarkista avoimet vuorot ja mahdolliset yksityisvaraukset kyläyhdistykseltä.",
       en: "A traditional community sauna in the historic ironworks village. Check public sessions and possible private bookings with the local association.",
-      es: "Sauna comunitaria tradicional en el histórico pueblo siderúrgico. Consulta los turnos públicos y posibles reservas privadas con la asociación local."
+      es: "Sauna comunitaria tradicional en el histórico pueblo siderúrgico. Consulta los turnos públicos y posibles reservas privadas con la asociación local.",
+      de: "Eine traditionelle Gemeinschaftssauna im historischen Hüttendorf. Prüfen Sie öffentliche Zeiten und mögliche private Buchungen beim lokalen Verein."
     },
-    access: { fi: "Yleisösauna · tarkista ajantasaiset vuorot", en: "Public sauna · check current sessions", es: "Sauna pública · consulta los turnos actuales" },
-    type: { fi: "Yleisösauna · vuokrattava", en: "Public sauna · private rental", es: "Sauna pública · alquiler privado" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traditional_Finnish_smoke_sauna.jpg",
+    access: { fi: "Yleisösauna · tarkista ajantasaiset vuorot", en: "Public sauna · check current sessions", es: "Sauna pública · consulta los turnos actuales", de: "Öffentliche Sauna · aktuelle Zeiten prüfen" },
+    type: { fi: "Yleisösauna · vuokrattava", en: "Public sauna · private rental", es: "Sauna pública · alquiler privado", de: "Öffentliche Sauna · private Miete" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traditional_Finnish_smoke_sauna.jpg?width=1280",
     imageCredit: "JP Korpi-Vartiainen · CC BY-SA 4.0 · kuvituskuva",
     source: "https://www.teijo.fi/palveluja/kylasauna/",
     booking: "https://www.teijo.fi/palveluja/kylasauna/"
@@ -238,11 +252,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Järvenrantasauna, puulämmitteiset löylyt ja mahdollisuus pulahtaa järveen. Kohteella on julkisia saunavuoroja ja yksityisvarauksia; tarkista järjestäjältä ennen matkaa.",
       en: "A lakeside sauna with wood-heated steam and the option of a refreshing lake dip. Public sessions and private bookings are available; confirm details with the operator before visiting.",
-      es: "Sauna junto al lago, con calor de leña y posibilidad de darse un baño. Hay turnos públicos y reservas privadas; confirma los detalles con el operador antes de ir."
+      es: "Sauna junto al lago, con calor de leña y posibilidad de darse un baño. Hay turnos públicos y reservas privadas; confirma los detalles con el operador antes de ir.",
+      de: "Eine Sauna am See mit holzbeheiztem Dampf und der Möglichkeit eines erfrischenden Seebads. Öffentliche Zeiten und private Buchungen verfügbar; bestätigen Sie Details vor dem Besuch beim Betreiber."
     },
-    access: { fi: "Yleisövuorot · yksityisvaraus", en: "Public sessions · private booking", es: "Turnos públicos · reserva privada" },
-    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sauna_boat_20180802.jpg",
+    access: { fi: "Yleisövuorot · yksityisvaraus", en: "Public sessions · private booking", es: "Turnos públicos · reserva privada", de: "Öffentliche Zeiten · private Buchung" },
+    type: { fi: "Yleisösauna · vuokrasauna", en: "Public sauna · rental", es: "Sauna pública · alquiler", de: "Öffentliche Sauna · Miete" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sauna_boat_20180802.jpg?width=1280",
     imageCredit: "Santeri Viinamäki · CC BY-SA 4.0 · kuvituskuva",
     source: "https://www.kiskonuimalaitos.fi/",
     booking: "https://www.kiskonuimalaitos.fi/"
@@ -253,11 +268,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Vuokrattava saunatila ryhmille, johon voi yhdistää keilailua ja muita sisäaktiviteetteja. Varaus ja ajantasainen hinta suoraan palveluntarjoajalta.",
       en: "A bookable sauna venue for groups, with bowling and other indoor activities available nearby. Contact the provider for reservations and current pricing.",
-      es: "Espacio de sauna reservable para grupos, con bolos y otras actividades interiores disponibles. Contacta directamente con el proveedor para reservar y consultar precios."
+      es: "Espacio de sauna reservable para grupos, con bolos y otras actividades interiores disponibles. Contacta directamente con el proveedor para reservar y consultar precios.",
+      de: "Ein buchbarer Saunaort für Gruppen, mit Bowling und anderen Indoor-Aktivitäten in der Nähe. Kontaktieren Sie den Anbieter für Reservierungen und aktuelle Preise."
     },
-    access: { fi: "Yksityis- ja ryhmävaraukset", en: "Private and group bookings", es: "Reservas privadas y de grupos" },
-    type: { fi: "Vuokrasauna · ryhmät", en: "Rental sauna · groups", es: "Sauna de alquiler · grupos" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Rajaportti_sauna1.jpg",
+    access: { fi: "Yksityis- ja ryhmävaraukset", en: "Private and group bookings", es: "Reservas privadas y de grupos", de: "Private und Gruppenbuchungen" },
+    type: { fi: "Vuokrasauna · ryhmät", en: "Rental sauna · groups", es: "Sauna de alquiler · grupos", de: "Miet-Sauna · Gruppen" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Rajaportti_sauna1.jpg?width=1280",
     imageCredit: "Visa580 · CC BY-SA 3.0 · kuvituskuva",
     source: "https://rata57.fi/aktiviteetti/sauna/",
     booking: "https://rata57.fi/aktiviteetti/sauna/",
@@ -269,11 +285,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Keskustan tapahtuma- ja kokoustiloihin liittyvä sauna- ja lounge-elämys. Varmista saunan saatavuus, ryhmäkoko ja ehdot suoraan tilan tarjoajalta.",
       en: "A sauna and lounge experience connected to a central Salo event and meeting venue. Confirm availability, group size and terms directly with the operator.",
-      es: "Experiencia de sauna y salón vinculada a un espacio céntrico para eventos y reuniones en Salo. Confirma disponibilidad, capacidad y condiciones con el operador."
+      es: "Experiencia de sauna y salón vinculada a un espacio céntrico para eventos y reuniones en Salo. Confirma disponibilidad, capacidad y condiciones con el operador.",
+      de: "Ein Sauna- und Lounge-Erlebnis verbunden mit einem zentralen Veranstaltungs- und Tagungsort in Salo. Bestätigen Sie Verfügbarkeit, Gruppengröße und Bedingungen direkt beim Betreiber."
     },
-    access: { fi: "Yksityisvaraus / tapahtumat", en: "Private booking / events", es: "Reserva privada / eventos" },
-    type: { fi: "Vuokrasauna · lounge", en: "Rental sauna · lounge", es: "Sauna de alquiler · salón" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/L%C3%B6yly_Sauna,_Helsinki_(2022).jpg",
+    access: { fi: "Yksityisvaraus / tapahtumat", en: "Private booking / events", es: "Reserva privada / eventos", de: "Private Buchung / Veranstaltungen" },
+    type: { fi: "Vuokrasauna · lounge", en: "Rental sauna · lounge", es: "Sauna de alquiler · salón", de: "Miet-Sauna · Lounge" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/L%C3%B6yly_Sauna,_Helsinki_(2022).jpg?width=1280",
     imageCredit: "Sandun De Silva · CC BY-SA 4.0 · kuvituskuva",
     source: "https://sokeritilat.fi/",
     booking: "https://sokeritilat.fi/"
@@ -284,11 +301,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Hamarijärven rannalla on kaksi saunaa omilla pesu- ja pukuhuoneilla sekä varattava lämmin ulkopalju. Takkatupa ja järvimaisema sopivat ryhmille, juhliin ja virkistyspäiviin.",
       en: "Two lakeside saunas with their own washing and changing rooms, plus a bookable hot tub. The fireplace room and lake scenery suit groups, celebrations and retreats.",
-      es: "Dos saunas junto al lago con vestuarios y duchas propios, además de una bañera caliente reservable. La sala con chimenea y el paisaje son ideales para grupos y celebraciones."
+      es: "Dos saunas junto al lago con vestuarios y duchas propios, además de una bañera caliente reservable. La sala con chimenea y el paisaje son ideales para grupos y celebraciones.",
+      de: "Zwei Saunen am See mit eigenen Wasch- und Umkleideräumen sowie buchbarem Badezuber. Kaminraum und Seelandschaft eignen sich für Gruppen, Feiern und Retreats."
     },
-    access: { fi: "Vuokraus yksityisille ja ryhmille", en: "Private and group rental", es: "Alquiler privado y para grupos" },
-    type: { fi: "Vuokrasauna · palju", en: "Rental sauna · hot tub", es: "Sauna de alquiler · bañera caliente" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg",
+    access: { fi: "Vuokraus yksityisille ja ryhmille", en: "Private and group rental", es: "Alquiler privado y para grupos", de: "Private und Gruppenmiete" },
+    type: { fi: "Vuokrasauna · palju", en: "Rental sauna · hot tub", es: "Sauna de alquiler · bañera caliente", de: "Miet-Sauna · Badezuber" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg?width=1280",
     imageCredit: "Kospo75 · CC BY-SA 3.0 · kuvituskuva",
     source: "https://www.ruukkikyla.fi/hinnasto/",
     booking: "https://www.ruukkikyla.fi/hinnasto/",
@@ -300,11 +318,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Sauna ja kirkasvetinen uimapaikka caravan-alueella. Yleiset saunavuorot sisältyvät alueen majoitusmaksuun; tarkista vierailu- ja vuorokäytännöt suoraan ylläpitäjältä.",
       en: "A sauna and clear-water swimming spot at a caravan park. Public sauna sessions are included in the site fee; confirm visitor access and session details with the operator.",
-      es: "Sauna y zona de baño de aguas claras en un camping para caravanas. Los turnos públicos están incluidos en la tarifa del área; confirma el acceso y los horarios con el operador."
+      es: "Sauna y zona de baño de aguas claras en un camping para caravanas. Los turnos públicos están incluidos en la tarifa del área; confirma el acceso y los horarios con el operador.",
+      de: "Eine Sauna und Badestelle mit klarem Wasser auf einem Caravanplatz. Öffentliche Saunazeiten sind in der Platzgebühr enthalten; bestätigen Sie Besucherzugang und Zeitdetails beim Betreiber."
     },
-    access: { fi: "Yleisövuoroja alueen aukiolon mukaan", en: "Public sessions subject to site schedule", es: "Turnos públicos según el horario del área" },
-    type: { fi: "Yleisösauna · uimapaikka", en: "Public sauna · swimming spot", es: "Sauna pública · zona de baño" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sauna_boat_20180802.jpg",
+    access: { fi: "Yleisövuoroja alueen aukiolon mukaan", en: "Public sessions subject to site schedule", es: "Turnos públicos según el horario del área", de: "Öffentliche Zeiten je nach Platzplan" },
+    type: { fi: "Yleisösauna · uimapaikka", en: "Public sauna · swimming spot", es: "Sauna pública · zona de baño", de: "Öffentliche Sauna · Badestelle" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sauna_boat_20180802.jpg?width=1280",
     imageCredit: "Santeri Viinamäki · CC BY-SA 4.0 · kuvituskuva",
     source: "https://salakallio.fi/palvelut",
     booking: "https://salakallio.fi/"
@@ -315,11 +334,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Metsälammen äärellä sijaitseva savusauna, jonka lämmitys voidaan sopia osana mökin vuokrausta. Tarkista savusaunan lämmitys ja ehdot omistajalta.",
       en: "A smoke sauna beside a forest pond, with heating available by arrangement as part of the cottage rental. Confirm the sauna arrangements directly with the owner.",
-      es: "Sauna de humo junto a una laguna forestal; se puede acordar su calentamiento como parte del alquiler de la cabaña. Consulta las condiciones con el propietario."
+      es: "Sauna de humo junto a una laguna forestal; se puede acordar su calentamiento como parte del alquiler de la cabaña. Consulta las condiciones con el propietario.",
+      de: "Eine Rauchsauna an einem Waldteich, deren Aufheizen als Teil der Ferienhausmiete vereinbart werden kann. Bestätigen Sie die Saunavereinbarungen direkt beim Eigentümer."
     },
-    access: { fi: "Vuokraus ja savusaunan lämmitys sopimuksen mukaan", en: "Rental; smoke sauna heated by arrangement", es: "Alquiler; calentamiento de la sauna de humo bajo acuerdo" },
-    type: { fi: "Vuokrattava savusauna", en: "Rental smoke sauna", es: "Sauna de humo de alquiler" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traditional_Finnish_smoke_sauna.jpg",
+    access: { fi: "Vuokraus ja savusaunan lämmitys sopimuksen mukaan", en: "Rental; smoke sauna heated by arrangement", es: "Alquiler; calentamiento de la sauna de humo bajo acuerdo", de: "Miete; Rauchsauna nach Vereinbarung aufgeheizt" },
+    type: { fi: "Vuokrattava savusauna", en: "Rental smoke sauna", es: "Sauna de humo de alquiler", de: "Mietbare Rauchsauna" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Traditional_Finnish_smoke_sauna.jpg?width=1280",
     imageCredit: "JP Korpi-Vartiainen · CC BY-SA 4.0 · kuvituskuva",
     source: "https://kohteet.visitsalo.fi/onnenperan-mokki/",
     booking: "https://toivontila.fi/"
@@ -330,11 +350,12 @@ export const featuredSaunaPlaces: SaunaPlace[] = [
     description: {
       fi: "Tunnelmallinen vuokrattava saunamökki rauhallisessa maalaismaisemassa. Puulämmitteinen sauna, terassi ja varusteet pienelle seurueelle; tarkista vapaat ajat suoraan omistajalta.",
       en: "A cosy rental sauna cottage in peaceful countryside, with a wood-heated sauna, terrace and facilities for a small group. Check availability directly with the owner.",
-      es: "Acogedora cabaña de alquiler con sauna de leña en un entorno rural tranquilo, terraza y equipamiento para un grupo pequeño. Consulta la disponibilidad con el propietario."
+      es: "Acogedora cabaña de alquiler con sauna de leña en un entorno rural tranquilo, terraza y equipamiento para un grupo pequeño. Consulta la disponibilidad con el propietario.",
+      de: "Ein gemütliches Miet-Saunahaus in friedlicher Landschaft, mit holzbeheizter Sauna, Terrasse und Einrichtungen für eine kleine Gruppe. Prüfen Sie Verfügbarkeit direkt beim Eigentümer."
     },
-    access: { fi: "Yksityisvaraus", en: "Private booking", es: "Reserva privada" },
-    type: { fi: "Vuokrattava saunamökki", en: "Rental sauna cottage", es: "Cabaña con sauna de alquiler" },
-    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg",
+    access: { fi: "Yksityisvaraus", en: "Private booking", es: "Reserva privada", de: "Private Buchung" },
+    type: { fi: "Vuokrattava saunamökki", en: "Rental sauna cottage", es: "Cabaña con sauna de alquiler", de: "Mietbares Saunahaus" },
+    image: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Finnish_summer_cottage_and_a_lake_in_Keuruu.jpg?width=1280",
     imageCredit: "Kospo75 · CC BY-SA 3.0 · kuvituskuva",
     source: "https://kohteet.visitsalo.fi/topilan-tupa-vuokramokki/",
     booking: "https://toivontila.fi/"
@@ -362,7 +383,8 @@ const labels: LocalizedContent<{
     intro: "Empieza en la región de Salo: saunas junto al lago para reservar, turnos públicos, lugares para baño invernal y playas con sauna. Cada ficha enlaza a la fuente original o a la página de reserva.",
     visit: "Información del lugar", source: "Fuente de la foto", booking: "Reservar / consultar", rental: "Sauna de alquiler", public: "Sauna pública", beach: "Zona de baño con sauna",
     disclaimer: "Las imágenes proceden de proveedores o de páginas de Visit Salo, salvo las marcadas como ilustrativas. Los precios, turnos y disponibilidad pueden cambiar. La sauna de Kokkila ha estado cerrada por obras; confirma su estado con el ayuntamiento."
-  }
+  },
+  de: { eyebrow: "SAUNEN RUND UM SALO", title: "Öffentliche Saunen, Miet-Saunen und Badestellen mit Sauna", intro: "Beginnen Sie in der Region Salo: buchbare Saunen am See, öffentliche Saunazeiten, Winterschwimmorte und Badestrände mit Sauna. Jede Karte verlinkt zur Originalquelle oder Buchungsseite.", visit: "Zieldetails", source: "Fotoquelle", booking: "Buchen / anfragen", rental: "Miet-Sauna", public: "Öffentliche Sauna", beach: "Badestelle mit Sauna", disclaimer: "Bilder werden von Anbietern oder auf Zielseiten von Visit Salo veröffentlicht, sofern nicht ausdrücklich als illustrativ gekennzeichnet. Preise, Zeiten und Verfügbarkeit können sich ändern. Das Saunagebäude Kokkila war wegen Bauarbeiten nicht verfügbar; bestätigen Sie seinen Status bei der Stadt." }
 };
 
 export function FeaturedSaunas({ locale }: { locale: Locale }) {

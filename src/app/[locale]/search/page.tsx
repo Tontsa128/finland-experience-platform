@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { buildLocalizedMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Search } from "lucide-react";
@@ -13,7 +15,7 @@ import { getPublishedDestinations, getPublishedProperties, getPublishedExperienc
 import { getPublishedEvents } from "@/lib/public-events";
 import { naantaliProviders } from "@/lib/naantali";
 import { matchesSearchQuery, matchesServiceFilters, normalizeSearchText } from "@/lib/search";
-import { allowDemoFallback, localized as localizedCopy } from "@/lib/utils";
+import { localized as localizedCopy } from "@/lib/utils";
 import { featuredSaunaPlaces } from "@/components/sauna/FeaturedSaunas";
 import { genericCategoryAlt, genericImageLabel, providerImageAlt } from "@/lib/image-alt";
 import { resolveEventImage } from "@/lib/event-images";
@@ -90,10 +92,10 @@ function providerDedupeKey(name: string, location: string) {
 }
 
 const labels = {
-  fi: { title: "Löydä sopivat palvelut", results: "Hakutulokset", empty: "Hakuehdoilla ei löytynyt tuloksia. Kokeile toista hakusanaa tai aluetta.", stays: "Majoitukset", experiences: "Elämykset", destinations: "Kohteet", search: "Hae", placeholder: "Mitä etsit?", all: "Kaikki palvelut", accommodation: "Majoitus", experience: "Elämykset", destination: "Kohteet", category: "Palvelun teema", allCategories: "Kaikki teemat", food: "Ruoka ja ravintolat", sauna: "Sauna", wellbeing: "Hyvinvointi ja rentoutuminen", cruise: "Risteilyt ja veneily", archipelago: "Saaristo ja rannikko", shopping: "Ostokset ja paikalliset liikkeet", hiking: "Luonto ja retkeily", culture: "Kulttuuri", providers: "Paikalliset palveluntarjoajat", events: "Tapahtumat", articles: "Artikkelit", eventProvider: "Järjestäjän sivulle", price: "Hinta tarkistettava" },
-  es: { title: "Encuentra los servicios adecuados", results: "Resultados de búsqueda", empty: "No se encontraron resultados. Prueba con otra palabra o zona.", stays: "Alojamientos", experiences: "Experiencias", destinations: "Destinos", search: "Buscar", placeholder: "¿Qué estás buscando?", all: "Todos los servicios", accommodation: "Alojamiento", experience: "Experiencias", destination: "Destinos", category: "Tipo de experiencia", allCategories: "Todas las categorías", food: "Gastronomía", sauna: "Sauna", wellbeing: "Bienestar y relajación", cruise: "Cruceros y navegación", archipelago: "Archipiélago y costa", shopping: "Tiendas y compras locales", hiking: "Naturaleza y senderismo", culture: "Cultura", providers: "Proveedores locales", events: "Eventos", articles: "Artículos", eventProvider: "Ver organizador", price: "Consultar precio" },
-  en: { title: "Find the right services", results: "Search results", empty: "No results found. Try another search term or area.", stays: "Accommodation", experiences: "Experiences", destinations: "Destinations", search: "Search", placeholder: "What are you looking for?", all: "All services", accommodation: "Accommodation", experience: "Experiences", destination: "Destinations", category: "Experience category", allCategories: "All categories", food: "Food and dining", sauna: "Sauna", wellbeing: "Wellbeing and relaxation", cruise: "Cruises and boating", archipelago: "Archipelago and coast", shopping: "Shops and local shopping", hiking: "Nature and hiking", culture: "Culture", providers: "Local providers", events: "Events", articles: "Articles", eventProvider: "Visit organizer", price: "Check price" },
-  de: { title: "Finden Sie passende Angebote", results: "Suchergebnisse", empty: "Keine Ergebnisse gefunden. Versuchen Sie einen anderen Suchbegriff oder eine andere Region.", stays: "Unterkünfte", experiences: "Erlebnisse", destinations: "Reiseziele", search: "Suchen", placeholder: "Wonach suchen Sie?", all: "Alle Angebote", accommodation: "Unterkunft", experience: "Erlebnisse", destination: "Reiseziele", category: "Erlebniskategorie", allCategories: "Alle Kategorien", food: "Essen und Restaurants", sauna: "Sauna", wellbeing: "Wohlbefinden und Entspannung", cruise: "Kreuzfahrten und Bootstouren", archipelago: "Schären und Küste", shopping: "Einkaufen und lokale Geschäfte", hiking: "Natur und Wandern", culture: "Kultur", providers: "Lokale Anbieter", events: "Veranstaltungen", articles: "Artikel", eventProvider: "Zum Veranstalter", price: "Preis auf Anfrage" },
+  fi: { title: "Löydä sopivat palvelut", results: "Hakutulokset", empty: "Hakuehdoilla ei löytynyt tuloksia. Kokeile toista hakusanaa tai aluetta.", stays: "Majoitukset", experiences: "Elämykset", destinations: "Kohteet", search: "Hae", placeholder: "Mitä etsit?", all: "Kaikki palvelut", accommodation: "Majoitus", experience: "Elämykset", destination: "Kohteet", category: "Palvelun teema", allCategories: "Kaikki teemat", food: "Ruoka ja ravintolat", sauna: "Sauna", wellbeing: "Hyvinvointi ja rentoutuminen", cruise: "Risteilyt ja veneily", archipelago: "Saaristo ja rannikko", shopping: "Ostokset ja paikalliset liikkeet", hiking: "Luonto ja retkeily", culture: "Kulttuuri", providers: "Paikalliset palveluntarjoajat", events: "Tapahtumat", articles: "Artikkelit", eventProvider: "Tapahtuman sivulle", price: "Hinta tarkistettava" },
+  es: { title: "Encuentra los servicios adecuados", results: "Resultados de búsqueda", empty: "No se encontraron resultados. Prueba con otra palabra o zona.", stays: "Alojamientos", experiences: "Experiencias", destinations: "Destinos", search: "Buscar", placeholder: "¿Qué estás buscando?", all: "Todos los servicios", accommodation: "Alojamiento", experience: "Experiencias", destination: "Destinos", category: "Tipo de experiencia", allCategories: "Todas las categorías", food: "Gastronomía", sauna: "Sauna", wellbeing: "Bienestar y relajación", cruise: "Cruceros y navegación", archipelago: "Archipiélago y costa", shopping: "Tiendas y compras locales", hiking: "Naturaleza y senderismo", culture: "Cultura", providers: "Proveedores locales", events: "Eventos", articles: "Artículos", eventProvider: "Ver evento", price: "Consultar precio" },
+  en: { title: "Find the right services", results: "Search results", empty: "No results found. Try another search term or area.", stays: "Accommodation", experiences: "Experiences", destinations: "Destinations", search: "Search", placeholder: "What are you looking for?", all: "All services", accommodation: "Accommodation", experience: "Experiences", destination: "Destinations", category: "Experience category", allCategories: "All categories", food: "Food and dining", sauna: "Sauna", wellbeing: "Wellbeing and relaxation", cruise: "Cruises and boating", archipelago: "Archipelago and coast", shopping: "Shops and local shopping", hiking: "Nature and hiking", culture: "Culture", providers: "Local providers", events: "Events", articles: "Articles", eventProvider: "View event", price: "Check price" },
+  de: { title: "Finden Sie passende Angebote", results: "Suchergebnisse", empty: "Keine Ergebnisse gefunden. Versuchen Sie einen anderen Suchbegriff oder eine andere Region.", stays: "Unterkünfte", experiences: "Erlebnisse", destinations: "Reiseziele", search: "Suchen", placeholder: "Wonach suchen Sie?", all: "Alle Angebote", accommodation: "Unterkunft", experience: "Erlebnisse", destination: "Reiseziele", category: "Erlebniskategorie", allCategories: "Alle Kategorien", food: "Essen und Restaurants", sauna: "Sauna", wellbeing: "Wohlbefinden und Entspannung", cruise: "Kreuzfahrten und Bootstouren", archipelago: "Schären und Küste", shopping: "Einkaufen und lokale Geschäfte", hiking: "Natur und Wandern", culture: "Kultur", providers: "Lokale Anbieter", events: "Veranstaltungen", articles: "Artikel", eventProvider: "Zur Veranstaltung", price: "Preis auf Anfrage" },
 };
 
 function localized(value: LocalizedContent<string> | undefined, locale: Locale): string {
@@ -158,6 +160,20 @@ function matches(item: SearchableItem, query: string, locale: Locale, area?: (ty
   return matchesAreaText(locationText, area, locale);
 }
 
+
+const searchMeta = {
+  fi: { title: "Haku | Finland Experience", description: "Hae majoituksia, elämyksiä, kohteita, palveluntarjoajia ja tapahtumia Suomessa." },
+  en: { title: "Search | Finland Experience", description: "Search stays, experiences, destinations, local providers and events in Finland." },
+  es: { title: "Buscar | Finland Experience", description: "Busca alojamientos, experiencias, destinos, proveedores locales y eventos en Finlandia." },
+  de: { title: "Suche | Finland Experience", description: "Suchen Sie Unterkünfte, Erlebnisse, Reiseziele, lokale Anbieter und Veranstaltungen in Finnland." },
+} as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = (["fi", "en", "es", "de"].includes(raw) ? raw : "en") as keyof typeof searchMeta;
+  return buildLocalizedMetadata({ locale, title: searchMeta[locale].title, description: searchMeta[locale].description, path: "search" });
+}
+
 export default async function SearchPage({
   params,
   searchParams,
@@ -189,7 +205,7 @@ export default async function SearchPage({
   const allCabins = mergeBySlug(cabins, cmsCabins);
   const allExperiences = mergeBySlug(experiences, cmsExperiences);
   const eventCatalog = cmsEvents.length ? cmsEvents : varsinaissuomiEvents;
-  const articleCatalog = cmsBlogPosts.length || !allowDemoFallback ? cmsBlogPosts : blogPosts;
+  const articleCatalog = [...cmsBlogPosts, ...blogPosts.filter((f) => !cmsBlogPosts.some((c) => c.slug === f.slug))];
   const selectedArea = allDestinations.find((item) => item.slug === paramsValue.area);
 
   const foundDestinations = type === "all" || type === "destination"
@@ -207,7 +223,7 @@ export default async function SearchPage({
       && matchesSearchQuery(query, [...Object.values(event.title), ...Object.values(event.description), event.location])
       && matchesAreaText(event.location, selectedArea, locale)
       && matchesServiceFilters(serviceFilters, "event", [...Object.values(event.title), ...Object.values(event.description), event.location]))
-      .map((event) => { const resolved = resolveEventImage(event); return { id: String(event.id), title: event.title[locale] || event.title.en, description: event.description[locale] || event.description.en, location: event.location, start: event.start, url: event.url, image: resolved.image, imageIsGeneric: resolved.isGeneric, imageCredit: resolved.credit }; })
+      .map((event) => { const resolved = resolveEventImage(event); return { id: String(event.id), title: event.title[locale] || event.title.en, description: event.description[locale] || event.description.en, location: event.location, start: event.start, url: `/${locale}/events/${event.id}`, image: resolved.image, imageIsGeneric: resolved.isGeneric, imageCredit: resolved.credit }; })
     : [];
 
   const foundArticles: ArticleSearchResult[] = (type === "all" || type === "article")
@@ -445,7 +461,7 @@ export default async function SearchPage({
           ? <a key={provider.id} href={provider.href} target="_blank" rel="noopener noreferrer" className="min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-card">{content}</a>
           : <Link key={provider.id} href={provider.href} className="min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-card">{content}</Link>;
       })}</div></section>}
-      {foundEvents.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.events}</h2><div className="grid gap-4 sm:grid-cols-2">{foundEvents.map((event) => <a key={event.id} href={event.url} target="_blank" rel="noreferrer" className="grid min-w-0 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft sm:grid-cols-[.8fr_1.2fr]"><div className="relative min-h-36"><Image src={event.image} alt={event.imageIsGeneric ? genericCategoryAlt("experience", locale) : providerImageAlt(event.title, locale)} fill sizes="(max-width:640px) 100vw,40vw" className="object-cover" />{event.imageIsGeneric ? <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">{genericImageLabel[locale]}</span> : null}</div><div className="min-w-0 p-4"><p className="text-xs font-semibold text-brand-700">{new Date(event.start).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric" })} · {event.location}</p><h3 className="mt-2 font-display text-lg font-bold text-brand-950">{event.title}</h3><p className="mt-2 text-sm text-slate-600">{event.description}</p>{event.imageCredit && <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] leading-4 text-slate-500">{event.imageCredit}</p>}<span className="mt-3 inline-flex text-xs font-bold text-brand-900">{t.eventProvider} <ArrowRight className="ml-1 h-4 w-4" /></span></div></a>)}</div></section>}
+      {foundEvents.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.events}</h2><div className="grid gap-4 sm:grid-cols-2">{foundEvents.map((event) => <Link key={event.id} href={event.url} className="grid min-w-0 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft sm:grid-cols-[.8fr_1.2fr]"><div className="relative min-h-36"><Image src={event.image} alt={event.imageIsGeneric ? genericCategoryAlt("experience", locale) : providerImageAlt(event.title, locale)} fill sizes="(max-width:640px) 100vw,40vw" className="object-cover" />{event.imageIsGeneric ? <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">{genericImageLabel[locale]}</span> : null}</div><div className="min-w-0 p-4"><p className="text-xs font-semibold text-brand-700">{new Date(event.start).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric" })} · {event.location}</p><h3 className="mt-2 font-display text-lg font-bold text-brand-950">{event.title}</h3><p className="mt-2 text-sm text-slate-600">{event.description}</p>{event.imageCredit && <p className="mt-3 border-t border-slate-100 pt-2 text-[10px] leading-4 text-slate-500">{event.imageCredit}</p>}<span className="mt-3 inline-flex text-xs font-bold text-brand-900">{t.eventProvider} <ArrowRight className="ml-1 h-4 w-4" /></span></div></Link>)}</div></section>}
       {foundArticles.length > 0 && <section className="mb-10"><h2 className="mb-4 font-display text-2xl font-bold text-brand-950">{t.articles}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{foundArticles.map((article) => <Link key={article.id} href={`/${locale}/blog/${article.slug}`} className="min-w-0 overflow-hidden rounded-xl border border-slate-100 bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-card"><div className="relative aspect-[16/9]"><Image src={article.image || photoLibrary.mathildedalVillage} alt={article.title} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover" /></div><div className="min-w-0 p-4">{article.publishedAt && <p className="text-xs font-semibold text-brand-700">{new Date(article.publishedAt).toLocaleDateString(locale === "fi" ? "fi-FI" : locale === "es" ? "es-ES" : "en-GB")}</p>}<h3 className="mt-2 font-display text-lg font-bold text-brand-950">{article.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{article.excerpt}</p></div></Link>)}</div></section>}
 
     </div>

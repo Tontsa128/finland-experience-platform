@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { cabins as fallbackCabins } from "@/lib/data";
 import { getPublishedProperties, getActiveAdCampaigns } from "@/lib/public-content";
 import { CabinCard } from "@/components/ui/CabinCard";
 import type { Locale } from "@/types";
@@ -53,6 +52,7 @@ const copy = {
     more: "Explore all stays",
     empty: "No verified stays are currently published.",
   },
+  de: { title: "Unterkünfte in Finnland | Ferienhäuser, Schären und Sauna", description: "Entdecken Sie geprüfte Unterkünfte in Finnland und buchen Sie direkt beim Anbieter.", eyebrow: "Übernachten in Finnland", heading: "Finden Sie einen Ort, an dem sich Finnland echt anfühlt", intro: "Ferienhäuser, Schärenhäuser und andere Unterkünfte für langsame finnische Tage.", cta: "Unterkünfte entdecken", idea: "Wo Sie übernachten, prägt das Erlebnis", ideaText: "Beginnen Sie mit dem Ort, der zu Ihrer Art zu reisen passt. Preise sind Richtwerte und werden immer direkt beim Anbieter bestätigt.", providerNote: "Buchung und Vertrag erfolgen direkt beim Anbieter.", more: "Alle Unterkünfte entdecken", empty: "Derzeit sind keine geprüften Unterkünfte veröffentlicht." },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -70,7 +70,7 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
     getPublishedProperties(),
     getActiveAdCampaigns("category", "southwest_finland"),
   ]);
-  const cabins = cmsCabins.length ? cmsCabins : fallbackCabins;
+  const cabins = cmsCabins;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -117,7 +117,7 @@ export default async function AccommodationsPage({ params }: { params: Promise<{
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-600">
-              {cabins.length} {locale === "fi" ? "julkaistua vaihtoehtoa" : locale === "es" ? "opciones publicadas" : "published options"}
+              {cabins.length} {locale === "fi" ? "julkaistua vaihtoehtoa" : locale === "es" ? "opciones publicadas" : locale === "de" ? "veröffentlichte Optionen" : "published options"}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-brand-950 sm:text-4xl">{c.idea}</h2>
           </div>

@@ -54,6 +54,7 @@ const copy = {
     explore: "Explore Porvoo",
     next: "Continue along the coast",
   },
+  de: { eyebrow: "PORVOO · ÖSTLICHES UUSIMAA", title: "Altstadt, Leben am Fluss und die nahen Schären", intro: "Porvoo verbindet historische Gassen, Leben am Fluss, Küche, Design und Natur. Es eignet sich für einen Tagesausflug, belohnt aber Reisende, die länger bleiben.", official: "Visit Porvoo entdecken", direct: "Zum Anbieter", guide: "Offizieller Reiseführer", stay: "Unterkünfte", food: "Küche & Cafés", culture: "Kultur & Geschichte", nature: "Natur & Schären", note: "Finland Experience ist ein Inspirations- und Entdeckungsservice. Prüfen Sie aktuelle Preise, Öffnungszeiten und Verfügbarkeit immer direkt beim Anbieter.", explore: "Porvoo entdecken", next: "Entlang der Küste weiter" },
 } satisfies LocalizedContent<Record<string, string>>;
 
 type SectionKey = "stay" | "food" | "culture" | "nature";
@@ -77,6 +78,7 @@ const sections = {
     ["culture", "Old Town, the cathedral, museums and Runeberg's Home tell the story of the city. Porvoo is Finland's second-oldest town after Turku.", "https://www.visitporvoo.fi/en/sights/"],
     ["nature", "The National Urban Park, river valley and archipelago bring nature close to the historic centre. Cruises and kayaking offer another way to reach the sea.", "https://www.visitporvoo.fi/en/activities-and-experiences/"],
   ],
+  de: [["stay", "Wählen Sie aus kleinen Hotels, B&Bs und Unterkünften mit Charakter. Wer Porvoo mehr als ein paar Stunden gibt, erlebt die Altstadt in langsamerem Tempo.", "https://www.visitporvoo.fi/en/"], ["food", "Porvoo ist bekannt für Restaurants, Cafés und Chocolaterien. Jokikatu, Välikatu und das Flussufer bieten viele Orte zum Verweilen und Essen.", "https://www.visitporvoo.fi/en/"], ["culture", "Altstadt, Dom, Museen und Runebergs Zuhause erzählen die Geschichte der Stadt. Porvoo ist nach Turku die zweitälteste Stadt Finnlands.", "https://www.visitporvoo.fi/en/sights/"], ["nature", "Der Nationale Stadtpark, das Flusstal und die Schären bringen die Natur nah ans historische Zentrum. Kreuzfahrten und Kajakfahren bieten einen weiteren Weg ans Meer.", "https://www.visitporvoo.fi/en/activities-and-experiences/"]],
 } satisfies LocalizedContent<Array<[string, string, string]>>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -97,7 +99,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
     "@type": "TouristDestination",
     name: "Porvoo",
     description: c.intro,
-    touristType: locale === "es" ? "Spanish travellers" : "International travellers",
+    touristType: locale === "es" ? "Spanish travellers" : locale === "de" ? "Deutschsprachige Reisende" : "International travellers",
     sameAs: "https://www.visitporvoo.fi/en/",
   };
 
@@ -109,7 +111,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
       <section className="relative overflow-hidden bg-brand-950 text-white">
         <Image
           src={photoLibrary.porvoo}
-          alt={locale === "fi" ? "Porvoon vanhakaupunki ja jokiranta" : locale === "es" ? "Casco antiguo y río de Porvoo" : "Old Porvoo and the riverside"}
+          alt={locale === "fi" ? "Porvoon vanhakaupunki ja jokiranta" : locale === "es" ? "Casco antiguo y río de Porvoo" : locale === "de" ? "Alt-Porvoo und das Flussufer" : "Old Porvoo and the riverside"}
           fill
           priority
           sizes="100vw"
@@ -143,7 +145,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
                 <h2 className="mt-4 font-display text-2xl font-bold text-brand-950">{title}</h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
                 <a href={url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-brand-700">
-                  {locale === "fi" ? "Avaa virallinen opas" : locale === "es" ? "Abrir guía oficial" : "Open official guide"}<ArrowUpRight className="h-3.5 w-3.5" />
+                  {locale === "fi" ? "Avaa virallinen opas" : locale === "es" ? "Abrir guía oficial" : locale === "de" ? "Offiziellen Reiseführer öffnen" : "Open official guide"}<ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </article>
             );
@@ -162,7 +164,7 @@ export default async function PorvooPage({ params }: { params: Promise<{ locale:
             </a>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
-            <Image src={photoLibrary.porvoo} alt={locale === "fi" ? "Vanha Porvoo" : locale === "es" ? "Casco antiguo de Porvoo" : "Old Porvoo"} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+            <Image src={photoLibrary.porvoo} alt={locale === "fi" ? "Vanha Porvoo" : locale === "es" ? "Casco antiguo de Porvoo" : locale === "de" ? "Alt-Porvoo" : "Old Porvoo"} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
           </div>
         </div>
       </section>

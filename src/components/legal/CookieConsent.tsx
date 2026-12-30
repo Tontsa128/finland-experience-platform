@@ -9,6 +9,9 @@ export function CookieConsent() {
 
   useEffect(() => {
     setVisible(document.cookie.indexOf("cookie_consent=") === -1);
+    const reopen = () => setVisible(true);
+    window.addEventListener("open-cookie-settings", reopen);
+    return () => window.removeEventListener("open-cookie-settings", reopen);
   }, []);
 
   function choose(value: "necessary" | "analytics") {
@@ -33,6 +36,12 @@ export function CookieConsent() {
       accept: "Aceptar medición de visitas",
       decline: "Solo necesarias",
     },
+    de: {
+      label: "Cookie-Einstellungen",
+      text: "Wir verwenden ein notwendiges Einstellungs-Cookie, um Ihre Wahl zu speichern. Mit Ihrer Zustimmung verwenden wir zusätzlich ein Besucherzähler-Cookie zur Messung der Besucherzahlen. Marketing-Cookies verwenden wir nicht.",
+      accept: "Besuchermessung akzeptieren",
+      decline: "Nur notwendige",
+    },
     en: {
       label: "Cookie settings",
       text: "We use one necessary preference cookie to remember your choice. If you accept, we also use a visitor-counter cookie to measure how many people visit the site. We do not use marketing cookies.",
@@ -52,10 +61,10 @@ export function CookieConsent() {
       <h2 className="font-semibold text-slate-950">{t.label}</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">{t.text}</p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <button onClick={() => choose("analytics")} className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
+        <button onClick={() => choose("analytics")} className="min-h-11 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
           {t.accept}
         </button>
-        <button onClick={() => choose("necessary")} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900">
+        <button onClick={() => choose("necessary")} className="min-h-11 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900">
           {t.decline}
         </button>
       </div>

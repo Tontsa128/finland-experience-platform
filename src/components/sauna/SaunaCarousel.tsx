@@ -84,7 +84,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
             <>
               <button
                 type="button"
-                aria-label={locale === "fi" ? "Edellinen kuva" : locale === "es" ? "Imagen anterior" : "Previous image"}
+                aria-label={locale === "fi" ? "Edellinen kuva" : locale === "es" ? "Imagen anterior" : locale === "de" ? "Vorheriges Bild" : "Previous image"}
                 onClick={() => go(-1)}
                 className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 sm:left-5"
               >
@@ -92,7 +92,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
               </button>
               <button
                 type="button"
-                aria-label={locale === "fi" ? "Seuraava kuva" : locale === "es" ? "Siguiente imagen" : "Next image"}
+                aria-label={locale === "fi" ? "Seuraava kuva" : locale === "es" ? "Siguiente imagen" : locale === "de" ? "Nächstes Bild" : "Next image"}
                 onClick={() => go(1)}
                 className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 sm:right-5"
               >
@@ -105,7 +105,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
 
       {items.length > 1 && (
         <div className="mt-4 flex items-center justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1" aria-label={locale === "fi" ? "Kuvavalinta" : locale === "es" ? "Selección de imágenes" : "Image selection"}>
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1" aria-label={locale === "fi" ? "Kuvavalinta" : locale === "es" ? "Selección de imágenes" : locale === "de" ? "Bildauswahl" : "Image selection"}>
             {items.map((slide, index) => (
               <button
                 key={slide.source}
@@ -119,7 +119,7 @@ export function SaunaCarousel({ items, locale, imageLabel }: Props) {
           </div>
           <button
             type="button"
-            aria-label={paused ? (locale === "fi" ? "Jatka automaattista vaihtoa" : locale === "es" ? "Reanudar cambio automático" : "Resume automatic rotation") : (locale === "fi" ? "Pysäytä automaattinen vaihto" : locale === "es" ? "Pausar cambio automático" : "Pause automatic rotation")}
+            aria-label={paused ? (locale === "fi" ? "Jatka automaattista vaihtoa" : locale === "es" ? "Reanudar cambio automático" : locale === "de" ? "Automatischen Wechsel fortsetzen" : "Resume automatic rotation") : (locale === "fi" ? "Pysäytä automaattinen vaihto" : locale === "es" ? "Pausar cambio automático" : locale === "de" ? "Automatischen Wechsel pausieren" : "Pause automatic rotation")}
             onClick={() => setPaused((value) => !value)}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-white text-brand-950 shadow-sm transition hover:bg-brand-50"
           >
