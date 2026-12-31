@@ -91,10 +91,10 @@ const homepageUsesPhotoAttribution = seasonSource.includes("credit:")
   && homePortalSectionsSource.includes("summer.creditUrl");
 const homepageSectionOrder = [
   "<SeasonalHero",
-  "<SaloSection",
+  "<ExperiencesSection",
   "<ThisWeekEvents",
   'id="stays-heading"',
-  "<ExperiencesSection",
+  "<SaloSection",
   "<ThemesSection",
   "<AreasSection",
   "<RoutesSection",
