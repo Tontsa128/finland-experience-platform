@@ -400,14 +400,14 @@ export function SaloSection({ locale }: { locale: PortalLocale }) {
   return (
     <section className="container-narrow min-w-0 py-8 sm:py-12" aria-labelledby="salo-heading">
       <SectionHeading id="salo-heading" title={t.saloTitle} intro={t.saloIntro} />
-      <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-4">
         {saloCards.map((card) => (
-          <Link key={card.href} href={`/${locale}/${card.href}`} className="group relative isolate flex min-h-64 min-w-0 overflow-hidden rounded-3xl bg-navy text-white shadow-soft">
-            <Image src={card.image} alt={card.alt[locale]} fill sizes="(max-width:640px) 100vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
+          <Link key={card.href} href={`/${locale}/${card.href}`} className="group relative isolate flex min-h-44 min-w-0 overflow-hidden rounded-3xl bg-navy text-white shadow-soft sm:min-h-64">
+            <Image src={card.image} alt={card.alt[locale]} fill sizes="(max-width:640px) 50vw,25vw" className="absolute inset-0 -z-20 object-cover transition duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#17263C]/90 via-[#17263C]/20 to-transparent" />
-            <span className="mt-auto w-full min-w-0 p-5">
-              <strong className="block break-words font-display text-xl font-bold leading-tight">{card.name[locale]}</strong>
-              <span className="mt-1 block break-words text-sm leading-6 text-white/90">{card.text[locale]}</span>
+            <span className="mt-auto w-full min-w-0 p-3.5 sm:p-5">
+              <strong className="block break-words font-display text-base font-bold leading-tight sm:text-xl">{card.name[locale]}</strong>
+              <span className="mt-1 block break-words text-xs leading-5 text-white/90 sm:text-sm sm:leading-6">{card.text[locale]}</span>
             </span>
           </Link>
         ))}
@@ -548,11 +548,11 @@ export function RoutesSection({ locale }: { locale: PortalLocale }) {
   return (
     <section className="container-narrow min-w-0 py-8 sm:py-10" aria-labelledby="routes-heading">
       <SectionHeading id="routes-heading" title={t.routesTitle} intro={t.routesIntro} href={`/${locale}/routes`} linkLabel={t.allRoutes} />
-      <div className="grid min-w-0 gap-3 sm:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3">
         {routes.slice(0, 3).map((route) => (
           <Link key={route.slug} href={`/${locale}/routes/${route.slug}`} className="group min-w-0 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_5px_20px_rgba(25,45,35,.08)] transition hover:-translate-y-1">
             <div className="relative aspect-[16/9] overflow-hidden">
-              <Image src={route.image} alt={route.imageAlt[locale]} fill sizes="(max-width:640px) 100vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={route.image} alt={route.imageAlt[locale]} fill sizes="(max-width:640px) 50vw,33vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full bg-brand-950/85 px-2.5 py-1 text-[10px] font-bold text-white">
                 <CalendarDays className="h-3 w-3 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{route.days[locale]}</span>
               </span>
