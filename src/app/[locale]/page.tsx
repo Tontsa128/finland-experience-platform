@@ -201,8 +201,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Trust strip: direct booking, sourced prices, four languages */}
       <TrustStrip locale={locale} />
 
-      {/* Salon seutu main area: Mathildedal, Teijo, Särkisalo, archipelago */}
-      <SaloSection locale={locale} />
+      {/* Experiences categories first (swapped with Salo section 2026-12-31) */}
+      <ExperiencesSection locale={locale} />
 
       {/* This week's events, max 6 (kept for topicality) */}
       <ThisWeekEvents locale={locale} />
@@ -247,8 +247,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
-      {/* Experiences categories, themes, areas + map, routes */}
-      <ExperiencesSection locale={locale} />
+      {/* Salon seutu main area, themes, areas + map, routes */}
+      <SaloSection locale={locale} />
       <ThemesSection locale={locale} />
       <AreasSection locale={locale} destinations={catalogDestinations} />
       <RoutesSection locale={locale} />
